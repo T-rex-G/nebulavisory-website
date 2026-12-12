@@ -1,0 +1,21 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nebulavisory · Motion studies</title>
+<style>
+body{background:#08090a;color:white;font:14px monospace;margin:3vw}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(390px,95%),1fr));gap:20px}
+section{position:relative;background:#161719;display:grid;place-items:center;aspect-ratio:2;overflow:hidden}
+label{position:absolute;top:10px;left:10px;background:black;padding:4px}
+h2{font:600 clamp(35px,5vw,94px)/1 Arial;letter-spacing:-.065em;overflow:hidden;margin:0}svg,canvas{width:100%;display:block}button{padding:1em;margin:15px 0}
+</style>
+<h1>Nebulavisory / motion studies</h1>
+<main>
+<section><label>01 / SplitText</label><h2>Look closer.</h2></section>
+<section><label>02 / SVG</label><svg viewBox="0 0 500 250" fill="none"></svg></section>
+<section><label>03 / Dither + ASCII</label><canvas width="500" height="250"></canvas></section>
+<section><label>04 / Fragment shader</label><canvas width="500" height="250"></canvas></section>
+</main>
+<button>Run study</button> <output>Move across the lower left panel. Runs for 4 seconds.</output>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../node_modules/gsap/dist/SplitText.min.js"></script>
+<script src="./trial.js"></script>
+</html>
