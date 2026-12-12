@@ -1,0 +1,70 @@
+---
+import Arrow from './Arrow.astro';
+const studies = ['plane', 'line', 'curve'];
+---
+
+<div class="gallery" data-frame="0" role="group" aria-label="Architectural studies">
+  <div class="field" aria-hidden="true">
+    {studies.map((study, i) => (
+      <div class:list={['study', study, { current: i === 0 }]}>
+        <picture>
+          <source media="(max-width: 720px)" srcset={'/art/' + study + '-small.webp'} />
+          <img
+            src={'/art/' + study + '.webp'}
+            alt=""
+            width="1774"
+            height="887"
+            fetchpriority={i === 0 ? 'high' : 'low'}
+          />
+        </picture>
+        <svg class="plot" viewBox="0 0 1774 887" fill="none">
+          <path
+            d={['M332 463 1330 77', 'M840 475 1520 -30', 'M684 487 Q703 166 1418 -30'][i]}
+            stroke="#ff3929"
+            stroke-width="1.6"
+          />
+        </svg>
+      </div>
+    ))}
+    <div class="axes">
+      <i class="cross a"></i>
+      <i class="cross b"></i>
+      <i class="cross c"></i>
+      <div class="target">
+        <i></i>
+      </div>
+    </div>
+  </div>
+  <div class="controls flex items-center">
+    <div class="counter flex items-center font-mono" aria-live="polite" aria-atomic="true">
+      <span class="sr-only">Study </span>
+      <span id="number">01</span>
+      <span class="meter"></span>
+      <span class="sr-only"> of </span>
+      <span>03</span>
+      <span class="sr-only" id="study-name">
+        Cantilever
+      </span>
+    </div>
+    <button id="prev" aria-label="Previous architectural study">
+      <Arrow />
+    </button>
+    <button id="next" aria-label="Next architectural study">
+      <Arrow />
+    </button>
+  </div>
+</div>
+<script>
+  const gallery = document.querySelector<HTMLElement>('.gallery')!;
+  const names = ['Cantilever', 'Vertical fins', 'Curved facade'];
+  const studies = gallery.querySelectorAll('.study');
+  function step(delta: number) {
+    const index = (Number(gallery.dataset.frame) + delta + studies.length) % studies.length;
+    gallery.dataset.frame = String(index);
+    studies.forEach((study, i) => study.classList.toggle('current', i === index));
+    document.getElementById('number')!.textContent = String(index + 1).padStart(2, '0');
+    document.getElementById('study-name')!.textContent = names[index];
+  }
+  document.getElementById('next')!.onclick = () => step(1);
+  document.getElementById('prev')!.onclick = () => step(-1);
+</script>

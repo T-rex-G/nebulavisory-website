@@ -1,0 +1,94 @@
+// Fixture identifiers are the only inputs. No free text, provider, URL or storage.
+const sample = document.querySelector<HTMLSelectElement>('#sample')!;
+const optin = document.querySelector<HTMLInputElement>('#optin')!;
+const consent = document.querySelector<HTMLElement>('.consent')!;
+const join = document.querySelector<HTMLButtonElement>('#join')!;
+const error = document.getElementById('error')!;
+const entry = document.getElementById('entry')!;
+const result = document.getElementById('result')!;
+const state = document.getElementById('state')!;
+const explanation = document.getElementById('explanation')!;
+const action = document.getElementById('action')!;
+const reset = document.getElementById('reset')!;
+
+function clearError() {
+  error.textContent = '';
+  for (const field of [sample, optin]) {
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-errormessage');
+  }
+}
+function invalid(field: HTMLElement, message: string) {
+  error.textContent = message;
+  field.setAttribute('aria-invalid', 'true');
+  field.setAttribute('aria-errormessage', 'error');
+  field.focus();
+}
+function restart() {
+  clearError();
+  entry.hidden = false;
+  result.hidden = true;
+  sample.value = '';
+  optin.checked = false;
+  consent.hidden = true;
+  sample.focus();
+}
+function show(title: string, detail: string, label?: string, next?: () => void) {
+  entry.hidden = true;
+  result.hidden = false;
+  state.textContent = title;
+  explanation.textContent = detail;
+  action.hidden = !label;
+  reset.hidden = next === restart;
+  action.textContent = label ?? '';
+  action.onclick = next ?? null;
+  state.focus();
+}
+function confirmed() {
+  show(
+    'Subscription confirmed',
+    'The sample subscriber is now on the simulated waitlist.',
+    'Unsubscribe',
+    () => show('Unsubscribed', 'The sample subscriber will receive no further updates.'),
+  );
+}
+
+reset.onclick = restart;
+sample.onchange = () => {
+  clearError();
+  consent.hidden = !sample.value;
+  optin.checked = false;
+};
+optin.onchange = clearError;
+join.onclick = async () => {
+  if (join.disabled) return;
+  clearError();
+  const fixture = sample.value;
+  if (!fixture) return invalid(sample, 'Choose a sample email address to try the waitlist.');
+  if (fixture === 'invalid')
+    return invalid(sample, 'Choose a complete email address, such as demo@example.test.');
+  if (!optin.checked) return invalid(optin, 'Please agree to receive launch updates to continue.');
+  sample.disabled = join.disabled = optin.disabled = true;
+  const copy = join.querySelector('span')!;
+  const original = copy.textContent;
+  copy.textContent = 'Joining…';
+  await new Promise((resolve) => setTimeout(resolve, 850));
+  copy.textContent = original;
+  sample.disabled = join.disabled = optin.disabled = false;
+  if (fixture === 'outage' || fixture === 'quota') {
+    show(
+      fixture === 'quota' ? 'Daily limit reached' : 'Waitlist unavailable',
+      'Registration could not be confirmed. Please try again later.',
+      'Simulate recovery',
+      restart,
+    );
+    return;
+  }
+  // Identical responses for fresh and repeated requests.
+  show(
+    'Check your inbox',
+    'If eligible, you’ll receive a link to confirm. This demo sends no mail.',
+    'Simulate confirmation',
+    confirmed,
+  );
+};

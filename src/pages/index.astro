@@ -1,0 +1,132 @@
+---
+import '../styles/site.css';
+import Panel from '../components/Panel.astro';
+import Arrow from '../components/Arrow.astro';
+import Gallery from '../components/Gallery.astro';
+import Waitlist from '../components/Waitlist.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090909" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Nebulavisory — Enterprise Cybersecurity</title>
+    <meta
+      name="description"
+      content="Nebulavisory is developing tools to help security teams find weaknesses and verify fixes. Preview the early access waitlist."
+    />
+    <meta property="og:title" content="Nebulavisory — Beyond the perimeter" />
+    <meta property="og:description" content="Enterprise cybersecurity tools in development." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/social.jpg" />
+    <meta
+      property="og:image:alt"
+      content="Nebulavisory — Beyond the perimeter. An angular concrete structure against a dark sky."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  </head>
+  <body>
+    <header class="rail flex items-center justify-between">
+      <div class="brand flex items-center">
+        <img width="40" height="38" alt="" src="/mark.svg" />
+        Nebulavisory
+      </div>
+      <div class="flex items-center">
+        <span class="status flex items-center font-mono uppercase">In development</span>
+        <button class="out flex items-center" data-panel="contact">
+          Contact <Arrow />
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="pitch rail">
+        <div class="tag flex items-center">Enterprise cybersecurity</div>
+        <h1>
+          Beyond the
+          <br />
+          perimeter<span>.</span>
+        </h1>
+        <p class="summary">
+          Nebulavisory is building tools to help security teams find weaknesses and verify that
+          fixes hold.
+        </p>
+        <Waitlist />
+      </div>
+      <Gallery />
+    </main>
+    <footer class="rail flex items-center justify-between">
+      <p>© 2026 Nebulavisory</p>
+      <nav class="flex items-center" aria-label="Information">
+        <button data-panel="privacy">Privacy</button>
+        <button data-panel="legal">Legal</button>
+        <button class="out flex items-center" data-panel="security">
+          Security <Arrow />
+        </button>
+      </nav>
+    </footer>
+    <Panel id="contact" title="Get in touch">
+      <p>For general inquiries, contact us at</p>
+      <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>
+      <p>For security concerns, write to</p>
+      <a href="mailto:security@nebulavisory.com">security@nebulavisory.com</a>
+    </Panel>
+    <Panel id="security" title="Report a concern">
+      <p>
+        Spotted a security issue affecting Nebulavisory? Send a short description and the affected
+        page to
+      </p>
+      <a href="mailto:security@nebulavisory.com">security@nebulavisory.com</a>
+      <p>Leave passwords, personal data and sensitive files out of your email.</p>
+    </Panel>
+    <Panel id="privacy" title="Privacy notice">
+      <p>
+        This is a prototype. Choose a fictional address to try the waitlist. No signup data
+        leaves your browser and no email is sent. The page uses no trackers or cookies.
+      </p>
+      <p>
+        We plan to ask for your email and consent to send early access and launch notices. You would
+        confirm by email and could unsubscribe at any time.
+      </p>
+      <p>
+        Registration is closed while we review the controller, service providers, transfers,
+        retention and your rights. For privacy questions, contact
+      </p>
+      <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>
+    </Panel>
+    <Panel id="legal" title="Legal information">
+      <p>
+        Nebulavisory is a founder-led cybersecurity initiative in development. This preview does not
+        offer a service or guarantee access or a release date.
+      </p>
+      <p>
+        The architectural studies are original generated illustrations. They do not depict company
+        facilities. Geist and Geist Mono are distributed under the SIL Open Font License.
+      </p>
+      <p>For legal inquiries, contact</p>
+      <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>
+    </Panel>
+    <script>
+      for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-panel]')) {
+        trigger.onclick = () =>
+          document.querySelector<HTMLDialogElement>('#' + trigger.dataset.panel)!.showModal();
+      }
+      for (const dialog of document.querySelectorAll('dialog')) {
+        dialog.querySelector<HTMLButtonElement>('.close')!.onclick = () => dialog.close();
+        dialog.onclick = (event) => {
+          if (event.target !== dialog) return;
+          const r = dialog.getBoundingClientRect();
+          if (
+            event.clientX < r.left ||
+            event.clientX > r.right ||
+            event.clientY < r.top ||
+            event.clientY > r.bottom
+          )
+            dialog.close();
+        };
+      }
+    </script>
+  </body>
+</html>
