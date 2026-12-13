@@ -6,7 +6,11 @@ interface Props {
 const { id, title } = Astro.props;
 ---
 
-<dialog id={id} aria-labelledby={id + '-heading'}>
+<dialog
+  id={id}
+  aria-describedby={id === 'signup' ? 'notice' : undefined}
+  aria-labelledby={id + '-heading'}
+>
   <button class="close grid place-items-center" aria-label="Close" autofocus>
     <svg
       width="22"

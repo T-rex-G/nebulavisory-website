@@ -63,7 +63,7 @@ function confirmed() {
     'Subscription confirmed',
     'The sample subscriber is now on the simulated waitlist.',
     'Unsubscribe',
-    () => show('Unsubscribed', 'The sample subscriber will receive no further updates.'),
+    () => show('Unsubscribed', 'The sample address has been removed from this simulation.'),
   );
 }
 
@@ -96,7 +96,7 @@ function respond(fixture: string) {
   if (fixture === 'outage' || fixture === 'quota') {
     show(
       fixture === 'quota' ? 'Daily limit reached' : 'Waitlist unavailable',
-      'Registration could not be confirmed. Please try again later.',
+      'This simulated request could not be completed. You can try the recovery step.',
       'Simulate recovery',
       restart,
     );
@@ -104,8 +104,8 @@ function respond(fixture: string) {
   }
   // Identical responses for fresh and repeated requests.
   show(
-    'Check your inbox',
-    'If eligible, you’ll receive a link to confirm. This demo sends no mail.',
+    'Confirmation pending',
+    'This step would normally require email confirmation. No email was sent.',
     'Simulate confirmation',
     confirmed,
   );

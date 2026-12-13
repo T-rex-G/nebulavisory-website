@@ -2,21 +2,25 @@
 import '../styles/site.css';
 import Panel from '../components/Panel.astro';
 import Arrow from '../components/Arrow.astro';
-import Atlas from '../components/Atlas.astro';
+import Iris from '../components/Iris.astro';
+import Detail from '../components/Detail.astro';
 import Figure from '../components/Figure.astro';
 import Waitlist from '../components/Waitlist.astro';
+const pageTitle = 'Nebulavisory — See Beyond The Unseen';
+const description =
+  'Explore Nebulavisory’s research into intelligent cybersecurity systems, from adversarial testing and defensive engineering to continuous assurance and governed autonomy.';
 const topics = [
   {
-    title: 'Security intelligence',
-    body: 'A sign-in and a change in permissions can each look routine. We’re studying when their timing and context make them worth investigating together.',
+    title: 'Adversarial security & defense',
+    body: 'How can defenders prepare for an attack they haven’t seen? We’re studying how authorized adversarial testing can expose gaps in detection and guide stronger defenses.',
   },
   {
-    title: 'Adversarial verification',
-    body: 'How can a team tell whether a fix will hold? We’re exploring how to reproduce a risk in an authorized test and verify the result under the same conditions.',
+    title: 'Intelligence & continuous assurance',
+    body: 'Which signals point to the same threat? We’re exploring how to connect evidence across systems and keep testing whether protections hold as conditions change.',
   },
   {
-    title: 'Controlled autonomy',
-    body: 'When should a system act on its own, and when should it ask for approval? We’re examining how people can set boundaries, review decisions and reverse an action.',
+    title: 'Governed autonomy & resilience',
+    body: 'When should a system act, and when should it ask for approval? We’re examining how teams can set limits, reverse decisions and recover from disruption.',
   },
 ];
 ---
@@ -27,12 +31,16 @@ const topics = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex,nofollow" />
-    <meta
-      name="description"
-      content="Nebulavisory is engineering the next generation of intelligent cybersecurity systems. Explore our research and plans for early access."
-    />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nebulavisory" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <title>Nebulavisory — See Beyond The Unseen</title>
+    <title>{pageTitle}</title>
   </head>
   <body>
     <a class="skip" href="#research">
@@ -57,17 +65,15 @@ const topics = [
     </header>
     <main>
       <section id="overview" aria-labelledby="headline" class="inset">
-        <Atlas />
+        <Iris />
         <div class="hero-copy">
           <div class="eyebrow">
-            <i aria-hidden="true"></i>Cybersecurity research &amp; engineering
+            <i aria-hidden="true"></i>Cybersecurity research
           </div>
           <h1 id="headline">
             <span>See Beyond</span> <span>The Unseen</span>
           </h1>
-          <p>
-            Nebulavisory is engineering the next generation of intelligent cybersecurity systems.
-          </p>
+          <p>Engineering the next generation of intelligent cybersecurity systems.</p>
           <button class="join" data-panel="signup">
             Join the waitlist <Arrow />
           </button>
@@ -116,8 +122,8 @@ const topics = [
           </div>
           <div class="topics">
             <p>
-              We’re studying how security systems can connect signals, test assumptions and act
-              within limits people set.
+              We’re exploring how security systems can connect signals, verify threats and respond
+              under human oversight.
             </p>
             {topics.map(({ title, body }, i) => (
               <details name="research" open={i === 0}>
@@ -132,10 +138,11 @@ const topics = [
           </div>
         </div>
       </section>
-      <section id="access" class="inset">
+      <section id="access" class="inset" aria-labelledby="updates">
+        <Detail />
         <div>
-          <h2>Early access</h2>
-          <p>Join the waitlist for launch news and early access updates.</p>
+          <h2 id="updates">Early access</h2>
+          <p>Preview the waitlist for launch updates. Registration is not yet open.</p>
         </div>
         <button class="join" data-panel="signup">
           Join the waitlist <Arrow />
@@ -180,8 +187,8 @@ const topics = [
         <a href="mailto:security@nebulavisory.com">security@nebulavisory.com</a>
       </div>
     </noscript>
-    <Panel id="signup" title="Join the waitlist">
-      <p>Preview early access with a fictional email address.</p>
+    <Panel id="signup" title="Waitlist preview">
+      <p>Choose a fictional address to try the signup process.</p>
       <Waitlist />
     </Panel>
     <Panel id="contact" title="Get in touch">
@@ -214,12 +221,12 @@ const topics = [
     </Panel>
     <Panel id="legal" title="Legal information">
       <p>
-        Nebulavisory is a cybersecurity initiative under development. This preview describes
-        research interests. It offers no live service or guarantee of access.
+        Nebulavisory is an emerging cybersecurity systems company. This concept describes research
+        in progress and offers no live service or guarantee of access.
       </p>
       <p>
-        The network is an illustration using public-domain Natural Earth geography. Routes do not
-        represent monitored systems or live events.
+        The iris is an illustration of looking deeper into complex systems. The page uses no camera
+        or biometric data.
       </p>
       <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>
     </Panel>

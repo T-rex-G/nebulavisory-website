@@ -19,7 +19,11 @@ const hasDialog = () => !!document.querySelector('dialog[open]');
 const inactive = () => suspended || document.hidden || hasDialog();
 const allowed = () => !reduce.matches && !stopped;
 
-// A single traversal. The plate, paths and text are visible without the timeline.
+// Two independent layers. The finite introduction moves the optical assembly.
+// Focus opens its inner field and is reversible even during playback.
+const optics = select('.instrument');
+const focusButton = select<HTMLButtonElement>('.focus-control');
+let focused = false;
 const traversal = gsap.timeline({
   paused: true,
   onComplete() {
@@ -27,40 +31,80 @@ const traversal = gsap.timeline({
     button.setAttribute('aria-label', 'Replay motion');
   },
 });
-const duration = constrained ? 11 : 16;
-const pulses = gsap.utils.toArray<SVGGElement>('.pulse');
-const nodes = gsap.utils.toArray<SVGCircleElement>('.ripple');
-if (navigator.hardwareConcurrency > 4) {
-  traversal.fromTo(
-    '.atlas',
-    { scale: constrained ? 1.045 : 1.075 },
-    { scale: 1, ease: 'power2.out', duration: duration * 0.8, immediateRender: false },
+const duration = constrained ? 9 : 12;
+traversal
+  .fromTo(
+    '.housing',
+    { scale: 1.075, opacity: 0.78 },
+    { scale: 1, opacity: 1, duration: 1.85, ease: 'power3.out', immediateRender: false },
     0,
-  );
-}
-traversal.to('.meter i', { scaleX: 1, duration, ease: 'none' }, 0);
-const flight = constrained ? 1.46 : 2.1;
-const burst = (node: number, time: number) => {
-  traversal.fromTo(
-    nodes[node],
-    { attr: { r: 10 }, opacity: 0.96 },
-    { attr: { r: 54 }, opacity: 0, ease: 'power2.out', duration: 1.18, immediateRender: false },
-    time,
-  );
+  )
+  .fromTo(
+    '.glass',
+    { rotation: -9, scale: 1.115 },
+    {
+      rotation: 0,
+      scale: 1,
+      duration: duration * 0.89,
+      ease: 'power3.out',
+      immediateRender: false,
+    },
+    0,
+  )
+  .fromTo(
+    '.dial',
+    { rotation: -18 },
+    { rotation: 12, duration: duration * 0.74, ease: 'power2.inOut', immediateRender: false },
+    0,
+  )
+  .fromTo(
+    '.cursor',
+    { rotation: 28 },
+    { rotation: -32, duration: duration * 0.6, ease: 'power3.inOut', immediateRender: false },
+    0,
+  )
+  .fromTo(
+    '.inner',
+    { rotation: -66, scale: 1.16 },
+    { rotation: 75, scale: 1, duration, ease: 'power2.inOut', immediateRender: false },
+    0,
+  )
+  .to('.meter i', { scaleX: 1, duration, ease: 'none' }, 0);
+
+const focus = gsap.timeline({ paused: true, defaults: { ease: 'power3.inOut' } });
+focus
+  .to('.fibers', { scale: 1.53, rotation: 13, opacity: 0.21, duration: 1.38 }, 0)
+  .fromTo(
+    '.hidden-field',
+    { rotation: -28, scale: 0.63, opacity: 0 },
+    { scale: 1, rotation: 0, opacity: 1, duration: 1.27 },
+    0.12,
+  )
+  .to('.scale', { rotation: 45, scale: 1.04, duration: 1.35 }, 0);
+focusButton.onclick = () => {
+  focused = !focused;
+  focusButton.setAttribute('aria-pressed', String(focused));
+  focusButton.setAttribute('aria-label', focused ? 'Release focus' : 'Focus illustration');
+  focusButton.querySelector('span')!.textContent = focused ? 'Release' : 'Focus';
+  if (!allowed()) focus.pause().progress(+focused);
+  else if (focused) focus.play();
+  else focus.reverse();
 };
-const triggered = new Set<string>();
-for (const pulse of pulses) {
-  const { start, source, destination } = pulse.dataset;
-  const at = Number(start) * (duration - flight - 1);
-  if (!triggered.has(source!)) burst(Number(source), at);
-  triggered.add(source!);
-  triggered.add(destination!);
-  traversal.to(
-    pulse,
-    { attr: { 'stroke-dashoffset': 15 }, duration: flight, ease: 'sine.inOut' },
-    at,
-  );
-  burst(Number(destination), at + flight * 0.79);
+let tilt: gsap.core.Tween | undefined;
+if (!constrained && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  function follow(x: number, y: number) {
+    if (!allowed() || inactive() || !onScreen) return;
+    tilt?.kill();
+    tilt = gsap.to('.optics', { x, y, duration: 0.72, ease: 'power3.out' });
+  }
+  optics.addEventListener('pointermove', (e) => {
+    const rect = optics.getBoundingClientRect();
+    follow(
+      14 * ((e.clientX - rect.left) / rect.width - 0.5),
+      14 * ((e.clientY - rect.top) / rect.height - 0.5),
+    );
+  });
+  optics.addEventListener('pointerleave', () => follow(0, 0));
 }
 const intro = gsap.timeline({ paused: true });
 if (allowed()) {
@@ -100,6 +144,8 @@ let revealed = false;
 let reveal: gsap.core.Tween | undefined;
 function sync() {
   const block = inactive();
+  if (focus.progress() !== +focused) focus.paused(block || stopped || !onScreen);
+  if (tilt && tilt.progress() < 1) tilt.paused(block || stopped || !onScreen);
   if (!finished) traversal.paused(block || stopped || !onScreen);
   if (intro.progress() < 1) intro.paused(block || stopped || !onScreen);
   if (diagramMotion && diagramMotion.progress() < 1) diagramMotion.paused(block || !figureInView);
@@ -110,6 +156,9 @@ function setStopped(value: boolean) {
   document.documentElement.classList.toggle('motion-enabled', allowed());
   if (stopped) {
     intro.progress(1);
+    focus.pause().progress(+focused);
+    tilt?.kill();
+    gsap.set('.optics', { x: 0, y: 0 });
     diagramMotion?.progress(1);
     reveal?.progress(1);
     gsap.getTweensOf('dialog,details p,#result').forEach((t) => t.progress(1));
@@ -133,7 +182,7 @@ const observer = new IntersectionObserver(
           revealed = true;
           if (allowed())
             reveal = gsap.fromTo(
-              '.diagram g circle',
+              '.diagram .sections circle',
               { opacity: 0.21 },
               {
                 opacity: 1,
@@ -172,7 +221,7 @@ window.addEventListener('pageshow', (event) => {
 });
 
 // Native disclosures stay usable if scripting is unavailable.
-const circles = gsap.utils.toArray<SVGCircleElement>('.diagram g circle');
+const circles = gsap.utils.toArray<SVGCircleElement>('.diagram .sections circle');
 const topics = gsap.utils.toArray<HTMLDetailsElement>('details');
 topics.forEach((topic, i) => {
   topic.addEventListener('toggle', () => {
