@@ -34,14 +34,14 @@ async function checkIdentity(page: Page) {
   await expect(page.locator('header img[src$="mark.svg"]')).toBeVisible();
 }
 
-test('official identity and neutral artwork on phone and desktop', async ({
+test('official identity and neutral and signal-orange artwork on phone and desktop', async ({
   page,
   browserName,
 }) => {
   await checkIdentity(page);
   await expect(page.locator('#overview ' + signup)).toBeVisible();
   await expect(page.locator(signup)).toHaveCount(2);
-  await expect(page.locator('#research details > summary')).toHaveCount(3);
+  await expect(page.locator('#story .chapter')).toHaveCount(4);
 
   // Sample a composited PNG, including pixels painted by artwork and gradients.
   // Run once per size in Chromium to avoid platform differences in font rasterization.
@@ -67,13 +67,13 @@ test('official identity and neutral artwork on phone and desktop', async ({
       const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
       for (let i = 0; i < data.length; i += 4) {
         const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
-        if (Math.max(r, g, b) - Math.min(r, g, b) > 4) {
+        if (Math.max(r, g, b) - Math.min(r, g, b) > 16 && (g > r || b > g + 6)) {
           return { x: (i / 4) % canvas.width, y: Math.floor(i / 4 / canvas.width), r, g, b };
         }
       }
       return null;
     }, png.toString('base64'));
-    expect(tint, 'First tinted pixel at ' + width + 'px').toBeNull();
+    expect(tint, 'First unexpected hue at ' + width + 'px').toBeNull();
   }
 });
 
@@ -144,7 +144,7 @@ test('outage and quota fixtures recover with fresh consent', async ({ page }) =>
   }
 });
 
-test('keyboard controls motion, disclosures and both registration triggers', async ({ page }) => {
+test('keyboard controls motion, research and both registration triggers', async ({ page }) => {
   const motion = page.locator('#motion');
   await expect(motion).toHaveAccessibleName('Play motion');
   await motion.press('Enter');
@@ -152,15 +152,15 @@ test('keyboard controls motion, disclosures and both registration triggers', asy
   await motion.press('Space');
   await expect(motion).toHaveAccessibleName('Play motion');
 
-  for (const detail of await page.locator('#research details').all()) {
-    const summary = detail.locator('summary');
-    const open = await detail.evaluate((node) => node.hasAttribute('open'));
-    await summary.press('Enter');
-    await expect(detail).toHaveJSProperty('open', !open);
-    await expect(summary).toBeFocused();
-    await summary.press('Space');
-    await expect(detail).toHaveJSProperty('open', open);
-  }
+  await page.locator('.tools a').press('Enter');
+  await expect(page).toHaveURL(/#research$/);
+  await expect(page.locator('#question')).toBeInViewport();
+  await expect(page.locator('#story .chapter h3')).toHaveText([
+    'Adversarial intelligence',
+    'Adaptive defense',
+    'Trusted autonomy',
+    'Continuous assurance & resilience',
+  ]);
   for (const join of await page.locator(signup).all()) {
     await join.press('Enter');
     await expect(page.locator('#signup')).toBeVisible();
@@ -200,7 +200,7 @@ test('reflow and action placement across narrow, tablet and wide layouts', async
       expect(box.y + box.height, label).toBeLessThanOrEqual(height + 1);
     }
     const actions = page.locator(
-      'header [data-panel=contact], #motion, .focus-control, .join, #research summary, footer [data-panel]',
+      'header [data-panel=contact], #motion, .focus-control, .join, .chapter h3, footer [data-panel]',
     );
     for (const action of await actions.all()) {
       await expect(action).toBeVisible();
@@ -214,14 +214,18 @@ test('reflow and action placement across narrow, tablet and wide layouts', async
 for (const [width, height] of [layouts[1], layouts[4]]) {
   test('axe WCAG A/AA at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height });
-    for (const id of ['overview', 'research', 'signup']) {
+    for (const id of ['overview', 'research', 'signup', 'pending']) {
       if (id === 'research') {
-        const detail = page.locator('#research details').last();
-        if ((await detail.getAttribute('open')) === null) await detail.locator('summary').click();
-        await expect(detail).toHaveJSProperty('open', true);
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.locator('.chapter').first().scrollIntoViewIfNeeded();
+        await expect(page.locator('.stage nav a[aria-current]')).toHaveCount(1);
       } else if (id === 'signup') {
         await page.locator(signup).last().click();
         await page.selectOption('#sample', 'demo');
+      } else if (id === 'pending') {
+        await page.check('#optin');
+        await page.click('#join');
+        await expect(page.locator('#state')).toHaveText('Confirmation pending');
       }
       const result = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -248,12 +252,10 @@ test('static identity, research and contact links work without client script', a
     const page = await context.newPage();
     await page.goto(baseURL + '/');
     await checkIdentity(page);
-    await expect(page.locator('#research details > summary')).toHaveCount(3);
-    const detail = page.locator('#research details').last();
-    await expect(detail).not.toHaveAttribute('open');
-    await detail.locator('summary').click();
-    await expect(detail).toHaveAttribute('open');
-    await expect(detail.locator('p')).toBeVisible();
+    await expect(page.locator('#story .chapter')).toHaveCount(4);
+    await expect(page.locator('.chapter p').last()).toBeVisible();
+    await expect(page.locator('.study').last()).toHaveCSS('background-image', /study-3.webp/);
+    await expect(page.locator('.stage')).toBeHidden();
     await expect(
       page.locator('[data-panel]:visible, #motion:visible, .focus-control:visible'),
     ).toHaveCount(0);
@@ -324,10 +326,10 @@ test('optical sequence pause with dialogs, preference changes, visibility and sc
     .toBeLessThan(2);
   await page.waitForTimeout(120);
   await still();
-  const section = page.locator('.diagram circle').first();
-  const before = await section.getAttribute('transform');
-  await page.locator('summary').nth(1).click();
-  await expect.poll(() => section.getAttribute('transform')).not.toBe(before);
+  const marker = page.locator('.stage nav a').nth(1);
+  await marker.press('Enter');
+  await expect(marker).toHaveAttribute('aria-current', 'step');
+  await still();
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await moving();
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -425,17 +427,91 @@ test('metadata agrees with the visible identity and preview boundaries', async (
   for (const s of ['[property="og:title"]', '[name="twitter:title"]'])
     await expect(page.locator('meta' + s)).toHaveAttribute('content', await page.title());
   const text = await page.locator('meta[name="description"]').getAttribute('content');
-  expect(text).toContain('research into intelligent cybersecurity systems');
+  expect(text).toContain('Our research interests');
+  await expect(page.locator('#overview .eyebrow')).toHaveText(
+    'Cybersecurity Research & Engineering',
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://nebulavisory.com/share.jpg',
+  );
   for (const s of ['[property="og:description"]', '[name="twitter:description"]'])
     await expect(page.locator('meta' + s)).toHaveAttribute('content', text!);
   await expect(page.locator('#overview p')).toHaveText(
     'Engineering the next generation of intelligent cybersecurity systems.',
   );
-  await expect(page.locator('#research .eyebrow')).toHaveText('In development');
+  await expect(page.locator('#research .eyebrow')).toHaveText('Our research interests');
   await expect(page.locator('#access p')).toContainText('Registration is not yet open.');
   await expect(page.locator('.optics')).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('footer a[href^="mailto:"]')).toHaveText([
     'contact@nebulavisory.com',
     'security@nebulavisory.com',
   ]);
+});
+
+test('orange control and focal marks use the original accessible ink pair', async ({ page }) => {
+  const pair = await page
+    .locator('#overview .join')
+    .evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]);
+  expect(pair).toEqual(['rgb(2, 2, 2)', 'rgb(255, 84, 39)']);
+  const luminance = (css: string) =>
+    css
+      .match(/\d+/g)!
+      .map(Number)
+      .reduce((total, x, i) => {
+        const v = x / 255;
+        return (
+          total +
+          [0.2126, 0.7152, 0.0722][i] * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+        );
+      }, 0);
+  expect((luminance(pair[1]) + 0.05) / (luminance(pair[0]) + 0.05)).toBeGreaterThan(4.5);
+  await expect(page.locator('.focus-control svg')).toHaveCSS('color', pair[1]);
+  await page.locator('.focus-control').press('Enter');
+  await expect(page.locator('.amber')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.amber')).toHaveCSS('mask-image', /radial-gradient/);
+});
+
+test('story moves in both directions, holds its diagram and provides a static alternative', async ({
+  page,
+}) => {
+  await expect(page.locator('.stage')).toBeHidden();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const canvas = page.locator('.stage canvas');
+  const pictures = new Set<string>();
+  for (const index of [0, 1, 2, 3, 0]) {
+    await page
+      .locator('.chapter')
+      .nth(index)
+      .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await expect(page.locator('.stage nav a').nth(index)).toHaveAttribute('aria-current', 'step');
+    await expect(page.locator('.caption .active')).toHaveCount(1);
+    await expect(canvas).toBeInViewport();
+    await expect(page.locator('.chapter h3').nth(index)).toBeInViewport();
+    await page.waitForTimeout(90);
+    const image = await canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL('image/png'));
+    expect(image.length).toBeGreaterThan(10000);
+    if (index !== 0 || !pictures.size) pictures.add(image);
+  }
+  expect(pictures.size).toBe(4);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(canvas).toBeHidden();
+  await expect(canvas).toHaveAttribute('width', '0');
+  await expect(page.locator('.study').first()).toHaveCSS('background-image', /study-0.webp/);
+});
+
+test('motion-free short view and touch-size chapter navigation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 730, height: 390 });
+  await expect(page.locator('.stage')).toBeHidden();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const link = page.locator('.stage nav a').nth(2);
+  await expect(link).toBeVisible();
+  const r = await link.boundingBox();
+  expect(r!.width).toBeGreaterThanOrEqual(44);
+  expect(r!.height).toBeGreaterThanOrEqual(44);
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await link.tap();
+  else await link.click();
+  await expect(link).toHaveAttribute('aria-current', 'step');
+  await expect(page.locator('#autonomy h3')).toBeInViewport();
 });

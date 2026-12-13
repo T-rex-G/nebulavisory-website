@@ -1,5 +1,5 @@
 // Compare static builds on ephemeral loopback servers. Pass one or more dist paths.
-// For v0.1, replay and measure a further offscreen interval.
+// For both corporate concepts, replay and measure a further offscreen interval.
 import { createServer } from 'node:http';
 import { chromium } from '@playwright/test';
 import { readFileSync } from 'node:fs';
