@@ -1,0 +1,204 @@
+[
+  {
+    "build": "identity-v2",
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "chromium": "156.0.8078.79",
+    "KiB": 296,
+    "processorCount": 3,
+    "artwork": [
+      "iris-small.webp"
+    ],
+    "hidden": false,
+    "CLS": 0,
+    "LCP": 384,
+    "active": {
+      "ms": 7999,
+      "taskPercent": 3.82,
+      "callbacks": 475,
+      "changes": 1363,
+      "layout": 242,
+      "heapMiB": 1.95
+    },
+    "late": {
+      "ms": 11995,
+      "taskPercent": 2.92,
+      "callbacks": 720,
+      "changes": 1440,
+      "layout": 360,
+      "heapMiB": 1.33
+    }
+  },
+  {
+    "build": "identity-v2",
+    "width": 1440,
+    "height": 900,
+    "dpr": 1,
+    "chromium": "156.0.8078.79",
+    "KiB": 519,
+    "processorCount": 3,
+    "artwork": [
+      "iris.webp"
+    ],
+    "hidden": false,
+    "CLS": 0.0019,
+    "LCP": 292,
+    "active": {
+      "ms": 7998,
+      "taskPercent": 6.04,
+      "callbacks": 473,
+      "changes": 1314,
+      "layout": 239,
+      "heapMiB": 1.95
+    },
+    "late": {
+      "ms": 11992,
+      "taskPercent": 6.03,
+      "callbacks": 718,
+      "changes": 1436,
+      "layout": 359,
+      "heapMiB": 2.32
+    }
+  },
+  {
+    "build": "identity-v3",
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "chromium": "156.0.8078.79",
+    "KiB": 345,
+    "processorCount": 3,
+    "artwork": [
+      "atlas-small.webp"
+    ],
+    "hidden": false,
+    "CLS": 0,
+    "LCP": 148,
+    "active": {
+      "ms": 8000,
+      "taskPercent": 6.84,
+      "callbacks": 479,
+      "changes": 3812,
+      "layout": 484,
+      "heapMiB": 2.58
+    },
+    "late": {
+      "ms": 12003,
+      "taskPercent": 0.23,
+      "callbacks": 0,
+      "changes": 0,
+      "layout": 0,
+      "heapMiB": 1.41
+    }
+  },
+  {
+    "build": "identity-v3",
+    "width": 1440,
+    "height": 900,
+    "dpr": 1,
+    "chromium": "156.0.8078.79",
+    "KiB": 580,
+    "processorCount": 3,
+    "artwork": [
+      "atlas.webp"
+    ],
+    "hidden": false,
+    "CLS": 0.0008,
+    "LCP": 228,
+    "active": {
+      "ms": 8001,
+      "taskPercent": 8.03,
+      "callbacks": 476,
+      "changes": 3788,
+      "layout": 479,
+      "heapMiB": 2.5
+    },
+    "late": {
+      "ms": 12006,
+      "taskPercent": 0.24,
+      "callbacks": 0,
+      "changes": 0,
+      "layout": 0,
+      "heapMiB": 1.43
+    }
+  },
+  {
+    "build": "corporate-v01",
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "chromium": "156.0.8078.79",
+    "KiB": 315,
+    "processorCount": 3,
+    "artwork": [
+      "iris-small.webp"
+    ],
+    "hidden": false,
+    "CLS": 0,
+    "LCP": 172,
+    "active": {
+      "ms": 8001,
+      "taskPercent": 6.19,
+      "callbacks": 476,
+      "changes": 2612,
+      "layout": 7,
+      "heapMiB": 1.49
+    },
+    "late": {
+      "ms": 11997,
+      "taskPercent": 0.09,
+      "callbacks": 0,
+      "changes": 0,
+      "layout": 0,
+      "heapMiB": 1.36
+    },
+    "offscreen": {
+      "ms": 5515,
+      "taskPercent": 0.01,
+      "callbacks": 0,
+      "changes": 0,
+      "layout": 0,
+      "heapMiB": 3.22
+    }
+  },
+  {
+    "build": "corporate-v01",
+    "width": 1440,
+    "height": 900,
+    "dpr": 1,
+    "chromium": "156.0.8078.79",
+    "KiB": 537,
+    "processorCount": 3,
+    "artwork": [
+      "iris.webp"
+    ],
+    "hidden": false,
+    "CLS": 0.0005,
+    "LCP": 224,
+    "active": {
+      "ms": 8001,
+      "taskPercent": 6.79,
+      "callbacks": 447,
+      "changes": 2317,
+      "layout": 11,
+      "heapMiB": 1.5
+    },
+    "late": {
+      "ms": 12001,
+      "taskPercent": 0.15,
+      "callbacks": 0,
+      "changes": 0,
+      "layout": 0,
+      "heapMiB": 1.35
+    },
+    "offscreen": {
+      "ms": 5511,
+      "taskPercent": 0.01,
+      "callbacks": 0,
+      "changes": 0,
+      "layout": 0,
+      "heapMiB": 3.23
+    }
+  }
+]
