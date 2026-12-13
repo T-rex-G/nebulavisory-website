@@ -4,6 +4,7 @@ import Arrow from './Arrow.astro';
 
 <div class="waitlist" role="group" aria-label="Launch waitlist simulation">
   <div id="entry">
+    <p>Try the signup process with a fictional address.</p>
     <div class="row">
       <div class="address flex items-center">
         <svg
@@ -37,7 +38,24 @@ import Arrow from './Arrow.astro';
     </div>
   </div>
   <div id="result" hidden>
-    <h2 tabindex="-1" id="state"></h2>
+    <svg
+      class="state-icon"
+      width="68"
+      height="68"
+      viewBox="0 0 68 68"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <circle cx="34" cy="34" r="31" stroke-dasharray="1 2.25" stroke-width="4" opacity=".48" />
+      <circle cx="34" cy="34" r="25" stroke-dasharray="28 11.27" transform="rotate(-31 34 34)" />
+      <path class="pending" d="M34 21V34L42 39" />
+      <path class="done" d="M22 34L30 42L46 26" />
+      <path class="removed" d="M23 34H45" />
+      <path class="issue" d="M34 21V37M34 42V46" />
+    </svg>
+    <h3 tabindex="-1" id="state"></h3>
     <p id="explanation"></p>
     <div class="flex flex-wrap gap-x-6">
       <button class="under" id="action"></button>

@@ -4,25 +4,14 @@ import Panel from '../components/Panel.astro';
 import Arrow from '../components/Arrow.astro';
 import Iris from '../components/Iris.astro';
 import Detail from '../components/Detail.astro';
-import Figure from '../components/Figure.astro';
+import Story from '../components/Story.astro';
 import Waitlist from '../components/Waitlist.astro';
 const pageTitle = 'Nebulavisory — See Beyond The Unseen';
 const description =
-  'Explore Nebulavisory’s research into intelligent cybersecurity systems, from adversarial testing and defensive engineering to continuous assurance and governed autonomy.';
-const topics = [
-  {
-    title: 'Adversarial security & defense',
-    body: 'How can defenders prepare for an attack they haven’t seen? We’re studying how authorized adversarial testing can expose gaps in detection and guide stronger defenses.',
-  },
-  {
-    title: 'Intelligence & continuous assurance',
-    body: 'Which signals point to the same threat? We’re exploring how to connect evidence across systems and keep testing whether protections hold as conditions change.',
-  },
-  {
-    title: 'Governed autonomy & resilience',
-    body: 'When should a system act, and when should it ask for approval? We’re examining how teams can set limits, reverse decisions and recover from disruption.',
-  },
-];
+  'Nebulavisory — Cybersecurity Research & Engineering. Our research interests span adversarial intelligence, adaptive defense, trusted autonomy and continuous assurance.';
+const social = 'https://nebulavisory.com/share.jpg';
+const artDescription =
+  'Nebulavisory — See Beyond The Unseen. A silver iris with orange calibration marks.';
 ---
 
 <!doctype html>
@@ -36,7 +25,13 @@ const topics = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nebulavisory" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={social} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={artDescription} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={social} />
+    <meta name="twitter:image:alt" content={artDescription} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
@@ -68,7 +63,7 @@ const topics = [
         <Iris />
         <div class="hero-copy">
           <div class="eyebrow">
-            <i aria-hidden="true"></i>Cybersecurity research
+            <i aria-hidden="true"></i>Cybersecurity Research &amp; Engineering
           </div>
           <h1 id="headline">
             <span>See Beyond</span> <span>The Unseen</span>
@@ -111,37 +106,14 @@ const topics = [
           </button>
         </div>
       </section>
-      <section id="research" class="inset" aria-labelledby="focus">
-        <div class="eyebrow">
-          <i aria-hidden="true"></i>In development
-        </div>
-        <div class="research-layout">
-          <div class="study">
-            <h2 id="focus">Our research</h2>
-            <Figure />
-          </div>
-          <div class="topics">
-            <p>
-              We’re exploring how security systems can connect signals, verify threats and respond
-              under human oversight.
-            </p>
-            {topics.map(({ title, body }, i) => (
-              <details name="research" open={i === 0}>
-                <summary>
-                  <span class="index">0{i + 1}</span>
-                  {title}
-                  <span class="cross" aria-hidden="true"></span>
-                </summary>
-                <p>{body}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Story />
       <section id="access" class="inset" aria-labelledby="updates">
         <Detail />
         <div>
-          <h2 id="updates">Early access</h2>
+          <div class="eyebrow">
+            <i aria-hidden="true"></i>Early access
+          </div>
+          <h2 id="updates">Stay informed</h2>
           <p>Preview the waitlist for launch updates. Registration is not yet open.</p>
         </div>
         <button class="join" data-panel="signup">
@@ -188,7 +160,6 @@ const topics = [
       </div>
     </noscript>
     <Panel id="signup" title="Waitlist preview">
-      <p>Choose a fictional address to try the signup process.</p>
       <Waitlist />
     </Panel>
     <Panel id="contact" title="Get in touch">
@@ -221,8 +192,8 @@ const topics = [
     </Panel>
     <Panel id="legal" title="Legal information">
       <p>
-        Nebulavisory is an emerging cybersecurity systems company. This concept describes research
-        in progress and offers no live service or guarantee of access.
+        Nebulavisory is an emerging cybersecurity systems company. The research areas describe our
+        interests and ambitions. This preview offers no live services or guarantee of access.
       </p>
       <p>
         The iris is an illustration of looking deeper into complex systems. The page uses no camera

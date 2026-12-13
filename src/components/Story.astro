@@ -1,0 +1,86 @@
+---
+const topics = [
+  {
+    id: 'adversarial',
+    verb: 'Challenge',
+    title: 'Adversarial intelligence',
+    caption: 'Paths across an exposure surface',
+    body: 'A chain of ordinary permissions can open an unexpected path. Could authorized testing with AI agents reveal where that path crosses a security boundary?',
+  },
+  {
+    id: 'defense',
+    verb: 'Protect',
+    title: 'Adaptive defense',
+    caption: 'A protected system and a decoy',
+    body: 'A request may look harmless in isolation. Could comparing activity around a decoy with activity in a protected system help defenders recognize and prevent an attack?',
+  },
+  {
+    id: 'autonomy',
+    verb: 'Verify',
+    title: 'Trusted autonomy',
+    caption: 'Permission boundaries',
+    body: 'An agent may encounter instructions from an untrusted source. How should a system verify what that agent may do and when it needs human approval?',
+  },
+  {
+    id: 'assurance',
+    verb: 'Adapt',
+    title: 'Continuous assurance & resilience',
+    caption: 'A recovery loop',
+    body: 'When systems change, yesterday’s evidence can lose its value. What would show that a defense still holds, a disruption is contained or recovery is complete?',
+  },
+];
+---
+
+<section id="research" aria-labelledby="question">
+  <div class="premise inset">
+    <div class="eyebrow">
+      <i aria-hidden="true"></i>Our research interests
+    </div>
+    <h2 id="question">
+      How do we defend systems when AI agents can act <span>on both sides?</span>
+    </h2>
+  </div>
+  <div id="story" class="inset">
+    <div class="stage">
+      <div class="plate">
+        <div class="frame" aria-hidden="true">
+          <canvas width="600" height="500"></canvas>
+          <div class="caption">
+            {topics.map(({ caption }, i) => (
+              <span>
+                <b>Fig. 0{i + 1}</b> {caption}
+              </span>
+            ))}
+          </div>
+        </div>
+        <nav aria-label="Research chapters">
+          {topics.map(({ id, title }, i) => (
+            <a href={'#' + id} title={title} aria-label={'0' + (i + 1) + ' ' + title}>
+              0{i + 1}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+    <div class="chapters">
+      {topics.map(({ id, verb, title, caption, body }, i) => (
+        <article class="chapter" id={id} tabindex="-1" aria-labelledby={'topic' + i}>
+          <div class={'frame study s' + i} aria-hidden="true">
+            <div class="caption">
+              <span>
+                <b>Fig. 0{i + 1}</b> {caption}
+              </span>
+            </div>
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-id">
+              <b>0{i + 1}</b> <i aria-hidden="true"></i> {verb}
+            </div>
+            <h3 id={'topic' + i}>{title}</h3>
+            <p>{body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

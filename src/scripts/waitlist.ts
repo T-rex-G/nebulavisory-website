@@ -47,8 +47,15 @@ function restart() {
   action.onclick = null;
   if (signup.open) sample.focus();
 }
-function show(title: string, detail: string, label?: string, next?: () => void) {
+function show(
+  icon: 'done' | 'pending' | 'removed' | 'issue',
+  title: string,
+  detail: string,
+  label?: string,
+  next?: () => void,
+) {
   entry.hidden = true;
+  result.dataset.icon = icon;
   result.hidden = false;
   state.textContent = title;
   explanation.textContent = detail;
@@ -60,10 +67,12 @@ function show(title: string, detail: string, label?: string, next?: () => void) 
 }
 function confirmed() {
   show(
+    'done',
     'Subscription confirmed',
     'The sample subscriber is now on the simulated waitlist.',
     'Unsubscribe',
-    () => show('Unsubscribed', 'The sample address has been removed from this simulation.'),
+    () =>
+      show('removed', 'Unsubscribed', 'The sample address has been removed from this simulation.'),
   );
 }
 
@@ -95,8 +104,9 @@ join.onclick = () => {
 function respond(fixture: string) {
   if (fixture === 'outage' || fixture === 'quota') {
     show(
+      'issue',
       fixture === 'quota' ? 'Daily limit reached' : 'Waitlist unavailable',
-      'This simulated request could not be completed. You can try the recovery step.',
+      'No registration took place. Try again with a new sample after simulating recovery.',
       'Simulate recovery',
       restart,
     );
@@ -104,6 +114,7 @@ function respond(fixture: string) {
   }
   // Identical responses for fresh and repeated requests.
   show(
+    'pending',
     'Confirmation pending',
     'This step would normally require email confirmation. No email was sent.',
     'Simulate confirmation',

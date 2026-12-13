@@ -19,7 +19,7 @@ let styleHash;
 let html = read('/index.html')
   .toString()
   .replace('<html lang="en">', '<html lang="en" data-offline>')
-  .replace(/<meta property="og:image.*?>/g, '')
+  .replace(/<meta (?:property="og:image|name="twitter:image).*?>/g, '')
   .replace(/<script type="module" src="([^"]+)"><\/script>/g, (_, path) => {
     const js = read(path).toString();
     hashes.push(hash(js));
