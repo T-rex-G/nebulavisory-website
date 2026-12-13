@@ -1,0 +1,14 @@
+# Credits and dependencies
+
+Reviewed 12–13 December 2026. The company name and the original SVG mark and favicon remain Nebulavisory brand material. No general trademark or reuse license is granted.
+
+| Resource | Use and terms |
+| --- | --- |
+| [Iris master](../studies/iris.png) | Original generated macro illustration made for this exploration, converted to WebP. No stock eye or identifiable subject. [OpenAI terms](https://openai.com/policies/terms-of-use/) and [services agreement](https://openai.com/policies/services-agreement/) assign available output rights to the user or customer, subject to law and applicable terms. No exclusivity claimed. |
+| [Trace and Formation](../src/scripts/art.ts) | Original parametric curves and a seeded projection of the mark’s four faces. The browser supplies Canvas 2D. Vector optics, glyphs and controls are project drawings. Stills and motion clips show this project only. |
+| [Instrument Sans](../public/licenses/instrument-sans.txt), [Anton](../public/licenses/anton.txt), [Newsreader](../public/licenses/newsreader.txt), [Geist Mono](../public/licenses/geist-mono.txt) | Fontsource Latin WOFF2 from pinned 5.3.1 packages. Unmodified. [SIL OFL 1.1](https://openfontlicense.org/ofl-faq/) permits commercial embedding and redistribution with copyright and license. Notices ship under public/licenses and in the offline HTML. No fonts offered on their own for sale. |
+| [GSAP 3.15.1](https://gsap.com/standard-license/) | Sections I–IV allow commercial use, display and reproduction as part of a website or digital interface, with proprietary notices intact. No competing visual builder. Original integration and npm pin only in source. The offline interface includes the integrated client bundle and preserves GSAP and CSSPlugin notices. SplitText runs only from the installed package in the lab. No standalone library or template redistribution. |
+| [Astro](https://github.com/withastro/astro/blob/main/LICENSE), [Tailwind](https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE), [TypeScript](https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt) | Baseline MIT, MIT and Apache-2.0 toolchain installed by lockfile. Build tooling stays out of the public browser runtime. Tailwind generates local CSS. |
+| [Playwright](https://github.com/microsoft/playwright/blob/main/LICENSE), [axe-core](https://github.com/dequelabs/axe-core/blob/develop/LICENSE), [FFmpeg](https://ffmpeg.org/legal.html) | Test and encoding tools only. No binaries, test engines or browser distributions in this repository. |
+
+The [research notes](Research.md) distinguish component licenses, showcase rights, commercial integration and premium material. No third-party creative component, paid template, external demo frame, audio, gallery screenshot or hosted font was brought into the site.
