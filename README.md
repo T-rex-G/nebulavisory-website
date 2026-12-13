@@ -1,42 +1,55 @@
-# Nebulavisory Corporate Website v0.1 Concept
+# Nebulavisory Corporate Website v0.2 Concept
 
 **See Beyond The Unseen**
 
-[Watch the phone preview](docs/motion/phone.webp) · [See the full phone page](docs/previews/phone-full.png) · [Open the review guide](docs/Brief.md)
+Cybersecurity Research & Engineering
 
-[![Nebulavisory opening view with the original iris and monochrome calibration scales](docs/previews/desktop.png)](docs/previews/desktop-full.png)
+[Watch the phone tour](docs/motion/phone-tour.webp) · [Focus the iris](docs/motion/phone.webp) · [Read the full phone page](docs/previews/phone-full.png)
 
-One proposal for the founder and TREX. The original Iris illustration now opens onto a pattern of curves. That pattern changes as the reader explores three research questions. A separate early-access invitation leads to the same simulated waitlist as the opening action.
+[![Nebulavisory opening with signal-orange optics and a silver iris](docs/previews/desktop.png)](docs/previews/desktop-full.png)
 
-## Review on a phone
+This pre-launch proposal carries one orange path through four questions about intelligent cybersecurity systems. Focus changes the optical illustration. Scrolling takes the viewer from its fibers to relationships between permissions, defenses, agents and recovery.
 
-| Screen | Opening | Full page | Focus | Motion | Recording |
-| --- | --- | --- | --- | --- | --- |
-| Phone | [PNG](docs/previews/phone.png) | [PNG](docs/previews/phone-full.png) | [PNG](docs/previews/phone-focused.png) | [WebP](docs/motion/phone.webp) | [MP4](docs/motion/phone.mp4) |
-| Tablet | [PNG](docs/previews/tablet.png) | [PNG](docs/previews/tablet-full.png) | | | |
-| Desktop | [PNG](docs/previews/desktop.png) | [PNG](docs/previews/desktop-full.png) | [PNG](docs/previews/desktop-focused.png) | [WebP](docs/motion/desktop.webp) | [MP4](docs/motion/desktop.mp4) |
+## Review without a ZIP
 
-The animated WebP files show the browser interactions if GitHub offers the MP4 as a download. Opening and full-page stills show the reduced-motion view.
+| Layout | Opening | Full page | Focus | Browser recording |
+| --- | --- | --- | --- | --- |
+| Phone | [PNG](docs/previews/phone.png) | [PNG](docs/previews/phone-full.png) | [Animated WebP](docs/motion/phone.webp) | [MP4](docs/motion/phone.mp4) |
+| Tablet | [PNG](docs/previews/tablet.png) | [PNG](docs/previews/tablet-full.png) | | |
+| Desktop | [PNG](docs/previews/desktop.png) | [PNG](docs/previews/desktop-full.png) | [Animated WebP](docs/motion/desktop.webp) | [MP4](docs/motion/desktop.mp4) |
 
-**Waitlist walkthrough** · [Consent](docs/previews/waitlist.png) → [Pending](docs/previews/pending.png) → [Confirmation](docs/previews/confirmed.png) → [Withdrawal](docs/previews/unsubscribed.png). Also see [validation](docs/previews/invalid.png) and [outage recovery](docs/previews/unavailable.png).
+[Phone research sequence](docs/motion/phone-research.mp4) · [Desktop research sequence](docs/motion/desktop-research.mp4) · [Phone waitlist clip](docs/motion/phone-waitlist.mp4) · [Sharing card](public/share.jpg)
 
-## Try the interactive version
+If GitHub offers MP4 as a download, open the **[animated phone tour](docs/motion/phone-tour.webp)**. Full-page screenshots deliberately use the static reading mode so every question appears with its own illustration. The recordings show the live scrolling and morphs.
 
-GitHub shows HTML as source. Use **Download raw file** on the [single-file prototype](docs/previews/Nebulavisory.html) and open it in a browser that permits local scripts. It contains artwork, code, fonts and notices. iOS Quick Look may disable scripts. No public site was deployed.
+| Research interest | Phone | Desktop |
+| --- | --- | --- |
+| Adversarial intelligence | [Exposure paths](docs/previews/phone-01.png) | [Exposure paths](docs/previews/desktop-01.png) |
+| Adaptive defense | [Protected system and decoy](docs/previews/phone-02.png) | [Protected system and decoy](docs/previews/desktop-02.png) |
+| Trusted autonomy | [Permission boundaries](docs/previews/phone-03.png) | [Permission boundaries](docs/previews/desktop-03.png) |
+| Continuous assurance & resilience | [Recovery loop](docs/previews/phone-04.png) | [Recovery loop](docs/previews/desktop-04.png) |
 
-1. Tap **Focus** in the iris, then **Release**. Pause or replay the calibration with the lower-right button.
-2. Choose **Explore research** and open each question. The same set of curves changes shape.
-3. Use **Join the waitlist** at either invitation. Select the fixture `demo@example.test`, grant sample consent, join, simulate confirmation and unsubscribe. The other samples demonstrate duplicate, invalid, unavailable and quota states. Closing the dialog clears the simulation. No real registration or email delivery is possible. The separate contact links open the device’s mail app.
+**Landscape** · [568 × 320](docs/previews/landscape-568.png) · [667 × 375](docs/previews/landscape-667.png) · [844 × 390](docs/previews/landscape-844.png)
 
-## Review materials
+**Waitlist simulation** · [Sample and consent](docs/previews/waitlist.png) → [Pending](docs/previews/pending.png) → [Confirmation](docs/previews/confirmed.png) → [Withdrawal](docs/previews/unsubscribed.png). Also see [validation](docs/previews/invalid.png) and [outage recovery](docs/previews/unavailable.png).
 
-[Design system and comparison](docs/Brief.md) · [Public wording and claim register](docs/Claims.md) · [Engineering choices](docs/Research.md) · [Asset and license register](docs/Provenance.md) · [Tests, measurements and limitations](docs/Checks.md)
+## Try the interactive website
 
-The visual identity, research wording and invitation remain proposals. Any live collection, integration or launch requires separate review and authorization.
+Use **Download raw file** on the [single-file prototype](docs/previews/Nebulavisory.html) and open the saved file in a browser that permits local scripts. GitHub displays HTML as source. iOS Quick Look may disable scripts. The file contains the site, fonts, artwork and notices. There is no public deployment.
 
-## Local development
+1. Tap **Focus** and **Release**. Pause or replay calibration at the lower right.
+2. Select **Explore research** and scroll naturally. Use the four numbers to jump between questions in motion mode.
+3. Select **Join the waitlist** at either invitation. Try `demo@example.test`, sample consent, confirmation and removal. Other fixtures cover a repeat, an invalid address, an outage and quota exhaustion. Closing clears the simulation. Only the contact links can open a mail application.
 
-Use Node 24.22.3 and npm 11.19.1.
+## Review decisions
+
+[Design system and v0.1 comparison](docs/Brief.md) · [Claims and approval register](docs/Claims.md) · [Reference and implementation decisions](docs/Research.md) · [Licenses](docs/Provenance.md) · [Qualification](docs/Checks.md) · [Raw measurements](docs/measurements.json)
+
+Visual identity, research language and invitation remain proposals. Live collection, hosting changes and launch require separate authorization.
+
+## Reproduce
+
+The reference build uses Node 24.22.3 and npm 11.19.1.
 
 ```sh
 npm ci
@@ -46,8 +59,9 @@ npm run offline
 npm run review
 ```
 
-[Local review](http://127.0.0.1:4326/) binds to loopback and applies the preview headers. The offline command creates a separate Nebulavisory.html at the repository root.
+[Local review](http://127.0.0.1:4326/) applies the preview headers and listens on loopback. The offline command writes Nebulavisory.html at the project root. Use a second shell for the checks below.
 
-Run `npm test` after building. Playwright needs the browser dependencies and Chromium, Firefox and WebKit. Use `npx playwright install chromium firefox webkit` if missing. CHROMIUM_PATH can select a system Chromium binary. Run `node scripts/profile.mjs` to measure the build, or pass the paths of multiple dist directories for comparison. With the review server running, `node scripts/capture.mjs` regenerates the review media using Playwright video and FFmpeg with libx264 and libwebp_anim.
-
-[Original foundation](https://github.com/T-rex-G/nebulavisory-website/tree/31fae94220ac522a7762a817f3aeb75ad647980d) · [Iris V2](https://github.com/T-rex-G/nebulavisory-website/tree/cc52589071312510c95aa6f6c5810075e43dfb53) · [V3 engineering baseline](https://github.com/T-rex-G/nebulavisory-website/tree/9f0ec6af21c3b7d30b72c467c1fc074370ed6f84)
+- Run `npm test` with Playwright’s Chromium, WebKit and Firefox dependencies installed. Use `npx playwright install chromium firefox webkit` if needed. CHROMIUM_PATH can point to a system Chromium binary.
+- Run `node scripts/profile.mjs` for the static build. Pass multiple dist directory paths to compare revisions. Use `node scripts/scroll-profile.mjs` against the review server for the six-second scroll.
+- To regenerate optional art with the reference Chromium, run `node scripts/illustrate.mjs` and `node scripts/share.mjs`. Rebuild after changing public assets. The review server supplies the layout for the card.
+- With the review server running, `node scripts/capture.mjs` recreates the review media. This needs Playwright recording support, FFprobe and FFmpeg with libx264 and libwebp_anim.

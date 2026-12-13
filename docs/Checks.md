@@ -1,45 +1,45 @@
-# Qualification · 13 December 2026
+# v0.2 qualification · 13 December 2026
 
-Review of the static build on loopback. Linux, Node 24.22.3, npm 11.19.1. Browser dimensions are CSS pixels.
+Static build on Linux loopback with Node 24.22.3 and npm 11.19.1. The [review index](../README.md) links the browser captures. The [comparison](Brief.md#visual-comparison) describes the design trade-offs against v0.1.
 
-## Functional and visual review
+## Browser and accessibility review
 
-- **45 of 45 [Playwright checks](../tests/prototype.spec.ts) passed** across Chromium 156, Firefox 162 and WebKit 27.2. Astro diagnostics returned zero errors, warnings or hints. The unchanged dependency lock passed npm audit with zero known vulnerabilities reported on the review date.
-- Checked 320, 390, 768, 1024 and 1440 px widths in all three engines for overflow, control placement and first-screen access. Inspected phone, portrait tablet, desktop and wide layouts. Compared rendered baseline stills and sequences with the new browser captures. The original master and WebPs match V2 byte for byte. The SVG mark and favicon match V3.
-- Visual review caught a calibration ring drifting from the center during focus. Each scale now rotates on its own square layer. A regression check verifies concentric alignment within one CSS pixel mid-transition and tests a change to reduced motion during focus.
-- Checked heading, metadata, monochrome full-page pixels in Chromium, responsive image selection, keyboard and touch, focus return, modal nesting, preference changes, pause, visibility events, scrolling and no-script reading. A simulated visibility change exercises the hidden-tab handler. A separate Chromium run overriding the reported processor count to eight verified the longer calibration, fixed focus target during pointer movement, return to center, mid-transition reversal and replay.
-- Axe reported **zero violations** for selected WCAG A/AA rules at 390 and 1440 px across the opening, research and initial signup views in all three engines. The [V2](https://github.com/T-rex-G/nebulavisory-website/blob/cc52589071312510c95aa6f6c5810075e43dfb53/docs/Checks.md) and [V3](https://github.com/T-rex-G/nebulavisory-website/blob/9f0ec6af21c3b7d30b72c467c1fc074370ed6f84/docs/Checks.md) reports also recorded zero selected violations on their respective views. This iteration preserves V3’s keyboard and modal behavior while restoring Iris focus as a reversible button with an instant reduced-motion state.
-- The [offline file](previews/Nebulavisory.html) passed asset decoding, pause, focus, registration, confirmation, withdrawal, reset and topic selection. WebKit and Firefox opened the local file. Chromium received the identical document via an intercepted loopback response because host policy restricts file URLs. No additional network requests or script errors occurred.
+- **54 of 54 [Playwright checks](../tests/prototype.spec.ts) passed** across Chromium 156, Firefox 162 and WebKit 27.2. Astro diagnostics for 22 files returned zero errors, warnings or hints. The dependency lock matches v0.1. npm audit reported zero known vulnerabilities on the review date. [Notices and rights](Provenance.md) cover the integrated website and offline copy.
+- Checked overflow and action placement at 320 × 568, 320 × 640, 390 × 844, 768 × 1024, 1024 × 768, 1440 × 900, 568 × 320 and 844 × 390. Reviewed the phone and desktop recordings, focused optics, full-page stills, tablet composition, landscape and dialog states. The updated compact layout brings the invitation back into view on short landscape screens.
+- Tested focus reversal, keyboard and touch controls, Escape and focus return, scrolling in both directions, fragment navigation, preference changes, a simulated visibility change and cancellation during a dialog. The story now reacts to media query changes as well as resize after an orientation test exposed stale layout state. Short screens and reduced motion use inline figures. With scripts disabled the identity, research, illustrations and contact links remain available.
+- Axe found **zero violations** under the selected WCAG 2.0/2.1 A and AA and 2.2 AA tags on overview, research, signup and pending at 390 and 1440 px across the three engines. Early runs flagged dim numerals and a fading action. Chapter copy now stays at least 93% opaque and the dialog moves at full contrast. Signal orange against ink measures 6.47:1, against research graphite 6.14:1. Labels and shape changes supplement color.
+- The [offline document](previews/Nebulavisory.html) passed decoding, touch focus, motion, chapter jumping, consent, confirmation, unsubscribe and reset. Firefox and WebKit opened the file directly. Chromium used the same bytes in an intercepted loopback response due to local file restrictions. An initial WebKit capture logged a blocked stylesheet during automated screenshot injection. Repeating the interaction test without screenshot injection produced no errors or additional requests. The restrictive policy remains intact.
 
-The phone and desktop recordings are silent Chromium captures encoded as H.264 at 25 fps, 22.44 s and 21.36 s respectively. The WebP previews sample those captures at 12 fps.
+## Cost against v0.1
 
-## Comparative measurements
+[Raw samples](measurements.json) · [Load and idle measurement](../scripts/profile.mjs) · [Scroll measurement](../scripts/scroll-profile.mjs)
 
-[Profiler](../scripts/profile.mjs) and [raw samples](measurements.json) for comparisons against each reviewed build on the same host, Chromium 156.0.8078.79, three reported processors, one unthrottled visit per size. Phone 390 × 844 at 2×, desktop 1440 × 900 at 1×. Values are **phone / desktop**. The task percentages divide DevTools main-thread task duration by wall time. Windows start after font readiness. Bytes include the document and fetched assets served without HTTP compression.
+Values are **phone / desktop**, 390 × 844 at 2× and 1440 × 900 at 1×. Same host, Chromium 156.0.8078.79 reporting three processors, one unthrottled visit per size and final build. Sizes include the document and fetched resources without server compression. Task share divides DevTools main-thread task time by wall time. Windows begin after fonts are ready.
 
-| Version | Page KiB | Local largest paint, ms | Active 0–8 s | Late 20–32 s | Late frame callbacks |
+| Version | Initial KiB | Local largest paint, ms | Active 0–8 s | Idle 20–32 s | Hero offscreen 5.5 s |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Iris V2 | 296 / 519 | 384 / 292 | 3.82% / 6.04% | 2.92% / 6.03% | 720 / 718 |
-| V3 | 345 / 580 | 148 / 228 | 6.84% / 8.03% | 0.23% / 0.24% | 0 / 0 |
-| **v0.1** | **315 / 537** | **172 / 224** | **6.19% / 6.79%** | **0.09% / 0.15%** | **0 / 0** |
+| [v0.1](https://github.com/T-rex-G/nebulavisory-website/tree/002bdf3ea82e6f77d04eb71e0cd0001756599126) | 315 / 537 | 164 / 300 | 6.32% / 6.18% | 0.21% / 0.22% | 0.01% / 0.02% |
+| **v0.2** | **325 / 547** | **212 / 216** | **7.44% / 5.10%** | **0.19% / 0.15%** | **0.01% / 0.01%** |
 
-The new design costs 19 / 18 KiB and more initial work than Iris V2. It saves 30 / 43 KiB against V3 and ends ongoing frame requests. Each visit fetched only one relevant WebP. Active v0.1 callbacks totaled 476 / 447. Layout shifts were 0 / 0.0005. In a second interval after replay and scrolling away, v0.1 used 0.01% / 0.01% task time across 5.5 s. Both late and offscreen intervals had zero frame callbacks, observed attribute mutations and layouts. These are scheduling measurements. They cannot establish displayed frame rate or battery usage.
+Each opening fetched only the appropriate iris plate. Both versions recorded zero animation frame callbacks, observed attribute changes and layouts during the idle and offscreen samples. The latter follows replay, a jump to research and settling. The new build added 10 KiB per opening. Active task share increased by 1.12 percentage points on phone and fell by 1.08 on desktop. Local layout shift stayed at 0 / 0.0008. The raw file also includes a trial before the short landscape layout adjustment.
 
-## Lighthouse
+**Six seconds of continuous scroll.** The v0.2 driver reached all four chapters with 360 / 361 intervals, a 95th percentile of 16.8 ms on both and no intervals above 50 ms. Main-thread task share was **15.59% / 43.94%**. An earlier implementation drawing individual points cost 38.49% / 95.61% and reached 33.4 ms at the desktop 95th percentile. Reusing a pixel buffer and limiting samples cut that cost. After 3.5 seconds to settle, both final runs had zero frame callbacks for four seconds. v0.1 used individual disclosures and had no equivalent continuous morph. These intervals measure scheduling. They cannot establish displayed frame rate or battery use.
 
-One local Lighthouse 13.8.0 run per Chromium profile. Mobile simulation at 412 × 823, 150 ms RTT, 1,638 Kbps and 4× CPU slowdown. Desktop at 1350 × 940, 40 ms RTT, 10,240 Kbps and 1× CPU.
+## Lighthouse 13.8.0
+
+One loopback run per simulated profile. Mobile at 412 × 823, 150 ms RTT, 1,638 Kbps and 4× CPU slowdown. Desktop at 1350 × 940, 40 ms RTT, 10,240 Kbps and 1× CPU.
 
 | Profile | Performance | Accessibility | Best practices | SEO | Largest paint | Blocking | Layout shift |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile | 97 | 100 | 100 | 58 | 2.5 s | 20 ms | 0.001 |
+| Mobile | 99 | 100 | 100 | 58 | 2.3 s | 20 ms | 0.002 |
 | Desktop | 100 | 100 | 100 | 58 | 0.7 s | 0 ms | 0.001 |
 
-The preview disallows indexing. Its content policy also blocked the audit’s robots.txt fetch. The separate agentic browsing category scored 50 in both runs due to a blocked llms.txt fetch and absent ARD manifest. Keep the preview restrictions. Lab results vary by host and run.
+The [earlier v0.1 report](https://github.com/T-rex-G/nebulavisory-website/blob/002bdf3ea82e6f77d04eb71e0cd0001756599126/docs/Checks.md) recorded 97 / 100 performance. Small differences can reflect run variance. The preview disallows indexing and blocks the audit’s robots.txt fetch. Agentic browsing scored 50 in both runs due to a blocked llms.txt probe and absent ARD manifest. The preview restrictions are intentional.
 
-## Privacy and limits
+## Evidence and limits
 
-Fixtures covered blank, invalid, repeat, pending, confirmed, withdrawn, unavailable, quota, retry and closing during the delay. No free-text entry, form submission, remote assets, signup cookies, tracking or web storage writes were observed. [HTTP policy](../public/_headers) denies connections, form actions, camera access and framing. The local copy uses an embedded policy with hashes for scripts and styles.
+Silent H.264 at 25 fps from Chromium. Full tours run 37.16 s on phone and 37.28 s on desktop. The 18.2 s research clips and 6.88 s waitlist clip show the same browser sequences. Animated WebP samples use 12 fps for focus and 10 fps for the phone tour. Full-page stills show the static reading mode. GitHub may serve MP4 as a download. Quick Look may restrict local HTML.
 
-The preview has no nonessential storage or tracking that calls for a cookie banner. Reassess once hosting or data processing changes. The simulated consent checkbox is independent of cookie consent. GitHub and email clients have separate policies.
+The simulation covered empty, invalid, repeat, pending, confirmed, withdrawn, unavailable, quota, retry and cancellation. No editable subscriber address, live submission, tracking, registration cookies, web storage writes or remote assets were observed. [HTTP policy](../public/_headers) blocks connections, forms, camera access and framing. The offline copy uses script and style hashes. No nonessential storage calls for a cookie prompt in this prototype. Reassess if hosting or processing changes. GitHub and mail clients have their own policies.
 
-Physical iPhone Safari, VoiceOver and human accessibility review, real network conditions, battery, thermal behavior and production security remain unverified. Before any collection, resolve controller identity, applicable Tunisian declarations and authorizations under Organic Law 2004-63, GDPR and electronic communication rules, consent evidence, notice, retention, subscriber rights, processors and international transfers. Provider approval, abuse controls, production security review, rollback and launch authorization remain separate gates.
+Physical iPhone Safari, VoiceOver, human accessibility conformance, thermal behavior, battery life and production security remain unverified. Before collection, resolve the controller, applicable Tunisian declarations and authorizations under Organic Law 2004-63, GDPR and electronic communications requirements, consent evidence, notices, retention, rights, processors and international transfers. Provider approval, abuse controls, production security review, rollback and launch authorization remain separate gates.
