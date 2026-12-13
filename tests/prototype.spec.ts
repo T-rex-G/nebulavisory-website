@@ -18,6 +18,7 @@ test.beforeEach(async ({ page }) => {
   for (const directive of ['default-src', 'connect-src', 'form-action', 'frame-ancestors']) {
     expect(headers['content-security-policy']).toContain(directive + " 'none'");
   }
+  expect(headers['permissions-policy']).toContain('camera=()');
   expect(headers['x-frame-options']).toBe('DENY');
   expect(headers['referrer-policy']).toBe('no-referrer');
   expect(headers['x-content-type-options']).toBe('nosniff');
@@ -114,7 +115,7 @@ test('fictional inputs, consent, pending, confirmation, withdrawal and repeat wi
     await join.click();
     await expect(join).toBeDisabled();
     await expect(join).toHaveText('Joining…');
-    await expect(page.locator('#state')).toHaveText('Check your inbox');
+    await expect(page.locator('#state')).toHaveText('Confirmation pending');
     await page.getByText('Simulate confirmation').click();
     await expect(page.locator('#state')).toHaveText('Subscription confirmed');
     await page.getByRole('button', { name: 'Unsubscribe' }).click();
@@ -193,8 +194,13 @@ test('reflow and action placement across narrow, tablet and wide layouts', async
       await page.evaluate(() => document.documentElement.scrollWidth),
       label,
     ).toBeLessThanOrEqual(width);
+    for (const selector of ['#overview .join', '.focus-control', 'h1']) {
+      const box = (await page.locator(selector).boundingBox())!;
+      expect(box.y, label).toBeGreaterThan(0);
+      expect(box.y + box.height, label).toBeLessThanOrEqual(height + 1);
+    }
     const actions = page.locator(
-      'header [data-panel=contact], #motion, .join, #research summary, footer [data-panel]',
+      'header [data-panel=contact], #motion, .focus-control, .join, #research summary, footer [data-panel]',
     );
     for (const action of await actions.all()) {
       await expect(action).toBeVisible();
@@ -248,7 +254,9 @@ test('static identity, research and contact links work without client script', a
     await detail.locator('summary').click();
     await expect(detail).toHaveAttribute('open');
     await expect(detail.locator('p')).toBeVisible();
-    await expect(page.locator('[data-panel]:visible, #motion:visible')).toHaveCount(0);
+    await expect(
+      page.locator('[data-panel]:visible, #motion:visible, .focus-control:visible'),
+    ).toHaveCount(0);
     for (const local of ['contact', 'security']) {
       const email = local + '@nebulavisory.com';
       await expect(page.locator('.fallback a[href="mailto:' + email + '"]')).toBeVisible();
@@ -277,7 +285,7 @@ test('closing a demo cancels its pending response and clears consent before reop
   await expect(page.locator('#result')).toBeHidden();
 });
 
-test('finite routes pause with dialogs, preference changes, visibility and scrolling', async ({
+test('optical sequence pause with dialogs, preference changes, visibility and scrolling', async ({
   page,
 }) => {
   const meter = page.locator('.meter i');
@@ -348,7 +356,7 @@ test('no remote resources, inactive artwork, browser policy violations or script
   await page.reload();
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await document.querySelector<HTMLImageElement>('.atlas img')!.decode();
+    await document.querySelector<HTMLImageElement>('.instrument img')!.decode();
   });
   await page.locator('#overview .join').click();
   await page.locator('#signup [data-panel=privacy]').click();
@@ -357,8 +365,77 @@ test('no remote resources, inactive artwork, browser policy violations or script
   await expect(page.locator('#signup')).toBeVisible();
   await page.keyboard.press('Escape');
   expect(images).toEqual([
-    page.viewportSize()!.width <= 720 ? '/art/atlas-small.webp' : '/art/atlas.webp',
+    page.viewportSize()!.width <= 720 ? '/art/iris-small.webp' : '/art/iris.webp',
   ]);
   expect(await page.locator('html').getAttribute('data-violation')).toBeNull();
   expect(faults).toEqual([]);
+});
+
+test('optical focus is keyboard reversible and immediate under reduced motion', async ({
+  page,
+}) => {
+  const button = page.locator('.focus-control');
+  const opacity = () =>
+    page.locator('.hidden-field').evaluate((el) => getComputedStyle(el).opacity);
+  await expect(button).toHaveAccessibleName('Focus illustration');
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await button.press('Enter');
+  expect(await opacity()).toBe('1');
+  await expect(button).toHaveAccessibleName('Release focus');
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await button.press('Space');
+  expect(await opacity()).toBe('0');
+  await expect(button).toBeFocused();
+  await expect(page.locator('#motion')).toHaveAccessibleName('Play motion');
+});
+
+test('optical layers stay concentric in motion and release cleanly after interruption', async ({
+  page,
+}) => {
+  const toggle = page.locator('.focus-control');
+  const field = page.locator('.hidden-field');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await toggle.click();
+  await expect
+    .poll(() => field.evaluate((el) => Number(getComputedStyle(el).opacity)))
+    .toBeGreaterThan(0.15);
+  const offset = await page.evaluate(() => {
+    const center = (s: string) => {
+      const rect = document.querySelector(s)!.getBoundingClientRect();
+      return [rect.x + rect.width / 2, rect.y + rect.height / 2];
+    };
+    const [x, y] = center('.instrument');
+    return Math.max(
+      ...['.dial svg', '.inner circle', '.cursor circle', '.hidden-field'].map((s) => {
+        const [x1, y1] = center(s);
+        return Math.hypot(x - x1, y - y1);
+      }),
+    );
+  });
+  expect(offset).toBeLessThan(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(field).toHaveCSS('opacity', '1');
+  await toggle.click();
+  await expect(field).toHaveCSS('opacity', '0');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('metadata agrees with the visible identity and preview boundaries', async ({ page }) => {
+  await expect(page).toHaveTitle('Nebulavisory — ' + tagline);
+  for (const s of ['[property="og:title"]', '[name="twitter:title"]'])
+    await expect(page.locator('meta' + s)).toHaveAttribute('content', await page.title());
+  const text = await page.locator('meta[name="description"]').getAttribute('content');
+  expect(text).toContain('research into intelligent cybersecurity systems');
+  for (const s of ['[property="og:description"]', '[name="twitter:description"]'])
+    await expect(page.locator('meta' + s)).toHaveAttribute('content', text!);
+  await expect(page.locator('#overview p')).toHaveText(
+    'Engineering the next generation of intelligent cybersecurity systems.',
+  );
+  await expect(page.locator('#research .eyebrow')).toHaveText('In development');
+  await expect(page.locator('#access p')).toContainText('Registration is not yet open.');
+  await expect(page.locator('.optics')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('footer a[href^="mailto:"]')).toHaveText([
+    'contact@nebulavisory.com',
+    'security@nebulavisory.com',
+  ]);
 });

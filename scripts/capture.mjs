@@ -41,7 +41,26 @@ try {
     if (label === 'phone') {
       await still.click('#overview .join');
       await still.selectOption('#sample', 'demo');
-      await still.screenshot({ path: 'docs/previews/waitlist.png', caret: 'initial' });
+      const recordState = (name) =>
+        still.screenshot({ path: 'docs/previews/' + name + '.png', caret: 'initial' });
+      await recordState('waitlist');
+      await still.check('#optin');
+      await still.click('#join');
+      await still.getByText('Confirmation pending').waitFor();
+      await recordState('pending');
+      await still.click('#action');
+      await recordState('confirmed');
+      await still.click('#action');
+      await recordState('unsubscribed');
+      await still.click('#reset');
+      await still.selectOption('#sample', 'invalid');
+      await still.click('#join');
+      await recordState('invalid');
+      await still.selectOption('#sample', 'outage');
+      await still.check('#optin');
+      await still.click('#join');
+      await still.getByText('Waitlist unavailable').waitFor();
+      await recordState('unavailable');
     }
     await still.close();
     if (label === 'tablet') continue;
@@ -59,7 +78,14 @@ try {
     });
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
-    await beat(3350);
+    await beat(1650);
+    await press('.focus-control');
+    await beat(1700);
+    assert.equal(await page.getAttribute('.focus-control', 'aria-pressed'), 'true');
+    await page.screenshot({ path: base + '-focused.png', caret: 'initial' });
+    await beat(520);
+    await press('.focus-control');
+    await beat(1600);
     await press('#motion');
     assert.equal(await page.getAttribute('#motion', 'aria-label'), 'Play motion');
     await beat(550);
