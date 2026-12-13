@@ -123,30 +123,33 @@ function setStopped(value: boolean) {
 button.onclick = () => setStopped(!stopped && !finished);
 reduce.addEventListener('change', () => setStopped(reduce.matches));
 
-const observer = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (entry.target === hero) onScreen = entry.intersectionRatio >= 0.01;
-    else {
-      figureInView = entry.intersectionRatio >= 0.01;
-      if (!revealed && figureInView) {
-        revealed = true;
-        if (allowed())
-          reveal = gsap.fromTo(
-            '.diagram g circle',
-            { opacity: 0.21 },
-            {
-              opacity: 1,
-              duration: 0.56,
-              stagger: 0.014,
-              clearProps: 'opacity',
-              ease: 'power2.out',
-            },
-          );
+const observer = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (entry.target === hero) onScreen = entry.intersectionRatio >= 0.01;
+      else {
+        figureInView = entry.intersectionRatio >= 0.01;
+        if (!revealed && figureInView) {
+          revealed = true;
+          if (allowed())
+            reveal = gsap.fromTo(
+              '.diagram g circle',
+              { opacity: 0.21 },
+              {
+                opacity: 1,
+                duration: 0.56,
+                stagger: 0.014,
+                clearProps: 'opacity',
+                ease: 'power2.out',
+              },
+            );
+        }
       }
     }
-  }
-  sync();
-}, { threshold: [0, 0.01] });
+    sync();
+  },
+  { threshold: [0, 0.01] },
+);
 function watch() {
   onScreen = hero.getBoundingClientRect().bottom > 0;
   observer.observe(hero);

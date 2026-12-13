@@ -1,31 +1,89 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const scenes = ['iris', 'trace', 'formation'] as const;
-
-async function view(page: Page, id: string) {
-  await page.evaluate((hash) => {
-    location.hash = hash;
-  }, id);
-  await expect(page.locator('#' + id)).toBeVisible();
-  await page.evaluate(() => document.fonts.ready);
-}
+const tagline = 'See Beyond The Unseen';
+const signup = '.join[data-panel="signup"]';
+const layouts = [
+  [320, 640],
+  [390, 844],
+  [768, 1024],
+  [1024, 768],
+  [1440, 900],
+] as const;
 
 test.beforeEach(async ({ page }) => {
-  const res = await page.goto('/');
-  expect(res?.headers()['content-security-policy']).toContain("connect-src 'none'");
-  expect(res?.headers()['x-frame-options']).toBe('DENY');
+  const response = await page.goto('/');
+  expect(response?.ok()).toBeTruthy();
+  const headers = response!.headers();
+  for (const directive of ['default-src', 'connect-src', 'form-action', 'frame-ancestors']) {
+    expect(headers['content-security-policy']).toContain(directive + " 'none'");
+  }
+  expect(headers['x-frame-options']).toBe('DENY');
+  expect(headers['referrer-policy']).toBe('no-referrer');
+  expect(headers['x-content-type-options']).toBe('nosniff');
   await page.evaluate(() => document.fonts.ready);
 });
 
-test('fictional only, validation, pending, confirmation, withdrawal, duplicate and no submission', async ({
+async function checkIdentity(page: Page) {
+  await expect(page.locator('header')).toContainText('Nebulavisory');
+  await expect(page.locator('h1')).toHaveCount(1);
+  const heading = page.locator('main #overview h1');
+  await expect(heading).toBeVisible();
+  await expect(heading).toHaveText(tagline);
+  await expect(page.locator('header img[src$="mark.svg"]')).toBeVisible();
+}
+
+test('official identity and neutral artwork on phone and desktop', async ({
+  page,
+  browserName,
+}) => {
+  await checkIdentity(page);
+  await expect(page.locator('#overview ' + signup)).toBeVisible();
+  await expect(page.locator(signup)).toHaveCount(2);
+  await expect(page.locator('#research details > summary')).toHaveCount(3);
+
+  // Sample a composited PNG, including pixels painted by artwork and gradients.
+  // Run once per size in Chromium to avoid platform differences in font rasterization.
+  if (browserName !== 'chromium') return;
+  for (const [width, height] of [layouts[1], layouts[4]]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(
+        [...document.images].filter((img) => img.loading !== 'lazy').map((img) => img.decode()),
+      );
+    });
+    const png = await page.screenshot({ fullPage: true, caret: 'initial' });
+    const tint = await page.evaluate(async (encoded) => {
+      const bytes = Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0));
+      const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+      const canvas = document.createElement('canvas');
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const ctx = canvas.getContext('2d')!;
+      ctx.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < data.length; i += 4) {
+        const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+        if (Math.max(r, g, b) - Math.min(r, g, b) > 4) {
+          return { x: (i / 4) % canvas.width, y: Math.floor(i / 4 / canvas.width), r, g, b };
+        }
+      }
+      return null;
+    }, png.toString('base64'));
+    expect(tint, 'First tinted pixel at ' + width + 'px').toBeNull();
+  }
+});
+
+test('fictional inputs, consent, pending, confirmation, withdrawal and repeat without submission', async ({
   page,
 }) => {
-  await page.locator('#iris .join').click();
+  await page.locator('#overview ' + signup).click();
   await expect(page.locator('#signup')).toBeVisible();
   const requests: string[] = [];
   page.on('request', (request) => {
-    // Another local font weight may load when a new label appears.
+    // A new label can require a local font while the panel is open.
     const url = new URL(request.url());
     if (
       request.resourceType() !== 'font' ||
@@ -65,14 +123,12 @@ test('fictional only, validation, pending, confirmation, withdrawal, duplicate a
     await expect(sample).toBeFocused();
   }
   expect(requests).toEqual([]);
-  expect(
-    await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]),
-  ).toEqual([0, 0, '']);
+  expect(await page.context().cookies()).toEqual([]);
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
 });
 
 test('outage and quota fixtures recover with fresh consent', async ({ page }) => {
-  await view(page, 'trace');
-  await page.locator('#trace .join').click();
+  await page.locator(signup).last().click();
   for (const [fixture, message] of [
     ['outage', 'Waitlist unavailable'],
     ['quota', 'Daily limit reached'],
@@ -87,28 +143,24 @@ test('outage and quota fixtures recover with fresh consent', async ({ page }) =>
   }
 });
 
-test('keyboard navigation, artwork controls and reduced motion', async ({ page }) => {
+test('keyboard controls motion, disclosures and both registration triggers', async ({ page }) => {
   const motion = page.locator('#motion');
   await expect(motion).toHaveAccessibleName('Play motion');
   await motion.press('Enter');
   await expect(motion).toHaveAccessibleName('Pause motion');
-  await motion.press('Enter');
+  await motion.press('Space');
   await expect(motion).toHaveAccessibleName('Play motion');
 
-  for (const id of scenes) {
-    await page.locator('.review-link').press('Enter');
-    const review = page.locator('#review');
-    await expect(review).toBeVisible();
-    await review.locator('a[href="#' + id + '"]').press('Enter');
-    const scene = page.locator('#' + id);
-    await expect(scene).toBeVisible();
-    await expect(review).toBeHidden();
-    const artwork = scene.locator('.art-button');
-    await expect(artwork).toHaveAttribute('aria-pressed', 'false');
-    await artwork.press('Enter');
-    await expect(artwork).toHaveAttribute('aria-pressed', 'true');
-
-    const join = scene.locator('.join');
+  for (const detail of await page.locator('#research details').all()) {
+    const summary = detail.locator('summary');
+    const open = await detail.evaluate((node) => node.hasAttribute('open'));
+    await summary.press('Enter');
+    await expect(detail).toHaveJSProperty('open', !open);
+    await expect(summary).toBeFocused();
+    await summary.press('Space');
+    await expect(detail).toHaveJSProperty('open', open);
+  }
+  for (const join of await page.locator(signup).all()) {
     await join.press('Enter');
     await expect(page.locator('#signup')).toBeVisible();
     await page.keyboard.press('Escape');
@@ -117,65 +169,53 @@ test('keyboard navigation, artwork controls and reduced motion', async ({ page }
   }
 });
 
-test('information panels dismiss and return keyboard focus', async ({ page }) => {
+test('information dialogs dismiss and return focus to their trigger', async ({ page }) => {
   for (const id of ['contact', 'privacy', 'security', 'legal']) {
-    const button = page.locator('nav [data-panel=' + id + ']');
+    const landmark = id === 'contact' ? 'header' : 'footer';
+    const button = page.locator(landmark + ' [data-panel=' + id + ']');
+    const dialog = page.locator('dialog#' + id);
+    await expect(button).toBeVisible();
     await button.press('Enter');
-    await expect(page.locator('dialog#' + id)).toBeVisible();
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAccessibleName(/\S/);
     await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
     await expect(button).toBeFocused();
   }
 });
 
-test('reflow, legible actions and fallback images', async ({ page }) => {
-  for (const id of [...scenes, 'review']) {
-    await view(page, id);
-    const section = page.locator('#' + id);
-    for (const [width, height] of [
-      [320, 640],
-      [390, 844],
-      [768, 1024],
-      [1024, 768],
-      [1440, 900],
-    ]) {
-      await page.setViewportSize({ width, height });
-      // A responsive source can change while the browser is still decoding its predecessor.
-      await expect
-        .poll(() =>
-          section
-            .locator('img')
-            .evaluateAll(
-              (images) =>
-                images.length > 0 &&
-                images.every((image) => (image as HTMLImageElement).naturalWidth > 0),
-            ),
-        )
-        .toBe(true);
-      const label = id + ' at ' + width;
-      expect(
-        await page.evaluate(() => document.documentElement.scrollWidth),
-        label,
-      ).toBeLessThanOrEqual(width);
-      const actions = section.locator('.join, .art-button, .comparisons a');
-      for (const action of await actions.all()) {
-        await expect(action).toBeVisible();
-        const box = await action.boundingBox();
-        expect(box!.x, label).toBeGreaterThanOrEqual(-1);
-        expect(box!.x + box!.width, label).toBeLessThanOrEqual(width + 1);
-      }
+test('reflow and action placement across narrow, tablet and wide layouts', async ({ page }) => {
+  for (const [width, height] of layouts) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => document.fonts.ready);
+    const label = width + ' × ' + height;
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      label,
+    ).toBeLessThanOrEqual(width);
+    const actions = page.locator(
+      'header [data-panel=contact], #motion, .join, #research summary, footer [data-panel]',
+    );
+    for (const action of await actions.all()) {
+      await expect(action).toBeVisible();
+      const box = await action.boundingBox();
+      expect(box!.x, label).toBeGreaterThanOrEqual(-1);
+      expect(box!.x + box!.width, label).toBeLessThanOrEqual(width + 1);
     }
   }
 });
 
-for (const width of [390, 1440]) {
+for (const [width, height] of [layouts[1], layouts[4]]) {
   test('axe WCAG A/AA at ' + width, async ({ page }) => {
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
-    for (const id of ['review', ...scenes, 'signup']) {
-      if (id === 'signup') {
-        await page.locator('#formation .join').click();
+    await page.setViewportSize({ width, height });
+    for (const id of ['overview', 'research', 'signup']) {
+      if (id === 'research') {
+        const detail = page.locator('#research details').last();
+        if ((await detail.getAttribute('open')) === null) await detail.locator('summary').click();
+        await expect(detail).toHaveJSProperty('open', true);
+      } else if (id === 'signup') {
+        await page.locator(signup).last().click();
         await page.selectOption('#sample', 'demo');
-      } else {
-        await view(page, id);
       }
       const result = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -190,69 +230,44 @@ for (const width of [390, 1440]) {
   });
 }
 
-test('motion responds, pauses and cleans up on navigation', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(page.locator('#motion')).toHaveAccessibleName('Pause motion');
-  for (const id of scenes) {
-    await view(page, id);
-    const target = page.locator('#' + id + ' .art-button');
-    await target.click();
-    await expect(target).toHaveAttribute('aria-pressed', 'true');
-    if (id !== 'iris') await expect(page.locator('#' + id + ' .rendered canvas')).toBeVisible();
-    await page.locator('#motion').click();
-    const renderSample = () =>
-      page.locator('#' + id).evaluate((el) => {
-        const canvas = el.querySelector('canvas');
-        if (canvas) return canvas.toDataURL('image/png');
-        return el.querySelector<HTMLElement>('.fibers')!.style.transform;
-      });
-    const paused = await renderSample();
-    await page.evaluate(
-      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))),
-    );
-    expect((await renderSample()) === paused).toBeTruthy();
-    await page.locator('#motion').click();
-    await expect.poll(async () => (await renderSample()) !== paused).toBeTruthy();
-    await view(page, 'review');
-    await expect(page.locator('.rendered')).toHaveCount(0);
-  }
-});
-
-test('static scenes survive without client script', async ({ browser, baseURL }) => {
+test('static identity, research and contact links work without client script', async ({
+  browser,
+  baseURL,
+}) => {
   const context = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 390, height: 844 },
   });
   try {
     const page = await context.newPage();
-    for (const id of scenes) {
-      await page.goto(baseURL + '/#' + id);
-      const scene = page.locator('#' + id);
-      await expect(scene.locator('h1')).toBeVisible();
-      await expect(scene.locator('img')).toBeVisible();
-      await expect(scene.locator('.art-button, .join').first()).toBeHidden();
-      await expect(page.locator('header button')).toBeHidden();
-      const contact = page.locator('.fallback a').first();
-      await expect(contact).toBeVisible();
-      await expect(contact).toHaveAttribute('href', 'mailto:contact@nebulavisory.com');
-      expect(await contact.textContent()).toBe('contact@nebulavisory.com');
+    await page.goto(baseURL + '/');
+    await checkIdentity(page);
+    await expect(page.locator('#research details > summary')).toHaveCount(3);
+    const detail = page.locator('#research details').last();
+    await expect(detail).not.toHaveAttribute('open');
+    await detail.locator('summary').click();
+    await expect(detail).toHaveAttribute('open');
+    await expect(detail.locator('p')).toBeVisible();
+    await expect(page.locator('[data-panel]:visible, #motion:visible')).toHaveCount(0);
+    for (const local of ['contact', 'security']) {
+      const email = local + '@nebulavisory.com';
+      await expect(page.locator('.fallback a[href="mailto:' + email + '"]')).toBeVisible();
     }
   } finally {
     await context.close();
   }
 });
 
-test('closing a demo cancels its pending response and clears consent across scenes', async ({
+test('closing a demo cancels its pending response and clears consent before reopening', async ({
   page,
 }) => {
-  await page.locator('#iris .join').click();
+  await page.locator('#overview ' + signup).click();
   await page.selectOption('#sample', 'demo');
   await page.check('#optin');
   await page.click('#join');
   await expect(page.locator('#join')).toBeDisabled();
   await page.keyboard.press('Escape');
-  await view(page, 'trace');
-  await page.locator('#trace .join').click();
+  await page.locator(signup).last().click();
   await expect(page.locator('#sample')).toHaveValue('');
   await expect(page.locator('#optin')).not.toBeChecked();
   await expect(page.locator('#join')).toBeEnabled();
@@ -260,4 +275,90 @@ test('closing a demo cancels its pending response and clears consent across scen
   await page.waitForTimeout(950);
   await expect(page.locator('#entry')).toBeVisible();
   await expect(page.locator('#result')).toBeHidden();
+});
+
+test('finite routes pause with dialogs, preference changes, visibility and scrolling', async ({
+  page,
+}) => {
+  const meter = page.locator('.meter i');
+  const motion = page.locator('#motion');
+  const sample = () => meter.getAttribute('style');
+  const still = async () => {
+    const state = await sample();
+    await page.waitForTimeout(250);
+    expect(await sample()).toBe(state);
+  };
+  const moving = async () => {
+    const state = await sample();
+    await expect.poll(sample).not.toBe(state);
+  };
+  await still();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await moving();
+  await page.locator('#overview .join').click();
+  await still();
+  await page.keyboard.press('Escape');
+  await moving();
+  // Synthesize a visibility event. Headless browser tabs need not background.
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await still();
+  await page.evaluate(() => {
+    Reflect.deleteProperty(document, 'hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await moving();
+  await page.locator('.tools a').click();
+  await expect
+    .poll(() => page.locator('#overview').evaluate((el) => el.getBoundingClientRect().bottom))
+    .toBeLessThan(2);
+  await page.waitForTimeout(120);
+  await still();
+  const section = page.locator('.diagram circle').first();
+  const before = await section.getAttribute('transform');
+  await page.locator('summary').nth(1).click();
+  await expect.poll(() => section.getAttribute('transform')).not.toBe(before);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await moving();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(motion).toHaveAccessibleName('Play motion');
+  await still();
+});
+
+test('no remote resources, inactive artwork, browser policy violations or script errors', async ({
+  page,
+  baseURL,
+}) => {
+  const faults: string[] = [];
+  const images: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.origin !== baseURL || request.method() !== 'GET' || url.search)
+      faults.push(request.url());
+    if (url.pathname.endsWith('.webp')) images.push(url.pathname);
+  });
+  page.on('pageerror', (error) => faults.push(error.message));
+  await page.addInitScript(() => {
+    document.addEventListener('securitypolicyviolation', (event) => {
+      document.documentElement.dataset.violation = event.violatedDirective;
+    });
+  });
+  await page.reload();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await document.querySelector<HTMLImageElement>('.atlas img')!.decode();
+  });
+  await page.locator('#overview .join').click();
+  await page.locator('#signup [data-panel=privacy]').click();
+  await expect(page.locator('#privacy')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#signup')).toBeVisible();
+  await page.keyboard.press('Escape');
+  expect(images).toEqual([
+    page.viewportSize()!.width <= 720 ? '/art/atlas-small.webp' : '/art/atlas.webp',
+  ]);
+  expect(await page.locator('html').getAttribute('data-violation')).toBeNull();
+  expect(faults).toEqual([]);
 });
