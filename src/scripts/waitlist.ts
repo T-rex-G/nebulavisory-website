@@ -1,3 +1,4 @@
+export {};
 // Fixture identifiers are the only inputs. No free text, provider, URL or storage.
 const sample = document.querySelector<HTMLSelectElement>('#sample')!;
 const optin = document.querySelector<HTMLInputElement>('#optin')!;

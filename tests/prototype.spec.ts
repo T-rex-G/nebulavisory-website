@@ -1,5 +1,15 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+
+const scenes = ['iris', 'trace', 'formation'] as const;
+
+async function view(page: Page, id: string) {
+  await page.evaluate((hash) => {
+    location.hash = hash;
+  }, id);
+  await expect(page.locator('#' + id)).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+}
 
 test.beforeEach(async ({ page }) => {
   const res = await page.goto('/');
@@ -11,8 +21,21 @@ test.beforeEach(async ({ page }) => {
 test('fictional only, validation, pending, confirmation, withdrawal, duplicate and no submission', async ({
   page,
 }) => {
+  await page.locator('#iris .join').click();
+  await expect(page.locator('#signup')).toBeVisible();
   const requests: string[] = [];
-  page.on('request', (r) => requests.push(r.url()));
+  page.on('request', (request) => {
+    // Another local font weight may load when a new label appears.
+    const url = new URL(request.url());
+    if (
+      request.resourceType() !== 'font' ||
+      request.method() !== 'GET' ||
+      url.origin !== new URL(page.url()).origin ||
+      url.search
+    ) {
+      requests.push(request.url());
+    }
+  });
   const sample = page.locator('#sample'),
     opt = page.locator('#optin'),
     join = page.locator('#join');
@@ -48,6 +71,8 @@ test('fictional only, validation, pending, confirmation, withdrawal, duplicate a
 });
 
 test('outage and quota fixtures recover with fresh consent', async ({ page }) => {
+  await view(page, 'trace');
+  await page.locator('#trace .join').click();
   for (const [fixture, message] of [
     ['outage', 'Waitlist unavailable'],
     ['quota', 'Daily limit reached'],
@@ -62,70 +87,105 @@ test('outage and quota fixtures recover with fresh consent', async ({ page }) =>
   }
 });
 
-test('keyboard navigation, dialogs, gallery and reduced motion', async ({ page }) => {
+test('keyboard navigation, artwork controls and reduced motion', async ({ page }) => {
+  const motion = page.locator('#motion');
+  await expect(motion).toHaveAccessibleName('Play motion');
+  await motion.press('Enter');
+  await expect(motion).toHaveAccessibleName('Pause motion');
+  await motion.press('Enter');
+  await expect(motion).toHaveAccessibleName('Play motion');
+
+  for (const id of scenes) {
+    await page.locator('.review-link').press('Enter');
+    const review = page.locator('#review');
+    await expect(review).toBeVisible();
+    await review.locator('a[href="#' + id + '"]').press('Enter');
+    const scene = page.locator('#' + id);
+    await expect(scene).toBeVisible();
+    await expect(review).toBeHidden();
+    const artwork = scene.locator('.art-button');
+    await expect(artwork).toHaveAttribute('aria-pressed', 'false');
+    await artwork.press('Enter');
+    await expect(artwork).toHaveAttribute('aria-pressed', 'true');
+
+    const join = scene.locator('.join');
+    await join.press('Enter');
+    await expect(page.locator('#signup')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#signup')).toBeHidden();
+    await expect(join).toBeFocused();
+  }
+});
+
+test('information panels dismiss and return keyboard focus', async ({ page }) => {
   for (const id of ['contact', 'privacy', 'security', 'legal']) {
-    const button = page.locator('[data-panel=' + id + ']').first();
-    await button.focus();
-    await page.keyboard.press('Enter');
-    await expect(page.getByRole('dialog')).toBeVisible();
+    const button = page.locator('nav [data-panel=' + id + ']');
+    await button.press('Enter');
+    await expect(page.locator('dialog#' + id)).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(button).toBeFocused();
   }
-  await page.focus('#next');
-  await page.keyboard.press('Enter');
-  await expect(page.locator('#number')).toHaveText('02');
-  await page.click('#prev');
-  await page.click('#prev');
-  await expect(page.locator('#number')).toHaveText('03');
-  expect(
-    await page.locator('.current').evaluate((el) => getComputedStyle(el).transitionDuration),
-  ).toBe('0s');
 });
 
-test('reflow and loaded imagery', async ({ page }) => {
-  for (const [width, height] of [
-    [320, 640],
-    [375, 812],
-    [390, 844],
-    [560, 800],
-    [768, 1024],
-    [801, 700],
-    [820, 1180],
-    [1024, 768],
-    [1121, 780],
-    [1280, 720],
-    [1440, 900],
-    [1920, 1080],
-  ]) {
-    await page.setViewportSize({ width, height });
-    await page.locator('.current img').evaluate((el: HTMLImageElement) => el.decode());
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-      String(width),
-    ).toBeLessThanOrEqual(width);
-    const c = await page.locator('.controls').boundingBox(),
-      j = await page.locator('#join').boundingBox();
-    expect(c!.y).toBeGreaterThan(j!.y + j!.height);
+test('reflow, legible actions and fallback images', async ({ page }) => {
+  for (const id of [...scenes, 'review']) {
+    await view(page, id);
+    const section = page.locator('#' + id);
+    for (const [width, height] of [
+      [320, 640],
+      [390, 844],
+      [768, 1024],
+      [1024, 768],
+      [1440, 900],
+    ]) {
+      await page.setViewportSize({ width, height });
+      // A responsive source can change while the browser is still decoding its predecessor.
+      await expect
+        .poll(() =>
+          section
+            .locator('img')
+            .evaluateAll(
+              (images) =>
+                images.length > 0 &&
+                images.every((image) => (image as HTMLImageElement).naturalWidth > 0),
+            ),
+        )
+        .toBe(true);
+      const label = id + ' at ' + width;
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        label,
+      ).toBeLessThanOrEqual(width);
+      const actions = section.locator('.join, .art-button, .comparisons a');
+      for (const action of await actions.all()) {
+        await expect(action).toBeVisible();
+        const box = await action.boundingBox();
+        expect(box!.x, label).toBeGreaterThanOrEqual(-1);
+        expect(box!.x + box!.width, label).toBeLessThanOrEqual(width + 1);
+      }
+    }
   }
 });
 
-test('axe WCAG A/AA checks', async ({ page }) => {
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const view of ['entry', 'consent', 'dialog']) {
-      if (view === 'consent') await page.selectOption('#sample', 'demo');
-      if (view === 'dialog') await page.locator('[data-panel=privacy]').first().click();
+for (const width of [390, 1440]) {
+  test('axe WCAG A/AA at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    for (const id of ['review', ...scenes, 'signup']) {
+      if (id === 'signup') {
+        await page.locator('#formation .join').click();
+        await page.selectOption('#sample', 'demo');
+      } else {
+        await view(page, id);
+      }
       const result = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();
       expect
         .soft(
           result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
-          view,
+          id,
         )
         .toEqual([]);
-      if (view === 'dialog') await page.keyboard.press('Escape');
     }
-    await page.selectOption('#sample', '');
-  }
-});
+  });
+}

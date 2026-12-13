@@ -2,71 +2,290 @@
 import '../styles/site.css';
 import Panel from '../components/Panel.astro';
 import Arrow from '../components/Arrow.astro';
-import Gallery from '../components/Gallery.astro';
 import Waitlist from '../components/Waitlist.astro';
+
+const studies = [
+  {
+    name: 'Iris',
+    label: 'Observation',
+    description: 'Bring the iris into focus and reveal its inner pattern.',
+  },
+  {
+    name: 'Trace',
+    label: 'Verification',
+    description: 'Bend the field and follow one continuous thread.',
+  },
+  {
+    name: 'Formation',
+    label: 'Resilience',
+    description: 'Scatter the particles and watch the mark reassemble.',
+  },
+];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090909" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex,nofollow" />
-    <title>Nebulavisory — Enterprise Cybersecurity</title>
     <meta
       name="description"
-      content="Nebulavisory is developing tools to help security teams find weaknesses and verify fixes. Preview the early access waitlist."
-    />
-    <meta property="og:title" content="Nebulavisory — Beyond the perimeter" />
-    <meta property="og:description" content="Enterprise cybersecurity tools in development." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/social.jpg" />
-    <meta
-      property="og:image:alt"
-      content="Nebulavisory — Beyond the perimeter. An angular concrete structure against a dark sky."
+      content="Explore three interactive identity studies for Nebulavisory, a cybersecurity initiative in development."
     />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>Nebulavisory — Cybersecurity in development</title>
   </head>
   <body>
     <header class="rail flex items-center justify-between">
-      <div class="brand flex items-center">
-        <img width="40" height="38" alt="" src="/mark.svg" />
+      <a href="#review" class="wordmark">
+        <img alt="" width="36" height="35" src="/mark.svg" />
         Nebulavisory
-      </div>
-      <div class="flex items-center">
-        <span class="status flex items-center font-mono uppercase">In development</span>
-        <button class="out flex items-center" data-panel="contact">
+      </a>
+      <nav aria-label="Main" class="flex items-center">
+        <button class="contact" data-panel="contact">
           Contact <Arrow />
         </button>
-      </div>
+        <a href="#review" class="review-link" aria-label="Compare directions">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M1 1h5.5v5.5H1zM9.5 1H15v5.5H9.5zM1 9.5h5.5V15H1zM9.5 9.5H15V15H9.5z" />
+          </svg>
+          <span>Compare</span>
+        </a>
+      </nav>
     </header>
     <main>
-      <div class="pitch rail">
-        <div class="tag flex items-center">Enterprise cybersecurity</div>
-        <h1>
-          Beyond the
-          <br />
-          perimeter<span>.</span>
-        </h1>
-        <p class="summary">
-          Nebulavisory is building tools to help security teams find weaknesses and verify that
-          fixes hold.
-        </p>
-        <Waitlist />
-      </div>
-      <Gallery />
+      <section id="iris" class="scene" aria-label="Iris">
+        <div class="optics" aria-hidden="true">
+          <div class="orbit">
+            <img
+              width="1254"
+              height="1254"
+              alt=""
+              loading="lazy"
+              class="fibers"
+              src="/art/iris.webp"
+              fetchpriority="high"
+            />
+            <svg class="calibration" viewBox="0 0 800 800" fill="none">
+              <circle cx="400" cy="400" r="382" stroke="white" opacity=".28" stroke-width=".7" />
+              <circle
+                cx="400"
+                cy="400"
+                r="353"
+                stroke="white"
+                opacity=".54"
+                stroke-width="7"
+                stroke-dasharray=".9 15.87"
+              />
+              <g class="index-wheel">
+                {Array.from({ length: 48 }, (_, i) => (
+                  <path
+                    d={i % 6 === 0 ? 'M400 5v30' : 'M400 13v10'}
+                    transform={'rotate(' + i * 7.5 + ' 400 400)'}
+                    stroke={i % 6 === 0 ? '#ff592d' : '#fff'}
+                    stroke-width={i % 6 === 0 ? 2 : 1}
+                    opacity={i % 6 === 0 ? 1 : 0.56}
+                  />
+                ))}
+              </g>
+              <circle
+                class="scan"
+                cx="400"
+                cy="400"
+                r="129"
+                stroke="#ff522b"
+                stroke-width="1.6"
+                stroke-dasharray="79 124"
+              />
+              <circle
+                cx="400"
+                cy="400"
+                r="151"
+                stroke="#fff"
+                opacity=".55"
+                stroke-dasharray="1 6"
+              />
+              <path
+                class="arc"
+                d="M40 400A360 360 0 0 1 760 400"
+                stroke="#ff522b"
+                stroke-width="1.6"
+                pathLength="1"
+                stroke-dasharray=".16 .84"
+              />
+            </svg>
+          </div>
+        </div>
+        <button class="focus art-button" aria-label="Focus iris" aria-pressed="false">
+          <svg
+            width="45"
+            height="45"
+            viewBox="0 0 48 48"
+            stroke="currentColor"
+            stroke-width="1.6"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M5 16V5H16M32 5H43V16M43 32V43H32M16 43H5V32" />
+            <circle cx="24" cy="24" r="4" fill="currentColor" />
+          </svg>
+          <span>Focus</span>
+        </button>
+        <div class="sight rail" aria-hidden="true">
+          <i></i>
+          <i></i>
+        </div>
+        <div class="iris-copy">
+          <h1>
+            <span>See the</span>{' '}
+            <span>
+              unseen<span class="signal">.</span>
+            </span>
+          </h1>
+          <p>
+            Nebulavisory is developing cybersecurity tools to help teams uncover hidden risks and
+            verify fixes.
+          </p>
+          <button class="join" data-panel="signup">
+            Join the waitlist <Arrow />
+          </button>
+        </div>
+      </section>
+      <section id="trace" class="scene rail" aria-label="Trace">
+        <div class="trace-title">
+          <h1>
+            <span>Follow</span>{' '}
+            <span>
+              the signal<span class="signal">.</span>
+            </span>
+          </h1>
+        </div>
+        <div class="weave">
+          <img class="plate" loading="lazy" src="/art/trace.webp" alt="" />
+          <canvas aria-hidden="true"></canvas>
+          <button
+            class="thread art-button"
+            aria-label="Change the signal path"
+            aria-pressed="false"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M8 9l4-4 4 4M8 15l4 4 4-4" />
+            </svg>
+          </button>
+        </div>
+        <div class="brief">
+          <div class="stamp">
+            Cybersecurity
+            <br />
+            in development
+          </div>
+          <p>
+            Nebulavisory is building tools to help security teams trace risks back to their source.
+          </p>
+          <button class="join" data-panel="signup">
+            Join waitlist <Arrow />
+          </button>
+        </div>
+      </section>
+      <section id="formation" class="scene rail" aria-label="Formation">
+        <div class="universe">
+          <picture>
+            <source media="(max-width: 740px)" srcset="/art/formation-small.webp" />
+            <img loading="lazy" src="/art/formation.webp" alt="" class="plate" />
+          </picture>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <div class="formation-copy">
+          <div class="label">
+            <i></i>Cybersecurity in development
+          </div>
+          <h1>
+            <span>Order from</span>
+            <br />
+            <em>noise.</em>
+          </h1>
+          <p>
+            We’re building tools to help security teams distinguish real risks from false alarms.
+          </p>
+          <button class="join" data-panel="signup">
+            Join the waitlist{' '}
+            <span>
+              <Arrow />
+            </span>
+          </button>
+        </div>
+        <button class="scatter art-button" aria-pressed="false">
+          <svg width="19" height="19" aria-hidden="true" viewBox="0 0 19 19" fill="currentColor">
+            <path d="M1 1h3v3H1zM8 4h3v3H8zM15 1h3v3h-3zM4 8h3v3H4zM12 8h3v3h-3zM1 15h3v3H1zM8 12h3v3H8zM15 15h3v3h-3z" />
+          </svg>
+          <span>Disperse</span>
+        </button>
+      </section>
+      <section id="review" class="rail">
+        <h1>Creative directions</h1>
+        <div class="comparisons">
+          {studies.map((item, i) => (
+            <a href={'#' + item.name.toLowerCase()}>
+              <img
+                width="960"
+                height="630"
+                loading="lazy"
+                src={'/art/preview-' + i + '.webp'}
+                alt=""
+              />
+              <div>
+                <small>
+                  0{i + 1} / {item.label}
+                </small>
+                <h2>
+                  {item.name} <Arrow />
+                </h2>
+                <p>{item.description}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
     </main>
-    <footer class="rail flex items-center justify-between">
-      <p>© 2026 Nebulavisory</p>
+    <footer class="rail">
+      <div class="motion-controls">
+        <button id="motion" aria-label="Pause motion">
+          <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" fill="currentColor">
+            <path class="pause" d="M2 1h3v11H2zM8 1h3v11H8z" />
+            <path class="play" d="M2 1L12 6.5 2 12z" />
+          </svg>
+        </button>
+        <div class="bars" aria-hidden="true">
+          {[4, 9, 6, 14, 21, 9, 14, 6, 10, 5, 8, 4].map((n) => (
+            <svg width="2" height={n} viewBox={'0 0 2 ' + n}>
+              <path stroke="currentColor" d={'M1 0v' + n} />
+            </svg>
+          ))}
+        </div>
+      </div>
+      <span>© 2026 Nebulavisory</span>
       <nav class="flex items-center" aria-label="Information">
         <button data-panel="privacy">Privacy</button>
+        <button data-panel="security">Security</button>
         <button data-panel="legal">Legal</button>
-        <button class="out flex items-center" data-panel="security">
-          Security <Arrow />
-        </button>
       </nav>
     </footer>
+    <noscript>
+      Preview only. Enable JavaScript for motion and the simulated waitlist. Contact
+      contact@nebulavisory.com for inquiries or security@nebulavisory.com for security issues.
+    </noscript>
+    <Panel id="signup" title="Join the waitlist">
+      <p>Try the early access flow with a sample address.</p>
+      <Waitlist />
+    </Panel>
     <Panel id="contact" title="Get in touch">
       <p>For general inquiries, contact us at</p>
       <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>
@@ -83,8 +302,8 @@ import Waitlist from '../components/Waitlist.astro';
     </Panel>
     <Panel id="privacy" title="Privacy notice">
       <p>
-        This is a prototype. Choose a fictional address to try the waitlist. No signup data
-        leaves your browser and no email is sent. The page uses no trackers or cookies.
+        This is a prototype. Choose a fictional address to try the waitlist. No signup data leaves
+        your browser and no email is sent. The page uses no trackers or cookies.
       </p>
       <p>
         We plan to ask for your email and consent to send early access and launch notices. You would
@@ -102,31 +321,13 @@ import Waitlist from '../components/Waitlist.astro';
         offer a service or guarantee access or a release date.
       </p>
       <p>
-        The architectural studies are original generated illustrations. They do not depict company
-        facilities. Geist and Geist Mono are distributed under the SIL Open Font License.
+        The iris is a generated illustration. The strand and particle studies are original
+        procedural graphics. Instrument Sans, Newsreader, Anton and Geist Mono use the SIL Open Font
+        License.
       </p>
       <p>For legal inquiries, contact</p>
       <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>
     </Panel>
-    <script>
-      for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-panel]')) {
-        trigger.onclick = () =>
-          document.querySelector<HTMLDialogElement>('#' + trigger.dataset.panel)!.showModal();
-      }
-      for (const dialog of document.querySelectorAll('dialog')) {
-        dialog.querySelector<HTMLButtonElement>('.close')!.onclick = () => dialog.close();
-        dialog.onclick = (event) => {
-          if (event.target !== dialog) return;
-          const r = dialog.getBoundingClientRect();
-          if (
-            event.clientX < r.left ||
-            event.clientX > r.right ||
-            event.clientY < r.top ||
-            event.clientY > r.bottom
-          )
-            dialog.close();
-        };
-      }
-    </script>
+    <script src="../scripts/main.ts"></script>
   </body>
 </html>
