@@ -1,44 +1,38 @@
-# Nebulavisory · Identity studies
+# Nebulavisory
 
-Three interactive pre-launch directions for founder review. The artwork responds to a tap, pointer or keyboard. All signups are fictional. No provider, deployment or live registration is connected.
+**See Beyond The Unseen**
 
-[![Three prototype directions](docs/previews/review-desktop.png)](docs/previews/review-phone.png)
+Corporate pre-launch preview · V3 · Awaiting founder and TREX review
+
+[Watch the phone preview](docs/motion/phone.webp) · [See the full phone page](docs/previews/phone-full.png) · [Try the offline prototype](docs/previews/Nebulavisory.html)
+
+[![Desktop view of the Nebulavisory preview, with a monochrome network projected over the Mediterranean](docs/previews/desktop.png)](docs/previews/desktop-full.png)
 
 ## Review on a phone
 
-Choose an **animated preview** to watch the real browser interactions without running the prototype. The clips include motion and the registration simulation. The stills show the reduced-motion defaults.
+| Layout | Opening view | Full page | Motion | Recording |
+| --- | --- | --- | --- | --- |
+| Phone | [PNG](docs/previews/phone.png) | [PNG](docs/previews/phone-full.png) | [Animated WebP](docs/motion/phone.webp) | [20 s MP4](docs/motion/phone.mp4) |
+| Tablet | [PNG](docs/previews/tablet.png) | [PNG](docs/previews/tablet-full.png) | | |
+| Desktop | [PNG](docs/previews/desktop.png) | [PNG](docs/previews/desktop-full.png) | [Animated WebP](docs/motion/desktop.webp) | [19 s MP4](docs/motion/desktop.mp4) |
 
-| Study | Animated preview | Screenshots | H.264 recordings |
-| --- | --- | --- | --- |
-| Iris | [Watch Iris](docs/motion/iris.webp) | [Phone](docs/previews/iris-phone.png) · [Desktop](docs/previews/iris-desktop.png) | [Phone](docs/motion/iris-phone.mp4) · [Desktop](docs/motion/iris-desktop.mp4) |
-| Trace | [Watch Trace](docs/motion/trace.webp) | [Phone](docs/previews/trace-phone.png) · [Desktop](docs/previews/trace-desktop.png) | [Phone](docs/motion/trace-phone.mp4) · [Desktop](docs/motion/trace-desktop.mp4) |
-| Formation | [Watch Formation](docs/motion/formation.webp) | [Phone](docs/previews/formation-phone.png) · [Desktop](docs/previews/formation-desktop.png) | [Phone](docs/motion/formation-phone.mp4) · [Desktop](docs/motion/formation-desktop.mp4) |
+The stills use reduced motion. The recordings show live browser interactions, including the [simulated waitlist](docs/previews/waitlist.png). Choose an animated preview if GitHub offers an MP4 download.
 
-GitHub may show a download option for MP4. Its HTML viewer displays source. For the working comparison use **Download raw file** on [Nebulavisory.html](docs/previews/Nebulavisory.html) and open the saved file in a browser that runs local JavaScript. iOS Files Quick Look may block scripts. No ZIP, network connection or account is required. All images, fonts, notices and scripts are embedded. The app opens on the comparison. Choose a scene, then use the four-square control or wordmark to return.
+GitHub displays HTML as source. To interact, use **Download raw file** on [Nebulavisory.html](docs/previews/Nebulavisory.html) and open the saved file in a browser that permits local scripts. The file includes the site, artwork, fonts, code and notices. iOS Quick Look may disable scripts.
 
-For signup, choose `demo@example.test`, consent, join, simulate confirmation and unsubscribe. The other samples exercise repeat requests, validation, provider outage and quota exhaustion. Closing the dialog clears the simulation. Contact links open your mail application.
+Try pausing or replaying the network sequence. Choose **Explore research** and switch between topics. **Join the waitlist** opens a simulation. Select `demo@example.test`, grant sample consent, join, simulate confirmation and unsubscribe. Other fixtures exercise repeated registration, a malformed address, outage and quota exhaustion. Closing the dialog clears the simulation. No email is sent. Contact links open the device’s mail app.
 
-## What to compare
+## Review decisions
 
-**Iris · See the unseen.** Tap Focus to move from the cool outer iris into the warm inner pattern. The optical scales turn independently of the artwork, with a small counter-movement under the pointer. Instrument Sans keeps the message readable against a detailed field. This has the strongest immediate focal point. An eye can suggest surveillance, so test that association with prospective readers.
+The proposal replaces V2’s three independent scenes with a single corporate narrative. The original SVG and exact tagline lead into systems research, then early access and business contacts. Research examples describe work in progress. They make no availability claims.
 
-**Trace · Follow the signal.** Move through the band or activate its center. One continuous orange filament survives a change in the surrounding geometry. Anton compresses the heading into a single printed line on wide screens. On mobile the line breaks above the moving field. This is the most legible direction and the easiest to apply to diagrams. A wave alone is less distinctive as a brand asset.
+The open decisions are the visual identity, the proposed positioning and research language, and whether the eventual invitation should be for early access or launch news. Real registration, production and launch require separate review.
 
-**Formation · Order from noise.** Tap Disperse and then Reform. Particles return to the four planes of the existing mark. Newsreader’s italic draws the eye down into the quiet region of the scene. On phones the emblem moves above the copy, with both actions at thumb height.
+[Design and messaging](docs/Brief.md) · [Engineering decisions](docs/Research.md) · [Sources and licenses](docs/Provenance.md) · [Qualification and limitations](docs/Checks.md)
 
-**Recommendation for review — Formation.** The test is whether the visual story still belongs to this company with the wordmark covered. Here the answer is in the geometry itself. The transformation connects recognition and recovery to cybersecurity without presenting a fictitious product interface. The particle field has the largest rendering budget. Test sustained use on physical iPhones before considering it for a permanent site. No direction has been approved.
+## Local development
 
-## Engineering
-
-Astro pre-renders the text, controls and still artwork. TypeScript scopes a GSAP timeline to the active scene. GSAP coordinates the short type entrance, focus response, geometry changes and dialog entrance. The 1.65-second assembly runs alongside usable content. Stopping motion resolves transitions to a stable state. Switching scenes removes ticker callbacks, input listeners and observers, and releases inactive canvas buffers. The lab used SplitText, but the three headings need only hand-grouped phrases.
-
-The [Astro React integration](https://docs.astro.build/en/guides/integrations-guide/react/) can hydrate an interactive island with client:load. The selected interactions use a small set of native controls and a frame loop. None of the studied React components was adopted. React reconciliation, Motion and React Three Fiber would add dependencies without owning a distinct job here. Three.js or OGL would make sense for a shader pipeline requiring a camera, materials or depth buffers. The [lab](lab/README.md) instead led to SVG optics, a Canvas 2D line field and a mathematical perspective projection. They work without WebGL. Tailwind supplies common utilities and the custom CSS controls the typography and responsive composition.
-
-[Component and reference findings](docs/Research.md) · [Asset and license register](docs/Provenance.md) · [Measurements and limitations](docs/Checks.md)
-
-## Local review
-
-Use Node 24.22.3 and npm 11.19.1. Run in a clean checkout of this branch.
+Use Node 24.22.3 and npm 11.19.1.
 
 ```sh
 npm ci
@@ -48,8 +42,8 @@ npm run offline
 npm run review
 ```
 
-Visit [comparison](http://127.0.0.1:4326/#review), [Iris](http://127.0.0.1:4326/#iris), [Trace](http://127.0.0.1:4326/#trace) or [Formation](http://127.0.0.1:4326/#formation). Stop the loopback server with Ctrl+C. The offline command writes Nebulavisory.html at project root.
+Open [the local review](http://127.0.0.1:4326/). The review server applies the preview headers and listens on loopback. The offline command creates a separate Nebulavisory.html at the repository root.
 
-With Playwright browsers and their system libraries installed, run `npm test` after the static build. Use `npx playwright install chromium firefox webkit` to obtain the browsers. CHROMIUM_PATH may point to a system Chromium binary. While the review server runs, `node scripts/profile.mjs` samples frame callbacks and loading. `node scripts/posters.mjs` captures artwork fallbacks from the running scenes. Build again after changing them. `node scripts/capture.mjs` records stills and videos using FFmpeg with libx264 and libwebp_anim.
+Run `npm test` after building. Playwright requires its browser dependencies and Chromium, Firefox and WebKit. Use `npx playwright install chromium firefox webkit` if missing. CHROMIUM_PATH can point to a system Chromium binary. With the review server running, `node scripts/profile.mjs` measures activity and `node scripts/capture.mjs` regenerates review media using FFmpeg with libx264 and libwebp_anim.
 
-[Recoverable earlier work](https://github.com/T-rex-G/nebulavisory-website/tree/31fae94220ac522a7762a817f3aeb75ad647980d) remains separate on main.
+[Original foundation](https://github.com/T-rex-G/nebulavisory-website/tree/31fae94220ac522a7762a817f3aeb75ad647980d) · [Reviewed V2 baseline](https://github.com/T-rex-G/nebulavisory-website/tree/cc52589071312510c95aa6f6c5810075e43dfb53)
