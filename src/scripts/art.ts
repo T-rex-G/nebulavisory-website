@@ -211,8 +211,7 @@ function formation(ctx: CanvasRenderingContext2D, w: number, h: number, mobile: 
         r = dots[d + 5],
         a = dots[d + 6],
         wave = sin(a + orbit * 2);
-      const scatter =
-        (morph + shift) * (0.36 + r * 1.38) + 0.009 * wave + spread[i] * (wave + 1);
+      const scatter = (morph + shift) * (0.36 + r * 1.38) + 0.009 * wave + spread[i] * (wave + 1);
       const u = dots[d] + dots[d + 3] * scatter,
         v = dots[d + 1] + dots[d + 4] * scatter;
       const depth = dots[d + 2] + scatter * 0.21 * wave;

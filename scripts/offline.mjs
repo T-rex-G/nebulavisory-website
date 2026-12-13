@@ -43,7 +43,7 @@ html = html.replace(
   '<head>',
   '<head><meta http-equiv="Content-Security-Policy" content="' + csp + '">',
 );
-const licenses = ['instrument-sans', 'anton', 'newsreader', 'geist-mono']
+const licenses = ['instrument-sans', 'anton', 'newsreader', 'geist-mono', 'tailwind']
   .map((name) => read('/licenses/' + name + '.txt').toString())
   .join('\n');
 writeFileSync(

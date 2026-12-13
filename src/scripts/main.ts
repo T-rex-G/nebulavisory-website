@@ -40,7 +40,9 @@ function mount() {
   const signal = listener.signal;
   let last = 0;
   const budget =
-    window.matchMedia('(max-width:740px)').matches || navigator.hardwareConcurrency <= 4 || scene.id === 'formation';
+    window.matchMedia('(max-width:740px)').matches ||
+    navigator.hardwareConcurrency <= 4 ||
+    scene.id === 'formation';
   const tick = (time: number, delta: number) => {
     if (time - last < 1 / (budget ? 30 : 60) - 0.003) return;
     frame.t += Math.min(0.08, last ? time - last : delta / 1000);
@@ -203,15 +205,15 @@ motion.onclick = () => setMotion(!paused);
 reduced.addEventListener('change', () => setMotion(reduced.matches));
 setMotion(paused);
 mount();
-function route(){
+function route() {
   const name = location.hash.slice(1) || 'iris';
-  if (shown?.id===name) return;
+  if (shown?.id === name) return;
   mount();
   shown?.setAttribute('tabindex', '-1');
   if (!shown?.contains(document.activeElement)) shown?.focus({ preventScroll: true });
 }
-window.addEventListener('popstate',route);
-window.addEventListener('hashchange',route);
+window.addEventListener('popstate', route);
+window.addEventListener('hashchange', route);
 window.addEventListener('pagehide', () => dispose());
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) mount();

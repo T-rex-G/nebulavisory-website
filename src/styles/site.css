@@ -417,11 +417,11 @@ canvas {
 
 /* Match Anton's advance and baseline while its local file is decoding. */
 @font-face {
- font-family: TraceFallback;
- src:local("Arial"),local("Liberation Sans"),local("Roboto");
- size-adjust:69.2%;
- ascent-override:146%;
- descent-override:24%;
+  font-family: TraceFallback;
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 69.2%;
+  ascent-override: 146%;
+  descent-override: 24%;
 }
 /* B / verification */
 body:has(#trace:target) .wordmark img {
@@ -453,9 +453,7 @@ body:has(#trace:target) .wordmark img {
   min-height: 260px;
   cursor: crosshair;
 }
-.weave .plate {
-  object-fit: fill;
-}
+
 .thread {
   top: 50%;
   left: 50%;
@@ -761,14 +759,19 @@ dialog #error {
   font-size: 14px;
   color: #ffa98f;
 }
-noscript {
+.fallback {
+  padding-block: 24px;
+  border-top: 1px solid var(--edge);
+  line-height: 1.65;
+}
+.fallback a {
   display: block;
-  position: fixed;
-  inset: auto 0 0;
-  padding: 20px;
-  background: black;
-  color: white;
-  z-index: 5;
+  text-decoration: underline;
+  width: fit-content;
+  overflow-wrap: anywhere;
+}
+body:has(.fallback) :is(.art-button, .join, .motion-controls, header button, footer) {
+  display: none;
 }
 @media (max-width: 1000px) {
   #iris {
@@ -1018,7 +1021,12 @@ body.paused .cta svg {
   animation: none;
 }
 #formation .plate {
-  object-fit: fill;
+  object-position: 71% 44%;
+}
+@media (max-width: 740px) {
+  #formation .plate {
+    object-position: 52% 28%;
+  }
 }
 body:has(dialog[open]) .bars svg {
   animation-play-state: paused;

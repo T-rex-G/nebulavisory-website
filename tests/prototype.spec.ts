@@ -189,3 +189,75 @@ for (const width of [390, 1440]) {
     }
   });
 }
+
+test('motion responds, pauses and cleans up on navigation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(page.locator('#motion')).toHaveAccessibleName('Pause motion');
+  for (const id of scenes) {
+    await view(page, id);
+    const target = page.locator('#' + id + ' .art-button');
+    await target.click();
+    await expect(target).toHaveAttribute('aria-pressed', 'true');
+    if (id !== 'iris') await expect(page.locator('#' + id + ' .rendered canvas')).toBeVisible();
+    await page.locator('#motion').click();
+    const renderSample = () =>
+      page.locator('#' + id).evaluate((el) => {
+        const canvas = el.querySelector('canvas');
+        if (canvas) return canvas.toDataURL('image/png');
+        return el.querySelector<HTMLElement>('.fibers')!.style.transform;
+      });
+    const paused = await renderSample();
+    await page.evaluate(
+      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))),
+    );
+    expect((await renderSample()) === paused).toBeTruthy();
+    await page.locator('#motion').click();
+    await expect.poll(async () => (await renderSample()) !== paused).toBeTruthy();
+    await view(page, 'review');
+    await expect(page.locator('.rendered')).toHaveCount(0);
+  }
+});
+
+test('static scenes survive without client script', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  });
+  try {
+    const page = await context.newPage();
+    for (const id of scenes) {
+      await page.goto(baseURL + '/#' + id);
+      const scene = page.locator('#' + id);
+      await expect(scene.locator('h1')).toBeVisible();
+      await expect(scene.locator('img')).toBeVisible();
+      await expect(scene.locator('.art-button, .join').first()).toBeHidden();
+      await expect(page.locator('header button')).toBeHidden();
+      const contact = page.locator('.fallback a').first();
+      await expect(contact).toBeVisible();
+      await expect(contact).toHaveAttribute('href', 'mailto:contact@nebulavisory.com');
+      expect(await contact.textContent()).toBe('contact@nebulavisory.com');
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test('closing a demo cancels its pending response and clears consent across scenes', async ({
+  page,
+}) => {
+  await page.locator('#iris .join').click();
+  await page.selectOption('#sample', 'demo');
+  await page.check('#optin');
+  await page.click('#join');
+  await expect(page.locator('#join')).toBeDisabled();
+  await page.keyboard.press('Escape');
+  await view(page, 'trace');
+  await page.locator('#trace .join').click();
+  await expect(page.locator('#sample')).toHaveValue('');
+  await expect(page.locator('#optin')).not.toBeChecked();
+  await expect(page.locator('#join')).toBeEnabled();
+  // Cross the previous simulation's 850 ms response boundary.
+  await page.waitForTimeout(950);
+  await expect(page.locator('#entry')).toBeVisible();
+  await expect(page.locator('#result')).toBeHidden();
+});

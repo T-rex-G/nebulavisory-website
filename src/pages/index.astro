@@ -58,15 +58,18 @@ const studies = [
       <section id="iris" class="scene" aria-label="Iris">
         <div class="optics" aria-hidden="true">
           <div class="orbit">
-            <img
-              width="1254"
-              height="1254"
-              alt=""
-              loading="lazy"
-              class="fibers"
-              src="/art/iris.webp"
-              fetchpriority="high"
-            />
+            <picture>
+              <source media="(max-width: 740px)" srcset="/art/iris-small.webp" />
+              <img
+                width="1254"
+                height="1254"
+                alt=""
+                loading="lazy"
+                class="fibers"
+                src="/art/iris.webp"
+                fetchpriority="high"
+              />
+            </picture>
             <svg class="calibration" viewBox="0 0 800 800" fill="none">
               <circle cx="400" cy="400" r="382" stroke="white" opacity=".28" stroke-width=".7" />
               <circle
@@ -162,7 +165,10 @@ const studies = [
           </h1>
         </div>
         <div class="weave">
-          <img class="plate" loading="lazy" src="/art/trace.webp" alt="" />
+          <picture>
+            <source media="(max-width: 740px)" srcset="/art/trace-small.webp" />
+            <img class="plate" loading="lazy" src="/art/trace.webp" alt="" />
+          </picture>
           <canvas aria-hidden="true"></canvas>
           <button
             class="thread art-button"
@@ -279,8 +285,11 @@ const studies = [
       </nav>
     </footer>
     <noscript>
-      Preview only. Enable JavaScript for motion and the simulated waitlist. Contact
-      contact@nebulavisory.com for inquiries or security@nebulavisory.com for security issues.
+      <div class="fallback rail">
+        Preview only. Enable JavaScript for motion and the simulated waitlist.
+        <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>
+        <a href="mailto:security@nebulavisory.com">security@nebulavisory.com</a>
+      </div>
     </noscript>
     <Panel id="signup" title="Join the waitlist">
       <p>Try the early access flow with a sample address.</p>
