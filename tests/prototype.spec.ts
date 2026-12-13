@@ -9,6 +9,9 @@ const layouts = [
   [768, 1024],
   [1024, 768],
   [1440, 900],
+  [568, 320],
+  [844, 390],
+  [320, 568],
 ] as const;
 
 test.beforeEach(async ({ page }) => {

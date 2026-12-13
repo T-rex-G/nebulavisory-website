@@ -1027,3 +1027,88 @@ dialog .cta svg {
 dialog .cta:hover svg {
   transform: translateX(4px);
 }
+/* A phone turned sideways still has room for two columns, but very little height. */
+@media (orientation: landscape) and (max-height: 570px) and (min-width: 540px) {
+  :root {
+    --gutter: max(5.5vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  .bar {
+    height: clamp(54px, 14svh, 70px);
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .contact {
+    font-size: 14px;
+    min-height: 40px;
+    padding-inline: 15px;
+    gap: 9px;
+  }
+  header nav {
+    gap: 24px;
+  }
+  #overview {
+    flex-direction: row;
+    justify-content: start;
+    min-height: 100svh;
+    padding-block: clamp(64px, 16svh, 84px) clamp(54px, 14svh, 72px);
+  }
+  .hero-copy {
+    text-align: left;
+    width: 48vw;
+  }
+  .hero-copy .eyebrow {
+    display: none;
+  }
+  h1 {
+    font-size: min(8.6vw, 13.2svh);
+    margin: 0 0 10px -0.04em;
+  }
+  h1 span {
+    margin: 0;
+  }
+  .hero-copy p {
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.27;
+    width: 20em;
+    margin: 0;
+  }
+  .hero-copy .join {
+    min-height: 44px;
+    margin-top: clamp(12px, 3.5svh, 20px);
+    font-size: 15px;
+    padding-inline: 20px;
+    gap: 24px;
+  }
+  .instrument {
+    --diameter: min(39vw, 65svh);
+    position: absolute;
+    left: 74%;
+    top: 50%;
+    translate: -50% -50%;
+  }
+  .focus-control {
+    min-width: 50px;
+    width: 22%;
+    gap: 4px;
+    font-size: 8px;
+  }
+  .focus-control svg {
+    width: 22px;
+  }
+  .tools {
+    bottom: clamp(5px, 2svh, 12px);
+  }
+  .tools a {
+    font-size: 10px;
+    gap: 12px;
+  }
+  .round-control {
+    width: 40px;
+    height: 40px;
+  }
+  .meter {
+    height: 12px;
+    width: 60px;
+  }
+}

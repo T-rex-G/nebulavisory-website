@@ -97,6 +97,23 @@ function exportScenes(input, label, marks) {
     '0',
     stem + '.webp',
   );
+  // On mobile GitHub may serve MP4 as an attachment. Keep an inline alternative.
+  if (phone) {
+    encode(
+      ...segment(marks.opening, marks.end),
+      '-vf',
+      'fps=10,scale=360:-2:flags=lanczos',
+      '-c:v',
+      'libwebp_anim',
+      '-quality',
+      '73',
+      '-compression_level',
+      '3',
+      '-loop',
+      '0',
+      stem + '-tour.webp',
+    );
+  }
   console.log('Captured', label, {
     full: length(marks.opening, marks.end),
     focus: length(marks.opening, marks.research),
@@ -106,6 +123,32 @@ function exportScenes(input, label, marks) {
 }
 
 try {
+  if (!process.argv[2] || process.argv[2] === 'phone') {
+    for (const [width, height] of [
+      [568, 320],
+      [667, 375],
+      [844, 390],
+    ]) {
+      const page = await browser.newPage({
+        viewport: { width, height },
+        isMobile: true,
+        hasTouch: true,
+        reducedMotion: 'reduce',
+      });
+      await page.goto(url);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await document.querySelector('.fibers').decode();
+      });
+      const box = await page.locator('#overview .join').boundingBox();
+      assert.ok(box.y + box.height <= height);
+      await page.screenshot({
+        path: 'docs/previews/landscape-' + width + '.png',
+        caret: 'initial',
+      });
+      await page.close();
+    }
+  }
   for (const [label, width, height] of layouts) {
     if (process.argv[2] && label !== process.argv[2]) continue;
     const touch = label !== 'desktop';
