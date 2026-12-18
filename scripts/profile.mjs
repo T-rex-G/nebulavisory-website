@@ -1,57 +1,13 @@
-// Compare static builds on ephemeral loopback servers. Pass one or more dist paths.
-// For both corporate concepts, replay and measure a further offscreen interval.
-import { createServer } from 'node:http';
-import { chromium } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { extname, resolve, join, basename, dirname } from 'node:path';
-import { once } from 'node:events';
+// JSONL output. One extended and one 8 s home visit, plus two short visits to each secondary page.
+import { compare } from './compare.mjs';
+import { globSync } from 'node:fs';
 import { setTimeout as wait } from 'node:timers/promises';
 import assert from 'node:assert/strict';
 
-const dirs = process.argv.slice(2).map((dir) => resolve(dir));
-if (!dirs.length) dirs.push(resolve('dist'));
-
-const types = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css',
-  '.js': 'text/javascript',
-  '.svg': 'image/svg+xml',
-  '.webp': 'image/webp',
-  '.jpg': 'image/jpeg',
-  '.woff2': 'font/woff2',
-  '.png': 'image/png',
-  '.avif': 'image/avif',
-};
-
-function serve(dir) {
-  const headers = Object.fromEntries(
-    readFileSync(join(dir, '_headers'), 'utf8')
-      .trim()
-      .split('\n')
-      .slice(1)
-      .map((line) => line.trim().split(/: (.*)/)),
-  );
-  return createServer((req, res) => {
-    const path = new URL(req.url, 'http://localhost').pathname;
-    const file = path === '/' ? '/index.html' : path;
-    try {
-      const bytes = readFileSync(join(dir, file));
-      res
-        .writeHead(200, { ...headers, 'content-type': types[extname(file)] || 'text/plain' })
-        .end(bytes);
-    } catch {
-      res.writeHead(404, headers).end();
-    }
-  }).listen(0, '127.0.0.1');
-}
-
-async function sample(browser, dir, url, width, height, dpr) {
-  const page = await browser.newPage({
-    viewport: { width, height },
-    deviceScaleFactor: dpr,
-    isMobile: dpr === 2,
-    reducedMotion: 'no-preference',
-  });
+async function sample({ open, origin, profile }, route) {
+  const home = route === '/';
+  const extended = home && profile.run === 1;
+  const page = await open();
   const faults = [];
   page.on('pageerror', (e) => faults.push(e.message));
   page.on('response', (r) => {
@@ -79,7 +35,7 @@ async function sample(browser, dir, url, width, height, dpr) {
       }).observe(document.querySelector('main'), { attributes: true, subtree: true });
     });
   });
-  await page.goto(url);
+  await page.goto(origin + route);
   await page.evaluate(() => document.fonts.ready);
   const start = performance.now();
   async function read(at) {
@@ -101,9 +57,9 @@ async function sample(browser, dir, url, width, height, dpr) {
     heapMiB: +(b.JSHeapUsedSize / 1048576).toFixed(2),
   });
   const zero = await read(0);
-  const early = await read(8000);
-  const begin = await read(20000);
-  const end = await read(32000);
+  const early = await read(home ? 8000 : 2000);
+  const begin = extended ? await read(20000) : null;
+  const end = extended ? await read(32000) : early;
   const pageData = await page.evaluate(() => ({
     KiB: Math.round(
       ['navigation', 'resource']
@@ -120,18 +76,15 @@ async function sample(browser, dir, url, width, height, dpr) {
   assert.equal(pageData.hidden, false);
   assert.deepEqual(faults, []);
   const result = {
-    build: basename(dirname(dir)),
-    width,
-    height,
-    dpr,
-    chromium: browser.version(),
+    ...profile,
+    route,
     ...pageData,
     CLS: +end.cls.toFixed(4),
     LCP: end.lcp,
     active: phase(zero, early),
-    late: phase(begin, end),
+    late: begin ? phase(begin, end) : undefined,
   };
-  if (await page.locator('.instrument .focus-control').count()) {
+  if (extended) {
     assert.equal(await page.getAttribute('#motion', 'aria-label'), 'Replay motion');
     await page.click('#motion');
     await wait(600);
@@ -151,22 +104,13 @@ async function sample(browser, dir, url, width, height, dpr) {
   console.log(JSON.stringify(result));
   await page.close();
 }
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
-try {
-  for (const dir of dirs) {
-    const server = serve(dir);
-    try {
-      await once(server, 'listening');
-      const url = 'http://127.0.0.1:' + server.address().port + '/';
-      for (const [width, height, dpr] of [
-        [390, 844, 2],
-        [1440, 900, 1],
-      ])
-        await sample(browser, dir, url, width, height, dpr);
-    } finally {
-      server.close();
+
+await compare(2, async (target) => {
+  if (!process.argv.includes('--routes')) await sample(target, '/');
+  if (!process.argv.includes('--home')) {
+    const files = globSync('**/*.html', { cwd: target.dir }).sort();
+    for (const file of files) {
+      if (file !== 'index.html') await sample(target, '/' + file.replace(/index\.html$/, ''));
     }
   }
-} finally {
-  await browser.close();
-}
+});
