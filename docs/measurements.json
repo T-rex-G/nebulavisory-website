@@ -1,0 +1,1473 @@
+{
+  "date": "2026-12-18",
+  "units": "KiB of encoded bodies, LCP in ms, CLS unitless, taskPercent = 100 * delta(TaskDuration) / delta(Timestamp).",
+  "baseline": "e2e46e2cc910d778983bb7a2fbb3bc4519edb12f",
+  "visitorCode": "c586fc3f84bffe38648961e4aa1ae4cecd25dcc4",
+  "homeMeasurementsAt": "33dc2f731c181db0827bfd57d4b2e0344894cdff",
+  "companyMotion": [
+    {
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "intro": {
+        "ms": 3543,
+        "taskPercent": 32.03,
+        "callbacks": 137
+      },
+      "idle": {
+        "ms": 2017,
+        "taskPercent": 0.08,
+        "callbacks": 0
+      },
+      "open": {
+        "ms": 1880,
+        "taskPercent": 47.33,
+        "callbacks": 89
+      },
+      "menu": {
+        "ms": 2007,
+        "taskPercent": 0.39,
+        "callbacks": 0
+      },
+      "resumed": {
+        "ms": 363,
+        "taskPercent": 58.55,
+        "callbacks": 22
+      },
+      "offscreen": {
+        "ms": 2017,
+        "taskPercent": 0.13,
+        "callbacks": 0
+      }
+    },
+    {
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "intro": {
+        "ms": 3514,
+        "taskPercent": 48.18,
+        "callbacks": 128
+      },
+      "idle": {
+        "ms": 2004,
+        "taskPercent": 0.05,
+        "callbacks": 0
+      },
+      "open": {
+        "ms": 1868,
+        "taskPercent": 66.6,
+        "callbacks": 87
+      },
+      "offscreen": {
+        "ms": 2006,
+        "taskPercent": 0.46,
+        "callbacks": 0
+      }
+    }
+  ],
+  "home02": [
+    {
+      "build": "corporate-v02",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 325,
+      "processorCount": 3,
+      "artwork": [
+        "iris-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 284,
+      "active": {
+        "ms": 7997,
+        "taskPercent": 12.51,
+        "callbacks": 437,
+        "changes": 2392,
+        "layout": 5,
+        "heapMiB": 2.57
+      },
+      "late": {
+        "ms": 11972,
+        "taskPercent": 0.37,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.4
+      },
+      "offscreen": {
+        "ms": 5512,
+        "taskPercent": 0.01,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 4.08
+      }
+    },
+    {
+      "build": "corporate-v02",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 547,
+      "processorCount": 3,
+      "artwork": [
+        "iris.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0008,
+      "LCP": 520,
+      "active": {
+        "ms": 8002,
+        "taskPercent": 7.55,
+        "callbacks": 310,
+        "changes": 1387,
+        "layout": 5,
+        "heapMiB": 1.45
+      },
+      "late": {
+        "ms": 12000,
+        "taskPercent": 0.25,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.41
+      },
+      "offscreen": {
+        "ms": 5510,
+        "taskPercent": 0.03,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 3.43
+      }
+    },
+    {
+      "build": "corporate-v02",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 325,
+      "processorCount": 3,
+      "artwork": [
+        "iris-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 224,
+      "active": {
+        "ms": 8001,
+        "taskPercent": 8.82,
+        "callbacks": 476,
+        "changes": 2601,
+        "layout": 7,
+        "heapMiB": 1.43
+      }
+    },
+    {
+      "build": "corporate-v02",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 547,
+      "processorCount": 3,
+      "artwork": [
+        "iris.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0001,
+      "LCP": 304,
+      "active": {
+        "ms": 7998,
+        "taskPercent": 8.21,
+        "callbacks": 338,
+        "changes": 1698,
+        "layout": 11,
+        "heapMiB": 1.46
+      }
+    }
+  ],
+  "visits03": [
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 328,
+      "processorCount": 3,
+      "artwork": [
+        "iris-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 292,
+      "active": {
+        "ms": 8002,
+        "taskPercent": 10.93,
+        "callbacks": 470,
+        "changes": 2632,
+        "layout": 7,
+        "heapMiB": 1.52
+      },
+      "late": {
+        "ms": 11985,
+        "taskPercent": 0.24,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.44
+      },
+      "offscreen": {
+        "ms": 5508,
+        "taskPercent": 0.01,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 2.97
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 551,
+      "processorCount": 3,
+      "artwork": [
+        "iris.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0017,
+      "LCP": 704,
+      "active": {
+        "ms": 7998,
+        "taskPercent": 8.5,
+        "callbacks": 376,
+        "changes": 1778,
+        "layout": 4,
+        "heapMiB": 1.54
+      },
+      "late": {
+        "ms": 11997,
+        "taskPercent": 0.24,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.47
+      },
+      "offscreen": {
+        "ms": 5513,
+        "taskPercent": 0.01,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 3.25
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 328,
+      "processorCount": 3,
+      "artwork": [
+        "iris-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 320,
+      "active": {
+        "ms": 7996,
+        "taskPercent": 12.24,
+        "callbacks": 476,
+        "changes": 2730,
+        "layout": 7,
+        "heapMiB": 1.48
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 551,
+      "processorCount": 3,
+      "artwork": [
+        "iris.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0011,
+      "LCP": 276,
+      "active": {
+        "ms": 8000,
+        "taskPercent": 8.36,
+        "callbacks": 359,
+        "changes": 1869,
+        "layout": 7,
+        "heapMiB": 1.55
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/404.html",
+      "KiB": 97,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 288,
+      "active": {
+        "ms": 2003,
+        "taskPercent": 0.76,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "KiB": 216,
+      "processorCount": 3,
+      "artwork": [
+        "hand-small.webp",
+        "boundary.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 236,
+      "active": {
+        "ms": 2002,
+        "taskPercent": 50.54,
+        "callbacks": 114,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 22.99
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/contact/",
+      "KiB": 219,
+      "processorCount": 3,
+      "artwork": [
+        "relay-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 220,
+      "active": {
+        "ms": 1996,
+        "taskPercent": 0.97,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/early-access/",
+      "KiB": 164,
+      "processorCount": 3,
+      "artwork": [
+        "interval-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 152,
+      "active": {
+        "ms": 1996,
+        "taskPercent": 0.67,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/research/",
+      "KiB": 228,
+      "processorCount": 3,
+      "artwork": [
+        "orbits-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 184,
+      "active": {
+        "ms": 2003,
+        "taskPercent": 3.17,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.25
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/technology/",
+      "KiB": 111,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 152,
+      "active": {
+        "ms": 2012,
+        "taskPercent": 0.82,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 1,
+        "heapMiB": 1.26
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/trust/",
+      "KiB": 107,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 156,
+      "active": {
+        "ms": 2000,
+        "taskPercent": 1.4,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/404.html",
+      "KiB": 97,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0.0012,
+      "LCP": 196,
+      "active": {
+        "ms": 2001,
+        "taskPercent": 0.97,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "KiB": 317,
+      "processorCount": 3,
+      "artwork": [
+        "hand.webp",
+        "boundary.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0008,
+      "LCP": 316,
+      "active": {
+        "ms": 2005,
+        "taskPercent": 79.3,
+        "callbacks": 112,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 22.52
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/contact/",
+      "KiB": 371,
+      "processorCount": 3,
+      "artwork": [
+        "relay.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0012,
+      "LCP": 196,
+      "active": {
+        "ms": 2001,
+        "taskPercent": 0.94,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/early-access/",
+      "KiB": 242,
+      "processorCount": 3,
+      "artwork": [
+        "interval.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0019,
+      "LCP": 152,
+      "active": {
+        "ms": 2008,
+        "taskPercent": 1.2,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/research/",
+      "KiB": 382,
+      "processorCount": 3,
+      "artwork": [
+        "orbits.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0019,
+      "LCP": 244,
+      "active": {
+        "ms": 2002,
+        "taskPercent": 2.66,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.25
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/technology/",
+      "KiB": 111,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0.002,
+      "LCP": 236,
+      "active": {
+        "ms": 2001,
+        "taskPercent": 0.94,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 1,
+        "heapMiB": 1.26
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/trust/",
+      "KiB": 107,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0.0025,
+      "LCP": 200,
+      "active": {
+        "ms": 2001,
+        "taskPercent": 0.96,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/404.html",
+      "KiB": 97,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 112,
+      "active": {
+        "ms": 1997,
+        "taskPercent": 1.21,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "KiB": 216,
+      "processorCount": 3,
+      "artwork": [
+        "hand-small.webp",
+        "boundary.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 212,
+      "active": {
+        "ms": 2001,
+        "taskPercent": 45.87,
+        "callbacks": 119,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 23.72
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/contact/",
+      "KiB": 219,
+      "processorCount": 3,
+      "artwork": [
+        "relay-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 152,
+      "active": {
+        "ms": 2003,
+        "taskPercent": 0.86,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/early-access/",
+      "KiB": 164,
+      "processorCount": 3,
+      "artwork": [
+        "interval-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 132,
+      "active": {
+        "ms": 2006,
+        "taskPercent": 0.77,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/research/",
+      "KiB": 228,
+      "processorCount": 3,
+      "artwork": [
+        "orbits-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 140,
+      "active": {
+        "ms": 2003,
+        "taskPercent": 3.36,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.25
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/technology/",
+      "KiB": 111,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 116,
+      "active": {
+        "ms": 2003,
+        "taskPercent": 0.48,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 1,
+        "heapMiB": 1.26
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/trust/",
+      "KiB": 107,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 128,
+      "active": {
+        "ms": 2003,
+        "taskPercent": 1.23,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/404.html",
+      "KiB": 97,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0.0012,
+      "LCP": 196,
+      "active": {
+        "ms": 1999,
+        "taskPercent": 1.72,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "KiB": 317,
+      "processorCount": 3,
+      "artwork": [
+        "hand.webp",
+        "boundary.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0008,
+      "LCP": 408,
+      "active": {
+        "ms": 1994,
+        "taskPercent": 77.93,
+        "callbacks": 113,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 22.73
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/contact/",
+      "KiB": 371,
+      "processorCount": 3,
+      "artwork": [
+        "relay.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0012,
+      "LCP": 232,
+      "active": {
+        "ms": 2002,
+        "taskPercent": 0.92,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/early-access/",
+      "KiB": 242,
+      "processorCount": 3,
+      "artwork": [
+        "interval.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0019,
+      "LCP": 148,
+      "active": {
+        "ms": 2003,
+        "taskPercent": 1.96,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/research/",
+      "KiB": 382,
+      "processorCount": 3,
+      "artwork": [
+        "orbits.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0019,
+      "LCP": 232,
+      "active": {
+        "ms": 2003,
+        "taskPercent": 4.07,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.25
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/technology/",
+      "KiB": 111,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0.002,
+      "LCP": 200,
+      "active": {
+        "ms": 2001,
+        "taskPercent": 0.89,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 1,
+        "heapMiB": 1.26
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/trust/",
+      "KiB": 107,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 156,
+      "active": {
+        "ms": 1980,
+        "taskPercent": 1.09,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    }
+  ],
+  "scroll": [
+    {
+      "build": "corporate-v02",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 26.34,
+      "distancePx": 1550,
+      "intervals": 361,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 19.3,
+      "distancePx": 1300,
+      "intervals": 361,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "corporate-v02",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 56.12,
+      "distancePx": 2353,
+      "intervals": 359,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 23.16,
+      "distancePx": 2353,
+      "intervals": 361,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 18.6,
+      "distancePx": 1300,
+      "intervals": 361,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "corporate-v02",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 17.31,
+      "distancePx": 1550,
+      "intervals": 361,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 23.5,
+      "distancePx": 2353,
+      "intervals": 361,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "corporate-v02",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 55.37,
+      "distancePx": 2353,
+      "intervals": 348,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "corporate-v02",
+      "run": 3,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 20.13,
+      "distancePx": 1550,
+      "intervals": 361,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "corporate-v03",
+      "run": 3,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 26.99,
+      "distancePx": 1300,
+      "intervals": 359,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "corporate-v02",
+      "run": 3,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 60.36,
+      "distancePx": 2353,
+      "intervals": 352,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "corporate-v03",
+      "run": 3,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 21.33,
+      "distancePx": 2353,
+      "intervals": 361,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    }
+  ],
+  "lighthouse": {
+    "mobile": {
+      "version": "13.8.0",
+      "simulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "scores": {
+        "performance": 0.98,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.58,
+        "agentic-browsing": 0.5
+      },
+      "metrics": {
+        "largest-contentful-paint": 2406.2935,
+        "total-blocking-time": 19.5,
+        "cumulative-layout-shift": 0.0009910438541955928
+      },
+      "warnings": [],
+      "zeroScores": {
+        "is-crawlable": "Page is blocked from indexing",
+        "robots-txt": "Fetch of robots.txt failed: Protocol error (Network.loadNetworkResource): Protocol error (Network.loadNetworkResource): CSP violation",
+        "llms-txt": "Fetch of llms.txt failed: Protocol error (Network.loadNetworkResource): Protocol error (Network.loadNetworkResource): CSP violation",
+        "ard-schema": "ARD manifest could not be loaded for schema validation."
+      }
+    },
+    "desktop": {
+      "version": "13.8.0",
+      "simulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "scores": {
+        "performance": 1,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.58,
+        "agentic-browsing": 0.5
+      },
+      "metrics": {
+        "largest-contentful-paint": 684.883,
+        "total-blocking-time": 16.000000000000057,
+        "cumulative-layout-shift": 0.001037010480713356
+      },
+      "warnings": [],
+      "zeroScores": {
+        "is-crawlable": "Page is blocked from indexing",
+        "robots-txt": "Fetch of robots.txt failed: Protocol error (Network.loadNetworkResource): Protocol error (Network.loadNetworkResource): CSP violation",
+        "llms-txt": "Fetch of llms.txt failed: Protocol error (Network.loadNetworkResource): Protocol error (Network.loadNetworkResource): CSP violation",
+        "ard-schema": "ARD manifest could not be loaded for schema validation."
+      }
+    }
+  },
+  "priorSession02ForContext": [
+    {
+      "build": "corporate-v02",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 325,
+      "processorCount": 3,
+      "artwork": [
+        "iris-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 212,
+      "active": {
+        "ms": 8003,
+        "taskPercent": 6.69,
+        "callbacks": 479,
+        "changes": 2647,
+        "layout": 7,
+        "heapMiB": 1.49
+      },
+      "late": {
+        "ms": 11979,
+        "taskPercent": 0.23,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.39
+      },
+      "offscreen": {
+        "ms": 5510,
+        "taskPercent": 0.02,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 3.49
+      }
+    },
+    {
+      "build": "corporate-v02",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 547,
+      "processorCount": 3,
+      "artwork": [
+        "iris.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0008,
+      "LCP": 856,
+      "active": {
+        "ms": 8002,
+        "taskPercent": 7.17,
+        "callbacks": 379,
+        "changes": 1653,
+        "layout": 4,
+        "heapMiB": 1.47
+      },
+      "late": {
+        "ms": 11992,
+        "taskPercent": 0.17,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.42
+      },
+      "offscreen": {
+        "ms": 5524,
+        "taskPercent": 0.01,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 3.6
+      }
+    },
+    {
+      "build": "corporate-v02",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 325,
+      "processorCount": 3,
+      "artwork": [
+        "iris-small.webp"
+      ],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 212,
+      "active": {
+        "ms": 8001,
+        "taskPercent": 6.52,
+        "callbacks": 478,
+        "changes": 2583,
+        "layout": 6,
+        "heapMiB": 1.5
+      }
+    },
+    {
+      "build": "corporate-v02",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "KiB": 547,
+      "processorCount": 3,
+      "artwork": [
+        "iris.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0005,
+      "LCP": 232,
+      "active": {
+        "ms": 8001,
+        "taskPercent": 6.66,
+        "callbacks": 401,
+        "changes": 2025,
+        "layout": 11,
+        "heapMiB": 1.52
+      }
+    }
+  ]
+}
