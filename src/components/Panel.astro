@@ -7,12 +7,19 @@ const { id, title } = Astro.props;
 ---
 
 <dialog id={id} aria-labelledby={id + '-heading'}>
-  <div class="dialog-inner">
-    <button class="close" aria-label="Close" autofocus>
-      <svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l14 14M4 18L18 4" /></svg>
-    </button>
-    <p class="dialog-kicker">Nebulavisory / Information</p>
-    <h2 id={id + '-heading'}>{title}</h2>
-    <div class="dialog-content"><slot /></div>
-  </div>
+  <button class="close grid place-items-center" aria-label="Close" autofocus>
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 22 22"
+      stroke="currentColor"
+      stroke-width="1.6"
+      aria-hidden="true"
+    >
+      <path d="M4 4l14 14M4 18L18 4" />
+    </svg>
+  </button>
+  <p class="tag flex items-center">Nebulavisory</p>
+  <h2 id={id + '-heading'}>{title}</h2>
+  <slot />
 </dialog>

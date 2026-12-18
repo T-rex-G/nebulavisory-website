@@ -1,28 +1,33 @@
 # Nebulavisory
 
-**See beyond the noise. — V4 research preview**
+**See Beyond The Unseen**
 
-A corporate pre-launch website with an interactive signal field, scroll-linked research chapters, tactile capability cards, and an architectural specimen viewer. The waitlist is a local simulation only: it collects no registrations, sends no email, and uses no trackers or cookies.
+Corporate pre-launch preview · v3-based motion edition
 
-## V4 review
+A monochrome cybersecurity site built around the original globe and corporate identity. The new field study adds pointer-reactive particles, orbit/network/still modes and density controls. A quieter editorial layer introduces the research point of view, operating principles and early access without changing the underlying brand.
 
-![Desktop preview of the Nebulavisory V4 landing page](docs/previews/v4-desktop.png)
+![Desktop preview of the Nebulavisory landing page](docs/previews/desktop.png)
 
-[Desktop](docs/previews/v4-desktop.png) · [Mobile](docs/previews/v4-mobile.png) · [Full desktop](docs/previews/v4-desktop-full.png) · [Full mobile](docs/previews/v4-mobile-full.png)
+| Layout | Opening view | Full page |
+| --- | --- | --- |
+| Phone | [PNG](docs/previews/phone.png) | [PNG](docs/previews/phone-full.png) |
+| Tablet | [PNG](docs/previews/tablet.png) | [PNG](docs/previews/tablet-full.png) |
+| Desktop | [PNG](docs/previews/desktop.png) | [PNG](docs/previews/desktop-full.png) |
 
-## Explore V4
+The stills use reduced motion. The [waitlist dialog](docs/previews/waitlist.png) shows the local preview flow. To interact with the single-file prototype, download [Nebulavisory.html](docs/previews/Nebulavisory.html) and open it in a browser that permits local scripts.
 
-- Move across the hero to disturb the simulated signal field.
-- Scroll through **Research** to move between Connect, Verify, and Act.
-- Use the architectural study tabs or previous/next controls to change the specimen.
-- Use **Pause motion** to stop the animation layer. Reduced-motion preferences are respected.
-- Try the early access flow with `demo@example.test`, grant sample consent, join, simulate confirmation, and unsubscribe. Other fixtures exercise invalid input, duplicates, outage, and quota exhaustion.
+## Explore the preview
 
-The earlier design and review material remains in [docs](docs). The V4 interaction and design notes are in [docs/v4.md](docs/v4.md).
+- Move across the globe to disturb the simulated field. Use **Orbit**, **Nodes** or **Still**, and adjust **Density**.
+- Pause or replay motion with the hero control. Reduced-motion preferences are respected.
+- Scroll through the point of view, principles and research agenda. Research disclosures also move the diagram.
+- Try the early access flow with `demo@example.test`, grant sample consent, join, simulate confirmation and unsubscribe. Other fixtures exercise invalid input, duplicates, outage and quota exhaustion.
+
+The waitlist is a fictional, local simulation only: it collects no registrations, stores no signup data, sets no cookies, sends no email and uses no analytics. Contact links open the device’s mail app.
 
 ## Run locally
 
-Use Node 24.22.3 and npm 11.19.1 with the checked-in lockfile.
+Use Node `>=22.23.4` and the checked-in lockfile.
 
 ```sh
 npm ci
@@ -32,10 +37,12 @@ npm run offline
 npm run review
 ```
 
-The final command serves the static output at http://127.0.0.1:4326 with the supplied preview headers. Stop it with Ctrl+C. The offline command produces `Nebulavisory.html` at the project root.
+`npm run offline` creates `Nebulavisory.html` at the project root. The review command serves the static build at `http://127.0.0.1:4326/` with the supplied preview headers.
 
-For browser tests, install the required system libraries and run `npx playwright install chromium firefox webkit` followed by `npm test` after building. Set `CHROMIUM_PATH` to use a local Chromium binary.
+For browser tests, build first and run `npx playwright test --project=chromium`. Set `CHROMIUM_PATH` to a local Chromium binary. Firefox and WebKit require their own Playwright browser installations.
 
 ## Assets and licenses
 
-The site retains the original Nebulavisory mark and the project-authored architectural illustrations. Instrument Sans, Instrument Serif, and Geist Mono are self-hosted under the SIL Open Font License; their notices are in [public/licenses](public/licenses). GSAP and ScrollTrigger provide the motion layer. The research copy describes work in development and does not promise availability, access, or a launch date.
+The site retains the original Nebulavisory mark and the project-authored globe artwork. Instrument Sans, Geist Mono and Tailwind are self-hosted; their notices are in [public/licenses](public/licenses). GSAP provides the interface motion, and the field study is rendered locally with Canvas. The network is an illustration using public-domain Natural Earth geography, not a live threat map.
+
+[Visual direction](docs/design.md) · [Engineering decisions](docs/architecture.md) · [Research references](docs/references.md) · [Verification](docs/verification.md)

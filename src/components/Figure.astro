@@ -1,0 +1,13 @@
+---
+import { count, transform } from '../scripts/geometry';
+---
+
+<svg class="diagram" aria-hidden="true" viewBox="0 0 440 338" fill="none" stroke="currentColor">
+  <path opacity=".3" stroke-dasharray="2 5" d="M0 169H440 M220 0V338" />
+  <path d="M0 10H20 M10 0V20 M420 10H440 M430 0V20 M0 328H20 M10 318V338 M420 328H440 M430 318V338" />
+  <g stroke-width=".9" transform="translate(220 169) rotate(-16.62)">
+    {Array.from({ length: count }, (_, i) => (
+      <circle r="1" vector-effect="non-scaling-stroke" transform={transform(i, 0)} />
+    ))}
+  </g>
+</svg>

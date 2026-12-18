@@ -1,3 +1,4 @@
+export {};
 // Fixture identifiers are the only inputs. No free text, provider, URL or storage.
 const sample = document.querySelector<HTMLSelectElement>('#sample')!;
 const optin = document.querySelector<HTMLInputElement>('#optin')!;
@@ -10,6 +11,17 @@ const state = document.getElementById('state')!;
 const explanation = document.getElementById('explanation')!;
 const action = document.getElementById('action')!;
 const reset = document.getElementById('reset')!;
+
+const signup = document.querySelector<HTMLDialogElement>('#signup')!;
+const copy = join.querySelector('span')!;
+const original = copy.textContent;
+let pending: number | undefined;
+function endLoading() {
+  window.clearTimeout(pending);
+  pending = undefined;
+  sample.disabled = join.disabled = optin.disabled = false;
+  copy.textContent = original;
+}
 
 function clearError() {
   error.textContent = '';
@@ -25,13 +37,15 @@ function invalid(field: HTMLElement, message: string) {
   field.focus();
 }
 function restart() {
+  endLoading();
   clearError();
   entry.hidden = false;
   result.hidden = true;
   sample.value = '';
   optin.checked = false;
   consent.hidden = true;
-  sample.focus();
+  action.onclick = null;
+  if (signup.open) sample.focus();
 }
 function show(title: string, detail: string, label?: string, next?: () => void) {
   entry.hidden = true;
@@ -53,6 +67,8 @@ function confirmed() {
   );
 }
 
+// Closing the simulation discards consent and cancels any delayed response.
+signup.addEventListener('close', restart);
 reset.onclick = restart;
 sample.onchange = () => {
   clearError();
@@ -60,7 +76,7 @@ sample.onchange = () => {
   optin.checked = false;
 };
 optin.onchange = clearError;
-join.onclick = async () => {
+join.onclick = () => {
   if (join.disabled) return;
   clearError();
   const fixture = sample.value;
@@ -69,12 +85,14 @@ join.onclick = async () => {
     return invalid(sample, 'Choose a complete email address, such as demo@example.test.');
   if (!optin.checked) return invalid(optin, 'Please agree to receive launch updates to continue.');
   sample.disabled = join.disabled = optin.disabled = true;
-  const copy = join.querySelector('span')!;
-  const original = copy.textContent;
   copy.textContent = 'Joining…';
-  await new Promise((resolve) => setTimeout(resolve, 850));
-  copy.textContent = original;
-  sample.disabled = join.disabled = optin.disabled = false;
+  pending = window.setTimeout(() => {
+    endLoading();
+    respond(fixture);
+  }, 850);
+};
+
+function respond(fixture: string) {
   if (fixture === 'outage' || fixture === 'quota') {
     show(
       fixture === 'quota' ? 'Daily limit reached' : 'Waitlist unavailable',
@@ -91,4 +109,4 @@ join.onclick = async () => {
     'Simulate confirmation',
     confirmed,
   );
-};
+}

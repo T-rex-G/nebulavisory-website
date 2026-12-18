@@ -18,6 +18,7 @@ const hashes = [];
 let styleHash;
 let html = read('/index.html')
   .toString()
+  .replace('<html lang="en">', '<html lang="en" data-offline>')
   .replace(/<meta property="og:image.*?>/g, '')
   .replace(/<script type="module" src="([^"]+)"><\/script>/g, (_, path) => {
     const js = read(path).toString();
@@ -42,7 +43,7 @@ html = html.replace(
   '<head>',
   '<head><meta http-equiv="Content-Security-Policy" content="' + csp + '">',
 );
-const licenses = ['geist-mono', 'instrument-sans', 'instrument-serif']
+const licenses = ['instrument-sans', 'geist-mono', 'tailwind']
   .map((name) => read('/licenses/' + name + '.txt').toString())
   .join('\n');
 writeFileSync(
