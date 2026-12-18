@@ -4,6 +4,12 @@
 
 A corporate pre-launch website with an interactive signal field, scroll-linked research chapters, tactile capability cards, and an architectural specimen viewer. The waitlist is a local simulation only: it collects no registrations, sends no email, and uses no trackers or cookies.
 
+## V4 review
+
+![Desktop preview of the Nebulavisory V4 landing page](docs/previews/v4-desktop.png)
+
+[Desktop](docs/previews/v4-desktop.png) · [Mobile](docs/previews/v4-mobile.png) · [Full desktop](docs/previews/v4-desktop-full.png) · [Full mobile](docs/previews/v4-mobile-full.png)
+
 ## Explore V4
 
 - Move across the hero to disturb the simulated signal field.
