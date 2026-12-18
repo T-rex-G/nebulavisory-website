@@ -245,6 +245,26 @@ test('short landscape menu reaches the last destination and desktop resizing kee
   await expect(page).toHaveURL(/\/contact\/$/);
 });
 
+test('motion-enabled menu navigation reaches every route without aborted transitions', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await open(page, '/');
+  const menu = page.locator('.bar details.menu');
+  for (const path of [...routes.slice(1, -1), '/']) {
+    await menu.locator('summary').click();
+    await menu.locator('a[href="' + path + '"]').click();
+    await page.waitForURL((url) => url.pathname === path);
+    await expect(menu).toHaveJSProperty('open', false);
+    await expect(page.locator('main h1')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+  }
+  expect(errors).toEqual([]);
+});
+
 test('history restores working controls without double toggles or stale page handlers', async ({
   page,
 }) => {

@@ -1,29 +1,54 @@
-/* Normal documents own history and focus. Only the ink and the figure move. */
+/* Each incoming document owns its reveal. History, fragments and the menu
+   remain native. No snapshot needs to cross the navigation boundary. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
+  .mast:has(+ .inside)::after {
+    content: '';
+    position: absolute;
+    inset: auto var(--gutter) 0;
+    height: 1px;
+    background: linear-gradient(90deg, #aaa3, var(--signal));
+    opacity: 0;
+    transform-origin: left;
+    pointer-events: none;
+    animation: traverse 0.62s cubic-bezier(0.22, 0.7, 0.29, 1);
   }
-  ::view-transition-old(root) {
-    animation: fade-away 0.18s ease-out both;
-  }
-  ::view-transition-new(root) {
-    animation: paper-in 0.32s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  .inside:not(:has(:target))::before {
+    content: '';
+    position: absolute;
+    inset: var(--rail) 0 auto;
+    height: calc(100svh - var(--rail));
+    pointer-events: none;
+    background: var(--ink);
+    opacity: 0;
+    z-index: 4;
+    transform-origin: bottom;
+    animation: paper-in 0.32s cubic-bezier(0.2, 0.7, 0.3, 1);
   }
   .inside .eyebrow i {
     animation: sweep 0.5s ease-out both;
   }
 }
-@keyframes fade-away {
+@keyframes traverse {
+  from {
+    transform: scaleX(0);
+    opacity: 0.6;
+  }
+  62% {
+    opacity: 1;
+  }
   to {
+    transform: scaleX(1);
     opacity: 0;
   }
 }
 @keyframes paper-in {
   from {
-    clip-path: inset(0 0 100% 0);
+    transform: scaleY(1);
+    opacity: 0.48;
   }
   to {
-    clip-path: inset(0);
+    transform: scaleY(0);
+    opacity: 0;
   }
 }
 @keyframes sweep {
@@ -32,13 +57,6 @@
   }
   to {
     clip-path: inset(0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-new(*),
-  ::view-transition-old(*) {
-    animation: none !important;
   }
 }
 :root {
@@ -52,7 +70,6 @@
 }
 .bar {
   height: var(--rail);
-  view-transition-name: masthead;
 }
 .bar .wide {
   display: flex;

@@ -105,7 +105,10 @@ async function activeState(page, route, touch, duration) {
 async function stills(label, options) {
   const page = await browser.newPage({ ...options, reducedMotion: 'no-preference' });
   page.setDefaultTimeout(6000);
-  page.on('pageerror', (err) => errors.push(err));
+  page.on('pageerror', (err) => {
+    console.error(label, page.url(), err.message);
+    errors.push(err);
+  });
   const cdp = await page.context().newCDPSession(page);
   const touch = options.hasTouch;
   // Capture the compositor surface directly in WebP. Keep the actual viewport
@@ -272,7 +275,10 @@ async function tour(label, options) {
   });
   const page = await ctx.newPage();
   page.setDefaultTimeout(6000);
-  page.on('pageerror', (err) => errors.push(err));
+  page.on('pageerror', (err) => {
+    console.error(label, page.url(), err.message);
+    errors.push(err);
+  });
   const video = page.video();
   const beat = (ms) => page.waitForTimeout(ms);
   const go = async (route, back) => {
