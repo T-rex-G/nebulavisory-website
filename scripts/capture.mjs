@@ -111,19 +111,22 @@ async function stills(label, options) {
   // Capture the compositor surface directly in WebP. Keep the actual viewport
   // and its svh units intact even for a full-page clip.
   async function snap(name, fullPage = false) {
-    const { width, height } = options.viewport;
-    const h = fullPage ? await page.evaluate(() => document.documentElement.scrollHeight) : height;
+    // A CDP clip is page-relative. For scrolled views, omit it entirely so
+    // the capture uses the current viewport, including its sticky elements.
+    const h = fullPage ? await page.evaluate(() => document.documentElement.scrollHeight) : 0;
     const { data } = await cdp.send('Page.captureScreenshot', {
       format: 'webp',
       quality: 92,
       captureBeyondViewport: fullPage,
-      clip: {
-        x: 0,
-        y: 0,
-        width,
-        height: h,
-        scale: Math.min(1, 16000 / (h * options.deviceScaleFactor)),
-      },
+      clip: fullPage
+        ? {
+            x: 0,
+            y: 0,
+            width: options.viewport.width,
+            height: h,
+            scale: Math.min(1, 16000 / (h * options.deviceScaleFactor)),
+          }
+        : undefined,
     });
     writeFileSync('docs/previews/' + label + '-' + name + '.webp', Buffer.from(data, 'base64'));
   }
