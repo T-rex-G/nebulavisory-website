@@ -95,16 +95,25 @@ try {
           if (Math.round(box('h1').height / parseFloat(getComputedStyle(title).lineHeight)) !== 2)
             errors.push('tagline wrap');
         }
+        if (document.querySelector('.custody')) {
+          const ring = box('.boundary');
+          const intro = box('.introduction');
+          if (ring.width < 44 || (ring.left < intro.right && ring.top < intro.bottom)) {
+            errors.push('Company artwork overlaps the introduction');
+          }
+        }
         return errors;
       });
       if (errors.length) issues.push({ route, size, errors });
-      if (route === '/' && openings.has(size)) {
+      if ((route === '/' || route === '/company/') && openings.has(size)) {
+        const label = route === '/' ? 'home' : 'company';
         await page.evaluate(async () => {
           await Promise.all([...document.images].map((image) => image.decode()));
           await new Promise(requestAnimationFrame);
+          await new Promise(requestAnimationFrame);
         });
         const { data } = await cdp.send('Page.captureScreenshot', { format: 'webp', quality: 92 });
-        writeFileSync('docs/previews/home-' + size + '.webp', Buffer.from(data, 'base64'));
+        writeFileSync('docs/previews/' + label + '-' + size + '.webp', Buffer.from(data, 'base64'));
       }
     }
   }

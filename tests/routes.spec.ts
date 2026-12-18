@@ -278,6 +278,8 @@ test('history restores working controls without double toggles or stale page han
     await page.locator('#overview a.join').press('Enter');
     await expect(page).toHaveURL(/\/technology\/$/);
     const switches = page.locator('.switches button');
+    // WebKit can commit the URL before the new document has enabled its controls.
+    await expect(switches.nth(1)).toBeVisible();
     await switches.nth(1).press('Space');
     await expect(switches.nth(1)).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.switches [aria-pressed=true]')).toHaveCount(1);

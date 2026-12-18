@@ -200,7 +200,7 @@ import Next from '../components/Next.astro';
     font-size: clamp(1.05rem, 1.28vw, 1.4rem);
     line-height: 1.55;
   }
-  @media (max-width: 790px) {
+  @media (max-width: 549px), (max-width: 790px) and (max-aspect-ratio: 4/5) {
     .company {
       display: block;
       padding-block: clamp(38px, 6svh, 72px) 0;
@@ -221,10 +221,62 @@ import Next from '../components/Next.astro';
     }
     .exhibit {
       position: relative;
-      width: min(126vw, 780px);
+      --art-width: min(780px, clamp(96vw, 100svh - 330px, 126vw));
+      width: var(--art-width);
       left: auto;
-      margin: 0.75em 0 0 calc(50% - min(47.88vw, 296.4px));
+      margin: 0.75em 0 0 calc(50% - 0.38 * var(--art-width));
     }
+  }
+  @media (max-width: 549px) and (max-height: 720px) {
+    .company {
+      padding-top: 18px;
+    }
+    .company .introduction h1 {
+      margin-block: 0.43em;
+    }
+    .company p.lead {
+      font-size: 1rem;
+    }
+    .company .topic-link {
+      margin-top: 0.3em;
+    }
+    .exhibit {
+      margin-top: 0;
+    }
+  }
+  @media (min-width: 550px) and (max-width: 1050px) and (aspect-ratio > 4/5) {
+    .company {
+      min-height: max(322px, min(60vw, 100svh - var(--rail)));
+      padding-block: clamp(22px, 4svh, 50px);
+    }
+    .company p.lead {
+      font-size: 1rem;
+    }
+    .company .topic-link {
+      margin-top: 0.65em;
+    }
+    .exhibit {
+      --art-width: min(62vw, 100svh);
+      width: var(--art-width);
+      left: calc(75% - 0.38 * var(--art-width));
+      bottom: auto;
+      mask-image: linear-gradient(black 89%, transparent);
+    }
+  }
+  @media (min-width: 1051px) and (min-aspect-ratio: 19/10) {
+    .company {
+      min-height: max(390px, 100svh - var(--rail));
+      padding-block: 28px;
+    }
+    .exhibit {
+      --art-width: min(62vw, 107svh, 0.65 * var(--measure));
+      width: var(--art-width);
+      left: calc(75% - 0.38 * var(--art-width));
+      bottom: auto;
+      mask-image: linear-gradient(black 92%, transparent);
+    }
+  }
+  @media (max-width: 790px) {
     .mission,
     .principles,
     dl {
