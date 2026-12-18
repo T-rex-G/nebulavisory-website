@@ -8,20 +8,20 @@ const capabilities = [
   {
     number: '01',
     title: 'Signal intelligence',
-    body: 'Bring identity, identity changes and behavioral context into one readable picture.',
-    tag: 'CONTEXT / NOT NOISE',
+    body: 'Bring identity, behavior and context into one readable picture.',
+    tag: 'CONTEXT, NOT NOISE',
   },
   {
     number: '02',
     title: 'Adversarial verification',
     body: 'Reproduce risk in authorized conditions, then prove whether the fix holds.',
-    tag: 'TEST / NOT ASSUME',
+    tag: 'TEST, NOT ASSUME',
   },
   {
     number: '03',
     title: 'Controlled autonomy',
     body: 'Give systems clear boundaries, human approval points and a way to reverse action.',
-    tag: 'CONTROL / NOT BLACK BOX',
+    tag: 'CONTROL, NOT BLACK BOX',
   },
 ];
 
@@ -29,7 +29,7 @@ const chapters = [
   {
     id: 'observe',
     number: '01',
-    label: 'OBSERVE',
+    label: 'Observe',
     title: 'Find the signal beneath the noise.',
     body: 'We study how routine events become meaningful when timing, identity and context are considered together.',
     meta: 'SIGNAL / IDENTITY / BEHAVIOR',
@@ -37,7 +37,7 @@ const chapters = [
   {
     id: 'connect',
     number: '02',
-    label: 'CONNECT',
+    label: 'Connect',
     title: 'Make relationships visible.',
     body: 'A single event is a data point. A pattern across systems is a story. We connect the dots without losing the details.',
     meta: 'LINKS / PATTERNS / CONTEXT',
@@ -45,7 +45,7 @@ const chapters = [
   {
     id: 'verify',
     number: '03',
-    label: 'VERIFY',
+    label: 'Verify',
     title: 'Test the assumption, not the alarm.',
     body: 'Authorized reproduction turns a hypothesis into evidence. We verify the result under the same conditions.',
     meta: 'REPRODUCE / MEASURE / PROVE',
@@ -53,7 +53,7 @@ const chapters = [
   {
     id: 'act',
     number: '04',
-    label: 'ACT',
+    label: 'Act',
     title: 'Keep people in control.',
     body: 'Autonomy works when its boundaries are clear, its decisions are reviewable and every action can be reversed.',
     meta: 'BOUND / APPROVE / REVERSE',
@@ -67,18 +67,16 @@ const chapters = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex,nofollow" />
-    <meta name="theme-color" content="#080808" />
+    <meta name="theme-color" content="#f7f8fc" />
     <meta
       name="description"
-      content="Nebulavisory is an independent cybersecurity research initiative exploring signal intelligence, adversarial verification and controlled autonomy."
+      content="Nebulavisory is an independent cybersecurity research initiative making complex signals clear, testable and actionable."
     />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <title>Nebulavisory — See Beyond The Unseen</title>
+    <title>Nebulavisory — See beyond the noise</title>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="page-noise" aria-hidden="true"></div>
-    <div class="cursor-ring" aria-hidden="true"><span></span></div>
     <div class="scroll-progress" aria-hidden="true"><i></i></div>
 
     <header class="site-header" data-header>
@@ -88,13 +86,13 @@ const chapters = [
           <span>Nebulavisory</span>
         </a>
         <nav class="desktop-nav" aria-label="Main">
-          <a href="#manifesto">Manifesto</a>
+          <a href="#manifesto">Approach</a>
           <a href="#capabilities">Capabilities</a>
           <a href="#research">Research</a>
         </nav>
         <div class="header-actions">
-          <button class="header-contact" type="button" data-panel="contact">
-            Contact <Arrow />
+          <button class="header-contact" type="button" data-panel="signup">
+            Early access <Arrow />
           </button>
           <button
             class="menu-toggle"
@@ -111,7 +109,7 @@ const chapters = [
 
     <div class="mobile-menu" id="mobile-menu" hidden>
       <nav aria-label="Mobile navigation">
-        <a href="#manifesto"><span>01</span> Manifesto</a>
+        <a href="#manifesto"><span>01</span> Approach</a>
         <a href="#capabilities"><span>02</span> Capabilities</a>
         <a href="#research"><span>03</span> Research</a>
         <a href="#access"><span>04</span> Early access</a>
@@ -122,81 +120,102 @@ const chapters = [
 
     <main id="main-content" tabindex="-1">
       <section id="overview" class="hero" aria-labelledby="hero-title">
-        <div class="hero-art" aria-hidden="true">
-          <img
-            class="hero-poster"
-            src="/art/nebula-aperture.webp"
-            alt=""
-            width="1672"
-            height="941"
-            fetchpriority="high"
-          />
-          <canvas id="aperture-canvas" aria-hidden="true"></canvas>
-          <div class="hero-grid"></div>
-        </div>
-        <div class="hero-vignette" aria-hidden="true"></div>
-        <div class="hero-content shell">
-          <p class="eyebrow hero-eyebrow"><i></i> Cybersecurity research &amp; engineering</p>
-          <h1 id="hero-title">
-            <span class="title-mask"><span>See Beyond</span></span>{' '}
-            <span class="title-mask"><span>The Unseen</span></span>
-          </h1>
-          <p class="hero-lede">
-            We are building a new way to understand security—connecting signals, testing assumptions
-            and keeping people in control.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-light" href="#manifesto">Enter the observatory <Arrow /></a>
-            <button class="button button-ghost" type="button" data-panel="signup">
-              Request early access
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="shell hero-content">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow"><i></i> Cybersecurity research &amp; engineering</p>
+            <h1 id="hero-title">
+              See beyond the noise.
+              <span>Act with clarity.</span>
+            </h1>
+            <p class="hero-lede">
+              We turn signals, relationships and assumptions into a clear path to action—while keeping people in control.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-light" href="#manifesto">Explore the approach <Arrow /></a>
+              <button class="button button-ghost" type="button" data-panel="signup">Request early access</button>
+            </div>
+            <div class="hero-proof" aria-label="Research principles">
+              <span><i></i> Independent research</span>
+              <span>Human judgment</span>
+              <span>Reversible action</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Simulated Nebulavisory research workspace">
+            <div class="workspace-bar">
+              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span>Research workspace</span>
+              <span class="status-pill"><i></i> Simulated</span>
+            </div>
+            <div class="workspace-body">
+              <div class="workspace-copy">
+                <span class="mini-label">OBSERVATORY / 01</span>
+                <h2>One view.<br />Every signal.</h2>
+                <p>Compare context, test assumptions and choose the next action.</p>
+                <div class="mini-metrics">
+                  <div><strong>04</strong><span>research movements</span></div>
+                  <div><strong>01</strong><span>shared context</span></div>
+                </div>
+              </div>
+              <div class="aperture-stage">
+                <img
+                  class="hero-poster"
+                  src="/art/nebula-aperture.webp"
+                  alt=""
+                  width="1200"
+                  height="1200"
+                  fetchpriority="high"
+                />
+                <canvas id="aperture-canvas" aria-hidden="true"></canvas>
+                <span class="aperture-label">PROCEDURAL FIELD / SIMULATED</span>
+              </div>
+            </div>
+            <div class="workspace-footer">
+              <span><i class="status-dot"></i> Context connected</span>
+              <span>Signals <b>→</b> Context <b>→</b> Action</span>
+            </div>
+          </div>
+
+          <div class="hero-bottom">
+            <span class="hud-chapter"><span>01</span><i></i><span>OBSERVATORY</span></span>
+            <p class="hud-hint">Move to explore the field <span>↗</span></p>
+            <button id="motion" type="button" aria-label="Pause motion">
+              <span class="motion-label">Motion</span>
+              <span class="motion-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path class="pause-icon" d="M6 4h4v16H6zM14 4h4v16h-4z" />
+                  <path class="play-icon" d="m7 4 13 8-13 8z" />
+                </svg>
+              </span>
             </button>
           </div>
         </div>
-        <div class="hero-hud shell">
-          <div class="hud-chapter"><span>01</span><i></i><span>OBSERVATORY</span></div>
-          <p class="hud-hint">Move to bend the field <span>↗</span></p>
-          <button id="motion" type="button" aria-label="Pause motion">
-            <span class="motion-label">Motion</span>
-            <span class="motion-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                <path class="pause-icon" d="M6 4h4v16H6zM14 4h4v16h-4z" />
-                <path class="play-icon" d="m7 4 13 8-13 8z" />
-              </svg>
-            </span>
-          </button>
-        </div>
-        <div class="hero-side-label" aria-hidden="true">NEBULA / SECURITY INTELLIGENCE / 2026</div>
-        <a class="scroll-cue" href="#manifesto">
-          <span></span> SCROLL TO ENTER
-        </a>
       </section>
 
-      <section id="manifesto" class="manifesto section-light" aria-labelledby="manifesto-title">
+      <section id="manifesto" class="manifesto" aria-labelledby="manifesto-title">
         <div class="shell">
-          <div class="section-topline">
-            <span>01 / POINT OF VIEW</span><span>CLARITY OVER NOISE</span>
-          </div>
+          <div class="section-topline"><span>01 / POINT OF VIEW</span><span>CLARITY OVER NOISE</span></div>
           <div class="manifesto-grid">
-            <h2 id="manifesto-title" data-reveal>
-              <span>Security is not</span>
-              <span>a wall.</span>
-              <span class="muted">It is a way</span>
-              <span class="muted">of seeing.</span>
-            </h2>
+            <div>
+              <p class="section-kicker">Our point of view</p>
+              <h2 id="manifesto-title">Security is not a wall.<br /><span>It is a way of seeing.</span></h2>
+            </div>
             <div class="manifesto-copy" data-reveal>
-              <p>
-                The strongest defenses do not just react to isolated events. They understand
-                relationships, test what holds and learn from every change.
-              </p>
+              <p>The strongest defenses do not just react to isolated events. They understand relationships, test what holds and learn from every change.</p>
               <a class="text-link" href="#research">Explore the research <Arrow /></a>
             </div>
           </div>
+          <div class="principle-grid">
+            <article data-reveal><span>01</span><h3>Understand context</h3><p>See the relationships behind an event, not just the alert.</p></article>
+            <article data-reveal><span>02</span><h3>Test what holds</h3><p>Turn assumptions into evidence under authorized conditions.</p></article>
+            <article data-reveal><span>03</span><h3>Keep control</h3><p>Make every automated action visible, reviewable and reversible.</p></article>
+          </div>
           <div class="manifesto-visual" aria-hidden="true">
-            <svg viewBox="0 0 1400 220" fill="none" preserveAspectRatio="none">
-              <path class="signal-path" d="M0 110H250L330 40 410 180 500 110H730L810 65 890 155 970 110H1400" />
-              <path class="signal-path signal-path-secondary" d="M0 110H250L330 40 410 180 500 110H730L810 65 890 155 970 110H1400" />
-              <circle cx="330" cy="40" r="5" /><circle cx="410" cy="180" r="5" />
-              <circle cx="810" cy="65" r="5" /><circle cx="890" cy="155" r="5" />
+            <svg viewBox="0 0 1400 150" fill="none" preserveAspectRatio="none">
+              <path class="signal-path signal-path-secondary" d="M0 75H250L330 25 410 125 500 75H730L810 35 890 115 970 75H1400" />
+              <path class="signal-path" d="M0 75H250L330 25 410 125 500 75H730L810 35 890 115 970 75H1400" />
+              <circle cx="330" cy="25" r="5" /><circle cx="410" cy="125" r="5" /><circle cx="810" cy="35" r="5" /><circle cx="890" cy="115" r="5" />
             </svg>
             <div class="visual-caption"><span>SIGNAL</span><i></i><span>CONTEXT</span><i></i><span>ACTION</span></div>
           </div>
@@ -205,56 +224,36 @@ const chapters = [
 
       <section id="capabilities" class="capabilities" aria-labelledby="capabilities-title">
         <div class="shell">
-          <div class="section-topline">
-            <span>02 / CAPABILITIES</span><span>BUILT WITH PURPOSE</span>
-          </div>
-          <div class="section-heading" data-reveal>
-            <h2 id="capabilities-title">One system.<br /><span>Three ways to see.</span></h2>
-            <p>
-              Not another layer of alerts. A connected research practice for understanding risk,
-              verifying fixes and choosing what happens next.
-            </p>
+          <div class="section-topline"><span>02 / CAPABILITIES</span><span>BUILT WITH PURPOSE</span></div>
+          <div class="section-heading">
+            <div><p class="section-kicker">Capabilities</p><h2 id="capabilities-title">One system.<br /><span>Three ways to see.</span></h2></div>
+            <p>Not another layer of alerts. A connected research practice for understanding risk, verifying fixes and choosing what happens next.</p>
           </div>
           <div class="capability-grid">
             {capabilities.map((capability, index) => (
-              <article class:list={['capability-card', `capability-card-${index + 1}`]} data-tilt data-reveal>
+              <article class:list={['capability-card', `capability-card-${index + 1}`]} data-reveal>
                 <div class="capability-visual" aria-hidden="true">
                   {index === 0 && (
-                    <svg viewBox="0 0 600 330" fill="none">
-                      <g class="signal-grid" stroke="currentColor" opacity=".18">
-                        <path d="M0 55H600M0 110H600M0 165H600M0 220H600M0 275H600" />
-                        <path d="M60 0V330M150 0V330M240 0V330M330 0V330M420 0V330M510 0V330" />
-                      </g>
-                      <path class="card-path" d="M30 260C120 260 105 85 220 85S340 250 450 160 510 55 580 55" />
-                      <path class="card-path card-path-dim" d="M30 110C130 110 150 250 260 250S390 70 580 260" />
-                      <g fill="currentColor">
-                        <circle cx="220" cy="85" r="5" /><circle cx="450" cy="160" r="5" />
-                        <circle cx="260" cy="250" r="4" /><circle cx="580" cy="55" r="4" />
-                      </g>
+                    <svg viewBox="0 0 600 300" fill="none">
+                      <g class="signal-grid" stroke="currentColor" opacity=".16"><path d="M0 50H600M0 100H600M0 150H600M0 200H600M0 250H600" /><path d="M75 0V300M150 0V300M225 0V300M300 0V300M375 0V300M450 0V300M525 0V300" /></g>
+                      <path class="card-path" d="M30 240C120 240 105 70 220 70S340 230 450 140 510 45 580 45" />
+                      <path class="card-path-dim" d="M30 100C120 100 105 230 220 230S340 70 450 160 510 255 580 255" />
+                      <g fill="currentColor"><circle cx="220" cy="70" r="6" /><circle cx="450" cy="140" r="6" /><circle cx="260" cy="230" r="5" /><circle cx="580" cy="45" r="5" /></g>
                     </svg>
                   )}
                   {index === 1 && (
-                    <svg viewBox="0 0 600 330" fill="none">
-                      <g class="radar-rings" stroke="currentColor">
-                        <circle cx="300" cy="165" r="45" /><circle cx="300" cy="165" r="90" />
-                        <circle cx="300" cy="165" r="135" /><circle cx="300" cy="165" r="180" />
-                        <path d="M300 0V330M0 165H600" opacity=".25" />
-                      </g>
-                      <path class="radar-sweep" d="M300 165L300 0A165 165 0 0 1 465 82Z" />
-                      <circle class="radar-target" cx="390" cy="95" r="7" />
-                      <circle cx="390" cy="95" r="18" stroke="currentColor" opacity=".4" />
+                    <svg viewBox="0 0 600 300" fill="none">
+                      <g class="radar-rings" stroke="currentColor"><circle cx="300" cy="150" r="42" /><circle cx="300" cy="150" r="82" /><circle cx="300" cy="150" r="122" /><path d="M300 10V290M160 150H440" opacity=".3" /></g>
+                      <path class="radar-sweep" d="M300 150L300 28A122 122 0 0 1 405 69Z" />
+                      <circle class="radar-target" cx="390" cy="90" r="7" /><circle cx="390" cy="90" r="18" stroke="currentColor" opacity=".25" />
                     </svg>
                   )}
                   {index === 2 && (
-                    <svg viewBox="0 0 1200 300" fill="none">
-                      <g class="autonomy-orbits" stroke="currentColor">
-                        <ellipse cx="600" cy="150" rx="270" ry="90" transform="rotate(-18 600 150)" />
-                        <ellipse cx="600" cy="150" rx="270" ry="90" transform="rotate(42 600 150)" />
-                        <ellipse cx="600" cy="150" rx="190" ry="190" opacity=".25" />
-                      </g>
-                      <rect x="570" y="120" width="60" height="60" rx="4" stroke="currentColor" />
-                      <path class="autonomy-line" d="M600 30V120M600 180V270M330 150H570M630 150H870" />
-                      <circle cx="600" cy="30" r="5" fill="currentColor" /><circle cx="600" cy="270" r="5" fill="currentColor" />
+                    <svg viewBox="0 0 600 300" fill="none">
+                      <g class="autonomy-orbits" stroke="currentColor"><ellipse cx="300" cy="150" rx="190" ry="65" transform="rotate(-18 300 150)" /><ellipse cx="300" cy="150" rx="190" ry="65" transform="rotate(42 300 150)" /><circle cx="300" cy="150" r="82" opacity=".3" /></g>
+                      <rect x="270" y="120" width="60" height="60" rx="8" stroke="currentColor" />
+                      <path class="autonomy-line" d="M300 20V120M300 180V280M170 150H270M330 150H430" />
+                      <circle cx="300" cy="20" r="6" fill="currentColor" /><circle cx="300" cy="280" r="6" fill="currentColor" />
                     </svg>
                   )}
                 </div>
@@ -270,75 +269,58 @@ const chapters = [
       </section>
 
       <section id="research" class="research-section" aria-labelledby="research-title">
-        <div class="research-pin" data-research-pin>
-          <div class="research-header shell">
-            <div class="section-topline"><span>03 / RESEARCH CHAMBER</span><span>FOUR MOVEMENTS</span></div>
-            <h2 id="research-title">From signal to certainty.</h2>
-          </div>
-          <div class="research-track" data-research-track>
-            {chapters.map((chapter, index) => (
-              <article class="research-panel" id={`chapter-${chapter.id}`} data-chapter={index}>
-                <div class="research-visual" aria-hidden="true">
-                  {index === 0 && (
-                    <svg viewBox="0 0 520 520" fill="none">
-                      <g stroke="currentColor" opacity=".22"><circle cx="260" cy="260" r="190"/><circle cx="260" cy="260" r="130"/><circle cx="260" cy="260" r="70"/><path d="M260 30V490M30 260H490"/></g>
-                      <g class="chapter-dots" fill="currentColor"><circle cx="160" cy="180" r="4"/><circle cx="350" cy="150" r="4"/><circle cx="380" cy="330" r="4"/><circle cx="210" cy="370" r="4"/><circle cx="260" cy="260" r="7"/></g>
-                      <path class="chapter-path" d="M160 180L350 150 380 330 210 370 160 180" />
-                      <circle class="chapter-scan" cx="260" cy="260" r="205" />
-                    </svg>
-                  )}
-                  {index === 1 && (
-                    <svg viewBox="0 0 520 520" fill="none">
-                      <g class="network-lines" stroke="currentColor"><path d="M80 120L250 70 430 150 450 360 280 450 90 350Z"/><path d="M80 120L280 450M250 70L90 350M430 150L90 350M450 360L250 70"/></g>
-                      <g fill="currentColor"><circle cx="80" cy="120" r="7"/><circle cx="250" cy="70" r="7"/><circle cx="430" cy="150" r="7"/><circle cx="450" cy="360" r="7"/><circle cx="280" cy="450" r="7"/><circle cx="90" cy="350" r="7"/></g>
-                      <circle class="network-pulse" cx="250" cy="70" r="18" />
-                    </svg>
-                  )}
-                  {index === 2 && (
-                    <svg viewBox="0 0 520 520" fill="none">
-                      <g class="verify-rings" stroke="currentColor"><circle cx="260" cy="260" r="80"/><circle cx="260" cy="260" r="145"/><circle cx="260" cy="260" r="210"/><path d="M260 20V500M20 260H500" opacity=".25"/></g>
-                      <path class="verify-check" d="m170 265 60 60 125-140" />
-                      <circle class="verify-target" cx="390" cy="125" r="9" />
-                    </svg>
-                  )}
-                  {index === 3 && (
-                    <svg viewBox="0 0 520 520" fill="none">
-                      <g class="act-orbits" stroke="currentColor"><ellipse cx="260" cy="260" rx="210" ry="80" transform="rotate(-25 260 260)"/><ellipse cx="260" cy="260" rx="210" ry="80" transform="rotate(55 260 260)"/><circle cx="260" cy="260" r="115" opacity=".25"/></g>
-                      <rect x="220" y="220" width="80" height="80" rx="5" stroke="currentColor" />
-                      <path class="act-line" d="M260 40V220M260 300V480M40 260H220M300 260H480" />
-                      <circle cx="260" cy="40" r="6" fill="currentColor"/><circle cx="260" cy="480" r="6" fill="currentColor"/>
-                    </svg>
-                  )}
-                  <span class="visual-coordinate">NV / {chapter.number} / SIMULATED</span>
-                </div>
-                <div class="research-copy">
-                  <span class="chapter-label">{chapter.label}</span>
-                  <h3>{chapter.title}</h3>
-                  <p>{chapter.body}</p>
-                  <span class="chapter-meta">{chapter.meta}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div class="research-footer shell">
-            <span data-research-current>01 / 04</span>
-            <div class="research-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <span>SCROLL TO MOVE THROUGH THE CHAMBER</span>
+        <div class="shell">
+          <div class="section-topline"><span>03 / RESEARCH METHOD</span><span>FOUR MOVEMENTS</span></div>
+          <div class="research-layout">
+            <div class="research-intro">
+              <p class="section-kicker">Research method</p>
+              <h2 id="research-title">From signal<br />to certainty.</h2>
+              <p>A clear sequence for turning uncertainty into a decision people can trust.</p>
+              <div class="research-progress">
+                <span data-research-current>01 / 04</span>
+                <div class="research-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="research-track" data-research-track>
+              {chapters.map((chapter, index) => (
+                <article class="research-panel" id={`chapter-${chapter.id}`} data-chapter={index}>
+                  <div class="research-panel-top"><span class="chapter-label">{chapter.number} / {chapter.label}</span><span class="chapter-meta">{chapter.meta}</span></div>
+                  <div class="research-panel-body">
+                    <div class="research-visual" aria-hidden="true">
+                      {index === 0 && (
+                        <svg viewBox="0 0 180 180" fill="none"><g stroke="currentColor" opacity=".25"><circle cx="90" cy="90" r="62" /><circle cx="90" cy="90" r="38" /><path d="M90 10V170M10 90H170" /></g><g fill="currentColor"><circle cx="52" cy="58" r="4" /><circle cx="126" cy="48" r="4" /><circle cx="137" cy="119" r="4" /><circle cx="66" cy="136" r="4" /><circle cx="90" cy="90" r="6" /></g><path class="chapter-path" d="M52 58L126 48 137 119 66 136 52 58" /></svg>
+                      )}
+                      {index === 1 && (
+                        <svg viewBox="0 0 180 180" fill="none"><g class="network-lines" stroke="currentColor"><path d="M28 42L90 20 154 52 158 130 92 160 24 124Z" /><path d="M28 42L92 160M90 20L24 124M154 52L24 124M158 130L90 20" /></g><g fill="currentColor"><circle cx="28" cy="42" r="5" /><circle cx="90" cy="20" r="5" /><circle cx="154" cy="52" r="5" /><circle cx="158" cy="130" r="5" /><circle cx="92" cy="160" r="5" /><circle cx="24" cy="124" r="5" /></g></svg>
+                      )}
+                      {index === 2 && (
+                        <svg viewBox="0 0 180 180" fill="none"><g class="verify-rings" stroke="currentColor"><circle cx="90" cy="90" r="30" /><circle cx="90" cy="90" r="52" /><circle cx="90" cy="90" r="74" /><path d="M90 5V175M5 90H175" opacity=".25" /></g><path class="verify-check" d="m55 92 22 22 50-58" /><circle class="verify-target" cx="137" cy="43" r="6" /></svg>
+                      )}
+                      {index === 3 && (
+                        <svg viewBox="0 0 180 180" fill="none"><g class="act-orbits" stroke="currentColor"><ellipse cx="90" cy="90" rx="72" ry="28" transform="rotate(-25 90 90)" /><ellipse cx="90" cy="90" rx="72" ry="28" transform="rotate(55 90 90)" /><circle cx="90" cy="90" r="40" opacity=".25" /></g><rect x="72" y="72" width="36" height="36" rx="4" stroke="currentColor" /><path class="act-line" d="M90 10V72M90 108V170M10 90H72M108 90H170" /><circle cx="90" cy="10" r="5" fill="currentColor" /><circle cx="90" cy="170" r="5" fill="currentColor" /></svg>
+                      )}
+                    </div>
+                    <div class="research-copy"><h3>{chapter.title}</h3><p>{chapter.body}</p></div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="access" class="access section-light" aria-labelledby="access-title">
-        <div class="access-orb" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="shell access-inner">
-          <div class="section-topline"><span>04 / EARLY ACCESS</span><span>THE NEXT CHAPTER</span></div>
-          <div class="access-copy" data-reveal>
-            <h2 id="access-title">Make the invisible<br /><span>actionable.</span></h2>
-            <p>Join the waitlist for launch news and early access updates from Nebulavisory.</p>
-            <button class="button button-dark" type="button" data-panel="signup">Request early access <Arrow /></button>
-            <a class="button button-dark no-script-only" href="mailto:contact@nebulavisory.com">Contact for early access <Arrow /></a>
+      <section id="access" class="access" aria-labelledby="access-title">
+        <div class="shell">
+          <div class="access-card" data-reveal>
+            <div class="access-copy">
+              <p class="section-kicker">Early access</p>
+              <h2 id="access-title">Be first to see<br />what matters.</h2>
+              <p>Join the waitlist for launch news and early access updates from Nebulavisory.</p>
+              <button class="button button-access" type="button" data-panel="signup">Request early access <Arrow /></button>
+              <a class="button button-access-secondary no-script-only" href="mailto:contact@nebulavisory.com">Contact for early access <Arrow /></a>
+            </div>
+            <div class="access-art" aria-hidden="true"><div class="access-orb"><i></i><i></i><i></i></div><span>INDEPENDENT RESEARCH<br />NO LIVE SERVICE YET</span></div>
           </div>
-          <div class="access-note" data-reveal><span>INDEPENDENT RESEARCH</span><span>NO LIVE SERVICE YET</span></div>
         </div>
       </section>
     </main>
@@ -349,7 +331,7 @@ const chapters = [
           <a class="brand" href="#overview"><img src="/mark.svg" alt="" width="40" height="38" /><span>Nebulavisory</span></a>
           <p>See beyond the noise.<br />Understand what matters.</p>
         </div>
-        <div class="footer-column"><span>EXPLORE</span><a href="#manifesto">Manifesto</a><a href="#capabilities">Capabilities</a><a href="#research">Research</a></div>
+        <div class="footer-column"><span>EXPLORE</span><a href="#manifesto">Approach</a><a href="#capabilities">Capabilities</a><a href="#research">Research</a></div>
         <div class="footer-column"><span>CONTACT</span><a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com <Arrow /></a><a href="mailto:security@nebulavisory.com">security@nebulavisory.com <Arrow /></a></div>
         <a class="back-to-top" href="#overview" aria-label="Back to top"><Arrow /></a>
       </div>

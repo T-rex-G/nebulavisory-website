@@ -2,28 +2,30 @@
 
 ## Foundation
 
-The current direction uses the original faceted Nebulavisory mark, Instrument Sans typography, the “See Beyond The Unseen” headline and a restrained black, white and gray palette. Editorial spacing and large-type statements carry the research narrative without turning the page into a dashboard.
+The current direction is a light, product-led marketing system rather than a full-screen dark experience. It uses the original Nebulavisory mark, Instrument Sans typography, generous whitespace, soft surfaces and one cobalt accent. Headlines are sentence case and fluidly sized; body copy stays readable at 16–18px with comfortable line lengths.
 
-## Cinematic hero
+## Hero
 
-The hero combines a project-authored monochrome WebP poster with a procedural Three.js aperture. The aperture is made from a torus-knot ribbon, wireframe geometry, particles, stars and orbital rings. Pointer movement gently bends the field, while scroll progress changes its rotation, position and camera distance. It is decorative and explicitly simulated, not a live security visualization.
+A centered, outcome-led headline—**See beyond the noise. Act with clarity.**—is followed by concise supporting copy and two clear actions. Below it, a product-style research workspace makes the offer concrete instead of relying on an abstract full-screen background.
 
-The motion control pauses or resumes the interface timeline and the aperture. Reduced-motion preferences start in a static state and disable the ambient control. If WebGL is unavailable, the poster and all readable content remain in place.
+The workspace contains a project-generated WebP poster and a contained Three.js aperture. The procedural field is subtle, pointer-responsive and scroll-aware. It pauses with the motion control, stays static with reduced motion, and falls back to the poster if WebGL is unavailable.
 
 ## Editorial and research sequence
 
-A light manifesto section introduces the idea that security is a way of seeing. Three capability cards then present signal intelligence, adversarial verification and controlled autonomy with original line graphics.
+The approach section introduces three principles: understand context, test what holds and keep control. Capability cards use a restrained bento grid with original line diagrams for signal intelligence, adversarial verification and controlled autonomy.
 
-The research chamber moves through four sequential chapters: **Observe**, **Connect**, **Verify** and **Act**. On desktop with motion enabled, a pinned deck advances the chapters as the page scrolls, with a short outgoing fade followed by the incoming chapter. On small screens and with reduced motion, the chapters become a normal vertical sequence so every headline and explanation remains readable.
+The research method is a normal vertical sequence of four readable cards: **Observe**, **Connect**, **Verify** and **Act**. A small progress indicator follows the reading viewport, but no content is pinned, hidden or crossfaded away. This keeps the sequence usable on phones, tablets and desktops.
 
-The early-access section and footer close the narrative with a fictional waitlist flow and direct contact links.
+A cobalt early-access card closes the page, followed by a quiet footer and native information dialogs.
 
-## Responsive and accessible behavior
+## Responsive behavior
 
-The desktop hero places the aperture to the right of the copy. On narrow screens the copy remains first and the artwork becomes a lower visual, with a compact motion control and a disclosure-based mobile menu. Research, capabilities and access stack without horizontal overflow.
+Fluid type, spacing and grids are tuned at `1100px`, `900px`, `720px`, `480px` and `360px` breakpoints. The hero workspace changes from two columns to a stacked card on smaller screens. Research cards remain readable rather than becoming tiny pinned panels. Navigation becomes a disclosure, buttons retain touch-friendly targets, and the layout has been checked from `320px` through `1920px` without horizontal overflow.
 
-Dialogs use native focus trapping and Escape behavior. The mobile menu exposes its expanded state and returns focus when closed. Reduced-motion, no-JavaScript and small-screen research layouts preserve the complete content. The skip link, visible focus states and contact actions remain available without JavaScript.
+## Motion and accessibility
 
-## Inspiration
+Reveals are short and restrained, with native browser scrolling and no custom cursor. Reduced-motion preferences disable animation and show all content immediately. Native dialogs retain focus trapping and Escape behavior. The skip link, visible focus states, no-JavaScript content and contact actions remain available.
 
-The motion references were [OriginKit](https://www.originkit.dev/), particularly its [Cosmic Orb](https://www.originkit.dev/components/cosmic-orb), [Cursor Ring Field](https://www.originkit.dev/components/cursor-ring-field) and [Wire Terrain](https://www.originkit.dev/components/wire-terrain) patterns: precise easing, pointer response and interactive component presentation. Cybersecurity and agency references emphasized clear product graphics, restrained cards and animation tied to comprehension. No component code or reference artwork was copied.
+## Research
+
+The direction was informed by current product-led landing pages from [Linear](https://linear.app/), [Vercel](https://vercel.com/) and [Stripe](https://stripe.com/), plus contemporary design guidance on hierarchy, whitespace, responsive type and purposeful motion. No component code or reference artwork was copied. See [Research references](references.md).

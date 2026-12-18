@@ -4,16 +4,16 @@ Astro produces a static HTML page with strict TypeScript and Tailwind through Vi
 
 ## Client layers
 
-- `src/scripts/main.ts` coordinates GSAP and ScrollTrigger, Lenis smooth scrolling, navigation, dialogs, reveals, motion preferences and the sequential research timeline.
-- `src/scripts/aperture.ts` owns the local Three.js hero renderer. It uses deterministic geometry, capped pixel density and visibility-aware animation. The authored WebP poster remains the no-script and WebGL-failure fallback.
+- `src/scripts/main.ts` coordinates native scrolling, scroll progress, IntersectionObserver reveals, navigation, dialogs, motion preferences, research progress and the WebGL lifecycle. Research content stays in normal document flow at every viewport size.
+- `src/scripts/aperture.ts` owns the contained Three.js hero renderer. It uses deterministic geometry, capped pixel density and visibility-aware animation. The project-generated WebP poster remains the no-script and WebGL-failure fallback.
 - `src/scripts/waitlist.ts` contains only fixture-driven simulation behavior. It does not submit forms, use a provider, persist signups or send email.
-- `src/pages/index.astro` and `src/styles/site.css` provide the inline SVG research graphics, responsive layout and reduced-motion/no-JavaScript alternatives.
+- `src/pages/index.astro` and `src/styles/site.css` provide the inline SVG diagrams, responsive layout and reduced-motion/no-JavaScript alternatives. The current interaction layer does not require GSAP or Lenis at runtime.
 
 The production build preserves dependency license notices in `astro.config.mjs`. The Vite server allows preview hosts so the sandbox preview can load the site.
 
 ## Preview capture
 
-`scripts/capture.mjs` records the reduced-motion stills and interaction videos. `scripts/scroll-capture.mjs` records dedicated desktop and phone scroll sequences as MP4 and animated WebP files. Both use the local review server and require Playwright's Chromium and FFmpeg video support.
+`scripts/capture.mjs` records reduced-motion stills for narrow phone, phone, tablet, desktop and wide desktop, plus desktop and phone interaction videos. `scripts/scroll-capture.mjs` records dedicated actual-scroll sequences as MP4 and animated WebP files. Both use the local review server and require Playwright's Chromium and FFmpeg video support.
 
 ## Delivery and privacy
 

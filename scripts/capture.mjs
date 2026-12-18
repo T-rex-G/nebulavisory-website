@@ -11,9 +11,11 @@ const url = 'http://127.0.0.1:4326/';
 const scratch = mkdtempSync(join(tmpdir(), 'nv-capture-'));
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 const layouts = [
+  ['narrow', 320, 640],
   ['phone', 390, 844],
   ['tablet', 768, 1024],
   ['desktop', 1440, 900],
+  ['wide', 1920, 1080],
 ];
 const encode = (...args) =>
   execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', ...args]);
@@ -21,7 +23,7 @@ const encode = (...args) =>
 try {
   for (const [label, width, height] of layouts) {
     if (process.argv[2] && label !== process.argv[2]) continue;
-    const touch = label !== 'desktop';
+    const touch = label === 'narrow' || label === 'phone' || label === 'tablet';
     const viewport = { width, height };
     const options = {
       viewport,
@@ -44,7 +46,10 @@ try {
       await still.screenshot({ path: 'docs/previews/waitlist.png', caret: 'initial' });
     }
     await still.close();
-    if (label === 'tablet') continue;
+    if (label === 'narrow' || label === 'tablet' || label === 'wide') {
+      console.log('Captured stills', label);
+      continue;
+    }
     const ctx = await browser.newContext({
       ...options,
       recordVideo: { dir: scratch, size: viewport },

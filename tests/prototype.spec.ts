@@ -7,6 +7,7 @@ const layouts = [
   [768, 1024],
   [1024, 768],
   [1440, 900],
+  [1920, 1080],
 ] as const;
 
 test.beforeEach(async ({ page }) => {
@@ -24,7 +25,8 @@ test.beforeEach(async ({ page }) => {
 
 async function checkIdentity(page: Page) {
   await expect(page.locator('header .brand')).toContainText('Nebulavisory');
-  await expect(page.locator('h1')).toHaveText('See Beyond The Unseen');
+  await expect(page.locator('h1')).toContainText('See beyond the noise.');
+  await expect(page.locator('h1')).toContainText('Act with clarity.');
   await expect(page.locator('#overview h1')).toBeVisible();
   await expect(page.locator('header img[src$="mark.svg"]')).toBeVisible();
   await expect(page.locator('.hero-poster')).toHaveAttribute('src', '/art/nebula-aperture.webp');
@@ -70,24 +72,21 @@ test('reduced motion keeps every chapter readable and disables the ambient contr
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1440);
 });
 
-test('desktop pin advances the research chamber and restores on preference change', async ({ page }) => {
+test('research sequence advances without hiding content and restores on preference change', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.reload({ waitUntil: 'networkidle' });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.waitForTimeout(500);
-  const start = await page.locator('#research').evaluate((element) => element.getBoundingClientRect().top + scrollY);
-  const firstChapter = page.locator('#chapter-observe');
-  const before = await firstChapter.evaluate((element) => getComputedStyle(element).opacity);
-  await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), start + 4500);
+  const lastChapter = page.locator('#chapter-act');
+  await lastChapter.scrollIntoViewIfNeeded();
+  await expect(lastChapter).toBeVisible();
+  await expect(lastChapter).toHaveClass(/is-active/);
   await expect(page.locator('[data-research-current]')).toHaveText('04 / 04');
-  const after = await firstChapter.evaluate((element) => getComputedStyle(element).opacity);
-  expect(after).not.toBe(before);
+  await expect(page.locator('#chapter-observe')).toBeVisible();
+  await expect(page.locator('#chapter-observe')).toHaveCSS('opacity', '1');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('#motion')).toBeDisabled();
-  await expect(page.locator('html')).not.toHaveClass(/lenis/);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(page.locator('#motion')).toBeEnabled();
-  await expect(page.locator('html')).toHaveClass(/lenis/);
 });
 
 test('mobile disclosure, anchor navigation and dialog focus return', async ({ page }) => {

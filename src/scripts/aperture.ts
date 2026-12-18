@@ -43,11 +43,13 @@ export function createAperture(canvas: HTMLCanvasElement): Aperture {
   const ribbon = new THREE.Mesh(
     geometry,
     new THREE.MeshPhysicalMaterial({
-      color: 0x050505,
-      metalness: 0.65,
-      roughness: 0.32,
-      clearcoat: 0.4,
-      clearcoatRoughness: 0.25,
+      color: 0x2563eb,
+      metalness: 0.25,
+      roughness: 0.2,
+      clearcoat: 0.8,
+      clearcoatRoughness: 0.12,
+      transparent: true,
+      opacity: 0.65,
       side: THREE.DoubleSide,
     }),
   );
@@ -55,10 +57,10 @@ export function createAperture(canvas: HTMLCanvasElement): Aperture {
   const wire = new THREE.Mesh(
     geometry,
     new THREE.MeshBasicMaterial({
-      color: 0xffffff,
+      color: 0x3b82f6,
       wireframe: true,
       transparent: true,
-      opacity: 0.075,
+      opacity: 0.18,
       depthWrite: false,
     }),
   );
@@ -114,20 +116,20 @@ export function createAperture(canvas: HTMLCanvasElement): Aperture {
       void main() {
         float d = distance(gl_PointCoord, vec2(.5));
         float alpha = smoothstep(.5, .04, d) * vAlpha;
-        gl_FragColor = vec4(vec3(1.0), alpha);
+        gl_FragColor = vec4(vec3(0.23, 0.38, 0.9), alpha);
       }
     `,
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
   });
   const particles = new THREE.Points(particlesGeometry, particleMaterial);
   group.add(particles);
 
   const ringMaterial = new THREE.LineBasicMaterial({
-    color: 0xffffff,
+    color: 0x3b82f6,
     transparent: true,
-    opacity: 0.2,
+    opacity: 0.28,
     depthWrite: false,
   });
   const rings: THREE.LineLoop[] = [];
@@ -162,12 +164,12 @@ export function createAperture(canvas: HTMLCanvasElement): Aperture {
   const stars = new THREE.Points(
     starGeometry,
     new THREE.PointsMaterial({
-      color: 0xffffff,
+      color: 0x60a5fa,
       size: 0.018,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.32,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     }),
   );
   scene.add(stars);
@@ -189,18 +191,16 @@ export function createAperture(canvas: HTMLCanvasElement): Aperture {
     gl.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    const wide = width > 800;
-    group.position.set(wide ? 1.8 : 0, wide ? 0.1 : -1.25, 0);
-    group.scale.setScalar(wide ? 0.74 : 0.58);
+    group.position.set(0, 0, 0);
+    group.scale.setScalar(0.82);
     render();
   }
 
   function render() {
-    const wide = width > 800;
     group.rotation.x = -0.22 + pointer.y * 0.16 + scroll * 0.65;
     group.rotation.y = 0.35 + elapsed * 0.075 + pointer.x * 0.22 + scroll * 1.35;
     group.rotation.z = -0.12 + scroll * 0.35;
-    group.position.y = (wide ? 0.1 : -1.25) - scroll * 0.35;
+    group.position.y = -scroll * 0.35;
     camera.position.z = 8.2 + scroll * 1.8;
     stars.rotation.y = elapsed * 0.012;
     rings.forEach((ring, index) => {
