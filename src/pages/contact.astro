@@ -87,6 +87,12 @@ import Arrow from '../components/Arrow.astro';
   .connect .topic-link {
     margin-top: 0;
   }
+  /* Leave room for the full address and its arrow in portrait tablet layouts. */
+  @media (min-width: 761px) and (max-width: 920px) {
+    .connect {
+      grid-template-columns: 56% 44%;
+    }
+  }
   @media (max-width: 760px) {
     .connect {
       padding-block: 44px 0;

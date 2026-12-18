@@ -170,6 +170,17 @@ test('narrow, landscape, portrait tablet and desktop reflow with enlarged readin
       await page.setViewportSize({ width, height });
       const contentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect.soft(contentWidth, route + ' at ' + width).toBeLessThanOrEqual(width + 1);
+      if (route === '/contact/') {
+        const lines = await page.locator('.mail a').evaluateAll((links) =>
+          links.map((link) => {
+            const text = document.createRange();
+            text.selectNodeContents(link.firstChild!);
+            return new Set([...text.getClientRects()].filter((r) => r.width > 0).map((r) => r.y))
+              .size;
+          }),
+        );
+        expect.soft(lines, 'Contact addresses at ' + width).toEqual([1, 1]);
+      }
     }
     // Browser zoom changes the effective viewport. Separately double the
     // computed paragraph size at 320px to catch clipping in long-form copy.
