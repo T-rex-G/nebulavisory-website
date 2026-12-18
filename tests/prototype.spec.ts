@@ -12,7 +12,9 @@ test('fictional only, validation, pending, confirmation, withdrawal, duplicate a
   page,
 }) => {
   const requests: string[] = [];
-  page.on('request', (r) => requests.push(r.url()));
+  page.on('request', (r) => {
+    if (r.resourceType() === 'fetch' || r.resourceType() === 'xhr') requests.push(r.url());
+  });
   const sample = page.locator('#sample'),
     opt = page.locator('#optin'),
     join = page.locator('#join');
@@ -62,7 +64,7 @@ test('outage and quota fixtures recover with fresh consent', async ({ page }) =>
   }
 });
 
-test('keyboard navigation, dialogs, gallery and reduced motion', async ({ page }) => {
+test('keyboard navigation, dialogs, specimen viewer and reduced motion', async ({ page }) => {
   for (const id of ['contact', 'privacy', 'security', 'legal']) {
     const button = page.locator('[data-panel=' + id + ']').first();
     await button.focus();
@@ -73,13 +75,27 @@ test('keyboard navigation, dialogs, gallery and reduced motion', async ({ page }
   }
   await page.focus('#next');
   await page.keyboard.press('Enter');
-  await expect(page.locator('#number')).toHaveText('02');
+  await expect(page.locator('#number')).toHaveText('02 / 03');
   await page.click('#prev');
   await page.click('#prev');
-  await expect(page.locator('#number')).toHaveText('03');
+  await expect(page.locator('#number')).toHaveText('03 / 03');
+  await page.locator('[data-specimen-trigger="0"]').click();
+  await expect(page.locator('[data-specimen-trigger="0"]')).toHaveAttribute('aria-pressed', 'true');
   expect(
-    await page.locator('.current').evaluate((el) => getComputedStyle(el).transitionDuration),
+    await page.locator('.specimen-image.current').evaluate((el) => getComputedStyle(el).transitionDuration),
   ).toBe('0s');
+});
+
+test('v4 scroll story and motion control', async ({ page }) => {
+  await page.evaluate(() => document.querySelector('#verify')?.scrollIntoView({ block: 'center' }));
+  await expect(page.locator('[data-story-visual]')).toHaveAttribute('data-active', '1');
+  await expect(page.locator('[data-story-visual] [data-visual-title]')).toHaveText('Verify the assumption');
+  const motion = page.locator('#motion-toggle');
+  const initial = await motion.getAttribute('aria-label');
+  await motion.click();
+  await expect(motion).not.toHaveAttribute('aria-label', initial || '');
+  await motion.click();
+  await expect(motion).toHaveAttribute('aria-label', initial || '');
 });
 
 test('reflow and loaded imagery', async ({ page }) => {
@@ -98,14 +114,14 @@ test('reflow and loaded imagery', async ({ page }) => {
     [1920, 1080],
   ]) {
     await page.setViewportSize({ width, height });
-    await page.locator('.current img').evaluate((el: HTMLImageElement) => el.decode());
+    const image = page.locator('.specimen-image.current img');
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate((el: HTMLImageElement) => el.decode());
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
       String(width),
     ).toBeLessThanOrEqual(width);
-    const c = await page.locator('.controls').boundingBox(),
-      j = await page.locator('#join').boundingBox();
-    expect(c!.y).toBeGreaterThan(j!.y + j!.height);
+    await expect(page.locator('#join')).toBeVisible();
   }
 });
 

@@ -5,5 +5,9 @@ export default defineConfig({
   output: 'static',
   devToolbar: { enabled: false },
   build: { inlineStylesheets: 'never' },
-  vite: { build: { assetsInlineLimit: 0 }, plugins: [tailwindcss()] },
+  vite: {
+    server: { allowedHosts: true },
+    build: { assetsInlineLimit: 0 },
+    plugins: [tailwindcss()],
+  },
 });

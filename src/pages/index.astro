@@ -2,131 +2,191 @@
 import '../styles/site.css';
 import Panel from '../components/Panel.astro';
 import Arrow from '../components/Arrow.astro';
-import Gallery from '../components/Gallery.astro';
+import SignalField from '../components/SignalField.astro';
+import ResearchStory from '../components/ResearchStory.astro';
+import FieldNotes from '../components/FieldNotes.astro';
 import Waitlist from '../components/Waitlist.astro';
+
+const perspectiveWords = [
+  { text: 'Security', accent: false },
+  { text: 'is', accent: false },
+  { text: 'not', accent: false },
+  { text: 'a', accent: false },
+  { text: 'wall.', accent: false },
+  { text: 'It’s', accent: false },
+  { text: 'a', accent: false },
+  { text: 'living', accent: true },
+  { text: 'system.', accent: true },
+];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090909" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080a09" />
     <meta name="robots" content="noindex,nofollow" />
-    <title>Nebulavisory — Enterprise Cybersecurity</title>
-    <meta
-      name="description"
-      content="Nebulavisory is developing tools to help security teams find weaknesses and verify fixes. Preview the early access waitlist."
-    />
-    <meta property="og:title" content="Nebulavisory — Beyond the perimeter" />
-    <meta property="og:description" content="Enterprise cybersecurity tools in development." />
+    <title>Nebulavisory — See beyond the noise</title>
+    <meta name="description" content="Nebulavisory is building thoughtful cybersecurity research tools that connect signals, verify assumptions and keep people in control." />
+    <meta property="og:title" content="Nebulavisory — See beyond the noise" />
+    <meta property="og:description" content="Cybersecurity research & engineering. A new perspective on signal, verification and controlled action." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/social.jpg" />
-    <meta
-      property="og:image:alt"
-      content="Nebulavisory — Beyond the perimeter. An angular concrete structure against a dark sky."
-    />
+    <meta property="og:image:alt" content="Nebulavisory — See beyond the noise. An angular concrete structure against a dark sky." />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   </head>
   <body>
-    <header class="rail flex items-center justify-between">
-      <div class="brand flex items-center">
-        <img width="40" height="38" alt="" src="/mark.svg" />
-        Nebulavisory
-      </div>
-      <div class="flex items-center">
-        <span class="status flex items-center font-mono uppercase">In development</span>
-        <button class="out flex items-center" data-panel="contact">
-          Contact <Arrow />
-        </button>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" data-site-header>
+      <div class="nav-shell">
+        <a class="brand" href="#overview">
+          <img width="40" height="38" alt="" src="/mark.svg" />
+          <span>Nebulavisory</span><sup>V4</sup>
+        </a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a href="#perspective">Perspective</a>
+          <a href="#research">Research</a>
+          <a href="#platform">Capabilities</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Pause motion">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="pause-icon" d="M5 3h3v14H5zM12 3h3v14h-3z" /><path class="play-icon" d="m6 3 11 7-11 7z" /></svg>
+            <span>Pause motion</span>
+          </button>
+          <button class="nav-contact" type="button" data-panel="contact">Contact</button>
+          <a class="nav-cta" href="#access">Early access <Arrow /></a>
+          <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><i></i><i></i></button>
+        </div>
       </div>
     </header>
-    <main>
-      <div class="pitch rail">
-        <div class="tag flex items-center">Enterprise cybersecurity</div>
-        <h1>
-          Beyond the
-          <br />
-          perimeter<span>.</span>
-        </h1>
-        <p class="summary">
-          Nebulavisory is building tools to help security teams find weaknesses and verify that
-          fixes hold.
-        </p>
-        <Waitlist />
-      </div>
-      <Gallery />
+
+    <main id="main-content">
+      <section id="overview" class="hero" aria-labelledby="headline">
+        <SignalField />
+        <div class="hero-copy section-shell">
+          <div class="eyebrow hero-reveal"><span></span>Cybersecurity research &amp; engineering</div>
+          <h1 id="headline">
+            <span class="hero-line hero-reveal">See beyond</span>
+            <span class="hero-line hero-reveal"><em>the noise.</em></span>
+          </h1>
+          <p class="hero-summary hero-reveal">Nebulavisory is building a new kind of security workspace—one that connects signals, tests assumptions, and keeps people in control.</p>
+          <div class="hero-actions hero-reveal">
+            <a class="button button-primary" href="#research">Explore the vision <Arrow /></a>
+            <a class="button button-ghost" href="#access">Join the waitlist</a>
+          </div>
+        </div>
+        <div class="hero-bottom section-shell hero-reveal">
+          <div class="hero-protocol"><span>01</span><i></i><span>Connect</span><i></i><span>Verify</span><i></i><span>Act</span></div>
+          <a class="scroll-cue" href="#perspective"><span class="scroll-cue-line"></span>Scroll to decode</a>
+        </div>
+      </section>
+
+      <section id="perspective" class="perspective section-light" aria-labelledby="perspective-title">
+        <div class="section-shell">
+          <div class="section-topline"><span>01 / Perspective</span><span>The Nebula view</span></div>
+          <h2 id="perspective-title" class="perspective-statement">
+            {perspectiveWords.map((word) => <><span class:list={['perspective-word', { accent: word.accent }]}>{word.text}</span>{' '}</>)}
+          </h2>
+          <div class="perspective-footer reveal-on-scroll">
+            <p>The strongest defenses don’t just react to isolated events. They understand relationships, test what holds, and learn from every change.</p>
+            <a class="text-link" href="#research">Explore the research <Arrow /></a>
+          </div>
+        </div>
+      </section>
+
+      <ResearchStory />
+
+      <section id="platform" class="platform section-light" aria-labelledby="platform-title">
+        <div class="section-shell">
+          <div class="section-topline"><span>03 / Research areas</span><span>Designed for clarity</span></div>
+          <div class="platform-heading reveal-on-scroll">
+            <h2 id="platform-title">Make complexity<br /><em>feel clear.</em></h2>
+            <p>Not another layer of noise. A considered approach to seeing relationships, challenging assumptions and choosing what happens next.</p>
+          </div>
+          <div class="capability-grid">
+            <article class="capability-card capability-network reveal-on-scroll" data-tilt data-spotlight>
+              <div class="card-topline"><span>01</span><span>Research focus</span><i></i></div>
+              <div class="card-visual network-visual" aria-hidden="true">
+                <svg viewBox="0 0 400 190" fill="none">
+                  <path d="M34 134L116 62L202 112L286 42L366 98M116 62L154 166L202 112L268 164L366 98M34 134L154 166" />
+                  <circle cx="34" cy="134" r="7" /><circle cx="116" cy="62" r="10" /><circle cx="202" cy="112" r="13" /><circle cx="286" cy="42" r="8" /><circle cx="366" cy="98" r="7" /><circle cx="154" cy="166" r="6" /><circle cx="268" cy="164" r="6" />
+                  <circle cx="202" cy="112" r="30" class="visual-orbit" />
+                </svg>
+              </div>
+              <h3>Signal correlation</h3>
+              <p>Connect identity, behavior and context to reveal the relationships that matter.</p>
+              <a class="card-link" href="#connect">Explore the idea <Arrow /></a>
+            </article>
+            <article class="capability-card capability-radar reveal-on-scroll" data-tilt data-spotlight>
+              <div class="card-topline"><span>02</span><span>Research focus</span><i></i></div>
+              <div class="card-visual radar-visual" aria-hidden="true"><i></i><i></i><i></i><span></span><b></b></div>
+              <h3>Adversarial verification</h3>
+              <p>Test assumptions in authorized scenarios and check whether fixes hold.</p>
+              <a class="card-link" href="#verify">Explore the idea <Arrow /></a>
+            </article>
+            <article class="capability-card capability-autonomy reveal-on-scroll" data-tilt data-spotlight>
+              <div class="card-topline"><span>03</span><span>Research focus</span><i></i></div>
+              <div class="card-visual autonomy-visual" aria-hidden="true">
+                <svg viewBox="0 0 400 190" fill="none"><path d="M28 96H126L200 42L274 96H372M126 96V154H200M274 96V38H372" /><circle cx="28" cy="96" r="6" /><circle cx="126" cy="96" r="6" /><circle cx="200" cy="42" r="6" /><circle cx="274" cy="96" r="6" /><circle cx="372" cy="96" r="6" /><rect x="166" y="66" width="68" height="60" rx="14" /><path d="M188 96h24M200 84v24" /></svg>
+              </div>
+              <h3>Controlled autonomy</h3>
+              <p>Set clear boundaries, human approvals and reversible actions.</p>
+              <a class="card-link" href="#act">Explore the idea <Arrow /></a>
+            </article>
+            <FieldNotes />
+          </div>
+        </div>
+      </section>
+
+      <section id="access" class="access" aria-labelledby="access-title">
+        <div class="access-shell">
+          <div class="access-copy reveal-on-scroll">
+            <div class="eyebrow"><span></span>04 / Early access</div>
+            <h2 id="access-title">Help shape<br /><em>what comes next.</em></h2>
+            <p>Follow the research, try the preview flow, and be among the first to hear when early access opens.</p>
+            <div class="access-note"><span class="live-dot"></span><span>In development. No launch date promised.</span></div>
+          </div>
+          <div class="access-panel reveal-on-scroll"><Waitlist /></div>
+        </div>
+      </section>
     </main>
-    <footer class="rail flex items-center justify-between">
-      <p>© 2026 Nebulavisory</p>
-      <nav class="flex items-center" aria-label="Information">
-        <button data-panel="privacy">Privacy</button>
-        <button data-panel="legal">Legal</button>
-        <button class="out flex items-center" data-panel="security">
-          Security <Arrow />
-        </button>
-      </nav>
+
+    <footer class="site-footer">
+      <div class="footer-shell section-shell">
+        <div class="footer-directory">
+          <a class="brand footer-brand" href="#overview"><img width="40" height="38" alt="" src="/mark.svg" /><span>Nebulavisory</span></a>
+          <div><span>General inquiries</span><a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com <Arrow /></a></div>
+          <div><span>Security</span><a href="mailto:security@nebulavisory.com">security@nebulavisory.com <Arrow /></a></div>
+          <a class="back-to-top" href="#overview" aria-label="Back to top"><Arrow /></a>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Nebulavisory <i>V4 / Research preview</i></span>
+          <nav aria-label="Information"><button type="button" data-panel="privacy">Privacy</button><button type="button" data-panel="security">Security</button><button type="button" data-panel="legal">Legal</button></nav>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true"></div>
     </footer>
+
+    <noscript><div class="fallback section-shell">Preview only. JavaScript enables motion and the simulated waitlist. <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a></div></noscript>
     <Panel id="contact" title="Get in touch">
-      <p>For general inquiries, contact us at</p>
-      <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>
-      <p>For security concerns, write to</p>
-      <a href="mailto:security@nebulavisory.com">security@nebulavisory.com</a>
+      <p>For general inquiries, contact us at</p><a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>
+      <p>For security concerns, write to</p><a href="mailto:security@nebulavisory.com">security@nebulavisory.com</a>
     </Panel>
     <Panel id="security" title="Report a concern">
-      <p>
-        Spotted a security issue affecting Nebulavisory? Send a short description and the affected
-        page to
-      </p>
-      <a href="mailto:security@nebulavisory.com">security@nebulavisory.com</a>
+      <p>Spotted a security issue affecting Nebulavisory? Send a short description and the affected page to</p><a href="mailto:security@nebulavisory.com">security@nebulavisory.com</a>
       <p>Leave passwords, personal data and sensitive files out of your email.</p>
     </Panel>
     <Panel id="privacy" title="Privacy notice">
-      <p>
-        This is a prototype. Choose a fictional address to try the waitlist. No signup data
-        leaves your browser and no email is sent. The page uses no trackers or cookies.
-      </p>
-      <p>
-        We plan to ask for your email and consent to send early access and launch notices. You would
-        confirm by email and could unsubscribe at any time.
-      </p>
-      <p>
-        Registration is closed while we review the controller, service providers, transfers,
-        retention and your rights. For privacy questions, contact
-      </p>
-      <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>
+      <p>This is a prototype. Choose a fictional address to try the waitlist. No signup data leaves your browser and no email is sent. The page uses no trackers or cookies.</p>
+      <p>We plan to ask for your email and consent to send early access and launch notices. You would confirm by email and could unsubscribe at any time.</p>
+      <p>Registration is closed while we review the controller, service providers, transfers, retention and your rights. For privacy questions, contact <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a></p>
     </Panel>
     <Panel id="legal" title="Legal information">
-      <p>
-        Nebulavisory is a founder-led cybersecurity initiative in development. This preview does not
-        offer a service or guarantee access or a release date.
-      </p>
-      <p>
-        The architectural studies are original generated illustrations. They do not depict company
-        facilities. Geist and Geist Mono are distributed under the SIL Open Font License.
-      </p>
-      <p>For legal inquiries, contact</p>
-      <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>
+      <p>Nebulavisory is a founder-led cybersecurity initiative in development. This preview does not offer a service or guarantee access or a release date.</p>
+      <p>The architectural studies are original generated illustrations. They do not depict company facilities. Instrument Sans, Instrument Serif and Geist Mono are distributed under the SIL Open Font License.</p>
+      <p>For legal inquiries, contact <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a></p>
     </Panel>
-    <script>
-      for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-panel]')) {
-        trigger.onclick = () =>
-          document.querySelector<HTMLDialogElement>('#' + trigger.dataset.panel)!.showModal();
-      }
-      for (const dialog of document.querySelectorAll('dialog')) {
-        dialog.querySelector<HTMLButtonElement>('.close')!.onclick = () => dialog.close();
-        dialog.onclick = (event) => {
-          if (event.target !== dialog) return;
-          const r = dialog.getBoundingClientRect();
-          if (
-            event.clientX < r.left ||
-            event.clientX > r.right ||
-            event.clientY < r.top ||
-            event.clientY > r.bottom
-          )
-            dialog.close();
-        };
-      }
-    </script>
+    <script src="../scripts/main.ts"></script>
   </body>
 </html>

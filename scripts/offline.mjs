@@ -42,7 +42,7 @@ html = html.replace(
   '<head>',
   '<head><meta http-equiv="Content-Security-Policy" content="' + csp + '">',
 );
-const licenses = ['geist', 'geist-mono']
+const licenses = ['geist-mono', 'instrument-sans', 'instrument-serif']
   .map((name) => read('/licenses/' + name + '.txt').toString())
   .join('\n');
 writeFileSync(

@@ -1,0 +1,61 @@
+---
+const nodes = [
+  [92, 160, 3], [174, 92, 2], [260, 178, 4], [350, 104, 2], [448, 164, 3],
+  [548, 92, 2], [664, 158, 4], [704, 264, 2], [596, 294, 3], [492, 252, 2],
+  [382, 294, 4], [278, 254, 2], [164, 302, 3], [92, 408, 2], [204, 432, 4],
+  [318, 408, 2], [438, 396, 3], [560, 424, 2], [680, 404, 4], [738, 512, 2],
+  [616, 548, 3], [502, 526, 2], [388, 552, 4], [264, 526, 2], [148, 558, 3],
+  [92, 672, 2], [218, 698, 4], [346, 664, 2], [472, 704, 3], [604, 664, 2],
+  [704, 704, 4],
+];
+const routes = [
+  'M92 160 L260 178 L382 294 L492 252 L596 294 L704 264',
+  'M174 92 L350 104 L448 164 L560 424 L616 548 L704 704',
+  'M92 408 L204 432 L318 408 L438 396 L560 424 L680 404',
+  'M148 558 L264 526 L388 552 L502 526 L616 548 L738 512',
+  'M92 672 L218 698 L346 664 L472 704 L604 664 L704 704',
+  'M260 178 L278 254 L204 432 L148 558 L218 698',
+  'M548 92 L596 294 L560 424 L604 664',
+];
+---
+
+<div class="signal-field" aria-hidden="true">
+  <div class="field-aura"></div>
+  <canvas data-signal-canvas width="800" height="800"></canvas>
+  <svg class="field-map" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" fill="none">
+    <defs>
+      <radialGradient id="field-core">
+        <stop offset="0" stop-color="#D9FF83" stop-opacity=".9" />
+        <stop offset=".28" stop-color="#C7F75B" stop-opacity=".2" />
+        <stop offset="1" stop-color="#C7F75B" stop-opacity="0" />
+      </radialGradient>
+      <filter id="field-glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="5" result="blur" />
+        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </defs>
+    <circle cx="400" cy="400" r="290" class="field-ring ring-outer" />
+    <circle cx="400" cy="400" r="218" class="field-ring ring-middle" />
+    <circle cx="400" cy="400" r="138" class="field-ring ring-inner" />
+    <path d="M400 54V126M400 674V746M54 400H126M674 400H746" class="field-axis" />
+    <g class="field-routes">
+      {routes.map((route, i) => <path d={route} class={`field-route route-${i + 1}`} />)}
+    </g>
+    <circle cx="400" cy="400" r="120" fill="url(#field-core)" />
+    <circle cx="400" cy="400" r="35" class="field-core-ring" />
+    <circle cx="400" cy="400" r="8" class="field-core-dot" filter="url(#field-glow)" />
+    <g class="field-nodes">
+      {nodes.map(([x, y, r], i) => (
+        <g class={`field-node node-${i % 5}`}>
+          <circle cx={x} cy={y} r={r + 7} class="node-halo" />
+          <circle cx={x} cy={y} r={r} class="node-dot" />
+          {i % 4 === 0 && <circle cx={x} cy={y} r={r + 14} class="node-pulse" />}
+        </g>
+      ))}
+    </g>
+  </svg>
+  <div class="field-reticle reticle-one"><i></i></div>
+  <div class="field-reticle reticle-two"><i></i></div>
+  <div class="field-hud hud-top"><span class="live-dot"></span> Interactive field <span>Sim / 004</span></div>
+  <div class="field-hud hud-bottom"><span>Move to explore</span><span class="hud-cross">+</span></div>
+</div>
