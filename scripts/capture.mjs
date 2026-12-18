@@ -168,6 +168,13 @@ async function stills(label, options) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(origin + pathFor(route));
     await ready(page);
+    if (route === 'research') {
+      // Let a reader inspect all four illustrations without executing the site.
+      const closed = page.locator('details.topic:not([open]) > summary');
+      const count = await closed.count();
+      for (let i = 0; i < count; i++) await press(closed.first(), touch);
+      assert.equal(await closed.count(), 0);
+    }
     await page.evaluate(async () => {
       for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 0.8) {
         scrollTo({ top: y, behavior: 'instant' });
@@ -242,6 +249,14 @@ function exportTour(input, label, elapsed) {
     '0',
     stem + '.webp',
   );
+  if (label === 'phone') {
+    encode(
+      '-t', '5.45',
+      '-vf', 'fps=15,scale=376:-2:flags=lanczos',
+      '-c:v', 'libwebp_anim', '-quality', '80', '-compression_level', '3',
+      '-loop', '0', 'docs/motion/iris.webp',
+    );
+  }
   console.log('Captured tour', label, elapsed.toFixed(2) + ' s');
 }
 

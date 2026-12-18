@@ -24,3 +24,16 @@ if (menu) {
     if (e.persisted) close();
   });
 }
+
+// Rapid Back/Forward can interrupt a native document transition before it is
+// ready. The browser still commits the destination and restores its focus.
+function watchTransition(event: PageSwapEvent | PageRevealEvent) {
+  event.viewTransition?.ready.catch((error: unknown) => {
+    if (error instanceof DOMException && ['AbortError', 'InvalidStateError'].includes(error.name)) {
+      return;
+    }
+    throw error;
+  });
+}
+window.addEventListener('pageswap', watchTransition);
+window.addEventListener('pagereveal', watchTransition);

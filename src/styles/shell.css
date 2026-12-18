@@ -1,8 +1,8 @@
 /* Normal documents own history and focus. Only the ink and the figure move. */
-@view-transition {
-  navigation: auto;
-}
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
   ::view-transition-old(root) {
     animation: fade-away 0.18s ease-out both;
   }
@@ -505,7 +505,7 @@ body:has(.fallback) :is(#motion, .focus-control) {
     gap: 13px;
   }
   .meter {
-    display: none;
+    width: 32px;
   }
   .datum i {
     background: #494949;

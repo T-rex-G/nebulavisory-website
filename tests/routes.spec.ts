@@ -242,7 +242,8 @@ test('history restores working controls without double toggles or stale page han
   await page.setViewportSize({ width: 1280, height: 850 });
   await open(page, '/');
   const focus = page.locator('.focus-control');
-  for (let round = 0; round < 2; round++) {
+  for (const reducedMotion of ['reduce', 'no-preference'] as const) {
+    await page.emulateMedia({ reducedMotion });
     await page.locator('#overview a.join').press('Enter');
     await expect(page).toHaveURL(/\/technology\/$/);
     const switches = page.locator('.switches button');
