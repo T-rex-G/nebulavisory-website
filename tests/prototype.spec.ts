@@ -10,6 +10,12 @@ const layouts = [
   [568, 320],
   [844, 390],
   [320, 568],
+  [600, 700],
+  [721, 740],
+  [921, 650],
+  [1280, 600],
+  [1536, 695],
+  [2560, 1440],
 ] as const;
 
 test.beforeEach(async ({ page }) => {
@@ -103,7 +109,7 @@ test('reflow and action placement across narrow, tablet and wide layouts', async
       await page.evaluate(() => document.documentElement.scrollWidth),
       label,
     ).toBeLessThanOrEqual(width);
-    for (const selector of ['#overview .join', '.focus-control', 'h1']) {
+    for (const selector of ['#overview .join', '.focus-control', 'h1', '.tools']) {
       const box = (await page.locator(selector).boundingBox())!;
       expect(box.y, label).toBeGreaterThan(0);
       expect(box.y + box.height, label).toBeLessThanOrEqual(height + 1);

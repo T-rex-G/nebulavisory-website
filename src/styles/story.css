@@ -14,7 +14,7 @@
   margin-top: 1.25em;
 }
 #question {
-  font-size: clamp(42px, 5.05vw, 88px);
+  font-size: clamp(42px, 5.05vw, 0.056 * var(--measure));
   line-height: 1.045;
   letter-spacing: -0.048em;
   text-wrap: balance;
@@ -23,7 +23,7 @@
   color: #aaa;
 }
 #story {
-  --figure: min(43vw, 72svh, 745px);
+  --figure: min(43vw, 72svh, 0.47 * var(--measure));
   position: relative;
 }
 .stage {
@@ -177,7 +177,7 @@
   background: var(--signal);
 }
 .chapter h3 {
-  font-size: clamp(42px, 4.9vw, 89px);
+  font-size: clamp(42px, 4.9vw, 0.056 * var(--measure));
   line-height: 1.015;
   letter-spacing: -0.047em;
   font-weight: 500;
@@ -185,7 +185,7 @@
   text-wrap: balance;
 }
 .chapter p {
-  font-size: clamp(18px, 1.45vw, 25px);
+  font-size: clamp(18px, 1.45vw, 0.016 * var(--measure));
   color: var(--silver);
   max-width: 25em;
   letter-spacing: -0.015em;
