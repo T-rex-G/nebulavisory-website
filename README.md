@@ -2,7 +2,7 @@
 
 **See Beyond The Unseen** · Cybersecurity Research & Engineering
 
-[Watch the particle hand](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.3/docs/motion/company-phone.webp) · [Watch the phone tour](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.3/docs/motion/phone.webp) · [See the iris focus](docs/motion/iris.webp) · [Read all four research interests](docs/previews/phone-research-full.webp)
+[Watch the sphere open](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.3/docs/motion/company-phone.webp) · [Watch the phone tour](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.3/docs/motion/phone.webp) · [See the iris focus](docs/motion/iris.webp) · [Read all four research interests](docs/previews/phone-research-full.webp)
 
 [![Nebulavisory corporate opening, silver iris and optical controls](docs/previews/desktop-home.webp)](docs/previews/desktop-home-full.webp)
 
@@ -10,7 +10,7 @@ One site for design and engineering review. The four research interests are ques
 
 ## Watch the actual browser
 
-Watch the particle hand on [phone](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.3/docs/motion/company-phone.webp) or [desktop](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.3/docs/motion/company-desktop.webp). On the Company page, tap the **+** to separate the sphere and reveal the core. Tap **−** to close it.
+Watch the sphere open on [phone](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.3/docs/motion/company-phone.webp) or [desktop](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.3/docs/motion/company-desktop.webp). On the Company page, tap the **+** to separate the sphere and reveal the core. Tap **−** to close it.
 
 | Device | Animated WebP | Browser recording |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Tap the WebP links for a direct visual review. GitHub can serve MP4 as a downloa
 
 Extra reduced-motion openings cover [320 × 568](docs/previews/home-320x568.webp), [600 × 700](docs/previews/home-600x700.webp), [844 × 390](docs/previews/home-844x390.webp), [1280 × 600](docs/previews/home-1280x600.webp), [2560 × 1440](docs/previews/home-2560x1440.webp) and [3840 × 2160](docs/previews/home-3840x2160.webp).
 
-Check the particle hand at [320 × 568](docs/previews/company-320x568.webp), [600 × 700](docs/previews/company-600x700.webp), [844 × 390](docs/previews/company-844x390.webp), [1280 × 600](docs/previews/company-1280x600.webp), [2560 × 1440](docs/previews/company-2560x1440.webp) and [3840 × 2160](docs/previews/company-3840x2160.webp).
+Check the hand and sphere at [320 × 568](docs/previews/company-320x568.webp), [600 × 700](docs/previews/company-600x700.webp), [844 × 390](docs/previews/company-844x390.webp), [1280 × 600](docs/previews/company-1280x600.webp), [2560 × 1440](docs/previews/company-2560x1440.webp) and [3840 × 2160](docs/previews/company-3840x2160.webp).
 
 Each pair opens the **first screen** and **full page**. The full Home uses the motion-free reading layout. Research is expanded for the full-page stills. The recordings show the normal interactive layouts.
 

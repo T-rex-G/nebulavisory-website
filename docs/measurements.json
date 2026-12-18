@@ -2,7 +2,7 @@
   "date": "2026-12-18",
   "units": "KiB of encoded bodies, LCP in ms, CLS unitless, taskPercent = 100 * delta(TaskDuration) / delta(Timestamp).",
   "baseline": "e2e46e2cc910d778983bb7a2fbb3bc4519edb12f",
-  "visitorCode": "c586fc3f84bffe38648961e4aa1ae4cecd25dcc4",
+  "visitorCode": "d63dc1bf22b5386a74f2f7ade67659015b9bffb4",
   "homeMeasurementsAt": "33dc2f731c181db0827bfd57d4b2e0344894cdff",
   "companyMotion": [
     {
@@ -12,33 +12,33 @@
       "height": 844,
       "dpr": 2,
       "intro": {
-        "ms": 3543,
-        "taskPercent": 32.03,
-        "callbacks": 137
+        "ms": 3513,
+        "taskPercent": 22.32,
+        "callbacks": 142
       },
       "idle": {
-        "ms": 2017,
-        "taskPercent": 0.08,
+        "ms": 2004,
+        "taskPercent": 0.06,
         "callbacks": 0
       },
       "open": {
-        "ms": 1880,
-        "taskPercent": 47.33,
-        "callbacks": 89
+        "ms": 1869,
+        "taskPercent": 28.13,
+        "callbacks": 92
       },
       "menu": {
-        "ms": 2007,
-        "taskPercent": 0.39,
+        "ms": 2008,
+        "taskPercent": 0.95,
         "callbacks": 0
       },
       "resumed": {
-        "ms": 363,
-        "taskPercent": 58.55,
+        "ms": 356,
+        "taskPercent": 34.96,
         "callbacks": 22
       },
       "offscreen": {
-        "ms": 2017,
-        "taskPercent": 0.13,
+        "ms": 2009,
+        "taskPercent": 0.16,
         "callbacks": 0
       }
     },
@@ -49,23 +49,23 @@
       "height": 900,
       "dpr": 1,
       "intro": {
-        "ms": 3514,
-        "taskPercent": 48.18,
-        "callbacks": 128
+        "ms": 3535,
+        "taskPercent": 41.27,
+        "callbacks": 140
       },
       "idle": {
         "ms": 2004,
-        "taskPercent": 0.05,
+        "taskPercent": 0.15,
         "callbacks": 0
       },
       "open": {
-        "ms": 1868,
-        "taskPercent": 66.6,
-        "callbacks": 87
+        "ms": 1866,
+        "taskPercent": 50.05,
+        "callbacks": 92
       },
       "offscreen": {
-        "ms": 2006,
-        "taskPercent": 0.46,
+        "ms": 2005,
+        "taskPercent": 1.17,
         "callbacks": 0
       }
     }
@@ -345,15 +345,15 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/404.html",
-      "KiB": 97,
+      "KiB": 98,
       "processorCount": 3,
       "artwork": [],
       "hidden": false,
       "CLS": 0,
-      "LCP": 288,
+      "LCP": 156,
       "active": {
-        "ms": 2003,
-        "taskPercent": 0.76,
+        "ms": 2004,
+        "taskPercent": 0.45,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -368,7 +368,7 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/company/",
-      "KiB": 216,
+      "KiB": 169,
       "processorCount": 3,
       "artwork": [
         "hand-small.webp",
@@ -376,14 +376,14 @@
       ],
       "hidden": false,
       "CLS": 0,
-      "LCP": 236,
+      "LCP": 208,
       "active": {
-        "ms": 2002,
-        "taskPercent": 50.54,
-        "callbacks": 114,
+        "ms": 2001,
+        "taskPercent": 29.58,
+        "callbacks": 117,
         "changes": 0,
         "layout": 0,
-        "heapMiB": 22.99
+        "heapMiB": 1.61
       }
     },
     {
@@ -394,17 +394,17 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/contact/",
-      "KiB": 219,
+      "KiB": 220,
       "processorCount": 3,
       "artwork": [
         "relay-small.webp"
       ],
       "hidden": false,
       "CLS": 0,
-      "LCP": 220,
+      "LCP": 152,
       "active": {
-        "ms": 1996,
-        "taskPercent": 0.97,
+        "ms": 2001,
+        "taskPercent": 0.95,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -419,17 +419,17 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/early-access/",
-      "KiB": 164,
+      "KiB": 165,
       "processorCount": 3,
       "artwork": [
         "interval-small.webp"
       ],
       "hidden": false,
       "CLS": 0,
-      "LCP": 152,
+      "LCP": 164,
       "active": {
-        "ms": 1996,
-        "taskPercent": 0.67,
+        "ms": 1985,
+        "taskPercent": 0.94,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -444,17 +444,17 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/research/",
-      "KiB": 228,
+      "KiB": 229,
       "processorCount": 3,
       "artwork": [
         "orbits-small.webp"
       ],
       "hidden": false,
       "CLS": 0,
-      "LCP": 184,
+      "LCP": 176,
       "active": {
         "ms": 2003,
-        "taskPercent": 3.17,
+        "taskPercent": 2.38,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -469,231 +469,231 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/technology/",
-      "KiB": 111,
-      "processorCount": 3,
-      "artwork": [],
-      "hidden": false,
-      "CLS": 0,
-      "LCP": 152,
-      "active": {
-        "ms": 2012,
-        "taskPercent": 0.82,
-        "callbacks": 0,
-        "changes": 0,
-        "layout": 1,
-        "heapMiB": 1.26
-      }
-    },
-    {
-      "build": "corporate-v03",
-      "run": 1,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/trust/",
-      "KiB": 107,
-      "processorCount": 3,
-      "artwork": [],
-      "hidden": false,
-      "CLS": 0,
-      "LCP": 156,
-      "active": {
-        "ms": 2000,
-        "taskPercent": 1.4,
-        "callbacks": 0,
-        "changes": 0,
-        "layout": 0,
-        "heapMiB": 1.24
-      }
-    },
-    {
-      "build": "corporate-v03",
-      "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/404.html",
-      "KiB": 97,
-      "processorCount": 3,
-      "artwork": [],
-      "hidden": false,
-      "CLS": 0.0012,
-      "LCP": 196,
-      "active": {
-        "ms": 2001,
-        "taskPercent": 0.97,
-        "callbacks": 0,
-        "changes": 0,
-        "layout": 0,
-        "heapMiB": 1.24
-      }
-    },
-    {
-      "build": "corporate-v03",
-      "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/company/",
-      "KiB": 317,
-      "processorCount": 3,
-      "artwork": [
-        "hand.webp",
-        "boundary.webp"
-      ],
-      "hidden": false,
-      "CLS": 0.0008,
-      "LCP": 316,
-      "active": {
-        "ms": 2005,
-        "taskPercent": 79.3,
-        "callbacks": 112,
-        "changes": 0,
-        "layout": 0,
-        "heapMiB": 22.52
-      }
-    },
-    {
-      "build": "corporate-v03",
-      "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/contact/",
-      "KiB": 371,
-      "processorCount": 3,
-      "artwork": [
-        "relay.webp"
-      ],
-      "hidden": false,
-      "CLS": 0.0012,
-      "LCP": 196,
-      "active": {
-        "ms": 2001,
-        "taskPercent": 0.94,
-        "callbacks": 0,
-        "changes": 0,
-        "layout": 0,
-        "heapMiB": 1.24
-      }
-    },
-    {
-      "build": "corporate-v03",
-      "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/early-access/",
-      "KiB": 242,
-      "processorCount": 3,
-      "artwork": [
-        "interval.webp"
-      ],
-      "hidden": false,
-      "CLS": 0.0019,
-      "LCP": 152,
-      "active": {
-        "ms": 2008,
-        "taskPercent": 1.2,
-        "callbacks": 0,
-        "changes": 0,
-        "layout": 0,
-        "heapMiB": 1.24
-      }
-    },
-    {
-      "build": "corporate-v03",
-      "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/research/",
-      "KiB": 382,
-      "processorCount": 3,
-      "artwork": [
-        "orbits.webp"
-      ],
-      "hidden": false,
-      "CLS": 0.0019,
-      "LCP": 244,
-      "active": {
-        "ms": 2002,
-        "taskPercent": 2.66,
-        "callbacks": 0,
-        "changes": 0,
-        "layout": 0,
-        "heapMiB": 1.25
-      }
-    },
-    {
-      "build": "corporate-v03",
-      "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/technology/",
-      "KiB": 111,
-      "processorCount": 3,
-      "artwork": [],
-      "hidden": false,
-      "CLS": 0.002,
-      "LCP": 236,
-      "active": {
-        "ms": 2001,
-        "taskPercent": 0.94,
-        "callbacks": 0,
-        "changes": 0,
-        "layout": 1,
-        "heapMiB": 1.26
-      }
-    },
-    {
-      "build": "corporate-v03",
-      "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/trust/",
-      "KiB": 107,
-      "processorCount": 3,
-      "artwork": [],
-      "hidden": false,
-      "CLS": 0.0025,
-      "LCP": 200,
-      "active": {
-        "ms": 2001,
-        "taskPercent": 0.96,
-        "callbacks": 0,
-        "changes": 0,
-        "layout": 0,
-        "heapMiB": 1.24
-      }
-    },
-    {
-      "build": "corporate-v03",
-      "run": 2,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/404.html",
-      "KiB": 97,
+      "KiB": 112,
       "processorCount": 3,
       "artwork": [],
       "hidden": false,
       "CLS": 0,
       "LCP": 112,
       "active": {
-        "ms": 1997,
-        "taskPercent": 1.21,
+        "ms": 2004,
+        "taskPercent": 1.03,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 1,
+        "heapMiB": 1.26
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/trust/",
+      "KiB": 108,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 172,
+      "active": {
+        "ms": 1999,
+        "taskPercent": 0.65,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/404.html",
+      "KiB": 98,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0.0012,
+      "LCP": 168,
+      "active": {
+        "ms": 2005,
+        "taskPercent": 0.59,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "KiB": 217,
+      "processorCount": 3,
+      "artwork": [
+        "hand.webp",
+        "boundary.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0008,
+      "LCP": 344,
+      "active": {
+        "ms": 2002,
+        "taskPercent": 57.26,
+        "callbacks": 116,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.49
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/contact/",
+      "KiB": 372,
+      "processorCount": 3,
+      "artwork": [
+        "relay.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0012,
+      "LCP": 212,
+      "active": {
+        "ms": 2002,
+        "taskPercent": 1.87,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/early-access/",
+      "KiB": 243,
+      "processorCount": 3,
+      "artwork": [
+        "interval.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0019,
+      "LCP": 180,
+      "active": {
+        "ms": 2003,
+        "taskPercent": 0.89,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/research/",
+      "KiB": 383,
+      "processorCount": 3,
+      "artwork": [
+        "orbits.webp"
+      ],
+      "hidden": false,
+      "CLS": 0.0019,
+      "LCP": 196,
+      "active": {
+        "ms": 2000,
+        "taskPercent": 3.96,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.25
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/technology/",
+      "KiB": 112,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0.002,
+      "LCP": 228,
+      "active": {
+        "ms": 2000,
+        "taskPercent": 3.91,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 1,
+        "heapMiB": 1.26
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/trust/",
+      "KiB": 108,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0.0025,
+      "LCP": 160,
+      "active": {
+        "ms": 2006,
+        "taskPercent": 0.82,
+        "callbacks": 0,
+        "changes": 0,
+        "layout": 0,
+        "heapMiB": 1.24
+      }
+    },
+    {
+      "build": "corporate-v03",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/404.html",
+      "KiB": 98,
+      "processorCount": 3,
+      "artwork": [],
+      "hidden": false,
+      "CLS": 0,
+      "LCP": 136,
+      "active": {
+        "ms": 2006,
+        "taskPercent": 0.82,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -708,7 +708,7 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/company/",
-      "KiB": 216,
+      "KiB": 169,
       "processorCount": 3,
       "artwork": [
         "hand-small.webp",
@@ -716,14 +716,14 @@
       ],
       "hidden": false,
       "CLS": 0,
-      "LCP": 212,
+      "LCP": 196,
       "active": {
-        "ms": 2001,
-        "taskPercent": 45.87,
-        "callbacks": 119,
+        "ms": 2003,
+        "taskPercent": 35.3,
+        "callbacks": 117,
         "changes": 0,
         "layout": 0,
-        "heapMiB": 23.72
+        "heapMiB": 1.46
       }
     },
     {
@@ -734,17 +734,17 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/contact/",
-      "KiB": 219,
+      "KiB": 220,
       "processorCount": 3,
       "artwork": [
         "relay-small.webp"
       ],
       "hidden": false,
       "CLS": 0,
-      "LCP": 152,
+      "LCP": 176,
       "active": {
-        "ms": 2003,
-        "taskPercent": 0.86,
+        "ms": 2005,
+        "taskPercent": 1.38,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -759,17 +759,17 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/early-access/",
-      "KiB": 164,
+      "KiB": 165,
       "processorCount": 3,
       "artwork": [
         "interval-small.webp"
       ],
       "hidden": false,
       "CLS": 0,
-      "LCP": 132,
+      "LCP": 196,
       "active": {
-        "ms": 2006,
-        "taskPercent": 0.77,
+        "ms": 2009,
+        "taskPercent": 2.76,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -784,17 +784,17 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/research/",
-      "KiB": 228,
+      "KiB": 229,
       "processorCount": 3,
       "artwork": [
         "orbits-small.webp"
       ],
       "hidden": false,
       "CLS": 0,
-      "LCP": 140,
+      "LCP": 272,
       "active": {
-        "ms": 2003,
-        "taskPercent": 3.36,
+        "ms": 2012,
+        "taskPercent": 4.34,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -809,15 +809,15 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/technology/",
-      "KiB": 111,
+      "KiB": 112,
       "processorCount": 3,
       "artwork": [],
       "hidden": false,
       "CLS": 0,
-      "LCP": 116,
+      "LCP": 160,
       "active": {
-        "ms": 2003,
-        "taskPercent": 0.48,
+        "ms": 2000,
+        "taskPercent": 1.16,
         "callbacks": 0,
         "changes": 0,
         "layout": 1,
@@ -832,15 +832,15 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/trust/",
-      "KiB": 107,
+      "KiB": 108,
       "processorCount": 3,
       "artwork": [],
       "hidden": false,
       "CLS": 0,
-      "LCP": 128,
+      "LCP": 148,
       "active": {
-        "ms": 2003,
-        "taskPercent": 1.23,
+        "ms": 2008,
+        "taskPercent": 2.14,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -855,15 +855,15 @@
       "dpr": 1,
       "chromium": "156.0.8078.79",
       "route": "/404.html",
-      "KiB": 97,
+      "KiB": 98,
       "processorCount": 3,
       "artwork": [],
       "hidden": false,
       "CLS": 0.0012,
-      "LCP": 196,
+      "LCP": 204,
       "active": {
-        "ms": 1999,
-        "taskPercent": 1.72,
+        "ms": 2000,
+        "taskPercent": 0.84,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -878,7 +878,7 @@
       "dpr": 1,
       "chromium": "156.0.8078.79",
       "route": "/company/",
-      "KiB": 317,
+      "KiB": 217,
       "processorCount": 3,
       "artwork": [
         "hand.webp",
@@ -886,14 +886,14 @@
       ],
       "hidden": false,
       "CLS": 0.0008,
-      "LCP": 408,
+      "LCP": 392,
       "active": {
-        "ms": 1994,
-        "taskPercent": 77.93,
-        "callbacks": 113,
+        "ms": 2006,
+        "taskPercent": 57.56,
+        "callbacks": 110,
         "changes": 0,
         "layout": 0,
-        "heapMiB": 22.73
+        "heapMiB": 1.58
       }
     },
     {
@@ -904,17 +904,17 @@
       "dpr": 1,
       "chromium": "156.0.8078.79",
       "route": "/contact/",
-      "KiB": 371,
+      "KiB": 372,
       "processorCount": 3,
       "artwork": [
         "relay.webp"
       ],
       "hidden": false,
       "CLS": 0.0012,
-      "LCP": 232,
+      "LCP": 244,
       "active": {
-        "ms": 2002,
-        "taskPercent": 0.92,
+        "ms": 1992,
+        "taskPercent": 2.14,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -929,17 +929,17 @@
       "dpr": 1,
       "chromium": "156.0.8078.79",
       "route": "/early-access/",
-      "KiB": 242,
+      "KiB": 243,
       "processorCount": 3,
       "artwork": [
         "interval.webp"
       ],
       "hidden": false,
       "CLS": 0.0019,
-      "LCP": 148,
+      "LCP": 256,
       "active": {
-        "ms": 2003,
-        "taskPercent": 1.96,
+        "ms": 1999,
+        "taskPercent": 1.13,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -954,17 +954,17 @@
       "dpr": 1,
       "chromium": "156.0.8078.79",
       "route": "/research/",
-      "KiB": 382,
+      "KiB": 383,
       "processorCount": 3,
       "artwork": [
         "orbits.webp"
       ],
       "hidden": false,
       "CLS": 0.0019,
-      "LCP": 232,
+      "LCP": 292,
       "active": {
-        "ms": 2003,
-        "taskPercent": 4.07,
+        "ms": 1989,
+        "taskPercent": 3.32,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
@@ -979,15 +979,15 @@
       "dpr": 1,
       "chromium": "156.0.8078.79",
       "route": "/technology/",
-      "KiB": 111,
+      "KiB": 112,
       "processorCount": 3,
       "artwork": [],
       "hidden": false,
       "CLS": 0.002,
-      "LCP": 200,
+      "LCP": 296,
       "active": {
-        "ms": 2001,
-        "taskPercent": 0.89,
+        "ms": 2004,
+        "taskPercent": 0.9,
         "callbacks": 0,
         "changes": 0,
         "layout": 1,
@@ -1002,15 +1002,15 @@
       "dpr": 1,
       "chromium": "156.0.8078.79",
       "route": "/trust/",
-      "KiB": 107,
+      "KiB": 108,
       "processorCount": 3,
       "artwork": [],
       "hidden": false,
-      "CLS": 0,
-      "LCP": 156,
+      "CLS": 0.0025,
+      "LCP": 172,
       "active": {
-        "ms": 1980,
-        "taskPercent": 1.09,
+        "ms": 2004,
+        "taskPercent": 2.1,
         "callbacks": 0,
         "changes": 0,
         "layout": 0,
