@@ -1,6 +1,6 @@
 ---
 import Shell from '../layouts/Shell.astro';
-import Plate from '../components/Plate.astro';
+import Boundary from '../components/Boundary.astro';
 import Next from '../components/Next.astro';
 ---
 
@@ -9,21 +9,38 @@ import Next from '../components/Next.astro';
   description="Nebulavisory is an emerging cybersecurity systems company. Our ambition is to connect independent research with practical systems engineering."
 >
   <div class="company inset">
-    <div class="eyebrow">
-      <i aria-hidden="true"></i> Company
+    <div class="introduction">
+      <div class="eyebrow">
+        <i aria-hidden="true"></i> Company
+      </div>
+      <h1>
+        Independent thinking.
+        <br />
+        <span>Systems engineering.</span>
+      </h1>
+      <p class="lead">
+        Nebulavisory is an emerging cybersecurity systems company. We believe people should set the
+        limits of what automated systems can do.
+      </p>
+      <a class="topic-link" href="#mission">
+        Our mission{' '}
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="M12 3v18m-7-7 7 7 7-7" />
+        </svg>
+      </a>
     </div>
-    <h1>
-      Independent thinking.
-      <br />
-      <span>Systems engineering.</span>
-    </h1>
-    <p class="lead">
-      Nebulavisory is an emerging cybersecurity systems company. We want to bring the questions
-      researchers ask closer to the decisions engineers make.
-    </p>
+    <div class="exhibit">
+      <Boundary />
+    </div>
   </div>
-  <Plate name="fold" />
-  <section class="bright sheet inset mission">
+  <section class="bright sheet inset mission" id="mission">
     <div class="eyebrow">
       <i aria-hidden="true"></i>Our mission
     </div>
@@ -63,27 +80,81 @@ import Next from '../components/Next.astro';
 </Shell>
 <style>
   .company {
-    padding-top: clamp(60px, 7.6vw, 136px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(550px, 51vw, calc(var(--measure) * 0.575));
+    padding-block: clamp(70px, 8vw, 142px);
+    isolation: isolate;
+  }
+  .introduction {
     position: relative;
     z-index: 1;
+    width: 53%;
+  }
+  .company .introduction h1 {
+    font-size: min(4.82vw, 0.054 * var(--measure));
+    margin: 0.54em 0 0.44em -0.04em;
+    line-height: 1.02;
+    text-wrap: wrap;
   }
   .company h1 span {
     color: #aaa;
   }
-  .company h1 {
-    margin-bottom: 0.35em;
-  }
   .company p.lead {
-    max-width: 35em;
+    max-width: 24em;
+    font-size: clamp(1.1rem, 1.55vw, 1.86rem);
   }
-  .company + :global(.fold) {
-    margin-top: 1.6vw;
+  .company .topic-link {
+    margin-top: 1.55em;
+    font-size: clamp(1rem, 1.3vw, 1.4rem);
+  }
+  .exhibit {
+    position: absolute;
+    width: min(62vw, 0.7 * var(--measure));
+    bottom: 0;
+    left: calc(50% + min(0.3vw, 12px));
+  }
+  @media (min-width: 791px) and (max-width: 1050px) {
+    .exhibit {
+      bottom: 5%;
+      mask-image: linear-gradient(black 85%, transparent);
+    }
   }
   .mission,
   .principles {
     display: grid;
     align-items: start;
     grid-template-columns: 30% 1fr;
+  }
+  .mission {
+    position: relative;
+    view-timeline: --arrival block;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+      .mission h2,
+      .mission p {
+        animation-name: read-in;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --arrival;
+        animation-range: entry-crossing 2% entry-crossing 35%;
+      }
+      .mission p {
+        animation-range: entry-crossing 14% entry-crossing 47%;
+      }
+    }
+  }
+  @keyframes read-in {
+    from {
+      translate: 0 24px;
+      opacity: 0.8;
+    }
+    to {
+      translate: 0 0;
+      opacity: 1;
+    }
   }
   .mission .eyebrow {
     margin-top: 1em;
@@ -130,13 +201,29 @@ import Next from '../components/Next.astro';
     line-height: 1.55;
   }
   @media (max-width: 790px) {
-    .company h1 {
-      font-size: clamp(1.75rem, 8.85vw, 4.3rem);
-      margin: 0.75em 0 0.65em;
+    .company {
+      display: block;
+      padding-block: clamp(38px, 6svh, 72px) 0;
     }
-    .company + :global(.fold) {
-      width: 158%;
-      margin: 2em -29% 1em;
+    .introduction {
+      width: 100%;
+    }
+    .company .introduction h1 {
+      font-size: min(8.86vw, 4.2rem);
+      margin: 0.61em 0 0.55em -0.04em;
+    }
+    .company p.lead {
+      font-size: clamp(1.05rem, 4.48vw, 1.42rem);
+      max-width: 28em;
+    }
+    .company .topic-link {
+      margin-top: 0.65em;
+    }
+    .exhibit {
+      position: relative;
+      width: min(126vw, 780px);
+      left: auto;
+      margin: 0.75em 0 0 calc(50% - min(47.88vw, 296.4px));
     }
     .mission,
     .principles,

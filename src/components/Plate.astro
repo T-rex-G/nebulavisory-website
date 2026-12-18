@@ -1,10 +1,9 @@
 ---
 interface Props {
-  name: 'fold' | 'orbits' | 'interval' | 'relay';
+  name: 'orbits' | 'interval' | 'relay';
 }
 const { name } = Astro.props;
 const [width, height] = {
-  fold: [1440, 462],
   orbits: [672, 500],
   interval: [600, 460],
   relay: [610, 550],

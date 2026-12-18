@@ -1,0 +1,222 @@
+<div class="custody">
+  <picture class="hand">
+    <source media="(max-width: 620px)" srcset="/art/hand-small.webp" />
+    <img alt="" width="1350" height="900" src="/art/hand.webp" fetchpriority="high" />
+  </picture>
+  <canvas class="fingers" hidden aria-hidden="true"></canvas>
+  <div class="aperture">
+    <img class="still" alt="" width="348" height="348" src="/art/boundary.webp" />
+    <button
+      class="boundary"
+      hidden
+      aria-label="Separate the layers of the illustration"
+      aria-pressed="false"
+    >
+      <canvas aria-hidden="true"></canvas>
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
+<script src="../scripts/boundary.ts"></script>
+<style>
+  .custody {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    aspect-ratio: 1.25;
+    user-select: none;
+  }
+  .hand,
+  .fingers {
+    width: 100%;
+    height: auto;
+    position: absolute;
+    inset: auto 0 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .custody:has(.fingers:not([hidden])) .hand {
+    visibility: hidden;
+  }
+  .hand img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+  .aperture {
+    position: absolute;
+    width: 36.5%;
+    aspect-ratio: 1;
+    left: 38%;
+    top: 29%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+  }
+  /* Concentrate reflected light at the bottom of the surface, above the palm. */
+  .aperture::before {
+    content: '';
+    position: absolute;
+    inset: -49%;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle closest-side,
+        #060301 3%,
+        #160500e0 34%,
+        #3308009e 46%,
+        #ff48033d 50%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse at 50% 69%,
+        #ff5314f5 0%,
+        #ff410891 15%,
+        #e132081a 38%,
+        transparent 60%
+      );
+    mask-image: linear-gradient(black 76%, transparent 99%);
+    transition: opacity 0.65s;
+  }
+  .aperture:has([aria-pressed='true'])::before {
+    opacity: 0.36;
+  }
+  .boundary {
+    position: absolute;
+    inset: -7%;
+    border-radius: 50%;
+    touch-action: pan-y pinch-zoom;
+    color: var(--signal);
+  }
+  .boundary::before,
+  .boundary::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    inset: 0;
+  }
+  .boundary::before {
+    border: 1px dashed #ff885859;
+    mask-image: conic-gradient(black, transparent 20%, black 50%, transparent 75%, black);
+  }
+  .boundary::after {
+    inset: -2%;
+    background: repeating-conic-gradient(from -16deg, #ffac77 0 0.3deg, transparent 0.3deg 5deg);
+    mask-image: radial-gradient(circle closest-side, transparent 95%, black 96%);
+    clip-path: circle(50%);
+  }
+  .boundary span {
+    position: absolute;
+    width: clamp(33px, 3.1vw, 54px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    inset: 7% 25% auto auto;
+    translate: 50% -50%;
+    background: #101010;
+    border: 1px solid #ff8159;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+  }
+  .boundary span::before,
+  .boundary span::after {
+    content: '';
+    width: 42%;
+    height: 1.5px;
+    background: #fff;
+    grid-area: 1/1;
+  }
+  .boundary span::after {
+    transform: rotate(90deg);
+    transition: transform 0.35s;
+  }
+  .boundary[aria-pressed='true'] span::after {
+    transform: rotate(0deg);
+  }
+  .boundary:focus-visible span,
+  .boundary:hover span {
+    background: var(--signal);
+  }
+  .boundary:is(:focus-visible, :hover) span::before,
+  .boundary:is(:focus-visible, :hover) span::after {
+    background: #050505;
+  }
+  .boundary canvas,
+  .still {
+    position: absolute;
+    width: 177.5%;
+    height: 177.5%;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .boundary canvas {
+    width: 155.7%;
+    height: 155.7%;
+  }
+  .aperture:has(.boundary:not([hidden])) .still {
+    visibility: hidden;
+  }
+  @media (min-width: 1920px) {
+    .hand,
+    .fingers {
+      mask-image: linear-gradient(to right, black 77%, transparent);
+    }
+  }
+
+  /* The hand releases the signal as its paper chapter approaches. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+      .custody {
+        view-timeline: --gesture block;
+      }
+      .fingers,
+      .hand {
+        animation-name: withdraw;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --gesture;
+        animation-range: exit-crossing -8% exit-crossing 62%;
+      }
+      .aperture {
+        animation-name: lift-signal;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --gesture;
+        animation-range: exit-crossing -8% exit-crossing 35%;
+      }
+      .boundary::after {
+        animation-name: turn-scale;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --gesture;
+        animation-range: exit-crossing -8% exit-crossing 50%;
+      }
+    }
+  }
+  @keyframes withdraw {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 10%;
+    }
+  }
+  @keyframes lift-signal {
+    from {
+      transform: translate(-50%, -50%);
+    }
+    to {
+      transform: translate(-50%, -59%) scale(0.85);
+    }
+  }
+  @keyframes turn-scale {
+    from {
+      rotate: 0deg;
+    }
+    to {
+      rotate: 42deg;
+    }
+  }
+</style>

@@ -6,12 +6,11 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 try {
   const page = await browser.newPage();
   for (const [name, width, height, density] of [
-    ['fold', 1440, 462, 1.75],
     ['orbits', 672, 500, 2],
     ['relay', 610, 550, 2],
     ['interval', 600, 460, 2],
   ]) {
-    for (const scale of [density, name === 'fold' ? 1 : 1.27]) {
+    for (const scale of [density, 1.27]) {
       const uri = await page.evaluate(
         ({ name, width, height, scale }) => {
           const c = document.createElement('canvas');
@@ -47,37 +46,6 @@ try {
             ring(x, y, 17, fire, 0.8, 1, [1, 4]);
             ring(x, y, 5, ink, 1, 10);
             ring(x, y, 2, fire, 1, 4);
-          }
-          if (name === 'fold') {
-            // Silvery ruled surfaces share an inflection. A single filament crosses the seam.
-            for (let layer = 0; layer < 2; layer++) {
-              const path = (t, u) => [
-                width * t,
-                232 +
-                  (layer ? 1 : -1) *
-                    (38 +
-                      (85 + u * 150) *
-                        sin((t - 0.06) * tau + u * 1.25 + layer * 0.6) *
-                        (0.63 + 0.33 * cos(t * 4 * PI + 2.5)) +
-                      55 * cos(t * 15 - u * 3.7) +
-                      30 * sin(t * 6 - u * 4)),
-              ];
-              for (let n = 0; n <= 142; n++) {
-                const u = n / 142;
-                pen(
-                  paper,
-                  n % 9 === 0 ? 1.2 : 0.77,
-                  0.18 + 0.68 * pow(cos(PI * u * 1.3 + layer + 0.2), 2),
-                  layer ? [1.75, 1.65] : [],
-                );
-                curve(520, (t) => path(t, u));
-              }
-              if (layer === 1) {
-                pen(fire, 2.6);
-                curve(560, (t) => path(t, 0.53));
-                for (const x of [0.21, 0.57, 0.85]) point(...path(x, 0.53));
-              }
-            }
           }
           if (name === 'orbits') {
             ctx.translate(336, 250);

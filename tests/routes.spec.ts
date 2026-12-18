@@ -319,6 +319,10 @@ test.describe('native navigation', () => {
     for (const route of routes) {
       await page.goto(route);
       await expect(page.locator('main h1')).toBeVisible();
+      if (route === '/company/') {
+        await expect(page.locator('.still')).toBeVisible();
+        await expect(page.locator('.boundary')).toBeHidden();
+      }
       if (route === '/technology/') await expect(page.locator('.notes h2:visible')).toHaveCount(3);
       await expect(page.locator('.bar .brand').first()).toBeVisible();
       await expect(
@@ -365,6 +369,7 @@ for (const [width, height] of [
             (el as HTMLDetailsElement).open = true;
           });
       if (route === '/technology/') await page.locator('.switches button').nth(1).click();
+      if (route === '/company/') await page.locator('.boundary').click();
       await scan(page, route);
       if (route === '/') {
         if (width === 390) {
@@ -395,9 +400,8 @@ test('decision follows the selected question and the other pages stay independen
   }
   for (const route of routes.slice(1)) {
     await open(page, route);
-    await expect(page.locator('canvas, .instrument, dialog, #state, #result, #motion')).toHaveCount(
-      0,
-    );
+    await expect(page.locator('canvas')).toHaveCount(route === '/company/' ? 2 : 0);
+    await expect(page.locator('.instrument, dialog, #state, #result, #motion')).toHaveCount(0);
     const scripts = await page
       .locator('script[src]')
       .evaluateAll((items) => items.map((item) => item.getAttribute('src')));
@@ -432,4 +436,84 @@ test('the four figures and visible chapter links stay available under mobile tex
     await link.evaluate((e) => e.scrollIntoView({ behavior: 'instant', block: 'end' }));
     await expect(link).toBeInViewport();
   }
+});
+
+test('Company illustration separates on demand and releases its backing store on pagehide', async ({
+  page,
+}) => {
+  await open(page, '/company/');
+  const control = page.getByRole('button', { name: 'Separate the layers of the illustration' });
+  const image = page.locator('.still');
+  const widths = () =>
+    page
+      .locator('canvas')
+      .evaluateAll((nodes) => nodes.map((el) => (el as HTMLCanvasElement).width));
+  const ready = async () => (await widths()).filter((n) => n > 100).length;
+  const pose = () =>
+    page.locator('.fingers').evaluate((el) => (el as HTMLCanvasElement).toDataURL('image/png'));
+  await expect(control).toHaveAttribute('aria-pressed', 'false');
+  await expect.poll(ready).toBe(2);
+  await expect(image).toBeHidden();
+  const initial = await pose();
+  await control.press('Enter');
+  await expect.poll(async () => (await pose()) !== initial).toBe(true);
+  await expect(control).toHaveAttribute('aria-pressed', 'true');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })),
+  );
+  expect(await widths()).toEqual([0, 0]);
+  await expect(image).toBeVisible();
+  await page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })),
+  );
+  await expect.poll(ready).toBe(2);
+  await expect(control).toHaveAttribute('aria-pressed', 'true');
+  await control.press('Space');
+  await expect(control).toHaveAttribute('aria-pressed', 'false');
+  await expect(control).toBeFocused();
+});
+
+test('Company falls back to the static particle study when Canvas is unavailable', async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null }),
+  );
+  await open(page, '/company/');
+  await expect(page.locator('.boundary')).toBeHidden();
+  await expect(page.locator('.still')).toBeVisible();
+  await expect(page.locator('.hand img')).toBeVisible();
+  await page
+    .locator('.hand img, .still')
+    .evaluateAll((images) => Promise.all(images.map((el) => (el as HTMLImageElement).decode())));
+  await page.locator('a[href="#mission"]').click();
+  await expect(page.locator('#mission')).toBeInViewport();
+});
+
+test('native scroll lifts the signal from the palm and reverses without moving the document', async ({
+  page,
+  browserName,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await open(page, '/company/');
+  const orb = page.locator('.aperture');
+  const width = () => orb.evaluate((el) => el.getBoundingClientRect().width);
+  const initial = await width();
+  const supported = await page.evaluate(
+    () =>
+      CSS.supports('animation-timeline: view()') &&
+      CSS.supports('animation-range: exit-crossing 0% exit-crossing 50%'),
+  );
+  if (browserName === 'chromium') expect(supported).toBe(true);
+  await page.evaluate(() => window.scrollTo({ top: 490, behavior: 'instant' }));
+  if (supported) await expect.poll(width).toBeLessThan(initial * 0.96);
+  else expect(await width()).toBeCloseTo(initial, 0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(width).toBeCloseTo(initial, 0);
+  expect(await page.evaluate(() => scrollY)).toBeCloseTo(490, 0);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect.poll(width).toBeCloseTo(initial, 0);
 });
