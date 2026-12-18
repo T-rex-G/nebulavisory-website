@@ -2,26 +2,41 @@
 
 **See Beyond The Unseen**
 
-Corporate pre-launch preview · v3-based motion edition
+Independent cybersecurity research & engineering · cinematic pre-launch preview
 
-A monochrome cybersecurity site built around the original globe and corporate identity. The new field study adds pointer-reactive particles, orbit/network/still modes and density controls. A quieter editorial layer introduces the research point of view, operating principles and early access without changing the underlying brand.
+A monochrome editorial site built around an original procedural WebGL aperture, responsive navigation, a sequential research chamber and a fictional early-access experience.
 
-![Desktop preview of the Nebulavisory landing page](docs/previews/desktop.png)
+![Desktop WebP preview of the Nebulavisory landing page](docs/previews/desktop.webp)
+
+## Preview deliverables
+
+The stills use reduced motion. WebP and PNG versions are included; the PNG full-page captures preserve the original image dimensions.
 
 | Layout | Opening view | Full page |
 | --- | --- | --- |
-| Phone | [PNG](docs/previews/phone.png) | [PNG](docs/previews/phone-full.png) |
-| Tablet | [PNG](docs/previews/tablet.png) | [PNG](docs/previews/tablet-full.png) |
-| Desktop | [PNG](docs/previews/desktop.png) | [PNG](docs/previews/desktop-full.png) |
+| Phone | [WebP](docs/previews/phone.webp) · [PNG](docs/previews/phone.png) | [WebP](docs/previews/phone-full.webp) · [PNG](docs/previews/phone-full.png) |
+| Tablet | [WebP](docs/previews/tablet.webp) · [PNG](docs/previews/tablet.png) | [WebP](docs/previews/tablet-full.webp) · [PNG](docs/previews/tablet-full.png) |
+| Desktop | [WebP](docs/previews/desktop.webp) · [PNG](docs/previews/desktop.png) | [WebP](docs/previews/desktop-full.webp) · [PNG](docs/previews/desktop-full.png) |
 
-The stills use reduced motion. The [waitlist dialog](docs/previews/waitlist.png) shows the local preview flow. To interact with the single-file prototype, download [Nebulavisory.html](docs/previews/Nebulavisory.html) and open it in a browser that permits local scripts.
+The very tall phone and tablet full-page WebPs are resized to fit WebP's dimension limit; use the PNG links for the unresized captures. The [waitlist dialog](docs/previews/waitlist.webp) ([PNG](docs/previews/waitlist.png)) shows the local preview flow.
+
+### Scrolling and interaction videos
+
+These recordings show actual scrolling through the hero, editorial sections, research sequence, early-access section and footer:
+
+- **Desktop:** [MP4](docs/motion/desktop-scroll.mp4) · [animated WebP](docs/motion/desktop-scroll.webp)
+- **Phone:** [MP4](docs/motion/phone-scroll.mp4) · [animated WebP](docs/motion/phone-scroll.webp)
+
+Additional interaction recordings are available for [desktop](docs/motion/desktop.mp4) ([animated WebP](docs/motion/desktop.webp)) and [phone](docs/motion/phone.mp4) ([animated WebP](docs/motion/phone.webp)).
+
+To interact with the standalone prototype, download [Nebulavisory.html](docs/previews/Nebulavisory.html) and open it in a browser that permits local scripts.
 
 ## Explore the preview
 
-- Move across the globe to disturb the simulated field. Use **Orbit**, **Nodes** or **Still**, and adjust **Density**.
-- Pause or replay motion with the hero control. Reduced-motion preferences are respected.
-- Scroll through the point of view, principles and research agenda. Research disclosures also move the diagram.
-- Try the early access flow with `demo@example.test`, grant sample consent, join, simulate confirmation and unsubscribe. Other fixtures exercise invalid input, duplicates, outage and quota exhaustion.
+- Move across the hero to bend the procedural aperture. Scroll to move the scene through the page.
+- Pause or replay motion with the hero control. Reduced-motion preferences start in a static state.
+- Scroll through the point of view, capabilities and four research chapters. Small screens and reduced-motion mode use a normal vertical research sequence.
+- Open navigation and information dialogs with the header controls. The waitlist accepts only its fictional fixtures, including `demo@example.test`.
 
 The waitlist is a fictional, local simulation only: it collects no registrations, stores no signup data, sets no cookies, sends no email and uses no analytics. Contact links open the device’s mail app.
 
@@ -41,8 +56,10 @@ npm run review
 
 For browser tests, build first and run `npx playwright test --project=chromium`. Set `CHROMIUM_PATH` to a local Chromium binary. Firefox and WebKit require their own Playwright browser installations.
 
+To regenerate the scrolling recordings, keep the review server running, provide Chromium and FFmpeg, then run `node scripts/scroll-capture.mjs`.
+
 ## Assets and licenses
 
-The site retains the original Nebulavisory mark and the project-authored globe artwork. Instrument Sans, Geist Mono and Tailwind are self-hosted; their notices are in [public/licenses](public/licenses). GSAP provides the interface motion, and the field study is rendered locally with Canvas. The network is an illustration using public-domain Natural Earth geography, not a live threat map.
+The site retains the original Nebulavisory mark and uses a project-authored WebP poster with a locally rendered Three.js aperture. Instrument Sans, Geist Mono and Tailwind are self-hosted; their notices are in [public/licenses](public/licenses). GSAP, Three.js and Lenis notices are included there as well. The visuals are simulated and do not represent monitored systems, live events or a threat map.
 
 [Visual direction](docs/design.md) · [Engineering decisions](docs/architecture.md) · [Research references](docs/references.md) · [Verification](docs/verification.md)

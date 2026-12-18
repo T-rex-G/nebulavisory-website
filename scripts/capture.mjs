@@ -39,7 +39,7 @@ try {
     await still.screenshot({ path: base + '.png', caret: 'initial' });
     await still.screenshot({ path: base + '-full.png', fullPage: true, caret: 'initial' });
     if (label === 'phone') {
-      await still.click('#overview .join');
+      await still.click('#overview [data-panel="signup"]');
       await still.selectOption('#sample', 'demo');
       await still.screenshot({ path: 'docs/previews/waitlist.png', caret: 'initial' });
     }
@@ -65,21 +65,17 @@ try {
     await beat(550);
     await press('#motion');
     await beat(730);
-    await press('.tools a');
+    await press('#overview .button-light');
     await beat(1550);
-    if (touch) {
-      await page.evaluate(() => window.scrollBy({ top: 139, behavior: 'smooth' }));
-      await beat(600);
-    }
-    await press('details:nth-of-type(2) summary');
-    await beat(1460);
-    await press('details:nth-of-type(3) summary');
-    await beat(1470);
+    await page.locator('#research').scrollIntoViewIfNeeded();
+    await beat(900);
+    await page.evaluate(() => window.scrollBy({ top: innerHeight * 2, behavior: 'smooth' }));
+    await beat(1200);
     await page.evaluate(() =>
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }),
     );
     await beat(1480);
-    await press('#access .join');
+    await press('#access [data-panel="signup"]');
     await beat(700);
     await page.selectOption('#sample', 'demo');
     await beat(450);

@@ -4,12 +4,16 @@ Astro produces a static HTML page with strict TypeScript and Tailwind through Vi
 
 ## Client layers
 
-- `src/scripts/main.ts` coordinates the finite GSAP timeline, disclosures, dialogs, motion preference and scroll feedback.
-- `src/scripts/field.ts` owns the local Canvas renderer. It uses deterministic geometry, capped pixel density and a roughly 30 fps decorative animation loop. The existing image remains the no-script fallback.
+- `src/scripts/main.ts` coordinates GSAP and ScrollTrigger, Lenis smooth scrolling, navigation, dialogs, reveals, motion preferences and the sequential research timeline.
+- `src/scripts/aperture.ts` owns the local Three.js hero renderer. It uses deterministic geometry, capped pixel density and visibility-aware animation. The authored WebP poster remains the no-script and WebGL-failure fallback.
 - `src/scripts/waitlist.ts` contains only fixture-driven simulation behavior. It does not submit forms, use a provider, persist signups or send email.
-- `src/scripts/geometry.ts` supplies the research diagram’s deterministic positions.
+- `src/pages/index.astro` and `src/styles/site.css` provide the inline SVG research graphics, responsive layout and reduced-motion/no-JavaScript alternatives.
 
-The production build preserves the GSAP license notices in `astro.config.mjs`. The Vite server allows preview hosts so the sandbox preview can load the site.
+The production build preserves dependency license notices in `astro.config.mjs`. The Vite server allows preview hosts so the sandbox preview can load the site.
+
+## Preview capture
+
+`scripts/capture.mjs` records the reduced-motion stills and interaction videos. `scripts/scroll-capture.mjs` records dedicated desktop and phone scroll sequences as MP4 and animated WebP files. Both use the local review server and require Playwright's Chromium and FFmpeg video support.
 
 ## Delivery and privacy
 

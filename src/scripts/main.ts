@@ -1,277 +1,70 @@
 import { gsap } from 'gsap';
-import { transform } from './geometry';
-import { field } from './field';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import { createAperture, type Aperture } from './aperture';
 import './waitlist';
 
+gsap.registerPlugin(ScrollTrigger);
 document.documentElement.classList.add('js');
 
 const select = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
-const button = select<HTMLButtonElement>('#motion');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const hero = select('#overview');
-const figure = document.querySelector<SVGSVGElement>('.diagram')!;
-const small = matchMedia('(max-width: 720px)');
-const constrained = small.matches || navigator.hardwareConcurrency <= 4;
-let stopped = reduce.matches;
-let finished = false;
-let onScreen = true;
-let figureInView = false;
-let suspended = false;
-const hasDialog = () => !!document.querySelector('dialog[open]');
-const inactive = () => suspended || document.hidden || hasDialog();
-const allowed = () => !reduce.matches && !stopped;
-
-// A single traversal. The plate, paths and text are visible without the timeline.
-const traversal = gsap.timeline({
-  paused: true,
-  onComplete() {
-    finished = true;
-    button.setAttribute('aria-label', 'Replay motion');
-  },
-});
-const duration = constrained ? 11 : 16;
-const pulses = gsap.utils.toArray<SVGGElement>('.pulse');
-const nodes = gsap.utils.toArray<SVGCircleElement>('.ripple');
-if (navigator.hardwareConcurrency > 4) {
-  traversal.fromTo(
-    '.atlas',
-    { scale: constrained ? 1.045 : 1.075 },
-    { scale: 1, ease: 'power2.out', duration: duration * 0.8, immediateRender: false },
-    0,
-  );
-}
-traversal.to('.meter i', { scaleX: 1, duration, ease: 'none' }, 0);
-const flight = constrained ? 1.46 : 2.1;
-const burst = (node: number, time: number) => {
-  traversal.fromTo(
-    nodes[node],
-    { attr: { r: 10 }, opacity: 0.96 },
-    { attr: { r: 54 }, opacity: 0, ease: 'power2.out', duration: 1.18, immediateRender: false },
-    time,
-  );
-};
-const triggered = new Set<string>();
-for (const pulse of pulses) {
-  const { start, source, destination } = pulse.dataset;
-  const at = Number(start) * (duration - flight - 1);
-  if (!triggered.has(source!)) burst(Number(source), at);
-  triggered.add(source!);
-  triggered.add(destination!);
-  traversal.to(
-    pulse,
-    { attr: { 'stroke-dashoffset': 15 }, duration: flight, ease: 'sine.inOut' },
-    at,
-  );
-  burst(Number(destination), at + flight * 0.79);
-}
-const intro = gsap.timeline({ paused: true });
-if (allowed()) {
-  intro
-    .fromTo(
-      'h1 span',
-      { yPercent: 11, opacity: 0.62 },
-      {
-        opacity: 1,
-        yPercent: 0,
-        duration: 0.85,
-        stagger: 0.095,
-        ease: 'expo.out',
-        clearProps: 'opacity,transform',
-        immediateRender: false,
-      },
-      0,
-    )
-    .fromTo(
-      '.hero-copy p,.hero-copy .join',
-      { y: 9, opacity: 0.63 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.68,
-        stagger: 0.065,
-        ease: 'power3.out',
-        clearProps: 'opacity,transform',
-        immediateRender: false,
-      },
-      0.12,
-    );
-}
-
-let diagramMotion: gsap.core.Tween | undefined;
-let revealed = false;
-let reveal: gsap.core.Tween | undefined;
-function sync() {
-  const block = inactive();
-  field.setPaused(block || stopped || reduce.matches);
-  if (!finished) traversal.paused(block || stopped || !onScreen);
-  if (intro.progress() < 1) intro.paused(block || stopped || !onScreen);
-  if (diagramMotion && diagramMotion.progress() < 1) diagramMotion.paused(block || !figureInView);
-  if (reveal && reveal.progress() < 1) reveal.paused(block || !figureInView);
-}
-function setStopped(value: boolean) {
-  stopped = value;
-  document.documentElement.classList.toggle('motion-enabled', allowed());
-  if (stopped) {
-    intro.progress(1);
-    diagramMotion?.progress(1);
-    reveal?.progress(1);
-    gsap.getTweensOf('dialog,details p,#result').forEach((t) => t.progress(1));
-  } else if (finished) {
-    finished = false;
-    traversal.restart().pause();
-  }
-  button.setAttribute('aria-label', stopped ? 'Play motion' : 'Pause motion');
-  sync();
-}
-button.onclick = () => setStopped(!stopped && !finished);
-reduce.addEventListener('change', () => setStopped(reduce.matches));
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (entry.target === hero) onScreen = entry.intersectionRatio >= 0.01;
-      else {
-        figureInView = entry.intersectionRatio >= 0.01;
-        if (!revealed && figureInView) {
-          revealed = true;
-          if (allowed())
-            reveal = gsap.fromTo(
-              '.diagram g circle',
-              { opacity: 0.21 },
-              {
-                opacity: 1,
-                duration: 0.56,
-                stagger: 0.014,
-                clearProps: 'opacity',
-                ease: 'power2.out',
-              },
-            );
-        }
-      }
-    }
-    sync();
-  },
-  { threshold: [0, 0.01] },
-);
-function watch() {
-  onScreen = hero.getBoundingClientRect().bottom > 0;
-  observer.observe(hero);
-  observer.observe(figure);
-}
-watch();
-setStopped(stopped);
-document.addEventListener('visibilitychange', sync);
-window.addEventListener('pagehide', () => {
-  suspended = true;
-  observer.disconnect();
-  sync();
-});
-window.addEventListener('pageshow', (event) => {
-  if (event.persisted) {
-    suspended = false;
-    watch();
-    sync();
-  }
-});
-
-// Native disclosures stay usable if scripting is unavailable.
-const circles = gsap.utils.toArray<SVGCircleElement>('.diagram g circle');
-const topics = gsap.utils.toArray<HTMLDetailsElement>('details');
-topics.forEach((topic, i) => {
-  topic.addEventListener('toggle', () => {
-    if (!topic.open) return;
-    diagramMotion?.kill();
-    const matrix = (index: number) => transform(index, i);
-    if (!allowed() || !figureInView) {
-      circles.forEach((circle, k) => circle.setAttribute('transform', matrix(k)));
-      return;
-    }
-    diagramMotion = gsap.to(circles, {
-      attr: { transform: matrix },
-      duration: 0.72,
-      ease: 'power3.inOut',
-      stagger: 0.004,
-    });
-    gsap.fromTo(
-      topic.querySelector('p'),
-      { opacity: 0.35, y: 6 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.34,
-        ease: 'power2.out',
-        clearProps: 'opacity,transform',
-        overwrite: true,
-      },
-    );
-  });
-});
-function arrive(panel: HTMLElement) {
-  if (allowed())
-    gsap.fromTo(
-      panel,
-      { opacity: 0.48, y: 12 },
-      {
-        opacity: 1,
-        y: 0,
-        ease: 'power3.out',
-        duration: 0.38,
-        overwrite: true,
-        clearProps: 'opacity,transform',
-      },
-    );
-}
-for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-panel]')) {
-  trigger.onclick = () => {
-    const dialog = select<HTMLDialogElement>('#' + trigger.dataset.panel);
-    dialog.showModal();
-    sync();
-    arrive(dialog);
-  };
-}
-for (const dialog of document.querySelectorAll('dialog')) {
-  dialog.querySelector<HTMLButtonElement>('.close')!.onclick = () => dialog.close();
-  dialog.onclose = () => {
-    gsap.killTweensOf(dialog);
-    sync();
-  };
-  dialog.onclick = (e) => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-      dialog.close();
-  };
-}
-new MutationObserver(() => arrive(select('#result'))).observe(select('#state'), {
-  childList: true,
-});
-
-// Scroll progress is intentionally quiet: it gives the long page a sense of
-// forward movement without turning the reading experience into a game.
-const progress = document.querySelector<HTMLElement>('.scroll-progress i');
-const manifesto = document.querySelector<HTMLElement>('#manifesto');
-const rule = document.querySelector<HTMLElement>('.manifesto-rule i');
-const access = document.querySelector<HTMLElement>('.access-orbit');
+const finePointer = matchMedia('(pointer: fine)');
+const hero = select<HTMLElement>('#overview');
+const canvas = document.querySelector<HTMLCanvasElement>('#aperture-canvas');
+const aperture: Aperture = canvas
+  ? createAperture(canvas)
+  : { active: false, setScroll: () => {}, setPaused: () => {} };
+const motionButton = select<HTMLButtonElement>('#motion');
+const header = select<HTMLElement>('[data-header]');
+const progressBar = document.querySelector<HTMLElement>('.scroll-progress i');
 const revealItems = document.querySelectorAll<HTMLElement>('[data-reveal]');
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
+let stopped = reduce.matches;
+let lenis: Lenis | undefined;
+let lenisTick: ((time: number) => void) | undefined;
 let scrollQueued = false;
+
+const hasDialog = () => !!document.querySelector('dialog[open]');
+function syncMotion() {
+  const menu = document.querySelector<HTMLElement>('#mobile-menu');
+  const modalOpen = hasDialog() || (menu ? !menu.hidden : false);
+  aperture.setPaused(stopped || document.hidden || modalOpen);
+  if (modalOpen) lenis?.stop();
+  else lenis?.start();
+  document.documentElement.classList.toggle('motion-paused', stopped || reduce.matches);
+  motionButton.disabled = reduce.matches;
+  motionButton.title = reduce.matches ? 'Motion is reduced by your system preference' : '';
+  motionButton.setAttribute(
+    'aria-label',
+    reduce.matches ? 'Motion reduced by system' : stopped ? 'Play motion' : 'Pause motion',
+  );
+}
+
+function createSmoothScroll() {
+  if (reduce.matches || lenis) return;
+  lenis = new Lenis({ duration: 1.15, smoothWheel: true, syncTouch: false });
+  lenis.on('scroll', ScrollTrigger.update);
+  lenisTick = (time) => lenis?.raf(time * 1000);
+  gsap.ticker.add(lenisTick);
+  gsap.ticker.lagSmoothing(0);
+}
+function destroySmoothScroll() {
+  if (lenisTick) gsap.ticker.remove(lenisTick);
+  lenisTick = undefined;
+  lenis?.destroy();
+  lenis = undefined;
+}
+createSmoothScroll();
+
 function updateScroll() {
   scrollQueued = false;
   const distance = document.documentElement.scrollHeight - innerHeight;
-  progress?.style.setProperty('transform', `scaleX(${clamp(scrollY / Math.max(distance, 1))})`);
-  if (manifesto && rule) {
-    const rect = manifesto.getBoundingClientRect();
-    const amount = clamp((innerHeight - rect.top) / (innerHeight + rect.height));
-    rule.style.transform = `scaleX(${0.18 + amount * 0.82})`;
-  }
-  if (access) {
-    const rect = access.parentElement!.getBoundingClientRect();
-    const amount = clamp((innerHeight - rect.top) / (innerHeight + rect.height));
-    access.style.setProperty('--orbit-turn', `${(amount - 0.5) * 32}deg`);
-  }
-  // A direct anchor jump can pass several sections without an intersection
-  // callback. Reveal everything above the reading line as well as what enters.
+  progressBar?.style.setProperty('transform', `scaleX(${clamp(scrollY / Math.max(distance, 1))})`);
+  header.classList.toggle('is-scrolled', scrollY > 30);
+  aperture.setScroll(clamp(scrollY / Math.max(hero.offsetHeight, 1)));
+  // Direct anchor jumps can pass sections without an intersection callback.
   for (const item of revealItems) {
     if (item.getBoundingClientRect().top < innerHeight * 0.94) item.classList.add('is-visible');
   }
@@ -285,21 +78,250 @@ addEventListener('scroll', queueScroll, { passive: true });
 addEventListener('resize', queueScroll);
 updateScroll();
 
+// Content is visible by default. The class only hides it for the entrance
+// choreography, and reduced-motion users receive the final state immediately.
 if (reduce.matches) {
+  document.body.classList.add('hero-ready');
   revealItems.forEach((item) => item.classList.add('is-visible'));
 } else {
-  const reveals = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-visible');
-        reveals.unobserve(entry.target);
-      }
+  requestAnimationFrame(() => document.body.classList.add('hero-ready'));
+  gsap.fromTo(
+    '.hero-eyebrow, .hero-lede, .hero-actions, .hero-hud',
+    { opacity: 0, y: 18 },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 0.85,
+      stagger: 0.09,
+      ease: 'power3.out',
+      clearProps: 'opacity,transform',
     },
-    { threshold: 0.12, rootMargin: '0px 0px -7% 0px' },
   );
-  revealItems.forEach((item) => reveals.observe(item));
 }
-reduce.addEventListener('change', () => {
-  if (reduce.matches) revealItems.forEach((item) => item.classList.add('is-visible'));
+const reveals = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      reveals.unobserve(entry.target);
+    }
+  },
+  { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
+);
+function observeReveals() {
+  if (!reduce.matches) revealItems.forEach((item) => reveals.observe(item));
+}
+observeReveals();
+
+// A single GSAP context owns scroll-linked motion. MatchMedia reverts pins and
+// inline transforms when the viewport or motion preference changes.
+const motion = gsap.matchMedia();
+motion.add('(prefers-reduced-motion: no-preference)', () => {
+  gsap.to('.signal-path:not(.signal-path-secondary)', {
+    strokeDashoffset: 0,
+    duration: 2.2,
+    ease: 'power2.inOut',
+    scrollTrigger: { trigger: '.manifesto-visual', start: 'top 82%', once: true },
+  });
+  gsap.utils.toArray<HTMLElement>('.capability-card').forEach((card) => {
+    const paths = card.querySelectorAll<SVGPathElement>('.card-path:not(.card-path-dim)');
+    if (!paths.length) return;
+    gsap.to(paths, {
+      strokeDashoffset: 0,
+      duration: 1.8,
+      stagger: 0.12,
+      ease: 'power2.inOut',
+      scrollTrigger: { trigger: card, start: 'top 82%', once: true },
+    });
+  });
 });
+
+const researchPin = document.querySelector<HTMLElement>('[data-research-pin]');
+const researchTrack = document.querySelector<HTMLElement>('[data-research-track]');
+const researchCurrent = document.querySelector<HTMLElement>('[data-research-current]');
+const researchDots = document.querySelectorAll<HTMLElement>('.research-dots i');
+function setChapter(index: number) {
+  const safe = Math.max(0, Math.min(3, index));
+  if (researchCurrent) researchCurrent.textContent = `0${safe + 1} / 04`;
+  researchDots.forEach((dot, dotIndex) => dot.classList.toggle('is-active', dotIndex === safe));
+  document.querySelectorAll<HTMLElement>('.research-panel').forEach((panel, panelIndex) => {
+    panel.classList.toggle('is-active', panelIndex === safe);
+  });
+}
+setChapter(0);
+motion.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+  if (!researchPin || !researchTrack) return;
+  const panels = gsap.utils.toArray<HTMLElement>('.research-panel');
+  if (panels.length !== 4) return;
+  gsap.set(panels, { opacity: 0, x: 60 });
+  gsap.set(panels[0], { opacity: 1, x: 0 });
+  const timeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: researchPin,
+      pin: true,
+      scrub: 1,
+      end: () => `+=${innerHeight * 4}`,
+      onUpdate: (self) => {
+        // Switch at the midpoint of each crossfade, when the incoming panel
+        // becomes visually dominant rather than at the start of the tween.
+        const chapter = self.progress < 0.375 ? 0 : self.progress < 0.625 ? 1 : self.progress < 0.875 ? 2 : 3;
+        setChapter(chapter);
+      },
+    },
+  });
+  panels.slice(1).forEach((panel, index) => {
+    const step = index + 1;
+    timeline.to(panels[index], { opacity: 0, x: -40, duration: 0.35, ease: 'power1.in' }, step);
+    timeline.fromTo(
+      panel,
+      { opacity: 0, x: 40 },
+      { opacity: 1, x: 0, duration: 0.65, ease: 'power1.out' },
+      step + 0.35,
+    );
+  });
+  return () => {
+    timeline.scrollTrigger?.kill();
+    timeline.kill();
+    gsap.set(panels, { clearProps: 'opacity,transform' });
+  };
+});
+// On small screens and with reduced motion the chamber is a normal vertical
+// sequence. The desktop pinned deck owns chapter state exclusively above.
+const chapterQuery = matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)');
+const chapterObserver = new IntersectionObserver(
+  (entries) => {
+    if (!chapterQuery.matches) return;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const index = Number((entry.target as HTMLElement).dataset.chapter);
+      if (Number.isFinite(index)) setChapter(index);
+    }
+  },
+  { rootMargin: '-35% 0px -35% 0px', threshold: 0 },
+);
+document.querySelectorAll<HTMLElement>('.research-panel').forEach((panel) => chapterObserver.observe(panel));
+
+motionButton.addEventListener('click', () => {
+  stopped = !stopped;
+  syncMotion();
+});
+reduce.addEventListener('change', () => {
+  stopped = reduce.matches;
+  if (reduce.matches) {
+    destroySmoothScroll();
+    reveals.disconnect();
+    revealItems.forEach((item) => item.classList.add('is-visible'));
+    document.body.classList.add('hero-ready');
+  } else {
+    createSmoothScroll();
+    observeReveals();
+  }
+  // GSAP MatchMedia reverts and recreates its contexts for this query.
+  requestAnimationFrame(() => ScrollTrigger.refresh());
+  syncMotion();
+});
+document.addEventListener('visibilitychange', syncMotion);
+addEventListener('pagehide', () => aperture.setPaused(true));
+addEventListener('pageshow', syncMotion);
+
+// Native anchor behavior remains the fallback; Lenis only enhances it.
+document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener('click', (event) => {
+    // The skip link should perform the browser's native focus move.
+    if (anchor.classList.contains('skip-link')) return;
+    const id = anchor.getAttribute('href')!;
+    const target = document.querySelector<HTMLElement>(id);
+    if (!target) return;
+    event.preventDefault();
+    closeMenu(false);
+    if (lenis) lenis.scrollTo(target, { offset: -70 });
+    else target.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+    try {
+      history.pushState(null, '', id);
+    } catch {
+      // file:// preview URLs can disallow history updates; scrolling still works.
+    }
+  });
+});
+
+// Mobile navigation is a real disclosure, not a hidden desktop menu.
+const menuButton = select<HTMLButtonElement>('.menu-toggle');
+const mobileMenu = select<HTMLElement>('#mobile-menu');
+function closeMenu(returnFocus = false) {
+  if (mobileMenu.hidden) return;
+  mobileMenu.hidden = true;
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Open menu');
+  document.body.classList.remove('menu-open');
+  if (returnFocus) menuButton.focus();
+  syncMotion();
+}
+menuButton.addEventListener('click', () => {
+  const open = mobileMenu.hidden === true;
+  mobileMenu.hidden = !open;
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  document.body.classList.toggle('menu-open', open);
+  if (open) mobileMenu.querySelector<HTMLAnchorElement>('a')?.focus();
+  syncMotion();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !mobileMenu.hidden) closeMenu(true);
+});
+
+// Dialogs retain native focus trapping and Escape behavior.
+for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-panel]')) {
+  trigger.addEventListener('click', () => {
+    closeMenu();
+    const dialog = select<HTMLDialogElement>('#' + trigger.dataset.panel);
+    if (!dialog.open) dialog.showModal();
+    syncMotion();
+  });
+}
+for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog')) {
+  dialog.querySelector<HTMLButtonElement>('.close')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', syncMotion);
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (
+      event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom
+    ) dialog.close();
+  });
+}
+
+// Fine-pointer accents are additive; the native cursor and touch behavior stay intact.
+const cursor = document.querySelector<HTMLElement>('.cursor-ring');
+if (cursor && finePointer.matches && !reduce.matches) {
+  let cursorVisible = false;
+  addEventListener('pointermove', (event) => {
+    cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+    if (!cursorVisible) {
+      cursor.classList.add('is-visible');
+      cursorVisible = true;
+    }
+    cursor.classList.toggle('is-active', !!(event.target as Element).closest('a, button, select, input'));
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => {
+    cursor.classList.remove('is-visible');
+    cursorVisible = false;
+  });
+}
+if (finePointer.matches && !reduce.matches) {
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(1000px) rotateX(${-y * 4}deg) rotateY(${x * 4}deg) translateY(-4px)`;
+    });
+    card.addEventListener('pointerleave', () => card.style.removeProperty('transform'));
+  });
+}
+
+syncMotion();
+
+// Keep pin measurements honest after fonts and the generated poster arrive.
+document.fonts.ready.then(() => ScrollTrigger.refresh());
+addEventListener('load', () => ScrollTrigger.refresh(), { once: true });

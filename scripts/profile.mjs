@@ -42,7 +42,7 @@ try {
       document.addEventListener('DOMContentLoaded', () => {
         new MutationObserver((entries) => {
           window.changes += entries.length;
-        }).observe(document.querySelector('.atlas'), { subtree: true, attributes: true });
+        }).observe(document.querySelector('#research'), { subtree: true, attributes: true });
       });
     });
     await page.goto('http://127.0.0.1:4326/');
@@ -89,12 +89,12 @@ try {
         })),
       ),
     );
-    await page.waitForSelector('#motion[aria-label="Replay motion"]');
+    await page.waitForSelector('#motion[aria-label="Pause motion"]');
     await page.waitForTimeout(3000);
     await sample('settled', 12000);
     await page.click('#motion');
     await page.waitForTimeout(600);
-    await page.click('.tools a');
+    await page.click('#overview .button-light');
     await page.waitForTimeout(4300);
     await sample('offscreen', 5500);
     await page.close();

@@ -5,7 +5,14 @@ import { createHash } from 'node:crypto';
 import { extname } from 'node:path';
 
 const read = (path) => readFileSync('dist' + path);
-const types = { '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const types = {
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.woff2': 'font/woff2',
+};
 function data(path) {
   const type = types[extname(path)];
   if (!type) throw new Error('Unexpected local asset ' + path);
@@ -14,6 +21,9 @@ function data(path) {
 function hash(text) {
   return "'sha256-" + createHash('sha256').update(text).digest('base64') + "'";
 }
+// Keep generated review files clean without changing executable JavaScript or CSS.
+// Hash the normalized text so the restrictive CSP continues to match exactly.
+const normalize = (text) => text.replace(/[ \t]+$/gm, '').replace(/^ +\t/gm, '\t');
 const hashes = [];
 let styleHash;
 let html = read('/index.html')
@@ -21,14 +31,16 @@ let html = read('/index.html')
   .replace('<html lang="en">', '<html lang="en" data-offline>')
   .replace(/<meta property="og:image.*?>/g, '')
   .replace(/<script type="module" src="([^"]+)"><\/script>/g, (_, path) => {
-    const js = read(path).toString();
+    const js = normalize(read(path).toString());
     hashes.push(hash(js));
     return '<script type="module">' + js + '</script>';
   })
   .replace(/<link rel="stylesheet" href="([^"]+)">/, (_, path) => {
-    const css = read(path)
-      .toString()
-      .replace(/url\((\/[^)]*)\)/g, (_, url) => 'url(' + data(url) + ')');
+    const css = normalize(
+      read(path)
+        .toString()
+        .replace(/url\((\/[^)]*)\)/g, (_, url) => 'url(' + data(url) + ')'),
+    );
     styleHash = hash(css);
     return '<style>' + css + '</style>';
   })
@@ -43,7 +55,7 @@ html = html.replace(
   '<head>',
   '<head><meta http-equiv="Content-Security-Policy" content="' + csp + '">',
 );
-const licenses = ['instrument-sans', 'geist-mono', 'tailwind']
+const licenses = ['instrument-sans', 'geist-mono', 'tailwind', 'three', 'lenis']
   .map((name) => read('/licenses/' + name + '.txt').toString())
   .join('\n');
 writeFileSync(
