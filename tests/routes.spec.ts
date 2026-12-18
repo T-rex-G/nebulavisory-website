@@ -150,7 +150,6 @@ test('a missing nested URL shows the designed 404 and offers a route home', asyn
   const result = await page.goto('/unknown/missing/');
   expect(result?.status()).toBe(404);
   await expect(page.locator('main h1')).toBeVisible();
-  if (route === '/technology/') await expect(page.locator('.notes h2:visible')).toHaveCount(3);
   await page.locator('main a[href="/"]').first().click();
   await expect(page.locator('#overview h1')).toBeVisible();
 });
