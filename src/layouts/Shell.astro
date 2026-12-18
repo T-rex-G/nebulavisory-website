@@ -1,0 +1,127 @@
+---
+import '../styles/site.css';
+import '../styles/shell.css';
+import Arrow from '../components/Arrow.astro';
+interface Props {
+  title?: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const pageTitle = title ? title + ' — Nebulavisory' : 'Nebulavisory — See Beyond The Unseen';
+const social = 'https://nebulavisory.com/share.jpg';
+const artDescription =
+  'Nebulavisory — See Beyond The Unseen. A silver iris with orange calibration marks.';
+const pages = [
+  ['/', 'Home'],
+  ['/technology/', 'Technology'],
+  ['/research/', 'Research'],
+  ['/company/', 'Company'],
+  ['/trust/', 'Trust'],
+  ['/contact/', 'Contact'],
+  ['/early-access/', 'Early access'],
+];
+const current = (path: string) =>
+  Astro.url.pathname.replace(/\/$/, '') === path.replace(/\/$/, '') ? 'page' : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nebulavisory" />
+    <meta property="og:image" content={social} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={artDescription} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={social} />
+    <meta name="twitter:image:alt" content={artDescription} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="inset mast">
+      <div class="bar flex items-center justify-between">
+        <a class="brand" href="/" aria-current={current('/')}>
+          <img alt="" width="40" height="38" src="/mark.svg" />
+          Nebulavisory
+        </a>
+        <nav class="wide" aria-label="Main">
+          {pages.slice(1).map(([href, name]) => (
+            <a
+              href={href}
+              aria-current={current(href)}
+              class:list={[href === '/early-access/' && 'entrance']}
+            >
+              {name}
+              {href === '/early-access/' && <Arrow />}
+            </a>
+          ))}
+        </nav>
+        <details class="menu">
+          <summary>
+            <span class="open-label">Menu</span>
+            <span class="shut-label">Close</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <nav aria-label="Main">
+            {pages.map(([href, name], i) => (
+              <a href={href} aria-current={current(href)}>
+                <small aria-hidden="true">0{i + 1}</small>
+                {name}
+                <Arrow />
+              </a>
+            ))}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" class:list={[title ? 'inside' : 'home']}>
+      <slot />
+    </main>
+    <footer class="inset">
+      <div class="directory">
+        <a href="/" class="brand">
+          <img alt="" width="40" height="38" src="/mark.svg" />
+          Nebulavisory
+        </a>
+        <div>
+          General inquiries
+          <a href="mailto:contact@nebulavisory.com">
+            contact@nebulavisory.com <Arrow />
+          </a>
+        </div>
+        <div>
+          Security
+          <a href="mailto:security@nebulavisory.com">
+            security@nebulavisory.com <Arrow />
+          </a>
+        </div>
+        <a class="round-control" href="#top" aria-label="Back to top">
+          <Arrow />
+        </a>
+      </div>
+      <div class="fine flex items-center justify-between">
+        <span>© 2026 Nebulavisory</span>
+        <nav aria-label="Information" class="flex items-center">
+          <a href="/early-access/">Early access</a>
+          <a href="/trust/#privacy">Privacy</a>
+          <a href="/trust/#security">Security</a>
+          <a href="/trust/#legal">Legal</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="../scripts/navigation.ts"></script>
+  </body>
+</html>

@@ -1,16 +1,17 @@
 {
   "name": "nebulavisory-website",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.3.0-concept",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-build.mjs",
     "preview": "astro preview",
     "test": "playwright test",
-    "offline": "node scripts/offline.mjs",
-    "review": "node tests/serve.mjs"
+    "review": "node tests/serve.mjs",
+    "fixtures": "node review/serve.mjs",
+    "test:fixtures": "node review/test.mjs"
   },
   "engines": {
     "node": ">=22.23.4"

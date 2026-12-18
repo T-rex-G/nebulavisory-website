@@ -1,5 +1,4 @@
 @import 'tailwindcss' source('../');
-@import './story.css';
 @font-face {
   font-family: Instrument;
   src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2');
@@ -50,9 +49,7 @@ a {
 }
 a:focus-visible,
 button:focus-visible,
-select:focus-visible,
-summary:focus-visible,
-input:focus-visible {
+summary:focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 5px;
 }
@@ -103,18 +100,9 @@ header nav a {
   color: #bcbcbc;
   transition: color var(--snap);
 }
-header nav .current,
 header nav a:hover {
   color: white;
 }
-.current:before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--signal);
-}
-.contact,
 .join,
 .round-control {
   display: inline-flex;
@@ -126,20 +114,9 @@ header nav a:hover {
     border-color var(--snap),
     color var(--snap);
 }
-.contact {
-  border: 1px solid #ffffff61;
-  min-height: 45px;
-  padding: 0 21px;
-  gap: 18px;
-}
-.contact svg,
 .directory div svg {
   rotate: -45deg;
   width: 18px;
-}
-.contact:hover {
-  background: white;
-  color: var(--ink);
 }
 #overview {
   position: relative;
@@ -155,9 +132,7 @@ header nav a:hover {
   width: fit-content;
 }
 .eyebrow,
-.tools a,
-.index,
-.tag {
+.tools a {
   font: var(--micro);
   letter-spacing: 0.095em;
   text-transform: uppercase;
@@ -537,163 +512,6 @@ section h2 {
 .fine nav {
   gap: 32px;
 }
-.fine button {
-  min-height: 44px;
-}
-.fine button:hover {
-  color: white;
-}
-dialog {
-  margin: auto;
-  padding: clamp(23px, 5vw, 44px);
-  background: #141414;
-  color: #fafafa;
-  border: 1px solid #ffffff38;
-  width: min(490px, 91vw);
-  max-height: 92svh;
-  overflow: auto;
-  overflow-wrap: anywhere;
-  color-scheme: dark;
-}
-dialog::backdrop {
-  background: #000b;
-  backdrop-filter: blur(8px);
-}
-body:has(dialog[open]) {
-  overflow: hidden;
-}
-.close {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  width: 48px;
-  height: 48px;
-}
-.tag {
-  text-transform: uppercase;
-  font: 13px Mono;
-  letter-spacing: 0.03em;
-}
-dialog h2 {
-  font-size: clamp(32px, 4vw, 44px);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.055em;
-  margin: 28px 0 15px;
-}
-dialog p:not(.tag) {
-  color: #cecece;
-  line-height: 1.54;
-  margin: 14px 0;
-}
-dialog a,
-.under {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-dialog a {
-  display: inline-block;
-}
-dialog button:hover,
-dialog a:hover {
-  color: #ccc;
-}
-.address {
-  position: relative;
-}
-.address svg {
-  position: absolute;
-  left: 16px;
-  pointer-events: none;
-}
-select {
-  border: 1px solid #777;
-  background: #1b1b1b;
-  border-radius: 0;
-  padding: 0 10px 0 48px;
-  height: 56px;
-  width: 100%;
-  cursor: pointer;
-  font-size: 16px;
-}
-.consent:not([hidden]) {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 14px;
-  cursor: pointer;
-  margin-top: 18px;
-}
-input {
-  width: 19px;
-  height: 19px;
-  flex: none;
-  accent-color: var(--signal);
-}
-.cta {
-  margin-top: 14px;
-  width: 100%;
-  background: var(--signal);
-  color: black;
-  min-height: 56px;
-  padding: 0 20px;
-  font-weight: 600;
-}
-dialog .cta:hover {
-  background: #ff764e;
-  color: black;
-}
-dialog .cta:focus-visible {
-  outline-color: white;
-}
-dialog .cta:disabled {
-  cursor: wait;
-}
-#notice {
-  font-size: 13px;
-  margin: 18px 0 0;
-}
-#result button,
-#notice button {
-  min-height: 32px;
-}
-dialog #error {
-  font-size: 14px;
-  color: #fff;
-}
-.fallback {
-  padding-block: 28px;
-}
-.fallback a {
-  display: block;
-  text-decoration: underline;
-}
-body:has(.fallback) :is([data-panel], #motion, .focus-control) {
-  display: none;
-}
-dialog {
-  border-radius: 12px;
-}
-dialog .under {
-  min-height: 44px;
-}
-dialog select,
-.cta {
-  border-radius: 8px;
-}
-#error:not(:empty) {
-  border-left: 2px solid var(--signal);
-  padding-left: 12px;
-}
-#state {
-  font-size: clamp(27px, 7vw, 33px);
-  line-height: 1.1;
-  font-weight: 500;
-  letter-spacing: -0.035em;
-}
-dialog .cta:disabled {
-  background: #aaa;
-}
 @media (max-width: 1050px) {
   .hero-copy p {
     font-size: 18px;
@@ -733,15 +551,6 @@ dialog .cta:disabled {
   }
   .bar {
     height: clamp(68px, 8.6svh, 89px);
-  }
-  header nav a {
-    display: none;
-  }
-  .contact {
-    min-height: 42px;
-    gap: 10px;
-    padding: 0 16px;
-    font-size: 14px;
   }
   #overview {
     display: flex;
@@ -861,12 +670,6 @@ dialog .cta:disabled {
 }
 @media (min-width: 580px) and (max-width: 720px),
   (min-width: 580px) and (max-aspect-ratio: 9/10) and (max-width: 1024px) {
-  header nav a {
-    display: flex;
-  }
-  header nav {
-    gap: 24px;
-  }
   #overview {
     gap: 3.6svh;
   }
@@ -929,10 +732,6 @@ dialog .cta:disabled {
   }
 }
 @media (max-width: 370px) {
-  .contact {
-    gap: 5px;
-    padding-inline: 13px;
-  }
   .eyebrow {
     font-size: 9px;
   }
@@ -956,14 +755,6 @@ dialog .cta:disabled {
   }
 }
 
-.tag:before {
-  content: '';
-  width: 18px;
-  height: 10px;
-  transform: skew(-24deg);
-  background: repeating-linear-gradient(90deg, var(--signal) 0 3px, transparent 3px 7px);
-  margin: 0 12px 0 3px;
-}
 #access .eyebrow {
   color: #242424;
   margin-bottom: 1.5em;
@@ -977,57 +768,12 @@ dialog .cta:disabled {
 #access .join:hover {
   color: white;
 }
-#state:focus-visible {
-  outline: 1px solid var(--signal);
-  outline-offset: 5px;
-}
-#result button:hover,
-#notice button:hover {
-  color: #ff9376;
-}
-dialog button:focus-visible {
-  outline-color: var(--signal);
-}
 @media (max-height: 645px) and (max-width: 580px) {
   .hero-copy .eyebrow {
     display: none;
   }
 }
 
-#signup:has(#result:not([hidden])) #signup-heading {
-  font-weight: 400;
-  font-size: 17px;
-  letter-spacing: -0.015em;
-  color: #ddd;
-  padding-bottom: 17px;
-  border-bottom: 1px solid var(--edge);
-}
-.state-icon {
-  color: var(--signal);
-  margin: 27px 0 20px;
-}
-.state-icon path {
-  display: none;
-}
-[data-icon='done'] .done,
-[data-icon='issue'] .issue,
-[data-icon='pending'] .pending,
-[data-icon='removed'] .removed {
-  display: block;
-}
-#signup .under {
-  min-height: 44px;
-}
-#action:not([hidden]) {
-  color: #ff8b6b;
-}
-dialog .cta svg {
-  transition: transform var(--snap);
-}
-dialog .cta:hover svg {
-  transform: translateX(4px);
-}
-/* A phone turned sideways still has room for two columns, but very little height. */
 @media (orientation: landscape) and (max-height: 570px) and (min-width: 540px) {
   :root {
     --gutter: max(5.5vw, env(safe-area-inset-left), env(safe-area-inset-right));
@@ -1037,15 +783,6 @@ dialog .cta:hover svg {
   }
   .brand {
     font-size: 20px;
-  }
-  .contact {
-    font-size: 14px;
-    min-height: 40px;
-    padding-inline: 15px;
-    gap: 9px;
-  }
-  header nav {
-    gap: 24px;
   }
   #overview {
     flex-direction: row;

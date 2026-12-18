@@ -1,0 +1,214 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Next from '../components/Next.astro';
+import Arrow from '../components/Arrow.astro';
+const sections = [
+  ['security', 'Reporting a concern'],
+  ['ethics', 'Research ethics'],
+  ['privacy', 'Privacy'],
+  ['legal', 'Legal information'],
+];
+---
+
+<Shell
+  title="Trust"
+  description="Security contact, responsible research principles, privacy information and the boundaries of the Nebulavisory preview."
+>
+  <div class="inset sheet trust-head">
+    <div class="eyebrow">
+      <i aria-hidden="true"></i>Trust
+    </div>
+    <h1>Trust &amp; responsibility</h1>
+    <p class="lead">
+      How to raise a security concern, the boundaries we believe research should respect and what
+      this site does with information.
+    </p>
+    <svg
+      class="edge-dial"
+      viewBox="-200 -200 400 400"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      {Array.from({ length: 120 }, (_, i) => (
+        <path
+          transform={'rotate(' + i * 3 + ')'}
+          stroke={i % 15 ? 'currentColor' : 'var(--signal)'}
+          d={i % 15 ? 'M0 -197V-176M0 -147V-146' : 'M0 -197V-130'}
+        />
+      ))}
+      <circle r="164" stroke-dasharray="3 6" />
+      <circle r="122" stroke="var(--signal)" stroke-dasharray="90 16 17 9" />
+    </svg>
+  </div>
+  <div class="bright inset sheet reading">
+    <nav aria-label="Trust sections">
+      {sections.map(([id, name], i) => (
+        <a href={'#' + id}>
+          <span>0{i + 1}</span>
+          {name}
+        </a>
+      ))}
+    </nav>
+    <div>
+      <section id="security">
+        <h2>Reporting a concern</h2>
+        <p>
+          If you notice a potential security issue, tell us what you observed and where. Keep the
+          first message brief. Leave out credentials, personal information, private files and
+          sensitive technical details.
+        </p>
+        <a href="mailto:security@nebulavisory.com" class="topic-link">
+          security@nebulavisory.com <Arrow />
+        </a>
+        <p>Contacting us does not grant permission to test any system.</p>
+      </section>
+      <section id="ethics">
+        <h2>Research ethics</h2>
+        <p>
+          Our view is that adversarial assessment requires explicit permission, an agreed scope and
+          a clear stopping point. An automated agent should operate within those same limits.
+        </p>
+        <p>
+          We believe work should pause if authorization is unclear or if continuing could put people
+          or data at risk. These are guiding principles for future work.
+        </p>
+      </section>
+      <section id="privacy">
+        <h2>Privacy</h2>
+        <p>
+          This preview has no signup form, analytics, tracking cookies or advertising. The iris is
+          an illustration. It uses no camera or biometric data.
+        </p>
+        <p>
+          Email links open your mail application. If you send a message, your email address and its
+          contents reach the recipient through the email providers involved. Share only what is
+          necessary.
+        </p>
+        <p>
+          Before registration opens, the data controller, purposes, retention, providers, transfers
+          and rights process need review. For privacy questions, write to{' '}
+          <a href="mailto:contact@nebulavisory.com">contact@nebulavisory.com</a>.
+        </p>
+      </section>
+      <section id="legal">
+        <h2>Legal information</h2>
+        <p>
+          This is a development preview. The systems and research topics described here express our
+          interests and ambitions. This site offers no commercial service, certification or
+          guarantee of access.
+        </p>
+      </section>
+    </div>
+  </div>
+  <Next label="Contact" title="Get in touch" href="/contact/" />
+</Shell>
+<style>
+  .trust-head {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .trust-head h1 {
+    font-size: clamp(2.9rem, 6.9vw, 8rem);
+  }
+  .trust-head p.lead {
+    max-width: min(70%, 35em);
+  }
+  .edge-dial {
+    position: absolute;
+    top: 50%;
+    right: -17vw;
+    width: 42vw;
+    z-index: -1;
+    color: #777;
+    transform: translateY(-50%);
+    mask-image: linear-gradient(90deg, transparent, black 24%);
+  }
+  .reading {
+    display: grid;
+    grid-template-columns: 27% 62%;
+    justify-content: space-between;
+  }
+  .reading nav {
+    position: sticky;
+    top: 42px;
+    align-self: start;
+  }
+  .reading nav a {
+    display: flex;
+    align-items: center;
+    gap: 1.4em;
+    min-height: 54px;
+    border-top: 1px solid #0004;
+    font-size: clamp(1rem, 1.25vw, 1.4rem);
+    letter-spacing: -0.018em;
+  }
+  .reading nav span {
+    font: var(--micro);
+  }
+  .reading nav a:hover {
+    text-decoration: underline;
+  }
+  .reading section {
+    scroll-margin: 40px;
+    max-width: 48rem;
+  }
+  .reading h2 {
+    font-size: clamp(2.25rem, 3.95vw, 4.95rem);
+  }
+  .reading section + section {
+    margin-top: 60px;
+    padding-top: 56px;
+    border-top: 1px solid #0004;
+  }
+  .reading section p {
+    margin-top: 1.25em;
+    color: #262626;
+  }
+  .reading p a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+  .reading .topic-link {
+    border-bottom: 1px solid;
+    font-size: clamp(1.09rem, 1.6vw, 1.75rem);
+  }
+  @media (max-width: 780px) {
+    .edge-dial {
+      width: 88vw;
+      right: -62vw;
+      opacity: 0.38;
+    }
+    .trust-head h1 {
+      max-width: 98%;
+      overflow-wrap: anywhere;
+    }
+    .trust-head h1 {
+      font-size: 10.88vw;
+    }
+    .trust-head p.lead {
+      max-width: 90%;
+    }
+    .reading {
+      display: block;
+    }
+    .reading nav {
+      position: static;
+      margin-bottom: 48px;
+    }
+    .reading section + section {
+      margin-top: 42px;
+      padding-top: 40px;
+    }
+    .reading h2 {
+      font-size: clamp(1.95rem, 8.2vw, 3.8rem);
+    }
+  }
+  @media (max-height: 390px) {
+    .reading nav {
+      position: static;
+    }
+  }
+</style>

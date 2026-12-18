@@ -1,0 +1,70 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Decision from '../components/Decision.astro';
+import Next from '../components/Next.astro';
+---
+
+<Shell
+  title="Technology"
+  description="Our engineering philosophy for intelligent cybersecurity systems connects evidence, independent authorization and reassessment."
+>
+  <div class="sheet inset tech">
+    <div class="eyebrow">
+      <i aria-hidden="true"></i> Technology
+    </div>
+    <h1>Inside a security decision</h1>
+    <p class="lead">
+      People should be able to explain a security decision and challenge it when conditions change.
+    </p>
+    <Decision />
+  </div>
+  <section class="bright inset sheet methods">
+    <div class="eyebrow">
+      <i aria-hidden="true"></i>Engineering philosophy
+    </div>
+    <div>
+      <h2>When to reason. When to check.</h2>
+      <p>
+        We see a role for intelligent agents in finding connections across large amounts of
+        information. A suggestion from an agent still needs a way to be tested.
+      </p>
+      <p>
+        For a precise question, such as whether a permission applies under a particular rule, we
+        favor a deterministic check. The same inputs and rule should yield the same answer. People
+        remain responsible for deciding which rules are appropriate and when to change them.
+      </p>
+    </div>
+  </section>
+  <Next label="Research" href="/research/" title="Explore our interests" />
+</Shell>
+<style>
+  .tech h1 {
+    font-size: clamp(3.05rem, 7.23vw, 8rem);
+  }
+  .tech {
+    padding-top: clamp(52px, 5vw, 96px);
+  }
+  .methods {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    align-items: start;
+  }
+  .methods .eyebrow {
+    margin-top: 0.9em;
+  }
+  .methods p {
+    max-width: 40em;
+    margin-top: 1.6em;
+  }
+  @media (max-width: 760px) {
+    .methods {
+      display: block;
+    }
+    .methods h2 {
+      margin-top: 28px;
+    }
+    .tech h1 {
+      font-size: clamp(2.7rem, 11vw, 5rem);
+    }
+  }
+</style>

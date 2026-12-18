@@ -7,16 +7,33 @@ const smooth = (x: number) => x * x * (3 - 2 * x);
 // Only the scroll rail sticks. Text, fragment links and the scroll position belong to the browser.
 export function story() {
   const root = document.documentElement;
-  const hero = document.querySelector<HTMLElement>('#overview')!;
-  const stage = document.querySelector<HTMLElement>('.stage')!;
-  const canvas = stage.querySelector('canvas')!;
-  const premise = document.querySelector<HTMLElement>('.premise')!;
-  const question = premise.querySelector('h2')!;
-  const chapters = Array.from(document.querySelectorAll<HTMLElement>('.chapter'));
-  const links = Array.from(stage.querySelectorAll('a'));
-  const captions = Array.from(stage.querySelectorAll('.caption span'));
+  const hero = document.querySelector<HTMLElement>('#overview');
+  const stage = document.querySelector<HTMLElement>('#story .stage');
+  const canvas = stage?.querySelector('canvas');
+  const question = document.querySelector<HTMLElement>('.premise h2');
+  const chapters = Array.from(document.querySelectorAll<HTMLElement>('#story .chapter'));
+  const links = Array.from(stage?.querySelectorAll('a') ?? []);
+  const captions = Array.from(stage?.querySelectorAll('.caption span') ?? []);
+  if (
+    !hero ||
+    !stage ||
+    !canvas ||
+    !question ||
+    chapters.length !== 4 ||
+    links.length !== chapters.length ||
+    captions.length !== chapters.length
+  ) {
+    // A partial story should still leave the semantic chapters readable.
+    root.classList.add('static-story');
+    document.querySelectorAll('.study').forEach((el) => el.classList.add('ready'));
+    return { setState() {}, dispose() {} };
+  }
+  const marker = document.createElement('i');
+  marker.className = 'signal-marker';
+  marker.hidden = true;
+  canvas.after(marker);
   const portrait = matchMedia('(max-width:720px),(max-width:1024px) and (max-aspect-ratio:9/10)');
-  const compact = matchMedia('(max-height:570px)');
+  const compact = matchMedia('(max-height:570px), (max-height:33rem)');
   let renderer: ReturnType<typeof field> | undefined;
   let enabled = false,
     blocked = false,
@@ -84,12 +101,17 @@ export function story() {
       },
     ),
   );
-  function dispose() {
+  function release() {
     renderer?.dispose();
     renderer = undefined;
+    marker.hidden = true;
     lastPose = -1;
   }
-  function draw() {
+  // Mobile browser chrome can trigger many height-only resize events.
+  // Retain the buffer when its physical raster dimensions stay the same.
+  const rasterWidth = () =>
+    portrait.matches ? 720 : navigator.hardwareConcurrency <= 4 ? 810 : 1200;
+  const draw = () => {
     frame = 0;
     if (!enabled || blocked) return;
     const mobile = portrait.matches;
@@ -102,9 +124,12 @@ export function story() {
     const bounds = stage.getBoundingClientRect();
     if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
     if (!renderer) {
-      renderer = field(canvas, mobile ? 720 : navigator.hardwareConcurrency <= 4 ? 900 : 1200);
+      renderer = field(canvas, rasterWidth(), marker);
+      marker.hidden = false;
     }
-    const center = mobile ? (bounds.height / 0.43) * 0.715 : bounds.height * 0.5;
+    const center = mobile
+      ? bounds.height + (innerHeight - bounds.height) * 0.43
+      : bounds.height * 0.5;
     const boxes = chapters.map((el) => el.getBoundingClientRect());
     const positions = boxes.map((box, i) => {
       const mid = box.top + box.height / 2;
@@ -129,13 +154,13 @@ export function story() {
     const idx = Math.floor(place);
     const entry = smooth(clamp(bounds.top / (innerHeight * 0.61)));
     const pose = idx + smooth(clamp((place - idx - 0.17) / 0.66)) - entry;
-    const steps = mobile || navigator.hardwareConcurrency <= 4 ? 84 : 132;
+    const steps = mobile || navigator.hardwareConcurrency <= 4 ? 78 : 120;
     const sample = Math.round((place - entry + 1) * steps);
     if (sample === lastPose) return;
     lastPose = sample;
     const local = (center - positions[nearest]) / boxes[nearest].height;
     renderer.render(pose, smooth(clamp(0.63 + local * 1.35)));
-  }
+  };
   function schedule() {
     if (!enabled || blocked || frame) return;
     frame = requestAnimationFrame(draw);
@@ -144,12 +169,13 @@ export function story() {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
   }
-  function resize() {
-    dispose();
+  const resize = () => {
+    if (renderer && rasterWidth() !== canvas.width) release();
     setState(preferenceOn, blocked);
-    schedule();
-  }
-  function setState(preference: boolean, pause: boolean) {
+  };
+  const setState = (preference: boolean, pause: boolean) => {
+    if (!attached && pause) return;
+    if (!attached) attach();
     preferenceOn = preference;
     const run = preference && !compact.matches && !!canvas.getContext('2d');
     blocked = pause;
@@ -162,7 +188,7 @@ export function story() {
         window.addEventListener('scroll', schedule, { passive: true });
       } else {
         window.removeEventListener('scroll', schedule);
-        dispose();
+        release();
         intro.progress(1);
         lastLead = -1;
         gsap.set([question, '.instrument .vernier', '.instrument .lens'], {
@@ -174,7 +200,7 @@ export function story() {
       }
     }
     schedule();
-  }
+  };
   const studies = new IntersectionObserver(
     (entries) => {
       for (const entry of entries)
@@ -185,9 +211,25 @@ export function story() {
     },
     { rootMargin: '180px' },
   );
-  document.querySelectorAll('.study').forEach((el) => studies.observe(el));
-  window.addEventListener('resize', resize);
-  compact.addEventListener('change', resize);
-  portrait.addEventListener('change', resize);
+  let attached = false;
+  function attach() {
+    attached = true;
+    document.querySelectorAll('.study:not(.ready)').forEach((el) => studies.observe(el));
+    window.addEventListener('resize', resize);
+    compact.addEventListener('change', resize);
+    portrait.addEventListener('change', resize);
+    if (enabled) window.addEventListener('scroll', schedule, { passive: true });
+  }
+  // A cached page keeps its paused timelines and can reattach on pageshow.
+  function dispose() {
+    attached = false;
+    cancel();
+    release();
+    studies.disconnect();
+    window.removeEventListener('resize', resize);
+    compact.removeEventListener('change', resize);
+    portrait.removeEventListener('change', resize);
+    window.removeEventListener('scroll', schedule);
+  }
   return { setState, dispose };
 }

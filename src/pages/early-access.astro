@@ -1,0 +1,48 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Plate from '../components/Plate.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Shell
+  title="Early access"
+  description="Early access registration is closed. Nebulavisory has announced no opening date."
+>
+  <div class="composition inset status">
+    <div class="copy">
+      <div class="eyebrow">
+        <i aria-hidden="true"></i>Early access
+      </div>
+      <h1>
+        Registration
+        <br /> is closed.
+      </h1>
+      <p class="lead">
+        We haven’t set an opening date. This site doesn’t collect email addresses or reserve places.
+      </p>
+      <a class="join" href="/research/">
+        Explore research <Arrow />
+      </a>
+    </div>
+    <Plate name="interval" />
+  </div>
+</Shell>
+<style>
+  .status .join {
+    margin-top: clamp(28px, 3vw, 56px);
+  }
+  .status p.lead {
+    max-width: 24em;
+  }
+  .status {
+    min-height: min(74svh, 920px);
+  }
+  @media (max-width: 760px) {
+    .status {
+      gap: 32px;
+    }
+    .status :global(.print) {
+      max-width: 38svh;
+    }
+  }
+</style>

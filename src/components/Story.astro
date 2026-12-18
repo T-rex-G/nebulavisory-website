@@ -1,34 +1,7 @@
 ---
-const topics = [
-  {
-    id: 'adversarial',
-    verb: 'Challenge',
-    title: 'Adversarial intelligence',
-    caption: 'Paths across an exposure surface',
-    body: 'A chain of ordinary permissions can open an unexpected path. Could authorized testing with AI agents reveal where that path crosses a security boundary?',
-  },
-  {
-    id: 'defense',
-    verb: 'Protect',
-    title: 'Adaptive defense',
-    caption: 'A protected system and a decoy',
-    body: 'A request may look harmless in isolation. Could comparing activity around a decoy with activity in a protected system help defenders recognize and prevent an attack?',
-  },
-  {
-    id: 'autonomy',
-    verb: 'Verify',
-    title: 'Trusted autonomy',
-    caption: 'Permission boundaries',
-    body: 'An agent may encounter instructions from an untrusted source. How should a system verify what that agent may do and when it needs human approval?',
-  },
-  {
-    id: 'assurance',
-    verb: 'Adapt',
-    title: 'Continuous assurance & resilience',
-    caption: 'A recovery loop',
-    body: 'When systems change, yesterday’s evidence can lose its value. What would show that a defense still holds, a disruption is contained or recovery is complete?',
-  },
-];
+import { orderedTopics } from '../topics';
+import Arrow from './Arrow.astro';
+const topics = (await orderedTopics()).map(({ id, data }) => ({ id, ...data }));
 ---
 
 <section id="research" aria-labelledby="question">
@@ -37,7 +10,7 @@ const topics = [
       <i aria-hidden="true"></i>Our research interests
     </div>
     <h2 id="question">
-      How do we defend systems when AI agents can act <span>on both sides?</span>
+      Systems change. Threats evolve. <span>Which security assumptions still hold?</span>
     </h2>
   </div>
   <div id="story" class="inset">
@@ -63,7 +36,7 @@ const topics = [
       </div>
     </div>
     <div class="chapters">
-      {topics.map(({ id, verb, title, caption, body }, i) => (
+      {topics.map(({ id, verb, title, caption, summary }, i) => (
         <article class="chapter" id={id} tabindex="-1" aria-labelledby={'topic' + i}>
           <div class={'frame study s' + i} aria-hidden="true">
             <div class="caption">
@@ -77,7 +50,10 @@ const topics = [
               <b>0{i + 1}</b> <i aria-hidden="true"></i> {verb}
             </div>
             <h3 id={'topic' + i}>{title}</h3>
-            <p>{body}</p>
+            <p>{summary}</p>
+            <a class="topic-link" href={'/research/#' + id} aria-label={'Explore topic — ' + title}>
+              Explore topic <Arrow />
+            </a>
           </div>
         </article>
       ))}

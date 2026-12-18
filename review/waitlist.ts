@@ -121,3 +121,10 @@ function respond(fixture: string) {
     confirmed,
   );
 }
+
+document.getElementById('launch')!.onclick = () => signup.showModal();
+signup.querySelector<HTMLButtonElement>('.close')!.onclick = () => signup.close();
+window.addEventListener('pagehide', () => {
+  signup.close();
+  restart();
+});

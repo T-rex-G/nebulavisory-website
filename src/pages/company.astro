@@ -1,0 +1,161 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Plate from '../components/Plate.astro';
+import Next from '../components/Next.astro';
+---
+
+<Shell
+  title="Company"
+  description="Nebulavisory is an emerging cybersecurity systems company. Our ambition is to connect independent research with practical systems engineering."
+>
+  <div class="company inset">
+    <div class="eyebrow">
+      <i aria-hidden="true"></i> Company
+    </div>
+    <h1>
+      Independent thinking.
+      <br />
+      <span>Systems engineering.</span>
+    </h1>
+    <p class="lead">
+      Nebulavisory is an emerging cybersecurity systems company. We want to bring the questions
+      researchers ask closer to the decisions engineers make.
+    </p>
+  </div>
+  <Plate name="fold" />
+  <section class="bright sheet inset mission">
+    <div class="eyebrow">
+      <i aria-hidden="true"></i>Our mission
+    </div>
+    <div>
+      <h2>Make security decisions easier to question, explain and revisit.</h2>
+      <p>
+        A decision can outlive the conditions that justified it. People change roles. Software
+        changes underneath a service. An automated system gains access to a new resource.
+      </p>
+      <p>
+        Our vision is an independent ecosystem of intelligent cybersecurity systems. We want
+        evidence from assessment, defense and recovery to inform the same decisions, even as the
+        technology changes.
+      </p>
+    </div>
+  </section>
+  <section class="inset sheet principles">
+    <h2>What guides us</h2>
+    <dl>
+      <dt>Question the premise</dt>
+      <dd>
+        Start with what must be true for a system to be safe. Ask what evidence could overturn that
+        belief.
+      </dd>
+      <dt>Keep authority explicit</dt>
+      <dd>
+        Make clear who can authorize an action, who can stop it and who answers for the outcome.
+      </dd>
+      <dt>Design for recovery</dt>
+      <dd>
+        Consider how people could limit disruption, regain control and check that the system is safe
+        to use again.
+      </dd>
+    </dl>
+  </section>
+  <Next label="Technology" href="/technology/" title="How we think about decisions" />
+</Shell>
+<style>
+  .company {
+    padding-top: clamp(60px, 7.6vw, 136px);
+    position: relative;
+    z-index: 1;
+  }
+  .company h1 span {
+    color: #aaa;
+  }
+  .company h1 {
+    margin-bottom: 0.35em;
+  }
+  .company p.lead {
+    max-width: 35em;
+  }
+  .company + :global(.fold) {
+    margin-top: 1.6vw;
+  }
+  .mission,
+  .principles {
+    display: grid;
+    align-items: start;
+    grid-template-columns: 30% 1fr;
+  }
+  .mission .eyebrow {
+    margin-top: 1em;
+  }
+  .mission p {
+    margin-top: 1.35em;
+    max-width: 37em;
+  }
+  .mission h2 {
+    margin-bottom: 0.7em;
+    max-width: 17em;
+  }
+  .principles h2 {
+    font-size: clamp(2rem, 3vw, 4rem);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 39% 61%;
+    counter-reset: principle;
+  }
+  dt,
+  dd {
+    border-top: 1px solid var(--edge);
+    padding-block: 1.7em;
+  }
+  dt {
+    font-size: clamp(1.18rem, 1.55vw, 1.8rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    padding: 1.28em 18px 1.28em 0;
+    line-height: 1.25;
+  }
+  dt:before {
+    display: block;
+    counter-increment: principle;
+    content: '0' counter(principle);
+    font: var(--micro);
+    color: var(--signal);
+    margin-bottom: 12px;
+  }
+  dd {
+    color: var(--silver);
+    font-size: clamp(1.05rem, 1.28vw, 1.4rem);
+    line-height: 1.55;
+  }
+  @media (max-width: 790px) {
+    .company h1 {
+      font-size: clamp(1.75rem, 8.85vw, 4.3rem);
+      margin: 0.75em 0 0.65em;
+    }
+    .company + :global(.fold) {
+      width: 158%;
+      margin: 2em -29% 1em;
+    }
+    .mission,
+    .principles,
+    dl {
+      display: block;
+    }
+    .mission .eyebrow {
+      margin: 0 0 28px;
+    }
+    .principles h2 {
+      margin-bottom: 1em;
+    }
+    dt {
+      padding-bottom: 12px;
+      font-size: 1.45rem;
+    }
+    dd {
+      border: 0;
+      padding: 0 0 28px;
+    }
+  }
+</style>

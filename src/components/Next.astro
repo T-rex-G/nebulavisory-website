@@ -1,0 +1,19 @@
+---
+import Arrow from './Arrow.astro';
+interface Props {
+  href: string;
+  label: string;
+  title: string;
+}
+const { href, title, label } = Astro.props;
+---
+
+<aside class="inset transom">
+  <div class="eyebrow">
+    <i aria-hidden="true"></i>
+    {label}
+  </div>
+  <a class="topic-link" href={href}>
+    {title} <Arrow />
+  </a>
+</aside>

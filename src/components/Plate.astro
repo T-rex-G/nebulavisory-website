@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: 'fold' | 'orbits' | 'interval' | 'relay';
+}
+const { name } = Astro.props;
+const [width, height] = {
+  fold: [1440, 462],
+  orbits: [672, 500],
+  interval: [600, 460],
+  relay: [610, 550],
+}[name];
+---
+
+<picture class={'print ' + name} aria-hidden="true">
+  <source media="(max-width:620px)" srcset={'/art/' + name + '-small.webp'} />
+  <img alt="" src={'/art/' + name + '.webp'} width={width} height={height} />
+</picture>

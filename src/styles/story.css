@@ -63,6 +63,17 @@
   width: 100%;
   height: auto;
 }
+.signal-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% * 28 / 600);
+  aspect-ratio: 1;
+  border: 1px solid var(--signal);
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #fff 22%, transparent 26%);
+  pointer-events: none;
+}
 .caption {
   display: grid;
   place-items: center;
@@ -131,6 +142,11 @@
 }
 :is(.static-story .study.ready, body:has(.fallback) .study).s3 {
   background-image: url('/art/study-3.webp');
+}
+#question,
+.chapter-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .chapter {
   display: grid;
@@ -221,7 +237,7 @@ html.story-on #story {
     --figure: min(80vw, 36svh);
   }
   .premise {
-    padding-block: clamp(68px, 12svh, 136px);
+    padding-block: clamp(54px, 8svh, 94px);
   }
   #question {
     font-size: clamp(38px, 9.65vw, 72px);
@@ -230,14 +246,14 @@ html.story-on #story {
   }
   .chapter {
     display: block;
-    padding: 48px 0 64px;
+    padding: 30px 0 42px;
   }
   .study {
-    margin-bottom: 24px;
+    margin-bottom: 16px;
   }
   .chapter h3 {
     font-size: clamp(36px, 10.7vw, 70px);
-    margin: 20px 0;
+    margin: 16px 0;
   }
   .chapter p {
     font-size: clamp(16px, 4.25vw, 22px);
@@ -245,10 +261,11 @@ html.story-on #story {
   }
   html.story-on #story {
     display: block;
+    --figure: min(81vw, 45.6svh - 96px);
   }
   .story-on .stage {
     background: #0b0b0b;
-    height: 43svh;
+    height: 38svh;
     z-index: 1;
   }
   .story-on .stage:after {
@@ -261,25 +278,32 @@ html.story-on #story {
     pointer-events: none;
   }
   .story-on .chapters {
-    padding-block: 6svh;
+    padding-block: 2svh;
   }
   .story-on .chapter {
-    min-height: 45svh;
-    padding-block: 4svh;
-    scroll-margin-top: 49svh;
+    min-height: 39svh;
+    padding-block: max(18px, 2.8svh);
+    scroll-margin-top: 40svh;
+  }
+  .story-on .topic-link {
+    scroll-margin-top: 42svh;
   }
   .stage nav {
-    margin: 0 auto;
+    width: min(86vw, 435px);
+    margin: 0;
+    position: relative;
+    left: 50%;
+    translate: -50%;
   }
   .stage .frame:before,
   .stage .frame:after {
-    bottom: 33px;
+    bottom: 30px;
   }
   .stage .caption {
     font-size: clamp(10px, 1.4svh, 15px);
     width: 88vw;
     margin-left: calc((var(--figure) - 88vw) / 2);
-    min-height: 33px;
+    min-height: 30px;
   }
 }
 .chapter:focus {

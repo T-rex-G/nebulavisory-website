@@ -1,0 +1,106 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Plate from '../components/Plate.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Shell
+  title="Contact"
+  description="How to contact Nebulavisory about general inquiries, privacy questions or a potential security issue."
+>
+  <div class="composition inset connect">
+    <div class="copy">
+      <div class="eyebrow">
+        <i aria-hidden="true"></i>Contact
+      </div>
+      <h1>Get in touch</h1>
+      <div class="mail">
+        <h2>General inquiries</h2>
+        <a href="mailto:contact@nebulavisory.com">
+          contact@nebulavisory.com <Arrow />
+        </a>
+        <p>For company, research and privacy questions.</p>
+      </div>
+      <div class="mail">
+        <h2>Security concerns</h2>
+        <a href="mailto:security@nebulavisory.com">
+          security@nebulavisory.com <Arrow />
+        </a>
+        <p>Please leave out credentials, personal data and sensitive files.</p>
+      </div>
+      <a class="topic-link" href="/trust/#security">
+        Reporting guidance <Arrow />
+      </a>
+    </div>
+    <Plate name="relay" />
+  </div>
+</Shell>
+<style>
+  .connect {
+    grid-template-columns: 50% 50%;
+    padding-block: clamp(56px, 7vw, 148px);
+  }
+  .connect :global(.relay) {
+    width: 120%;
+    margin-left: -4%;
+    mask-image: linear-gradient(90deg, transparent, black 28%);
+  }
+  .connect h1 {
+    margin-bottom: 0.55em;
+  }
+  .mail {
+    border-top: 1px solid var(--edge);
+    padding-block: clamp(24px, 2.5vw, 54px);
+    max-width: 90%;
+  }
+  .mail h2 {
+    font: var(--micro);
+    color: var(--silver);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .mail a {
+    font-size: clamp(1.5rem, 2.45vw, 2.85rem);
+    letter-spacing: -0.042em;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 48px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+  }
+  .mail a :global(svg) {
+    width: 0.96em;
+    height: auto;
+    rotate: -45deg;
+    color: var(--signal);
+    transition: transform var(--snap);
+    flex-shrink: 0;
+  }
+  .mail a:hover :global(svg) {
+    transform: translateX(6px);
+  }
+  .mail p {
+    font-size: clamp(1rem, 1.16vw, 1.32rem);
+    max-width: 30em;
+  }
+  .connect .topic-link {
+    margin-top: 0;
+  }
+  @media (max-width: 760px) {
+    .connect {
+      padding-block: 44px 0;
+    }
+    .mail {
+      max-width: 100%;
+    }
+    .mail a {
+      font-size: clamp(1.18rem, 6.2vw, 2rem);
+    }
+    .connect :global(.relay) {
+      width: 87%;
+      margin: -12px -10% 6px auto;
+      max-width: 390px;
+    }
+  }
+</style>

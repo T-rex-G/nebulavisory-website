@@ -135,7 +135,7 @@ function route(index: number, t: number) {
   }
   return sample(index, u, v);
 }
-export function field(canvas: HTMLCanvasElement, width: number) {
+export function field(canvas: HTMLCanvasElement, width: number, marker?: HTMLElement) {
   const ctx = canvas.getContext('2d')!;
   const ratio = width / 600;
   canvas.width = width;
@@ -186,10 +186,25 @@ export function field(canvas: HTMLCanvasElement, width: number) {
     ctx.putImageData(points, 0, 0);
   }
 
+  // As the cursor follows a stationary trace, only its compositor transform
+  // changes. The same renderer can still bake the marker into a static plate.
+  let previous = NaN;
   function render(position: number, travel = 1) {
     const index = Math.floor(position),
       next = Math.min(3, index + 1);
     const t = position - index;
+    const point = (u: number) => {
+      const p = route(index, u),
+        q = route(next, u);
+      return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    };
+    const [x, y] = point(travel);
+    if (marker) {
+      // The marker diameter spans 28 units of the 600 × 500 view.
+      marker.style.transform = `translate(${(x / 28 - 0.5) * 100}%, ${(y / 28 - 0.5) * 100}%)`;
+      if (position === previous) return;
+      previous = position;
+    }
     const from = pose(index),
       to = t ? pose(next) : from;
     for (let k = 0; k < blend.length; k++) blend[k] = from[k] + (to[k] - from[k]) * t;
@@ -217,11 +232,6 @@ export function field(canvas: HTMLCanvasElement, width: number) {
       ctx.globalAlpha = row % 9 === 0 ? 0.42 : 0.145;
       ctx.stroke();
     }
-    const point = (u: number) => {
-      const p = route(index, u),
-        q = route(next, u);
-      return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
-    };
     ctx.globalAlpha = 1;
     ctx.lineJoin = 'round';
     ctx.strokeStyle = signal;
@@ -248,7 +258,7 @@ export function field(canvas: HTMLCanvasElement, width: number) {
         ctx.stroke();
       }
     }
-    const [x, y] = point(travel);
+    if (marker) return;
     ctx.fillStyle = '#fff';
     ctx.beginPath();
     ctx.arc(x, y, 3.2, 0, tau);

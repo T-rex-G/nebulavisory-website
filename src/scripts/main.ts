@@ -1,9 +1,12 @@
 import { gsap } from 'gsap';
 import { story } from './story';
-import './waitlist';
 
-const select = <T extends HTMLElement = HTMLElement>(selector: string) =>
-  document.querySelector<T>(selector)!;
+// Loaded only by the home document. Its timelines live and pause with that document.
+function select<T extends HTMLElement = HTMLElement>(selector: string) {
+  const el = document.querySelector<T>(selector);
+  if (!el) throw new Error('Missing optical control ' + selector);
+  return el;
+}
 const button = select<HTMLButtonElement>('#motion');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = select('#overview');
@@ -15,8 +18,8 @@ let finished = false;
 let onScreen = true;
 
 let suspended = false;
-const hasDialog = () => !!document.querySelector('dialog[open]');
-const inactive = () => suspended || document.hidden || hasDialog();
+const menu = document.querySelector<HTMLDetailsElement>('.menu');
+const inactive = () => suspended || document.hidden || !!menu?.open;
 const allowed = () => !reduce.matches && !stopped;
 
 // Two independent layers. The finite introduction moves the optical assembly.
@@ -69,10 +72,34 @@ traversal
     { rotation: 75, scale: 1, duration, ease: 'power2.inOut', immediateRender: false },
     0,
   )
+  .fromTo(
+    '.datum i',
+    { scaleX: 0 },
+    { scaleX: 1, duration: 2.35, ease: 'power2.inOut', immediateRender: false },
+    0,
+  )
   .to('.meter i', { scaleX: 1, duration, ease: 'none' }, 0);
 
+// The waveform is coupled to the reversible focus timeline, never an idle timer.
 const focus = gsap.timeline({ paused: true, defaults: { ease: 'power3.inOut' } });
 focus
+  .fromTo(
+    '.sector',
+    { scale: 0.52, opacity: 0 },
+    {
+      scale: 0.83,
+      opacity: 0.96,
+      stagger: 0.034,
+      duration: 0.38,
+      ease: 'power2.out',
+    },
+    0,
+  )
+  .to(
+    '.sector',
+    { scale: 1.08, opacity: 0, stagger: 0.034, duration: 0.58, ease: 'sine.out' },
+    0.39,
+  )
   .to('.specimen', { scale: 1.22, rotation: 11, duration: 1.68 }, 0)
   .to('.amber', { opacity: 1, duration: 0.95, ease: 'power2.inOut' }, 0)
   .fromTo(
@@ -86,7 +113,7 @@ focusButton.onclick = () => {
   focused = !focused;
   focusButton.setAttribute('aria-pressed', String(focused));
   focusButton.setAttribute('aria-label', focused ? 'Release focus' : 'Focus illustration');
-  focusButton.querySelector('span')!.textContent = focused ? 'Release' : 'Focus';
+  select('.focus-control span').textContent = focused ? 'Release' : 'Focus';
   if (!allowed()) focus.pause().progress(+focused);
   else if (focused) focus.play();
   else focus.reverse();
@@ -156,7 +183,6 @@ function setStopped(value: boolean) {
     focus.pause().progress(+focused);
     tilt?.kill();
     gsap.set('.optics', { x: 0, y: 0 });
-    gsap.getTweensOf('dialog,#result').forEach((t) => t.progress(1));
   } else if (finished) {
     finished = false;
     traversal.restart().pause();
@@ -178,6 +204,7 @@ function watch() {
   onScreen = hero.getBoundingClientRect().bottom > 0;
   observer.observe(hero);
 }
+menu?.addEventListener('toggle', sync);
 watch();
 setStopped(stopped);
 document.addEventListener('visibilitychange', sync);
@@ -193,44 +220,4 @@ window.addEventListener('pageshow', (event) => {
     watch();
     sync();
   }
-});
-
-function arrive(panel: HTMLElement) {
-  if (allowed())
-    gsap.fromTo(
-      panel,
-      { scale: 0.982, y: 12 },
-      {
-        scale: 1,
-        y: 0,
-        ease: 'power3.out',
-        duration: 0.38,
-        overwrite: true,
-        clearProps: 'transform',
-      },
-    );
-}
-for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-panel]')) {
-  trigger.onclick = () => {
-    const dialog = select<HTMLDialogElement>('#' + trigger.dataset.panel);
-    dialog.showModal();
-    sync();
-    arrive(dialog);
-  };
-}
-for (const dialog of document.querySelectorAll('dialog')) {
-  dialog.querySelector<HTMLButtonElement>('.close')!.onclick = () => dialog.close();
-  dialog.onclose = () => {
-    gsap.killTweensOf(dialog);
-    sync();
-  };
-  dialog.onclick = (e) => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-      dialog.close();
-  };
-}
-new MutationObserver(() => arrive(select('#result'))).observe(select('#state'), {
-  childList: true,
 });

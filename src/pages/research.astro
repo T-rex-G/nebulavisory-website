@@ -1,0 +1,182 @@
+---
+import { render } from 'astro:content';
+import { orderedTopics } from '../topics';
+import Shell from '../layouts/Shell.astro';
+import Next from '../components/Next.astro';
+import Plate from '../components/Plate.astro';
+import Model from '../components/Model.astro';
+const topics = await Promise.all(
+  (await orderedTopics()).map(async (entry) => ({ ...entry, ...(await render(entry)) })),
+);
+---
+
+<Shell
+  title="Research"
+  description="Four research interests span authorized assessment, adaptive defense, the security of agents, continuous assurance and recovery."
+>
+  <div class="inset composition">
+    <div class="copy">
+      <div class="eyebrow">
+        <i aria-hidden="true"></i> Research
+      </div>
+      <h1>Open questions</h1>
+      <p class="lead">
+        Our research interests center on how security assumptions break, how to test them and when
+        to reconsider a decision.
+      </p>
+    </div>
+    <Plate name="orbits" />
+  </div>
+  <section class="inset bright interests" aria-label="Research interests">
+    <div class="ink-label">Research interests</div>
+    {topics.map(({ id, data, Content }, i) => (
+      <details class="topic" id={id} open={i === 0}>
+        <summary>
+          <b>0{data.figure}</b>
+          <h2>{data.title}</h2>
+          <span aria-hidden="true"></span>
+        </summary>
+        <div class="article">
+          <div>
+            <h3>{data.question}</h3>
+            <Content />
+          </div>
+          <Model figure={data.figure} />
+        </div>
+      </details>
+    ))}
+  </section>
+  <Next href="/trust/#ethics" label="Research ethics" title="Scope and responsibility" />
+</Shell>
+<script>
+  function followTopic() {
+    const topic = document.getElementById(location.hash.slice(1));
+    if (topic instanceof HTMLDetailsElement && topic.classList.contains('topic')) {
+      topic.open = true;
+      topic.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+  window.addEventListener('hashchange', followTopic);
+  followTopic();
+</script>
+<style>
+  .composition {
+    padding-block: clamp(32px, 4vw, 72px);
+  }
+  .composition h1 {
+    font-size: clamp(3.5rem, 6.65vw, 8rem);
+  }
+  .interests {
+    padding-block: clamp(36px, 5.3vw, 104px);
+  }
+  .interests .ink-label {
+    margin-bottom: 26px;
+    color: #333;
+  }
+  .topic {
+    border-top: 1px solid #0005;
+    scroll-margin-top: 18px;
+  }
+  .topic:last-of-type {
+    border-bottom: 1px solid #0005;
+  }
+  .topic summary {
+    display: grid;
+    grid-template-columns: 9% 1fr auto;
+    align-items: center;
+    padding: clamp(22px, 2.6vw, 52px) 0;
+  }
+  .topic b {
+    font: var(--micro);
+  }
+  .topic span {
+    height: 44px;
+    aspect-ratio: 1;
+    border: 1px solid #0007;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transition: background var(--snap);
+  }
+  .topic span:before,
+  .topic span:after {
+    content: '';
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    grid-area: 1/1;
+  }
+  .topic span:after {
+    rotate: 90deg;
+    transition: rotate var(--snap);
+  }
+  .topic[open] span,
+  .topic summary:hover span {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .topic[open] span:after {
+    rotate: 0deg;
+  }
+  .topic[open] span:before {
+    background: var(--signal);
+  }
+  .topic[open] span:after {
+    display: none;
+  }
+  .topic h2 {
+    font-size: clamp(2rem, 3.85vw, 4.6rem);
+    padding-right: 0.28em;
+    line-height: 1.07;
+  }
+  .article {
+    display: grid;
+    grid-template-columns: 50% 40%;
+    justify-content: space-between;
+    margin: 10px 0 clamp(56px, 5.6vw, 106px) 9%;
+  }
+  .article h3 {
+    font-size: clamp(1.5rem, 2.12vw, 2.5rem);
+    line-height: 1.16;
+    letter-spacing: -0.035em;
+    text-wrap: pretty;
+  }
+  .article :global(p) {
+    margin-top: 1.1em;
+    color: #303030;
+  }
+  @media (max-width: 760px) {
+    .composition {
+      padding-block: 46px 30px;
+    }
+    .composition :global(.print) {
+      width: min(78vw, 335px);
+    }
+    .composition h1 {
+      font-size: clamp(2.55rem, 11.1vw, 5.5rem);
+    }
+    .topic summary {
+      grid-template-columns: 10% 1fr auto;
+    }
+    .topic h2 {
+      font-size: clamp(1.43rem, 6.46vw, 2rem);
+      letter-spacing: -0.04em;
+    }
+    .topic span {
+      height: 32px;
+    }
+    .topic span:before,
+    .topic span:after {
+      width: 14px;
+    }
+    .article {
+      display: block;
+      margin-left: 0;
+      margin-top: 4px;
+    }
+    .article :global(.model) {
+      max-width: 480px;
+      margin: 24px auto 0;
+    }
+  }
+</style>
