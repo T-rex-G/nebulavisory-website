@@ -402,7 +402,7 @@ test('decision follows the selected question and the other pages stay independen
   }
   for (const route of routes.slice(1)) {
     await open(page, route);
-    await expect(page.locator('canvas')).toHaveCount(route === '/company/' ? 2 : 0);
+    await expect(page.locator('canvas')).toHaveCount(route === '/company/' ? 1 : 0);
     await expect(page.locator('.instrument, dialog, #state, #result, #motion')).toHaveCount(0);
     const scripts = await page
       .locator('script[src]')
@@ -451,32 +451,41 @@ test('Company illustration separates on demand and releases its backing store on
       .locator('canvas')
       .evaluateAll((nodes) => nodes.map((el) => (el as HTMLCanvasElement).width));
   const ready = async () => (await widths()).filter((n) => n > 100).length;
-  const pose = () =>
-    page.locator('.fingers').evaluate((el) => (el as HTMLCanvasElement).toDataURL('image/png'));
+  const hand = page.locator('.hand img');
+  const reflection = () => hand.evaluate((el) => getComputedStyle(el).filter);
+  const sphere = () =>
+    control.locator('canvas').evaluate((el) => (el as HTMLCanvasElement).toDataURL('image/png'));
+  await hand.evaluate((el) => (el as HTMLImageElement).decode());
+  await expect(hand).toBeVisible();
   await expect(control).toHaveAttribute('aria-pressed', 'false');
-  await expect.poll(ready).toBe(2);
+  await expect.poll(ready).toBe(1);
   await expect(image).toBeHidden();
-  const initial = await pose();
+  const initial = await sphere();
+  const warm = await reflection();
   await control.press('Enter');
-  await expect.poll(async () => (await pose()) !== initial).toBe(true);
+  await expect.poll(async () => (await sphere()) !== initial).toBe(true);
+  await expect.poll(reflection).not.toBe(warm);
+  await expect(hand).toHaveCSS('transform', 'none');
   await expect(control).toHaveAttribute('aria-pressed', 'true');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.evaluate(() =>
     window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })),
   );
-  expect(await widths()).toEqual([0, 0]);
+  expect(await widths()).toEqual([0]);
+  await expect(hand).toBeVisible();
   await expect(image).toBeVisible();
   await page.evaluate(() =>
     window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })),
   );
-  await expect.poll(ready).toBe(2);
+  await expect.poll(ready).toBe(1);
   await expect(control).toHaveAttribute('aria-pressed', 'true');
   await control.press('Space');
   await expect(control).toHaveAttribute('aria-pressed', 'false');
   await expect(control).toBeFocused();
+  await expect.poll(reflection).toBe(warm);
 });
 
-test('Company falls back to the static particle study when Canvas is unavailable', async ({
+test('Company keeps the hand and static sphere when Canvas is unavailable', async ({
   page,
 }) => {
   await page.addInitScript(() =>

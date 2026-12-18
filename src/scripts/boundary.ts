@@ -1,12 +1,10 @@
-import { palm } from './palm';
 import { surface } from './surface';
 
 const button = document.querySelector<HTMLButtonElement>('.boundary');
-const hand = document.querySelector<HTMLCanvasElement>('.fingers');
 const canvas = button?.querySelector('canvas');
-if (button && canvas && hand) enhance(button, canvas, hand);
+if (button && canvas) enhance(button, canvas);
 
-function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement, hand: HTMLCanvasElement) {
+function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const menu = document.querySelector<HTMLDetailsElement>('.menu');
   let open = false,
@@ -19,7 +17,6 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement, hand: HTM
     bias = 0,
     targetBias = 0,
     targetTilt = 0;
-  let renderHand: ReturnType<typeof palm>;
   let draw: ReturnType<typeof surface>;
   let last = 0;
   const active = () => running && visible && !document.hidden && !menu?.open;
@@ -28,8 +25,6 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement, hand: HTM
     last = frame = 0;
   }
   function paint() {
-    const pose = split * split * (3 - 2 * split) - (1 - turn) * (1 - turn) * (1 + 2 * turn);
-    renderHand?.(Math.abs(pose) < 0.0008 ? 0 : pose > 0.9992 ? 1 : pose);
     draw?.((turn - 1) * 1.9 + bias + split * 0.74, split * split * (3 - 2 * split), tilt);
   }
   function step(now: number) {
@@ -65,9 +60,6 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement, hand: HTM
     if (side <= 0 || (draw && canvas.width === side)) return;
     canvas.width = canvas.height = side;
     draw = surface(canvas, small ? 3800 : 7200);
-    const resolution = small ? 864 : 1536;
-    if (hand.width !== resolution) renderHand = palm(hand, resolution);
-    hand.hidden = !renderHand;
     if (draw) paint();
     else button.hidden = true;
     request();
@@ -112,9 +104,6 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement, hand: HTM
     observer.disconnect();
     resize.disconnect();
     canvas.width = canvas.height = 0;
-    hand.width = hand.height = 0;
-    hand.hidden = true;
-    renderHand = undefined;
     draw = undefined;
     button.hidden = true;
   });

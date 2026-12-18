@@ -1,9 +1,8 @@
 <div class="custody">
   <picture class="hand">
     <source media="(max-width: 620px)" srcset="/art/hand-small.webp" />
-    <img alt="" width="1350" height="900" src="/art/hand.webp" fetchpriority="high" />
+    <img alt="" width="1536" height="1024" src="/art/hand.webp" fetchpriority="high" />
   </picture>
-  <canvas class="fingers" hidden aria-hidden="true"></canvas>
   <div class="aperture">
     <img class="still" alt="" width="348" height="348" src="/art/boundary.webp" />
     <button
@@ -22,26 +21,41 @@
   .custody {
     position: relative;
     isolation: isolate;
+    background: var(--ink);
     width: 100%;
     aspect-ratio: 1.25;
     user-select: none;
+    overflow: clip;
   }
-  .hand,
-  .fingers {
-    width: 100%;
-    height: auto;
+  .hand {
     position: absolute;
-    inset: auto 0 0;
+    width: 84%;
+    left: 2.5%;
+    top: 41.6%;
     pointer-events: none;
     mix-blend-mode: screen;
-  }
-  .custody:has(.fingers:not([hidden])) .hand {
-    visibility: hidden;
+    mask-image: linear-gradient(to right, black 79%, transparent);
   }
   .hand img {
     display: block;
     height: auto;
     width: 100%;
+    transform-origin: 74% 63%;
+    transition:
+      transform 920ms cubic-bezier(0.2, 0.72, 0.27, 1),
+      filter 720ms ease-out;
+  }
+  .custody:has([aria-pressed='true']) .hand img {
+    transform: rotate(-2deg);
+    filter: saturate(0.42) brightness(1.06);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hand img {
+      transition: none;
+    }
+    .custody:has([aria-pressed='true']) .hand img {
+      transform: none;
+    }
   }
   .aperture {
     position: absolute;
@@ -74,7 +88,7 @@
         #e132081a 38%,
         transparent 60%
       );
-    mask-image: linear-gradient(black 76%, transparent 99%);
+    mask-image: linear-gradient(transparent 18%, black 25%, black 76%, transparent 99%);
     transition: opacity 0.65s;
   }
   .aperture:has([aria-pressed='true'])::before {
@@ -158,20 +172,12 @@
   .aperture:has(.boundary:not([hidden])) .still {
     visibility: hidden;
   }
-  @media (min-width: 1920px) {
-    .hand,
-    .fingers {
-      mask-image: linear-gradient(to right, black 77%, transparent);
-    }
-  }
-
   /* The hand releases the signal as its paper chapter approaches. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
       .custody {
         view-timeline: --gesture block;
       }
-      .fingers,
       .hand {
         animation-name: withdraw;
         animation-timing-function: linear;
