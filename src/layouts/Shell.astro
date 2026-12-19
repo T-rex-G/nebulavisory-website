@@ -20,6 +20,32 @@ const pages = [
   ['/contact/', 'Contact'],
   ['/early-access/', 'Early access'],
 ];
+const sections = [
+  [
+    ['Technology', '/technology/'],
+    ['Systems map', '/technology/#systems'],
+    ['Engineering principles', '/technology/#principles'],
+    ['Security decisions', '/technology/#decision'],
+  ],
+  [
+    ['Research', '/research/'],
+    ['Assessment', '/research/#adversarial'],
+    ['Defense', '/research/#defense'],
+    ['Autonomy', '/research/#autonomy'],
+    ['Assurance', '/research/#assurance'],
+  ],
+  [
+    ['Company', '/company/'],
+    ['Mission', '/company/#mission'],
+    ['Principles', '/company/#principles'],
+    ['Contact', '/contact/'],
+  ],
+  [
+    ['Trust', '/trust/'],
+    ['Research ethics', '/trust/#ethics'],
+    ['Report a concern', '/trust/#security'],
+  ],
+];
 const current = (path: string) =>
   Astro.url.pathname.replace(/\/$/, '') === path.replace(/\/$/, '') ? 'page' : undefined;
 ---
@@ -112,12 +138,21 @@ const current = (path: string) =>
           <Arrow />
         </a>
       </div>
+      <nav aria-label="Site directory" class="sitemap">
+        {sections.map((items) => (
+          <div>
+            {items.map(([name, url]) => (
+              <a href={url}>{name}</a>
+            ))}
+          </div>
+        ))}
+      </nav>
       <div class="fine flex items-center justify-between">
         <span>© 2026 Nebulavisory</span>
         <nav aria-label="Information" class="flex items-center">
           <a href="/early-access/">Early access</a>
           <a href="/trust/#privacy">Privacy</a>
-          <a href="/trust/#security">Security</a>
+
           <a href="/trust/#legal">Legal</a>
         </nav>
       </div>

@@ -10,6 +10,7 @@
       hidden
       aria-label="Separate the layers of the illustration"
       aria-pressed="false"
+      aria-controls="core-key"
     >
       <canvas aria-hidden="true"></canvas>
       <span aria-hidden="true"></span>
@@ -89,10 +90,11 @@
         transparent 60%
       );
     mask-image: linear-gradient(transparent 18%, black 25%, black 76%, transparent 99%);
+    opacity: 0.68;
     transition: opacity 0.65s;
   }
   .aperture:has([aria-pressed='true'])::before {
-    opacity: 0.36;
+    opacity: 0.25;
   }
   .boundary {
     position: absolute;

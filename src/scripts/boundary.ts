@@ -54,12 +54,12 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     const width = canvas.getBoundingClientRect().width;
     const small = width < 480 || navigator.hardwareConcurrency <= 2;
     const side = Math.min(
-      1120,
+      900,
       Math.round(width * Math.min(2.25, Math.max(1.65, devicePixelRatio))),
     );
     if (side <= 0 || (draw && canvas.width === side)) return;
     canvas.width = canvas.height = side;
-    draw = surface(canvas, small ? 3800 : 7200);
+    draw = surface(canvas, small ? 2900 : 4800);
     if (draw) paint();
     else button.hidden = true;
     request();
@@ -85,6 +85,8 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   button.addEventListener('click', () => {
     open = !open;
     button.setAttribute('aria-pressed', String(open));
+    const key = document.getElementById('core-key');
+    if (key) key.hidden = !open;
     request();
   });
   button.addEventListener('pointermove', (e) => {

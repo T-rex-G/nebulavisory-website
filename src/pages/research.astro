@@ -4,6 +4,7 @@ import { orderedTopics } from '../topics';
 import Shell from '../layouts/Shell.astro';
 import Next from '../components/Next.astro';
 import Plate from '../components/Plate.astro';
+import Arrow from '../components/Arrow.astro';
 import Model from '../components/Model.astro';
 const topics = await Promise.all(
   (await orderedTopics()).map(async (entry) => ({ ...entry, ...(await render(entry)) })),
@@ -12,169 +13,279 @@ const topics = await Promise.all(
 
 <Shell
   title="Research"
-  description="Four research interests span authorized assessment, adaptive defense, the security of agents, continuous assurance and recovery."
+  description="Research interests in authorized assessment, adaptive defense, the security of agents, continuous assurance and recovery."
 >
   <div class="inset composition">
     <div class="copy">
       <div class="eyebrow">
-        <i aria-hidden="true"></i> Research
+        <i aria-hidden="true"></i> Research interests
       </div>
-      <h1>Open questions</h1>
+      <h1>
+        Research <em>&amp;</em>
+        <br />
+        innovation
+      </h1>
       <p class="lead">
-        Our research interests center on how security assumptions break, how to test them and when
-        to reconsider a decision.
+        A permission changes. A service restarts. An agent takes on a new task. Our research
+        interests center on how these changes affect the security of a system.
       </p>
     </div>
     <Plate name="orbits" />
   </div>
-  <section class="inset bright interests" aria-label="Research interests">
-    <div class="ink-label">Research interests</div>
-    {topics.map(({ id, data, Content }, i) => (
-      <details class="topic" id={id} open={i === 0}>
-        <summary>
-          <b>0{data.figure}</b>
-          <h2>{data.title}</h2>
-          <span aria-hidden="true"></span>
-        </summary>
-        <div class="article">
-          <div>
-            <h3>{data.question}</h3>
-            <Content />
+  <nav class="inset index" aria-label="Research interests">
+    {topics.map(({ id, data }) => (
+      <a href={'#' + id}>
+        <b>0{data.figure}</b>
+        {data.title}
+        <span aria-hidden="true">
+          <Arrow />
+        </span>
+      </a>
+    ))}
+  </nav>
+  <section class="inset bright interests" aria-label="Illustrated research interests">
+    {topics.map(({ id, data, Content }, i) => {
+      const related = topics[(i + 1) % topics.length];
+      return (
+        <article id={id}>
+          <div class="folio">0{data.figure} / 04</div>
+          <div class="essay">
+            <h2>{data.title}</h2>
+            <p>{data.summary}</p>
+            <details class="topic" open={i === 0}>
+              <summary>
+                Explore the example <span aria-hidden="true"></span>
+              </summary>
+              <h3>{data.question}</h3>
+              <Content />
+            </details>
+            <a href={'#' + related.id}>
+              Related  ·  {related.data.title}{' '}
+              <span aria-hidden="true">
+                <Arrow />
+              </span>
+            </a>
           </div>
           <Model figure={data.figure} />
-        </div>
-      </details>
-    ))}
+        </article>
+      );
+    })}
   </section>
   <Next href="/trust/#ethics" label="Research ethics" title="Scope and responsibility" />
 </Shell>
 <script>
   function followTopic() {
-    const topic = document.getElementById(location.hash.slice(1));
-    if (topic instanceof HTMLDetailsElement && topic.classList.contains('topic')) {
-      topic.open = true;
-      topic.scrollIntoView({ block: 'start', behavior: 'instant' });
+    const article = document.getElementById(location.hash.slice(1));
+    const example = article?.querySelector<HTMLDetailsElement>('details.topic');
+    if (article && example) {
+      example.open = true;
+      article.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   }
   window.addEventListener('hashchange', followTopic);
   followTopic();
 </script>
 <style>
+  .index span,
+  .essay a span {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .index span {
+    rotate: 45deg;
+  }
+  .essay a span {
+    rotate: -45deg;
+  }
+  .essay a :global(svg) {
+    width: 1em;
+    height: 1em;
+  }
   .composition {
-    padding-block: clamp(32px, 4vw, 72px);
+    padding-block: clamp(32px, 3.7vw, 72px);
   }
   .composition h1 {
-    font-size: clamp(3.5rem, 6.65vw, 8rem);
+    font-size: clamp(3.5rem, 7vw, 8rem);
   }
-  .interests {
-    padding-block: clamp(36px, 5.3vw, 104px);
+  h1 em {
+    font-style: normal;
   }
-  .interests .ink-label {
-    margin-bottom: 26px;
-    color: #333;
+  h1 em,
+  .index b {
+    color: var(--signal);
+  }
+  .index {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-bottom: clamp(30px, 5vw, 82px);
+    gap: 0 2.2vw;
+  }
+  .index a {
+    border-top: 1px solid var(--edge);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    font-size: clamp(1rem, 1.46vw, 1.9rem);
+    letter-spacing: -0.035em;
+    line-height: 1.22;
+    padding: 1em 0;
+  }
+  .index b,
+  .folio {
+    font: var(--micro);
+    letter-spacing: 0.07em;
+  }
+  .index b {
+    grid-column: 1/-1;
+    margin-bottom: 16px;
+  }
+  .index span {
+    transition: transform var(--snap);
+  }
+  .index a:hover span {
+    transform: translate(3px, 3px);
+    color: var(--signal);
+  }
+  article {
+    display: grid;
+    grid-template-columns: 8% 46% 37%;
+    justify-content: space-between;
+    padding: clamp(44px, 6vw, 100px) 0;
+    border-bottom: 1px solid #0004;
+  }
+  article:nth-child(even) {
+    grid-template-columns: 8% 37% 46%;
+  }
+  article:nth-child(even) .essay {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  article:nth-child(even) :global(.model) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .folio {
+    padding-top: 0.7em;
+  }
+  h2 {
+    font-size: clamp(2rem, 3.85vw, 4.6rem);
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .essay :global(p) {
+    margin: 1em 0;
+    color: #303030;
+  }
+  .essay a {
+    display: inline-block;
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+    font-size: 1rem;
+    padding: 15px 0;
   }
   .topic {
-    border-top: 1px solid #0005;
-    scroll-margin-top: 18px;
+    border-block: 1px solid #0004;
   }
-  .topic:last-of-type {
-    border-bottom: 1px solid #0005;
-  }
-  .topic summary {
-    display: grid;
-    grid-template-columns: 9% 1fr auto;
+  summary {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    padding: clamp(22px, 2.6vw, 52px) 0;
+    gap: 12px;
+    padding: 12px 0;
+    font-weight: 550;
   }
-  .topic b {
-    font: var(--micro);
-  }
-  .topic span {
-    height: 44px;
-    aspect-ratio: 1;
+  summary span {
+    width: 38px;
+    height: 38px;
     border: 1px solid #0007;
     border-radius: 50%;
     display: grid;
     place-items: center;
     transition: background var(--snap);
+    flex: none;
   }
-  .topic span:before,
-  .topic span:after {
+  summary span:before,
+  summary span:after {
     content: '';
-    width: 18px;
-    height: 1.5px;
+    width: 16px;
+    height: 2px;
     background: currentColor;
     grid-area: 1/1;
   }
-  .topic span:after {
+  summary span:after {
     rotate: 90deg;
-    transition: rotate var(--snap);
   }
-  .topic[open] span,
-  .topic summary:hover span {
+  [open] summary span,
+  summary:hover span {
     background: var(--ink);
-    color: var(--paper);
+    color: var(--signal);
   }
-  .topic[open] span:after {
-    rotate: 0deg;
-  }
-  .topic[open] span:before {
-    background: var(--signal);
-  }
-  .topic[open] span:after {
+  [open] summary span:after {
     display: none;
   }
-  .topic h2 {
-    font-size: clamp(2rem, 3.85vw, 4.6rem);
-    padding-right: 0.28em;
-    line-height: 1.07;
-  }
-  .article {
-    display: grid;
-    grid-template-columns: 50% 40%;
-    justify-content: space-between;
-    margin: 10px 0 clamp(56px, 5.6vw, 106px) 9%;
-  }
-  .article h3 {
+  h3 {
     font-size: clamp(1.5rem, 2.12vw, 2.5rem);
     line-height: 1.16;
     letter-spacing: -0.035em;
     text-wrap: pretty;
+    margin-top: 0.6em;
   }
-  .article :global(p) {
-    margin-top: 1.1em;
-    color: #303030;
+  @media (max-width: 900px) {
+    .index {
+      grid-template-columns: 1fr 1fr;
+    }
+    article,
+    article:nth-child(even) {
+      grid-template-columns: 48% 48%;
+      row-gap: 20px;
+    }
+    .folio {
+      grid-column: 1/-1;
+    }
+    article:nth-child(even) .essay,
+    article:nth-child(even) :global(.model) {
+      grid-column: auto;
+      grid-row: auto;
+    }
   }
   @media (max-width: 760px) {
     .composition {
-      padding-block: 46px 30px;
+      padding-block: 44px 20px;
+      position: relative;
+      isolation: isolate;
     }
     .composition :global(.print) {
-      width: min(78vw, 335px);
+      position: absolute;
+      right: 0;
+      top: 54px;
+      width: 35%;
+      z-index: -1;
     }
     .composition h1 {
-      font-size: clamp(2.55rem, 11.1vw, 5.5rem);
+      font-size: clamp(2.4rem, 10.7vw, 5.4rem);
     }
-    .topic summary {
-      grid-template-columns: 10% 1fr auto;
+    .composition .lead {
+      margin-top: clamp(28px, 6.5vw, 50px);
     }
-    .topic h2 {
-      font-size: clamp(1.43rem, 6.46vw, 2rem);
-      letter-spacing: -0.04em;
+    .index {
+      grid-template-columns: 1fr;
     }
-    .topic span {
-      height: 32px;
+    .index a {
+      grid-template-columns: 2em 1fr auto;
+      align-items: center;
     }
-    .topic span:before,
-    .topic span:after {
-      width: 14px;
+    .index b {
+      grid-column: auto;
+      margin: 0;
     }
-    .article {
+    article,
+    article:nth-child(even) {
       display: block;
-      margin-left: 0;
-      margin-top: 4px;
     }
-    .article :global(.model) {
+    .folio {
+      margin-bottom: 18px;
+    }
+    article :global(.model) {
       max-width: 480px;
       margin: 24px auto 0;
     }

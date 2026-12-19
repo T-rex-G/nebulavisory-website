@@ -110,7 +110,7 @@ export function story() {
   // Mobile browser chrome can trigger many height-only resize events.
   // Retain the buffer when its physical raster dimensions stay the same.
   const rasterWidth = () =>
-    portrait.matches ? 720 : navigator.hardwareConcurrency <= 4 ? 810 : 1200;
+    portrait.matches ? 636 : navigator.hardwareConcurrency <= 4 ? 810 : 1200;
   const draw = () => {
     frame = 0;
     if (!enabled || blocked) return;
@@ -154,7 +154,7 @@ export function story() {
     const idx = Math.floor(place);
     const entry = smooth(clamp(bounds.top / (innerHeight * 0.61)));
     const pose = idx + smooth(clamp((place - idx - 0.17) / 0.66)) - entry;
-    const steps = mobile || navigator.hardwareConcurrency <= 4 ? 78 : 120;
+    const steps = mobile ? 62 : navigator.hardwareConcurrency <= 4 ? 78 : 120;
     const sample = Math.round((place - entry + 1) * steps);
     if (sample === lastPose) return;
     lastPose = sample;

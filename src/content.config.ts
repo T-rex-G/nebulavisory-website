@@ -1,5 +1,6 @@
+import { publication } from './publication';
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Editorial interests and their figure keys are independent of publication dates.
@@ -15,4 +16,8 @@ const topics = defineCollection({
     kind: z.literal('Research interest'),
   }),
 });
-export const collections = { topics };
+const publications = defineCollection({
+  loader: file('./src/content/publications.json'),
+  schema: publication,
+});
+export const collections = { topics, publications };

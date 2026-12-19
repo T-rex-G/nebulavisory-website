@@ -310,3 +310,65 @@ html.story-on #story {
   outline: 2px solid var(--signal);
   outline-offset: 5px;
 }
+.context,
+.approach p {
+  font-size: clamp(1.08rem, 1.55vw, 1.65rem);
+  line-height: 1.5;
+  color: var(--silver);
+  max-width: 38em;
+  letter-spacing: -0.014em;
+  margin-top: 1.2em;
+  grid-column: 2;
+}
+.premise {
+  padding-bottom: clamp(24px, 4vw, 72px);
+}
+.approach {
+  display: grid;
+  grid-template-columns: 34% 66%;
+  background: var(--ink);
+  padding-block: clamp(68px, 9vw, 180px);
+}
+.approach h2 {
+  font-size: clamp(36px, 5.1vw, 100px);
+  line-height: 1.04;
+}
+.approach span {
+  color: #aaa;
+}
+.approach .topic-link {
+  margin: 24px 2em 0 0;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story-on .approach h2 {
+      animation-name: resolve-line;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+  }
+}
+@keyframes resolve-line {
+  from {
+    translate: 0 22%;
+    opacity: 0.65;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@media (max-width: 860px) {
+  .approach {
+    display: block;
+  }
+  .approach h2 {
+    margin-top: 0.72em;
+    overflow-wrap: anywhere;
+  }
+  .approach .topic-link {
+    margin: 18px 16px 0 0;
+  }
+}

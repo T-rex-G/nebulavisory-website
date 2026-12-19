@@ -14,14 +14,20 @@ import Next from '../components/Next.astro';
         <i aria-hidden="true"></i> Company
       </div>
       <h1>
-        Independent thinking.
+        Human responsibility.
         <br />
-        <span>Systems engineering.</span>
+        <span>Intelligent systems.</span>
       </h1>
-      <p class="lead">
-        Nebulavisory is an emerging cybersecurity systems company. We believe people should set the
-        limits of what automated systems can do.
-      </p>
+      <div class="annotation" role="status">
+        <p class="lead">
+          Nebulavisory is an emerging cybersecurity systems company. We believe people should set
+          the limits of automation and remain accountable for its effects.
+        </p>
+        <p id="core-key" class="lead" hidden>
+          Three signals support one inference. The orange line marks a boundary. Acting on that
+          inference requires separate permission.
+        </p>
+      </div>
       <a class="topic-link" href="#mission">
         Our mission{' '}
         <svg
@@ -45,19 +51,22 @@ import Next from '../components/Next.astro';
       <i aria-hidden="true"></i>Our mission
     </div>
     <div>
-      <h2>Make security decisions easier to question, explain and revisit.</h2>
+      <h2>
+        Advance cybersecurity by connecting the ways we challenge, protect and restore systems.
+      </h2>
       <p>
-        A decision can outlive the conditions that justified it. People change roles. Software
-        changes underneath a service. An automated system gains access to a new resource.
+        Our vision is an independent ecosystem of intelligent security systems. An exposure
+        identified in an authorized assessment could shape how defenders monitor a service. An
+        incident could change the checks used to qualify its recovery.
       </p>
       <p>
-        Our vision is an independent ecosystem of intelligent cybersecurity systems. We want
-        evidence from assessment, defense and recovery to inform the same decisions, even as the
-        technology changes.
+        We want those connections to survive changes in technology, providers and threats. That
+        calls for clear evidence and people who can challenge a conclusion, stop an action or change
+        course.
       </p>
     </div>
   </section>
-  <section class="inset sheet principles">
+  <section class="inset sheet principles" id="principles">
     <h2>What guides us</h2>
     <dl>
       <dt>Question the premise</dt>
@@ -79,6 +88,20 @@ import Next from '../components/Next.astro';
   <Next label="Technology" href="/technology/" title="How we think about decisions" />
 </Shell>
 <style>
+  .annotation {
+    display: grid;
+  }
+  .annotation p {
+    grid-area: 1/1;
+  }
+  .annotation:has(#core-key:not([hidden])) p:first-child {
+    visibility: hidden;
+  }
+  .annotation #core-key:before {
+    content: '●';
+    color: var(--signal);
+    margin-right: 0.65em;
+  }
   .company {
     position: relative;
     display: flex;

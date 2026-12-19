@@ -20,7 +20,7 @@ try {
     const { surface } = await import('data:text/javascript,' + encodeURIComponent(code));
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 348;
-    surface(canvas, 3800)(0, 0, 0);
+    surface(canvas, 2900)(0, 0, 0);
     return canvas.toDataURL('image/webp', 0.74).split(',')[1];
   }, code);
   writeFileSync('public/art/boundary.webp', Buffer.from(image, 'base64'));

@@ -141,7 +141,7 @@ export function field(canvas: HTMLCanvasElement, width: number, marker?: HTMLEle
   canvas.width = width;
   canvas.height = Math.round((width * 5) / 6);
   ctx.scale(ratio, ratio);
-  const rows = width < 800 ? 78 : width < 1100 ? 88 : 108,
+  const rows = width < 800 ? 68 : width < 1100 ? 88 : 108,
     cols = rows * 2;
   const frames = new Map<number, Float32Array>();
   function pose(which: number) {

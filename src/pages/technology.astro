@@ -1,70 +1,94 @@
 ---
 import Shell from '../layouts/Shell.astro';
 import Decision from '../components/Decision.astro';
+import Systems from '../components/Systems.astro';
 import Next from '../components/Next.astro';
 ---
 
 <Shell
   title="Technology"
-  description="Our engineering philosophy for intelligent cybersecurity systems connects evidence, independent authorization and reassessment."
+  description="Explore our vision for intelligent security systems, from authorized assessment and adaptive defense to agent security, assurance and recovery."
 >
-  <div class="sheet inset tech">
-    <div class="eyebrow">
-      <i aria-hidden="true"></i> Technology
+  <div class="tech inset">
+    <div>
+      <div class="eyebrow">
+        <i aria-hidden="true"></i>Technology
+      </div>
+      <h1>
+        Engineering intelligent
+        <br />
+        security systems
+      </h1>
     </div>
-    <h1>Inside a security decision</h1>
-    <p class="lead">
-      People should be able to explain a security decision and challenge it when conditions change.
+    <p>
+      Our vision is to connect six disciplines in an independent security ecosystem. Explore how
+      each could inform the others. These systems are still a development goal.
     </p>
-    <Decision />
   </div>
-  <section class="bright inset sheet methods">
+  <Systems />
+  <section class="bright inset sheet methods" id="principles">
     <div class="eyebrow">
       <i aria-hidden="true"></i>Engineering philosophy
     </div>
     <div>
-      <h2>When to reason. When to check.</h2>
+      <h2>Intelligence grounded in evidence</h2>
       <p>
-        We see a role for intelligent agents in finding connections across large amounts of
-        information. A suggestion from an agent still needs a way to be tested.
+        A service requests more access. An agent might connect that request to a recent change in
+        ownership. A deterministic check can establish whether the rules permit it. People decide
+        which rules apply, who can approve exceptions and when to revisit them.
       </p>
       <p>
-        For a precise question, such as whether a permission applies under a particular rule, we
-        favor a deterministic check. The same inputs and rule should yield the same answer. People
-        remain responsible for deciding which rules are appropriate and when to change them.
+        Repeating a check with the same rules and inputs should yield the same result. Its value
+        still depends on the quality of those inputs and what the rules cover.
       </p>
     </div>
   </section>
-  <Next label="Research" href="/research/" title="Explore our interests" />
+  <section class="sheet inset" id="decision">
+    <h2>Inside a security decision</h2>
+    <Decision />
+  </section>
+  <Next label="Research" href="/research/" title="Explore our research interests" />
 </Shell>
 <style>
-  .tech h1 {
-    font-size: clamp(3.05rem, 7.23vw, 8rem);
-  }
-  .tech {
-    padding-top: clamp(52px, 5vw, 96px);
-  }
+  .tech,
   .methods {
     display: grid;
-    grid-template-columns: 30% 1fr;
-    align-items: start;
+    align-items: end;
+    grid-template-columns: 62% 35%;
+    gap: 3%;
   }
-  .methods .eyebrow {
-    margin-top: 0.9em;
+  .tech {
+    padding-block: clamp(38px, 4.1vw, 90px) clamp(30px, 3vw, 62px);
+  }
+  .tech h1 {
+    font-size: clamp(42px, 5.36vw, 6.85rem);
+    margin-bottom: 0;
+  }
+  .tech p {
+    padding-bottom: 0.18em;
+  }
+  .methods {
+    grid-template-columns: 28% 68%;
+    align-items: start;
   }
   .methods p {
     max-width: 40em;
-    margin-top: 1.6em;
+    margin-top: 1.5em;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 860px) {
+    .tech,
     .methods {
       display: block;
     }
-    .methods h2 {
-      margin-top: 28px;
-    }
     .tech h1 {
-      font-size: clamp(2.7rem, 11vw, 5rem);
+      font-size: clamp(26px, 8.1vw, 60px);
+      margin-block: 0.6em;
+    }
+    .methods h2 {
+      margin-top: 26px;
+    }
+    .tech p {
+      font-size: 1.02rem;
     }
   }
 </style>

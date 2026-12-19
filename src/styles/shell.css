@@ -560,3 +560,42 @@ body:has(.fallback) :is(#motion, .focus-control) {
     gap: 0 14px;
   }
 }
+.sitemap {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-block: clamp(30px, 4vw, 70px);
+  border-top: 1px solid var(--edge);
+}
+.sitemap a {
+  color: var(--silver);
+  width: fit-content;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  line-height: 1.15;
+  font-size: clamp(1rem, 1.14vw, 1.4rem);
+  letter-spacing: -0.018em;
+}
+.sitemap a:first-child {
+  color: white;
+  font-size: clamp(1.25rem, 1.62vw, 2rem);
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.sitemap a:hover {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+}
+@media (max-width: 760px) {
+  .sitemap {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+  .sitemap a {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+}

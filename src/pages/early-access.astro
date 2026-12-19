@@ -6,7 +6,7 @@ import Arrow from '../components/Arrow.astro';
 
 <Shell
   title="Early access"
-  description="Early access registration is closed. This preview accepts no signups or reservations."
+  description="Early access is not yet open. Explore the company vision and research interests."
 >
   <div class="composition inset status">
     <div class="copy">
@@ -14,20 +14,35 @@ import Arrow from '../components/Arrow.astro';
         <i aria-hidden="true"></i>Early access
       </div>
       <h1>
-        Registration
-        <br /> is closed.
+        Early access
+        <br />
+        is not yet open.
       </h1>
       <p class="lead">
-        There’s no opening date to share. This site doesn’t collect email addresses or reserve places.
+        Explore our vision for intelligent security systems and the research interests that shape
+        it.
       </p>
       <a class="join" href="/research/">
         Explore research <Arrow />
       </a>
+      <div>
+        <a class="topic-link" href="/company/#mission">
+          Our vision <Arrow />
+        </a>
+      </div>
     </div>
     <Plate name="interval" />
   </div>
 </Shell>
 <style>
+  .status h1 {
+    font-size: clamp(32px, min(6.35vw, 10vh), 7.2rem);
+  }
+  @media (max-width: 760px) {
+    .status h1 {
+      font-size: 10.8vw;
+    }
+  }
   .status .join {
     margin-top: clamp(28px, 3vw, 56px);
   }
