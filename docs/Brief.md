@@ -1,37 +1,32 @@
-# Nebulavisory · v0.3 corporate concept
+# Nebulavisory · corporate concept v0.4
 
-Start at [v0.2](https://github.com/T-rex-G/nebulavisory-website/tree/e2e46e2cc910d778983bb7a2fbb3bc4519edb12f). The hero, warm optical focus, mark, type and four changing figures stay. Carry the orange signal from the iris to a decision, its supporting evidence and a change in circumstance. Visitors should be able to enter at any point, read the complete argument without animation and leave with a clear sense of what is still an ambition.
+**See Beyond The Unseen**
+Cybersecurity Research & Engineering
 
-Use ordinary linked documents. Keep live Canvas drawing local to Home and Company. Let the other pages move between close views of the same geometry, editorial diagrams and quiet reading surfaces. Start research with genuine questions. Add no empty publications or speculative product pages. Separate the test fixture from every visitor build.
+An emerging cybersecurity systems company, with an ambition to connect disciplines that are often discussed separately. The site invites people to examine that direction and its limits. It offers no product or registration.
 
-## Map and editorial intent
+## What changed
 
-| Entry | What visitors can do |
-| --- | --- |
-| [Home](../src/pages/index.astro) | Focus and release the iris, inspect the four moving figures or go straight to Technology. Compare [v0.2](https://github.com/T-rex-G/nebulavisory-website/blob/e2e46e2cc910d778983bb7a2fbb3bc4519edb12f/docs/previews/phone.png) with [v0.3](previews/phone-home.webp). |
-| [Technology](../src/pages/technology.astro) | Follow a proposed change through evidence, authority and review. Compare the roles of deterministic checks, agents and people. |
-| [Research](../src/pages/research.astro) | Open four questions with illustrated scenarios. Intelligence runs through assessment and defense. The agent question belongs under trusted autonomy. |
-| [Company](../src/pages/company.astro) | Open the sphere above the hand. Read the mission, the wider ambition and three principles for shaping systems. |
-| [Trust](../src/pages/trust.astro) | Jump to security reporting, research ethics, privacy or legal information. |
-| [Contact](../src/pages/contact.astro) | Choose the right email address and see what to leave out of an initial report. |
-| [Early access](../src/pages/early-access.astro) | Check that registration is closed. There is no field, queue or date. |
-| [404](../src/pages/404.astro) | Return to Home from a broken route. |
+| Visitor need | [v0.3](https://github.com/T-rex-G/nebulavisory-website/tree/c04ead981f46e96d4ded205d955dc32a3a7a4ef1) | v0.4 |
+| --- | --- | --- |
+| Understand the ambition | Optical focus followed by a narrow security question | The same silver iris leads into an ecosystem vision, illustrated research interests, a distinction between knowledge and authority, and access status. |
+| Explore Technology | A decision traced through three checks | Six disciplines share one interactive map. Choose any point to see two relationships. The decision remains as a worked example beneath the engineering philosophy. |
+| Read Research | Four expandable questions | A linked index and four illustrated essays. The explanation and caption remain visible when the example is collapsed. Each topic links to another. |
+| Understand responsibility | Hand and opened sphere | The original portrait hand holds two separable shells. Signals converge at a proposed conclusion. The vertical line represents independent permission. The caption changes with the picture. Mission and principles address the broader ecosystem. |
+| Find a destination | Sparse footer | Grouped links reach individual disciplines, mission and reporting guidance. Trust explains scope, stopping conditions and privacy. Contact separates business from security. Early access states availability and links back to the work. |
 
-## Design and motion
+## Visual and interaction rules
 
-- Instrument Sans at 500 for the two headline phrases, 400 for prose and 600 for actions. Geist Mono at 500 for labels. Gutter 5.55% on desktop and 6% on portrait phones. Use the [base styles](../src/styles/site.css) and [shared shell](../src/styles/shell.css) for type, rules and focus.
-- Ink #020202 and graphite #0B0B0B carry roughly half of the visual weight. Silver #C5C5C5, white #F5F5F5 and reading surfaces #E9E9E9 carry roughly 40%. Reserve the remaining emphasis for #FF5427. Keep text off the warm fibers. The diagram on paper uses darker #BD370C for contrast.
-- On compact displays the optical rim fits between the header and the controls. On wide displays the text and artwork share a maximum width that grows from 1580 to 2320 CSS pixels. This keeps the signal line and the title apart as the screen widens.
-- The optical wave clears the rim in 1.34 seconds. The rosette resolves at 1.83 seconds. Calibration runs for 9 or 12 seconds, then stops. Pausing stops the scroll morphs too. Article links, menu and status stay available throughout.
-- One SVG signal crosses three decision points on Technology. Research moves from four nodes on an orbit to labelled schematics on paper. The line splits for Contact, stops at Early access and breaks at the missing page.
-- On Company, an orange sphere casts warm light across a [silver hand](previews/phone-company.webp). This represents our belief that people should set the limits on automation. Tap or use the keyboard to reveal the [silver core](previews/phone-company-open.webp). The hand image shifts slightly as the reflection changes. On phones the illustration sits below the introduction. Reduced motion switches directly between states. Static images preserve the composition without scripting.
-- As the visitor scrolls, the sphere lifts and shrinks, its calibration marks turn and the hand draws back. The mission heading settles before the paragraphs. These effects use native CSS scroll timelines where supported, with a minimum viewport height of 540 px and motion enabled. All text stays readable without them.
-- Each incoming page owns its 320 ms reveal. A fine orange line travels under the header and fades in 620 ms. History and anchors stay native. Reduced motion removes CSS transitions and replaces the home canvas with four static figures. Short viewports use the same reading layout. JavaScript-free Technology displays the three explanations together.
+- **Light and ink.** Use #020202 and neutral graphite underneath silver #C5C5C5 and off-white #F5F5F5. Reserve #FF5427 for optical alignment, selected paths, action and emphasis. Think roughly 50/40/10 by visual weight. On paper, darken fine signal strokes. Use ink on orange. Pair changes of color with position, shape, numbers or text.
+- **Type and spacing.** Instrument Sans carries the voice. Use weight 500 and tight tracking on display type. Use Geist Mono for short, spaced indices. Align the masthead, copy and section dividers to the shared gutter, with a width limit on large screens. Let long-form text breathe at about 40em. Give interactive targets at least 44 CSS pixels where possible.
+- **Geometry.** Iris ticks reappear on the map, research drawings, the Company sphere and Trust dial. Six projected bands meet at selectable points around the mark. The line density stays in local images. Only the selected relationships need live path drawing. All links are illustrative, never a sequence of operations.
+- **Motion.** Native document navigation and scrolling preserve direct links and history. Home uses finite GSAP motion and a single changing diagram. The map draws connections over 850 ms with a short stagger, and text settles in 420 ms. Research switches from a dark index to paper, reversing the figure column on wide screens. On phones the map precedes the explanation and navigation moves above the changing title. Short screens, reduced motion and script-free reading keep the text available.
+- **Resources.** The existing hand and iris masters remain unchanged. The live sphere now reuses typed buffers, draws by shade, caps the backing store at 900 × 900 pixels and uses 2,900 or 4,800 samples. Mobile Home draws 68 rows in a 636 px backing width and quantizes pose changes. See the [graphics experiment](Graphics.md) and [actual measurements](Checks.md).
 
-## Editing and future publication
+## Architecture and editorial use
 
-[The collection schema](../src/content.config.ts) validates [Markdown interests](../src/content/topics) at build time. Each filename supplies the fragment, the figure number selects a mathematical pose and the summary feeds Home. The expanded text and [captioned model](../src/components/Model.astro) belong to Research. Keep four figures until the art changes with them. For approved work, use a separate publication collection with a reviewed title, author, date, sources, topic references and release decision. No speculative article routes are generated.
+Astro builds eight static documents including the 404. Strict TypeScript, Tailwind and scoped CSS share a small shell. Technology uses native buttons, SVG and a polite text region. No client framework, second motion runtime or continuously rendered scene is needed. The publication template requires no browser code.
 
-This is a static Astro project. Native document loads keep scripts route-specific. The homepage suspends GSAP and releases the drawing surface on page exit. A restored page reconnects observers once. The mobile menu closes on Escape, outside focus, navigation or entry into the desktop layout. The isolated fixture has its own origin and entry point.
+[Research interests](../src/content/topics) have four stable identifiers and figure numbers. Keep published writing separate. The [publication collection](../src/content/publications.json) starts as an empty object keyed by editorial ID. The [schema](../src/publication.ts) validates type, title, abstract, authors, dates, links to interests, sources, local figures with descriptions, section text and approval. A released item needs evidence sources, an issue date and explicit approval. Check eligibility before generating any future paths. The [template](../src/layouts/Report.astro) independently rejects drafts and future dates. There is no visitor publication route or empty listing.
 
-Only a separately authorized launch change may introduce a public build. Keep the default preview locked. Require a reviewed origin, route allowlist, final copy and sharing image, canonical URLs and a sitemap excluding the error page. Check redirects, real status codes, HTTP headers and hosted social previews before approving any change to robots directives or search submission. Keep the fixture outside all website builds. Any mailing or data processing needs separate authorization.
+Drafts and confidential work belong outside this public repository. Schema validation cannot establish rights, source quality or editorial approval. The [local check](../review/publication.mjs) creates a temporary project, validates rejection cases and renders only the approved synthetic entry. A real release would need an editorial decision, route policy change and review of each asset, link, date and claim.
