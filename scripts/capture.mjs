@@ -166,7 +166,11 @@ async function stills(label, options) {
       }
     }
     if (route === 'technology') {
-      await travel(page.locator('.atlas'), label === 'desktop' ? 0.44 : label === 'tablet' ? 0.48 : 0.49, 0);
+      await travel(
+        page.locator('.atlas'),
+        label === 'desktop' ? 0.44 : label === 'tablet' ? 0.48 : 0.49,
+        0,
+      );
       await press(page.locator('.pins button').nth(3), touch);
       await page.waitForTimeout(1300);
       await snap('map');
@@ -279,9 +283,20 @@ function exportTour(input, label, elapsed, mapStart, mapEnd) {
       'docs/motion/iris.webp',
     );
     encode(
-      '-ss', mapStart.toFixed(3), '-t', (mapEnd-mapStart).toFixed(3),
-      '-vf','fps=15,scale=390:-2:flags=lanczos',
-      '-c:v','libwebp_anim','-quality','82','-compression_level','3','-loop','0',
+      '-ss',
+      mapStart.toFixed(3),
+      '-t',
+      (mapEnd - mapStart).toFixed(3),
+      '-vf',
+      'fps=15,scale=390:-2:flags=lanczos',
+      '-c:v',
+      'libwebp_anim',
+      '-quality',
+      '82',
+      '-compression_level',
+      '3',
+      '-loop',
+      '0',
       'docs/motion/map.webp',
     );
   }

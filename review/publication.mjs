@@ -35,7 +35,7 @@ for (const bad of [
 }
 const dir = mkdtempSync(join(tmpdir(), 'editorial-'));
 try {
-  for (const path of ['src', 'astro.config.mjs', 'package.json', 'tsconfig.json'])
+  for (const path of ['src', 'public', 'astro.config.mjs', 'package.json', 'tsconfig.json'])
     cpSync(path, join(dir, path), { recursive: true });
   symlinkSync(resolve('node_modules'), join(dir, 'node_modules'), 'dir');
   writeFileSync(
