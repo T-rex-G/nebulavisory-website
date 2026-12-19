@@ -31,7 +31,13 @@ import Arrow from '../components/Arrow.astro';
           opacity={0.14 + 0.7 * Math.pow(Math.cos(i / 9), 2)}
         />
       ))}
-      <path d="M0 82Q204 75 318 90T536 80" stroke="var(--signal)" stroke-width="2" />
+      <path
+        class="broken"
+        pathLength="1"
+        d="M0 82Q204 75 318 90T536 80"
+        stroke="var(--signal)"
+        stroke-width="2"
+      />
       {[536, 664].map((x) => (
         <g>
           <circle cx={x} cy="80" r="7" fill="var(--signal)" />
@@ -57,6 +63,20 @@ import Arrow from '../components/Arrow.astro';
   </div>
 </Shell>
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    .broken {
+      stroke-dasharray: 1;
+      animation: handoff 0.88s ease-out;
+    }
+  }
+  @keyframes handoff {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
   .missing {
     display: flex;
     flex-direction: column;

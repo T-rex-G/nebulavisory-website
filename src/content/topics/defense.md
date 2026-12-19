@@ -8,6 +8,6 @@ summary: 'A request can look ordinary in isolation. Its meaning changes with the
 question: 'What can a decoy tell us that ordinary traffic cannot?'
 ---
 
-A protected service might expect many legitimate requests. A decoy with no business purpose offers a different point of comparison. Even there, routine maintenance could explain a visit.
+A protected service might expect many legitimate requests. A decoy service, or honeypot, has no ordinary business traffic. A decoy credential, or honeytoken, serves a similar purpose. Even here, routine maintenance might explain a signal.
 
-Continuous monitoring could put that visit in context, especially when an automated agent generates the traffic. The challenge is deciding when the evidence justifies intervention and when a block would disrupt legitimate work.
+Another question is how to recognize a threat when an adversary uses agents to adapt their behavior. Could continuous monitoring of both the service and the decoy help distinguish a threat from legitimate automation, and guide prevention?

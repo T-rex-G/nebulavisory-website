@@ -8,6 +8,6 @@ summary: 'Permissions that seem harmless on their own can combine into a path ac
 question: 'When does a chain of ordinary permissions become a risk?'
 ---
 
-Consider a person who can request a change and a separate service allowed to approve it. If both rely on the same identity, an assumption about independence deserves a closer look.
+A finance team separates the person requesting a change from the service approving it. If one account controls both, the two steps may offer little independence.
 
-An authorized assessment could test whether those approvals are truly independent. An agent might suggest relationships to examine. A repeatable check could then establish which permissions actually apply, within an explicitly agreed scope.
+We’re interested in how agents could help assessors decide what to test. If a system runs a test autonomously, its scope and stopping conditions need the owner’s explicit authorization. Repeatable checks could distinguish a plausible path from one the actual permissions allow.

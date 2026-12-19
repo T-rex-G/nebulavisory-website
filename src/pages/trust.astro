@@ -3,7 +3,7 @@ import Shell from '../layouts/Shell.astro';
 import Next from '../components/Next.astro';
 import Arrow from '../components/Arrow.astro';
 const sections = [
-  ['security', 'Reporting a concern'],
+  ['security', 'Security disclosure'],
   ['ethics', 'Research ethics'],
   ['privacy', 'Privacy'],
   ['legal', 'Legal information'],
@@ -25,20 +25,23 @@ const sections = [
     </p>
     <svg
       class="edge-dial"
-      viewBox="-200 -200 400 400"
+      viewBox="0 0 440 340"
       fill="none"
       stroke="currentColor"
       aria-hidden="true"
     >
-      {Array.from({ length: 120 }, (_, i) => (
+      {Array.from({ length: 36 }, (_, i) => (
         <path
-          transform={'rotate(' + i * 3 + ')'}
-          stroke={i % 15 ? 'currentColor' : 'var(--signal)'}
-          d={i % 15 ? 'M0 -197V-176M0 -147V-146' : 'M0 -197V-130'}
+          d="M0 0l132 -59 132 59-132 59Z"
+          transform={`translate(${30 + i * 2} ${245 - i * 5})`}
+          stroke-width={i % 9 ? 1 : 2}
+          stroke={i === 18 ? 'var(--signal)' : undefined}
+          stroke-opacity={i % 9 ? 0.54 : 1}
+          stroke-dasharray={i % 9 ? '2 2' : undefined}
         />
       ))}
-      <circle r="164" stroke-dasharray="3 6" />
-      <circle r="122" stroke="var(--signal)" stroke-dasharray="90 16 17 9" />
+      <path d="M198 25V315" stroke-dasharray="3 5" />
+      <circle cx="198" cy="155" r="5" fill="var(--signal)" stroke="none" />
     </svg>
   </div>
   <div class="bright inset sheet reading">
@@ -52,7 +55,7 @@ const sections = [
     </nav>
     <div>
       <section id="security">
-        <h2>Reporting a concern</h2>
+        <h2>Security disclosure</h2>
         <p>
           If you notice a potential security issue, tell us what you observed and where. Keep the
           first message brief. Leave out credentials, personal information, private files and
@@ -61,7 +64,10 @@ const sections = [
         <a href="mailto:security@nebulavisory.com" class="topic-link">
           security@nebulavisory.com <Arrow />
         </a>
-        <p>Contacting us does not grant permission to test any system.</p>
+        <p>
+          This address is for responsible disclosure. Contacting us grants no permission to test
+          systems and offers no legal safe harbor.
+        </p>
       </section>
       <section id="ethics">
         <h2>Research ethics</h2>
@@ -79,8 +85,8 @@ const sections = [
       <section id="privacy">
         <h2>Privacy</h2>
         <p>
-          This preview has no signup form, analytics, tracking cookies or advertising. The iris is
-          an illustration. It uses no camera or biometric data.
+          This site has no signup form, analytics, tracking cookies or advertising. Its interactive
+          illustrations use no camera or biometric data.
         </p>
         <p>
           Email links open your mail application. If you send a message, your email address and its
@@ -120,10 +126,10 @@ const sections = [
   .edge-dial {
     position: absolute;
     top: 50%;
-    right: -17vw;
-    width: 42vw;
+    right: 2vw;
+    width: 26vw;
     z-index: -1;
-    color: #777;
+    color: #aaa;
     transform: translateY(-50%);
     mask-image: linear-gradient(90deg, transparent, black 24%);
   }
@@ -148,6 +154,13 @@ const sections = [
   }
   .reading nav span {
     font: var(--micro);
+  }
+  .reading:has(#security:target) a[href='#security'],
+  .reading:has(#ethics:target) a[href='#ethics'],
+  .reading:has(#privacy:target) a[href='#privacy'],
+  .reading:has(#legal:target) a[href='#legal'] {
+    border-top: 2px solid;
+    font-weight: 600;
   }
   .reading nav a:hover {
     text-decoration: underline;
@@ -179,9 +192,9 @@ const sections = [
   }
   @media (max-width: 780px) {
     .edge-dial {
-      width: 88vw;
-      right: -62vw;
-      opacity: 0.38;
+      width: 48vw;
+      right: -21vw;
+      opacity: 0.28;
     }
     .trust-head h1 {
       max-width: 98%;

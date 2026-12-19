@@ -1,11 +1,9 @@
 ---
 interface Props {
-  name: 'orbits' | 'interval' | 'relay';
+  name: 'relay';
 }
 const { name } = Astro.props;
 const [width, height] = {
-  orbits: [672, 500],
-  interval: [600, 460],
   relay: [610, 550],
 }[name];
 ---

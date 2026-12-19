@@ -1,144 +1,239 @@
-// Equal-area samples on a sphere. The axis is tilted to echo the slanted brand mark.
-// Dividing the two halves leaves the inner decision at its original coordinates.
+// A perspective study of a split sampling surface and four evidence planes.
+// Model coordinates use the radius of the assembled shell as the unit.
 export function surface(canvas: HTMLCanvasElement, count: number) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const { cos, sin, sqrt, PI, abs, floor } = Math;
-  const tau = 2 * PI;
-  const points = new Float32Array(count * 3);
-  const golden = PI * (3 - sqrt(5));
-  for (let i = 0; i < count; i++) {
-    const x = 1 - (2 * i + 1) / count;
-    const r = sqrt(1 - x * x);
-    points.set([x, r * cos(i * golden), r * sin(i * golden)], 3 * i);
-  }
-  // Bake the color ramp once. Back-facing samples should recede through the front.
-  const colors = [
-    '#65200d',
-    '#933016',
-    '#c7340b',
-    '#de4114',
-    '#ff5020',
-    '#ff6a28',
-    '#ff8942',
-    '#ffbc7b',
-    '#ffead7',
+  const { PI, cos, sin, sqrt, abs, min, max } = Math;
+  const tau = PI * 2,
+    size = canvas.width,
+    unit = size * 0.335;
+  const palette = [
+    '#561708',
+    '#8e2209',
+    '#b8310d',
+    '#e84011',
+    '#ff5427',
+    '#ff7537',
+    '#ff994c',
+    '#ffc383',
+    '#ffe0b9',
+    '#fff4e6',
   ];
-  // Reuse one buffer per shade. Rotate once per hemisphere instead of
-  // transforming each dot, then paint all dots of the same ink in one pass.
-  const bins = colors.map(() => new Float32Array(count * 3));
-  const used = new Uint16Array(colors.length);
-  const grain = Float32Array.from({ length: count }, (_, i) => 0.09 * cos(13 * points[i * 3]));
-  const radius = canvas.width / 3.55;
-  const pitch = 1 / sqrt(count);
-  const half = canvas.width / 2;
-  return (angle: number, opening: number, tilt: number) => {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.setTransform(radius, 0, 0, radius, half, half);
-    // On separation a short stream lifts off the palm, then settles inside the core.
-    // The same path runs backwards if the visitor changes direction midway.
-    if (opening > 0 && opening < 1) {
-      const phase = Math.asin(2 * opening - 1) / PI + 0.5;
-      for (let i = 0; i < 202; i++) {
-        const t = 1.65 * phase - 0.56 * (i / 202);
-        if (t <= 0 || t >= 1) continue;
-        const a = golden * i;
-        const spread = 1 - t;
-        const x = cos(a) * (0.56 + 0.24 * sin(i)) * spread * spread + 0.22 * sin(a + 7 * t);
-        const y = (1.49 + 0.22 * sin(3 * a)) * spread + 0.24 * t;
-        ctx.globalAlpha = sin(t * PI);
-        ctx.fillStyle = i % 4 === 0 ? '#ff733c' : '#fff2dc';
-        ctx.fillRect(x, y, 0.012, 0.012);
-      }
-      ctx.globalAlpha = 1;
-    }
-    ctx.translate(0, -0.128 * opening);
-    ctx.rotate(-0.28 + 0.22 * opening + tilt * (1 - 0.7 * opening));
-    const gap = opening * 0.502;
-    const c = cos(angle),
-      s = sin(angle);
-    const ring = (r: number, color: string, weight: number, dash: number[] = []) => {
+  const coords = new Float32Array(5 * count),
+    pitch = 1 / sqrt(count);
+  const bins = palette.map(() => new Float32Array(3 * count));
+  const lengths = new Uint16Array(bins.length);
+  // Offset the latitudes around an oblique seam, then store the geometry once.
+  for (let i = 0; i < count; i++) {
+    const y = 1 - (2 * (i + 0.5)) / count;
+    const a = i * PI * (3 - sqrt(5)),
+      r = sqrt(1 - y * y);
+    coords.set(
+      [cos(a) * r, y, sin(a) * r, 0.5 + 0.5 * cos(17 * y + 2 * sin(3 * a)), sin(471 * i)],
+      5 * i,
+    );
+  }
+  function ellipse(
+    x: number,
+    y: number,
+    r: number,
+    h: number,
+    color: string,
+    width: number,
+    from = 0,
+    to = tau,
+  ) {
+    ctx!.beginPath();
+    ctx!.ellipse(x, y, r, h, 0, from, to);
+    ctx!.strokeStyle = color;
+    ctx!.lineWidth = width;
+    ctx!.stroke();
+  }
+  function line(x: number, y: number, u: number, v: number, color: string, width: number) {
+    ctx!.beginPath();
+    ctx!.moveTo(x, y);
+    ctx!.lineTo(u, v);
+    ctx!.strokeStyle = color;
+    ctx!.lineWidth = width;
+    ctx!.stroke();
+  }
+  function bead(x: number, y: number, r: number, ink: string) {
+    ctx!.fillStyle = ink;
+    ctx!.beginPath();
+    ctx!.arc(x, y, r, 0, tau);
+    ctx!.fill();
+  }
+  function planes(layer: number, angle: number, tilt: number) {
+    if (!ctx) return;
+    ctx.save();
+    ctx.rotate(0.045 * tilt);
+    line(0, -0.92, 0, 0.92, '#ff5427', 0.009);
+    for (let k = 0; k < 4; k++) {
+      const y = (k - 1.5) * 0.43;
+      const active = max(0, 1 - abs(k - layer));
+      const rad = 0.385 + active * 0.078;
+      const aspect = 0.32 + 0.048 * tilt;
+      const ink = active > 0.5 ? '#ff692f' : '#bababa';
+      ctx.save();
+      ctx.translate(0, y);
+      ctx.scale(rad, rad * aspect);
+      ctx.fillStyle = '#090909';
       ctx.beginPath();
-      ctx.setLineDash(dash);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = weight;
-      ctx.arc(0, 0, r, 0, PI * 2);
-      ctx.stroke();
-    };
-    if (opening > 0) {
-      ctx.globalAlpha = opening;
-      ring(0.46, '#ffd7c9', 0.009, [0.012, 0.055]);
-      ring(0.395, '#ff713d', 0.006);
-      // Several observations, one inference, a separate boundary to cross.
-      ctx.setLineDash([]);
-      ctx.lineWidth = 0.014;
-      for (let i = -1; i <= 1; i++) {
-        ctx.strokeStyle = '#fff';
-        ctx.beginPath();
-        ctx.moveTo(-0.27, i * 0.18);
-        ctx.bezierCurveTo(-0.14, i * 0.18, -0.14, 0, 0, 0);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(-0.27, i * 0.18, 0.024, 0, tau);
-        ctx.fillStyle = '#fff';
-        ctx.fill();
-      }
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(0.18, 0);
-      ctx.moveTo(0.2, -0.21);
-      ctx.lineTo(0.2, 0.21);
-      ctx.strokeStyle = '#ff784b';
-      ctx.lineWidth = 0.023;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, 0, 0.055, 0, tau);
-      ctx.fillStyle = '#ff6638';
+      ctx.arc(0, 0, 1, 0, tau);
       ctx.fill();
-    }
-    const spread = 1 - opening * 0.33;
-    // Draw the rear hemisphere first so that it never covers the lit face.
-    for (let pass = 0; pass < 2; pass++) {
-      used.fill(0);
-      ctx.globalAlpha = pass ? 1 : 0.48;
-      for (let i = 0; i < points.length; i += 3) {
-        const x = points[i];
-        const y = points[i + 1] * c - points[i + 2] * s;
-        const z = points[i + 1] * s + points[i + 2] * c;
-        if (z >= 0 !== !!pass) continue;
-        const rim = 1 - abs(z);
-        const light = 0.42 + 0.37 * rim * rim - 0.2 * y - 0.048 * x + grain[i / 3];
-        const lit = pass ? Math.max(1, Math.min(8, floor(9 * light))) : y < -0.5 ? 3 : 1;
-        const size = pitch * (pass ? 1.84 + 0.19 * z : 1.21);
-        const px = x * spread + (x < 0 ? -gap : gap);
-        const bin = bins[lit];
-        let offset = used[lit];
-        bin[offset++] = px - size / 2;
-        bin[offset++] = y * spread - size / 2;
-        bin[offset++] = size;
-        used[lit] = offset;
-      }
-      for (let tone = 0; tone < used.length; tone++) {
-        if (!used[tone]) continue;
-        ctx.fillStyle = colors[tone];
-        const bin = bins[tone];
-        for (let j = 0; j < used[tone]; j += 3) {
-          ctx.fillRect(bin[j], bin[j + 1], bin[j + 2], bin[j + 2]);
+      for (let s = 1; s <= 4; s++)
+        ellipse(0, s * 0.055, 1, 1, s === 4 ? ink : '#73737388', 0.012, 0, PI);
+      ellipse(0, 0, 1, 1, ink, 0.023);
+      ellipse(0, 0, 0.84, 0.84, ink, 0.009);
+      ctx.rotate(angle * (0.52 + 0.1 * k) + k);
+      for (let i = 0; i < 36; i++) {
+        ctx.rotate(tau / 36);
+        line(0.9, 0, i % 3 ? 0.945 : 0.992, 0, ink, 0.012);
+        if (i % 3 === 0) {
+          const long = i % 2 === 0;
+          if (k === 0) bead(long ? 0.39 : 0.66, 0, 0.054, long ? 'white' : ink);
+          if (k === 1) {
+            line(0.12, 0, 0.59, 0, ink, 0.021);
+            bead(0.62, 0, 0.049, 'white');
+          }
+          if (k === 2) {
+            line(-0.24, 0.47, 0.24, 0.47, ink, 0.023);
+            bead(0.42, 0, 0.035, 'white');
+          }
+          if (k === 3) ellipse(0, 0, 0.65, 0.65, ink, 0.095, 0.07, 0.48);
         }
       }
-    }
-    ctx.globalAlpha = 1;
-    if (opening) {
-      ctx.globalAlpha = opening;
-      ctx.strokeStyle = '#ff9b60';
-      ctx.lineWidth = 0.008;
-      for (const sign of [-1, 1]) {
-        ctx.beginPath();
-        ctx.ellipse(gap * sign, 0, 0.02, spread, 0, 0, PI * 2);
-        ctx.stroke();
+      ctx.restore();
+      bead(0, y, 0.043, ink);
+      bead(0, y, 0.018, 'white');
+      if (active > 0) {
+        ctx.globalAlpha *= active;
+        line(-0.52, y, 0.52, y, '#ff54278a', 0.006);
+        bead(-0.52, y, 0.018, '#ff8862');
+        bead(0.52, y, 0.018, '#ff8862');
+        ctx.globalAlpha /= active;
       }
-      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+  }
+  return (
+    angle: number,
+    opening: number,
+    tilt: number,
+    layer = 0,
+    pulse = 0,
+    px = 0,
+    py = 0,
+    force = 0,
+  ) => {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    ctx.setTransform(unit, 0, 0, unit, size / 2, size / 2);
+    const scale = 1 - opening * 0.53,
+      gap = opening * 0.914;
+    const cx = cos(angle),
+      sx = sin(angle),
+      ct = cos(tilt),
+      st = sin(tilt);
+    ctx.save();
+    ctx.rotate(-0.29 * (1 - opening));
+    // Backlight and optical rim follow each cap. No full-frame blur or readback.
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(side * gap, 0);
+      ctx.scale(scale * side, scale);
+      ctx.beginPath();
+      ctx.arc(0, 0, 1.032, -PI / 2, PI / 2);
+      ctx.closePath();
+      ctx.clip();
+      const light = ctx.createRadialGradient(0, 0.14, 0.03, 0, 0, 1.04);
+      light.addColorStop(0, '#100402');
+      light.addColorStop(0.7, '#3b0d02');
+      light.addColorStop(0.945, '#8e2606');
+      light.addColorStop(1, '#240901');
+      ctx.fillStyle = light;
+      ctx.fillRect(0, -1.04, 1.05, 2.08);
+      ctx.restore();
+      ellipse(
+        side * gap,
+        0,
+        scale * 1.035,
+        scale * 1.035,
+        '#ff8143b0',
+        0.005,
+        side === 1 ? -PI / 2 : PI / 2,
+        side === 1 ? PI / 2 : PI * 1.5,
+      );
+      if (opening > 0.05) {
+        ellipse(side * gap, 0, 0.063 * opening, scale, '#ffb279', 0.006);
+        ellipse(side * gap, 0, 0.035 * opening, 0.94 * scale, '#b9582f', 0.004);
+      }
+    }
+    lengths.fill(0);
+    const mx = px * 0.958 - py * 0.286,
+      my = px * 0.286 + py * 0.958;
+    for (let i = 0; i < coords.length; i += 5) {
+      const x = coords[i] * cx + coords[i + 2] * sx;
+      const z0 = coords[i + 2] * cx - coords[i] * sx;
+      const y = coords[i + 1] * ct - z0 * st,
+        z = coords[i + 1] * st + z0 * ct;
+      const side = x < 0 ? -1 : 1;
+      const distance = 4.3 / (4.3 - z);
+      const edge = 1 - abs(z);
+      const scatter = pulse * (0.21 + 0.22 * coords[i + 4]) * (1 - 0.55 * opening);
+      const r = (scale + scatter) * distance;
+      let u = x * r + side * gap,
+        v = y * r;
+      if (force > 0 && z > 0) {
+        const dx = u - mx,
+          dy = v - my,
+          d = dx * dx + dy * dy;
+        if (d < 0.21) {
+          const push = force * (1 - d / 0.21) ** 2 * 1.95;
+          u += dx * push;
+          v += dy * push;
+        }
+      }
+      const band = coords[i + 3];
+      const energy =
+        z < 0 ? 0.7 + edge * edge * 2 : 2.3 + edge * edge * 4.9 - 1.86 * y - 0.56 * x + band * 1.6;
+      const tone = max(0, min(9, (energy + coords[i + 4] * 0.86 + scatter * 4) | 0));
+      const b = bins[tone],
+        j = lengths[tone];
+      const dot = pitch * (z < 0 ? 0.92 : 1.49 + band * 0.46) * distance * (1 - 0.32 * opening);
+      b[j] = u;
+      b[j + 1] = v;
+      b[j + 2] = dot;
+      lengths[tone] += 3;
+    }
+    // Small aligned samples in one draw per shade.
+    for (let i = 0; i < bins.length; i++) {
+      const b = bins[i];
+      ctx.beginPath();
+      for (let j = 0; j < lengths[i]; j += 3) {
+        const d = b[j + 2];
+        ctx.rect(b[j] - d * 0.5, b[j + 1] - d * 0.5, d, d);
+      }
+      ctx.fillStyle = palette[i];
+      ctx.fill();
+    }
+    if (opening < 1) {
+      ctx.globalAlpha = 1 - opening;
+      for (let k = 0; k < 3; k++) {
+        const latitude = (k - 1) * 0.16;
+        ellipse(0, latitude, 1.015, 0.235, '#ffb08866', 0.004, 0, PI);
+        const phase = angle + 0.55 * k + 0.42;
+        ellipse(0, latitude, 1.015, 0.235, '#ffe6cb', k === 1 ? 0.012 : 0.006, phase, phase + 0.89);
+        bead(cos(phase) * 1.015, latitude + 0.235 * sin(phase), 0.024, '#fff7df');
+      }
+    }
+    ctx.restore();
+    if (opening > 0.12) {
+      ctx.save();
+      ctx.globalAlpha = (opening - 0.12) / 0.88;
+      ctx.scale(opening, opening);
+      planes(layer, angle, tilt);
+      ctx.restore();
     }
   };
 }

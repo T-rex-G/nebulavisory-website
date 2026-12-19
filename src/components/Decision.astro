@@ -5,15 +5,15 @@ const gates = ['Evidence', 'Authority', 'Review'];
 const traces = [
   [
     'What supports the request?',
-    'A proposed change should carry its source, scope and supporting evidence. A repeatable check can establish which facts still hold.',
+    'A team needs to restore a service after an interruption. A successful health check shows that it responds. Compare its current permissions with the last approved policy before restoring access.',
   ],
   [
     'Who may authorize it?',
-    'A person or an agent can propose a change. A separate authority should check that the proposal falls within its permissions and stop it if approval is missing.',
+    'An agent may recommend reopening the service. The owner sets the conditions for doing so. If a permission falls outside those limits, the decision should return to the owner.',
   ],
   [
     'What would change the decision?',
-    'If an identity, dependency or rule changes, the original evidence may lose its value. Revisit the decision before relying on it again.',
+    'A new dependency could introduce a route to data that the original check never covered. Revisit the evidence and narrow access while the team reviews that route.',
   ],
 ];
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -21,7 +21,7 @@ const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 <figure class="decision" data-view="0" aria-labelledby="figure-title">
   <figcaption class="ink-label">
-    <span id="figure-title">A proposed change</span>
+    <span id="figure-title">Example / Restoring access</span>
     <span>Conceptual model</span>
   </figcaption>
   <div class="optic-table">

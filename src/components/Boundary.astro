@@ -1,177 +1,410 @@
+---
+const layers = [
+  [
+    'Evidence',
+    'An unusual sign-in is an observation. Its source, time and surrounding activity help establish what it can support.',
+  ],
+  [
+    'Inference',
+    'A new location might suggest account misuse. A legitimate change of network could explain the same sign-in.',
+  ],
+  [
+    'Verification',
+    'An independent device record can challenge the first explanation. Conflicting evidence calls for review.',
+  ],
+  [
+    'Authority',
+    'Even a well-supported conclusion grants no permission. Policy determines who may suspend access and how to restore it.',
+  ],
+];
+---
+
 <div class="custody">
   <picture class="hand">
     <source media="(max-width: 620px)" srcset="/art/hand-small.webp" />
     <img alt="" width="1536" height="1024" src="/art/hand.webp" fetchpriority="high" />
   </picture>
   <div class="aperture">
-    <img class="still" alt="" width="348" height="348" src="/art/boundary.webp" />
+    <img class="still" alt="" width="648" height="648" src="/art/boundary.webp" />
     <button
       class="boundary"
       hidden
       aria-label="Separate the layers of the illustration"
       aria-pressed="false"
       aria-controls="core-key"
+      aria-describedby="gesture-help"
+      aria-keyshortcuts="ArrowLeft ArrowRight"
     >
       <canvas aria-hidden="true"></canvas>
       <span aria-hidden="true"></span>
     </button>
   </div>
 </div>
+<div class="explorer">
+  <div class="sphere-controls" hidden>
+    <div class="dial">
+      <button class="toggle-core" aria-controls="core-key" aria-expanded="false">
+        Open sphere
+      </button>
+      <button data-turn aria-label="Rotate sphere left">
+        <svg
+          width="18"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path d="M13 3l-7 7 7 7" />
+        </svg>
+      </button>
+      <button data-turn aria-label="Rotate sphere right">
+        <svg
+          width="18"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path d="M7 3l7 7-7 7" />
+        </svg>
+      </button>
+      <span id="gesture-help">Drag sideways or use the arrows to rotate.</span>
+    </div>
+    <div id="core-key" hidden>
+      <div class="layers" role="group" aria-label="Inspect a layer">
+        {layers.map(([title], i) => (
+          <button aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span>0{i + 1}</span>
+            {title}
+          </button>
+        ))}
+      </div>
+      <div class="reading" role="status" aria-atomic="true">
+        {layers.map(([title, text], i) => (
+          <p hidden={i !== 0}>
+            <strong>{title}. </strong>
+            {text}
+          </p>
+        ))}
+      </div>
+    </div>
+  </div>
+  <details>
+    <summary>From observation to action</summary>
+    <ol>
+      {layers.map(([title, text]) => (
+        <li>
+          <strong>{title}.</strong> {text}
+        </li>
+      ))}
+    </ol>
+  </details>
+</div>
 <script src="../scripts/boundary.ts"></script>
 <style>
+  [hidden] {
+    display: none !important;
+  }
   .custody {
+    grid-area: 1/2/3/3;
     position: relative;
+    align-self: center;
     isolation: isolate;
-    background: var(--ink);
-    width: 100%;
-    aspect-ratio: 1.25;
+    width: 114%;
+    aspect-ratio: 1.12;
     user-select: none;
-    overflow: clip;
+    pointer-events: none;
+    mask-image: linear-gradient(transparent, black 5%, black 90%, transparent);
   }
   .hand {
     position: absolute;
-    width: 84%;
-    left: 2.5%;
-    top: 41.6%;
-    pointer-events: none;
+    width: 104%;
+    left: 0;
+    top: 40%;
+    isolation: isolate;
     mix-blend-mode: screen;
-    mask-image: linear-gradient(to right, black 79%, transparent);
+    mask-image: linear-gradient(to right, black 81%, transparent 100%);
   }
   .hand img {
-    display: block;
-    height: auto;
     width: 100%;
-    transform-origin: 74% 63%;
+    height: auto;
+    display: block;
+    filter: saturate(0.31) brightness(0.83);
+    transition: filter 0.75s;
+  }
+  .hand:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 40% 26% at 43% 39%,
+      #ff993e 0%,
+      #dc4c18 31%,
+      transparent 94%
+    );
+    mix-blend-mode: overlay;
+    opacity: 0.34;
     transition:
-      transform 920ms cubic-bezier(0.2, 0.72, 0.27, 1),
-      filter 720ms ease-out;
+      transform 0.82s cubic-bezier(0.18, 0.7, 0.16, 1),
+      opacity 0.7s;
   }
   .custody:has([aria-pressed='true']) .hand img {
-    transform: rotate(-2deg);
-    filter: saturate(0.42) brightness(1.06);
+    filter: saturate(0.4) brightness(0.88);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .hand img {
-      transition: none;
-    }
-    .custody:has([aria-pressed='true']) .hand img {
-      transform: none;
-    }
+  .custody:has([aria-pressed='true']) .hand:after {
+    transform: scaleX(1.6) translateX(4%);
+    opacity: 0.24;
   }
   .aperture {
     position: absolute;
-    width: 36.5%;
+    width: 64%;
     aspect-ratio: 1;
-    left: 38%;
-    top: 29%;
+    left: 46%;
+    top: 32%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
   }
-  /* Concentrate reflected light at the bottom of the surface, above the palm. */
-  .aperture::before {
+  .aperture:before {
     content: '';
     position: absolute;
-    inset: -49%;
-    pointer-events: none;
+    inset: -6%;
     background:
-      radial-gradient(
-        circle closest-side,
-        #060301 3%,
-        #160500e0 34%,
-        #3308009e 46%,
-        #ff48033d 50%,
-        transparent 70%
-      ),
-      radial-gradient(
-        ellipse at 50% 69%,
-        #ff5314f5 0%,
-        #ff410891 15%,
-        #e132081a 38%,
-        transparent 60%
-      );
-    mask-image: linear-gradient(transparent 18%, black 25%, black 76%, transparent 99%);
-    opacity: 0.68;
-    transition: opacity 0.65s;
+      radial-gradient(closest-side, #ff54181f 52%, #ff440d26 64%, transparent 92%),
+      radial-gradient(ellipse 36% 20% at 50% 79%, #fb4a1570, transparent);
+    transition:
+      opacity 0.55s,
+      scale 0.7s;
   }
-  .aperture:has([aria-pressed='true'])::before {
-    opacity: 0.25;
+  .aperture:has([aria-pressed='true']):before {
+    scale: 1.3 0.75;
+    opacity: 0.52;
   }
   .boundary {
     position: absolute;
-    inset: -7%;
+    inset: 13%;
     border-radius: 50%;
+    cursor: grab;
     touch-action: pan-y pinch-zoom;
-    color: var(--signal);
+    pointer-events: auto;
   }
-  .boundary::before,
-  .boundary::after {
+  .boundary:active {
+    cursor: grabbing;
+  }
+  .boundary:after {
     content: '';
     position: absolute;
+    inset: -1%;
     border-radius: 50%;
-    pointer-events: none;
-    inset: 0;
-  }
-  .boundary::before {
-    border: 1px dashed #ff885859;
-    mask-image: conic-gradient(black, transparent 20%, black 50%, transparent 75%, black);
-  }
-  .boundary::after {
-    inset: -2%;
-    background: repeating-conic-gradient(from -16deg, #ffac77 0 0.3deg, transparent 0.3deg 5deg);
-    mask-image: radial-gradient(circle closest-side, transparent 95%, black 96%);
+    background: repeating-conic-gradient(from -16deg, #ffac77 0 0.35deg, transparent 0.35deg 6deg);
+    mask-image: radial-gradient(circle closest-side, transparent 97%, black 97.2%);
     clip-path: circle(50%);
+    transition: opacity 0.5s;
   }
-  .boundary span {
-    position: absolute;
-    width: clamp(33px, 3.1vw, 54px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    inset: 7% 25% auto auto;
-    translate: 50% -50%;
-    background: #101010;
-    border: 1px solid #ff8159;
-    display: grid;
-    place-items: center;
-    z-index: 2;
-  }
-  .boundary span::before,
-  .boundary span::after {
-    content: '';
-    width: 42%;
-    height: 1.5px;
-    background: #fff;
-    grid-area: 1/1;
-  }
-  .boundary span::after {
-    transform: rotate(90deg);
-    transition: transform 0.35s;
-  }
-  .boundary[aria-pressed='true'] span::after {
-    transform: rotate(0deg);
-  }
-  .boundary:focus-visible span,
-  .boundary:hover span {
-    background: var(--signal);
-  }
-  .boundary:is(:focus-visible, :hover) span::before,
-  .boundary:is(:focus-visible, :hover) span::after {
-    background: #050505;
+  .boundary[aria-pressed='true']:after {
+    opacity: 0.18;
   }
   .boundary canvas,
   .still {
-    position: absolute;
-    width: 177.5%;
-    height: 177.5%;
-    top: 50%;
-    left: 50%;
-    translate: -50% -50%;
     pointer-events: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
   .boundary canvas {
-    width: 155.7%;
-    height: 155.7%;
+    width: 135.135%;
+    height: 135.135%;
+    inset: -17.5675%;
   }
   .aperture:has(.boundary:not([hidden])) .still {
+    visibility: hidden;
+  }
+  .explorer {
+    grid-area: 2/1;
+    align-self: start;
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(20px, 2vw, 42px);
+    max-width: 33rem;
+    min-width: 0;
+  }
+  .explorer details {
+    margin-top: 0.6em;
+    font-size: 1rem;
+    color: #bbb;
+  }
+  .explorer summary {
+    width: fit-content;
+    padding-block: 12px;
+    cursor: pointer;
+  }
+  .explorer ol {
+    display: grid;
+    gap: 0.7em;
+    margin-top: 0.7em;
+    line-height: 1.45;
+    list-style: decimal;
+    padding-left: 1.2em;
+  }
+  .explorer strong {
+    color: white;
+    font-weight: 550;
+  }
+  .sphere-controls:not([hidden]) + details:not([open]) {
+    display: none;
+  }
+  .dial {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .dial button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid #707070;
+    border-radius: 50%;
+  }
+  .dial .toggle-core {
+    min-width: 9.2em;
+    padding: 0.72em 0.9em;
+    border: 0;
+    background: #eee;
+    color: #080808;
+    border-radius: 2em;
+    font-size: 1rem;
+    font-weight: 560;
+  }
+  .dial span {
+    flex: 1 0 128px;
+    font-size: 0.86rem;
+    color: #bdbdbd;
+    line-height: 1.35;
+    padding-inline: 6px;
+  }
+  .layers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 1.4em;
+    gap: 4px;
+  }
+  .layers button {
+    padding-block: 10px;
+    border-block-start: 1px solid #666;
+    min-height: 46px;
+    text-align: left;
+    line-height: 1.4;
+    font-size: clamp(0.84rem, 1.06vw, 1.04rem);
+    color: #ccc;
+  }
+  .layers span {
+    display: block;
+    font: var(--micro);
+    margin-bottom: 6px;
+  }
+  .layers [aria-pressed='true'] {
+    color: #fff;
+    box-shadow: 0 -2px var(--signal);
+    border-color: var(--signal);
+  }
+  .layers [aria-pressed='true'] span {
+    color: #ff794d;
+  }
+  .reading p {
+    font-size: 1rem;
+    line-height: 1.48;
+    max-width: 51ch;
+    margin-top: 8px;
+    color: var(--silver);
+  }
+  @media (hover: hover) {
+    .dial button:hover {
+      background: var(--signal);
+      color: black;
+      border-color: var(--signal);
+    }
+    .layers button:hover {
+      color: white;
+      border-color: white;
+    }
+  }
+  @container (max-width: 385px) {
+    .layers {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .layers span {
+      display: inline-block;
+      margin-right: 6px;
+    }
+  }
+  .explorer {
+    container-type: inline-size;
+  }
+  @media (max-width: 599px),
+    (max-width: 760px) and (min-height: 511px),
+    (max-width: 1000px) and (max-aspect-ratio: 4/5) {
+    .custody {
+      width: min(108vw, 76svh, 620px);
+      left: 50%;
+      translate: -46% 0;
+      margin-block: 8px 0;
+      aspect-ratio: 1.13;
+    }
+    .explorer {
+      margin: 0 auto;
+    }
+    .dial {
+      justify-content: center;
+    }
+  }
+  @media (max-width: 500px) {
+    .dial span {
+      flex-basis: 100%;
+      text-align: center;
+      padding-top: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hand img,
+    .hand:after,
+    .boundary:after,
+    .aperture:before {
+      transition: none;
+    }
+  }
+  @media (min-width: 600px) and (max-height: 510px) {
+    .custody {
+      position: sticky;
+      top: 2svh;
+      align-self: start;
+      width: min(112%, 104svh);
+      justify-self: center;
+    }
+  }
+  @media (max-width: 500px) and (max-height: 720px) {
+    .custody {
+      width: min(106vw, 51svh);
+    }
+    .layers {
+      margin-top: 0.82em;
+    }
+    .dial span {
+      font-size: 0.82rem;
+    }
+  }
+  .reading {
+    display: grid;
+  }
+  .reading p {
+    grid-area: 1/1;
+    line-height: 1.42;
+  }
+  .reading p[hidden] {
+    display: block !important;
     visibility: hidden;
   }
   /* The hand releases the signal as its paper chapter approaches. */

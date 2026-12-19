@@ -599,3 +599,21 @@ body:has(.fallback) :is(#motion, .focus-control) {
     overflow-wrap: anywhere;
   }
 }
+
+.endmark {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 2rem;
+  font: var(--micro);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ccc;
+}
+.endmark span {
+  flex: 1;
+  height: 11px;
+  border-right: 2px solid var(--signal);
+  background: repeating-linear-gradient(90deg, #ffffff70 0 1px, transparent 1px 8px);
+  mask-image: linear-gradient(90deg, #0002, #000);
+}

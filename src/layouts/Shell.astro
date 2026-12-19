@@ -70,6 +70,24 @@ const current = (path: string) =>
     <meta name="twitter:image:alt" content={artDescription} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    {!title && (
+      <>
+        <link
+          rel="preload"
+          as="image"
+          fetchpriority="high"
+          href="/art/iris-small.webp"
+          media="(max-width:720px)"
+        />
+        <link
+          rel="preload"
+          as="image"
+          fetchpriority="high"
+          href="/art/iris.webp"
+          media="(width > 720px)"
+        />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <title>{pageTitle}</title>
   </head>
@@ -147,6 +165,9 @@ const current = (path: string) =>
           </div>
         ))}
       </nav>
+      <div class="endmark" aria-hidden="true">
+        <span></span>See Beyond The Unseen
+      </div>
       <div class="fine flex items-center justify-between">
         <span>© 2026 Nebulavisory</span>
         <nav aria-label="Information" class="flex items-center">

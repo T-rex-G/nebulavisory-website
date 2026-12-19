@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import { orderedTopics } from '../topics';
 import Shell from '../layouts/Shell.astro';
 import Next from '../components/Next.astro';
-import Plate from '../components/Plate.astro';
+
 import Arrow from '../components/Arrow.astro';
 import Model from '../components/Model.astro';
 const topics = await Promise.all(
@@ -15,27 +15,25 @@ const topics = await Promise.all(
   title="Research"
   description="Research interests in authorized assessment, adaptive defense, the security of agents, continuous assurance and recovery."
 >
-  <div class="inset composition">
+  <div class="inset introduction">
     <div class="copy">
       <div class="eyebrow">
         <i aria-hidden="true"></i> Research interests
       </div>
       <h1>
-        Research <em>&amp;</em>
-        <br />
-        innovation
+        Research <em>&amp;</em> innovation
       </h1>
-      <p class="lead">
-        A permission changes. A service restarts. An agent takes on a new task. Our research
-        interests center on how these changes affect the security of a system.
-      </p>
     </div>
-    <Plate name="orbits" />
+    <p class="lead">
+      How does a system stay secure as its users, software and agents change? Four questions shape
+      our research interests.
+    </p>
   </div>
   <nav class="inset index" aria-label="Research interests">
     {topics.map(({ id, data }) => (
       <a href={'#' + id}>
         <b>0{data.figure}</b>
+        <Model figure={data.figure} thumbnail />
         {data.title}
         <span aria-hidden="true">
           <Arrow />
@@ -101,11 +99,19 @@ const topics = await Promise.all(
     width: 1em;
     height: 1em;
   }
-  .composition {
-    padding-block: clamp(32px, 3.7vw, 72px);
+  .introduction {
+    display: grid;
+    grid-template-columns: 55% 39%;
+    justify-content: space-between;
+    align-items: end;
+    padding-block: clamp(54px, 6vw, 116px);
   }
-  .composition h1 {
-    font-size: clamp(3.5rem, 7vw, 8rem);
+  .introduction h1 {
+    font-size: clamp(3.3rem, 7.3vw, 8rem);
+    margin-bottom: 0;
+  }
+  .introduction p {
+    padding-bottom: 0.2em;
   }
   h1 em {
     font-style: normal;
@@ -137,7 +143,7 @@ const topics = await Promise.all(
   }
   .index b {
     grid-column: 1/-1;
-    margin-bottom: 16px;
+    margin-bottom: 0;
   }
   .index span {
     transition: transform var(--snap);
@@ -249,30 +255,24 @@ const topics = await Promise.all(
     }
   }
   @media (max-width: 760px) {
-    .composition {
-      padding-block: 44px 20px;
-      position: relative;
-      isolation: isolate;
+    .introduction {
+      display: block;
+      padding-block: 42px 30px;
     }
-    .composition :global(.print) {
-      position: absolute;
-      right: 0;
-      top: 54px;
-      width: 35%;
-      z-index: -1;
-    }
-    .composition h1 {
-      font-size: clamp(2.4rem, 10.7vw, 5.4rem);
-    }
-    .composition .lead {
-      margin-top: clamp(28px, 6.5vw, 50px);
+    .introduction h1 {
+      font-size: clamp(2.75rem, 12vw, 5.15rem);
+      margin-bottom: 0.5em;
     }
     .index {
       grid-template-columns: 1fr;
     }
     .index a {
-      grid-template-columns: 2em 1fr auto;
+      grid-template-columns: 2em 25% 1fr auto;
       align-items: center;
+    }
+    .index :global(.etching) {
+      grid-column: auto;
+      margin-right: 8px;
     }
     .index b {
       grid-column: auto;

@@ -1,47 +1,60 @@
 ---
 import Arrow from './Arrow.astro';
+// Each edge names the destination and the reason the relationship matters.
 const domains = [
   [
     'Intelligence',
     'Security intelligence',
-    'A change of identity can turn routine access into a risk. Linking signals to the people, assets and permissions involved gives defenders a reason to investigate. An inference still needs evidence.',
-    1,
-    2,
+    'A change in ownership can turn routine access into a question worth investigating.',
+    [1, 'Test the limits of the new owner’s access.'],
+    [2, 'Compare activity with the owner’s role.'],
+    'defense',
+    'How context changes a signal',
   ],
   [
     'Assessment',
     'Adversarial assessment',
-    'An authorized assessment can challenge assumptions about how far a permission extends. A confirmed exposure gives defenders a specific control to improve and a test to repeat.',
-    2,
-    4,
+    'An authorized assessment can reveal a path across a boundary that two teams believe is secure.',
+    [2, 'Use the path to improve a control.'],
+    [4, 'Repeat the assessment after the change.'],
+    'adversarial',
+    'When permissions combine',
   ],
   [
     'Defense',
     'Adaptive defense',
-    'Behavior over time, signals from decoys and known exposure can inform detection and prevention. Before isolating a service, weigh the evidence against the cost of disruption.',
-    0,
-    5,
+    'A decoy can help distinguish unexpected behavior from everyday traffic. A single visit alone is weak evidence.',
+    [0, 'Check the source against maintenance plans.'],
+    [5, 'Weigh containment against service disruption.'],
+    'defense',
+    'What a decoy can reveal',
   ],
   [
     'Autonomy',
     'Agent security',
-    'An agent might connect observations across systems. It also needs protection from instructions hidden in untrusted data. Independent permission checks and limits on tools constrain what it can change.',
-    0,
-    4,
+    'An agent can help investigate a threat. A separate authority should constrain the actions it can take in response.',
+    [0, 'Trace a recommendation to its sources.'],
+    [4, 'Check each action against its mandate.'],
+    'autonomy',
+    'Who can authorize an agent',
   ],
   [
     'Assurance',
     'Continuous assurance',
-    'Repeatable checks can test whether a control still holds after a change. The result depends on the rules, inputs and coverage. New evidence can reopen a settled question.',
-    1,
-    5,
+    'A deterministic check gives a repeatable answer to a defined question. Changes to the system can make that question incomplete.',
+    [1, 'Challenge the assumptions behind the rules.'],
+    [5, 'Recheck critical limits before recovery.'],
+    'assurance',
+    'When evidence expires',
   ],
   [
     'Resilience',
     'Cyber resilience',
-    'Containment can buy time for recovery. Before restoring access, verify that essential functions work and that permission boundaries survived. Feed the findings back into defense.',
-    4,
-    2,
+    'Containment can buy time. Deciding when to restore a service depends on what it needs to do and which risks remain.',
+    [4, 'Verify access boundaries after restoration.'],
+    [2, 'Watch for the behavior that led to isolation.'],
+    'assurance',
+    'What recovery needs to prove',
   ],
 ] as const;
 const point = (i: number) => [
@@ -54,10 +67,13 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
 <section class="systems inset" id="systems" aria-label="Security systems map">
   <div class="legend">
     <span>Illustrative model</span>
-    <span>Research &amp; engineering</span>
+    <span>Six disciplines</span>
   </div>
   <div class="atlas">
     <div class="wheel">
+      <div class="hint" hidden>
+        Choose a discipline
+      </div>
       <picture>
         <source media="(max-width:760px)" srcset="/art/weave-small.webp" />
         <img src="/art/weave.webp" width="1260" height="1260" alt="" />
@@ -71,9 +87,9 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
       >
         {domains.map(([, , , a, b], i) => (
           <g class="links" data-lit={i === 0 ? 'yes' : 'no'}>
-            <path d={path(i, a)} pathLength="1" />
-            <path d={path(i, b)} pathLength="1" />
-            {[a, b].map((k) => (
+            <path d={path(i, a[0])} pathLength="1" />
+            <path d={path(i, b[0])} pathLength="1" />
+            {[a, b].map(([k]) => (
               <circle cx={point(k)[0]} cy={point(k)[1]} r="29" stroke-dasharray="3 4" />
             ))}
           </g>
@@ -89,7 +105,7 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
       </div>
     </div>
     <div class="readout" aria-live="polite" aria-atomic="true">
-      {domains.map(([, title, description, a, b], i) => (
+      {domains.map(([, title, description, a, b, slug, reading], i) => (
         <article id={'area-' + i}>
           <div class="eyebrow">
             <i aria-hidden="true"></i>Domain 0{i + 1} / 06
@@ -97,8 +113,18 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
           <h2>{title}</h2>
           <p>{description}</p>
           <div class="connections">
-            Linked to <span>{domains[a][0]}</span> + <span>{domains[b][0]}</span>
+            {[a, b].map(([target, reason]) => (
+              <div>
+                <span>
+                  0{target + 1} {domains[target][0]}
+                </span>
+                {reason}
+              </div>
+            ))}
           </div>
+          <a class="topic-link" href={'/research/#' + slug}>
+            {reading} <Arrow />
+          </a>
         </article>
       ))}
       <div class="steps" hidden>
@@ -148,6 +174,7 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
     };
     show(0);
     controls.hidden = steps.hidden = false;
+    document.querySelector('.wheel .hint')?.removeAttribute('hidden');
   }
 </script>
 <style>
@@ -156,7 +183,8 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
     padding-bottom: clamp(40px, 6vw, 108px);
   }
   .legend,
-  .connections {
+  .connections span,
+  .hint {
     font: var(--micro);
     letter-spacing: 0.07em;
     text-transform: uppercase;
@@ -322,14 +350,33 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
   .readout p {
     max-width: 37em;
   }
+  .hint {
+    position: absolute;
+    top: calc(-18px - 0.7em);
+    width: 100%;
+    text-align: center;
+    color: var(--silver);
+  }
   .connections {
-    margin: 2em 0 0;
+    margin: 1.15em 0 0.6em;
+    font-size: clamp(0.92rem, 1.12vw, 1.27rem);
+    color: var(--silver);
+    line-height: 1.38;
+  }
+  .connections div {
     border-top: 1px solid var(--edge);
-    padding: 1.4em 0;
+    padding: 0.78em 0;
+    display: grid;
+    grid-template-columns: minmax(9em, 33%) 1fr;
+    align-items: baseline;
+    gap: 1em;
   }
   .connections span {
-    color: white;
+    color: var(--paper);
     letter-spacing: 0;
+  }
+  .readout .topic-link {
+    margin: 0 0 0.9em;
   }
   .steps {
     display: flex;
@@ -367,13 +414,22 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
     grid-area: 1/1;
     padding: 0;
   }
+  @media (max-width: 450px), (min-width: 861px) and (max-width: 1100px) {
+    .connections div {
+      grid-template-columns: 1fr;
+      gap: 0.25em;
+    }
+  }
   @media (max-width: 860px) {
     .atlas {
       display: block;
     }
     .wheel {
       width: min(96%, 460px);
-      margin: 24px auto 36px;
+      margin: 50px auto 36px;
+    }
+    .hint {
+      top: -3.1em;
     }
     .readout {
       position: relative;
@@ -395,9 +451,7 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
     .legend span:last-child {
       display: none;
     }
-    .connections {
-      font-size: 10px;
-    }
+
     .readout h2 {
       font-size: clamp(34px, 8.5vw, 48px);
     }
