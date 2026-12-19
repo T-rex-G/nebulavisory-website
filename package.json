@@ -1,7 +1,7 @@
 {
   "name": "nebulavisory-website",
   "private": true,
-  "version": "0.4.0-concept",
+  "version": "0.5.0-concept",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
