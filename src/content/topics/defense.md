@@ -3,11 +3,11 @@ title: Adaptive defense
 figure: 2
 verb: Protect
 kind: Research interest
-caption: A protected system and a decoy
-summary: 'A request can look ordinary in isolation. Its meaning changes with the identity, the destination and the activity around it.'
-question: 'What can a decoy tell us that ordinary traffic cannot?'
+caption: One credential, two destinations
+summary: 'Use of the same credential at a decoy warrants investigation. Maintenance can explain a visit, so context matters before blocking access.'
+question: 'Which behavior deserves a defensive response?'
 ---
 
-A protected service might expect many legitimate requests. A decoy service, or honeypot, has no ordinary business traffic. A decoy credential, or honeytoken, serves a similar purpose. Even here, routine maintenance might explain a signal.
+A service expects requests from its users. A decoy service, or honeypot, has no ordinary business traffic. A decoy credential, or honeytoken, offers another way to distinguish unexpected behavior.
 
-Another question is how to recognize a threat when an adversary uses agents to adapt their behavior. Could continuous monitoring of both the service and the decoy help distinguish a threat from legitimate automation, and guide prevention?
+We want to explore how continuous monitoring can distinguish malicious automation from routine maintenance as adversaries adapt their agents. The sequence of requests, their destinations and the identity behind them all matter when choosing a proportionate response.

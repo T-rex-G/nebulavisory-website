@@ -28,10 +28,6 @@ export function story() {
     document.querySelectorAll('.study').forEach((el) => el.classList.add('ready'));
     return { setState() {}, dispose() {} };
   }
-  const marker = document.createElement('i');
-  marker.className = 'signal-marker';
-  marker.hidden = true;
-  canvas.after(marker);
   const portrait = matchMedia('(max-width:720px),(max-width:1024px) and (max-aspect-ratio:9/10)');
   const compact = matchMedia('(max-height:570px), (max-height:33rem)');
   let renderer: ReturnType<typeof field> | undefined;
@@ -104,13 +100,18 @@ export function story() {
   function release() {
     renderer?.dispose();
     renderer = undefined;
-    marker.hidden = true;
     lastPose = -1;
   }
   // Mobile browser chrome can trigger many height-only resize events.
   // Retain the buffer when its physical raster dimensions stay the same.
   const rasterWidth = () =>
-    portrait.matches ? 636 : navigator.hardwareConcurrency <= 4 ? 810 : 1200;
+    portrait.matches
+      ? innerWidth <= 510
+        ? 708
+        : 960
+      : navigator.hardwareConcurrency <= 4
+        ? 960
+        : 1200;
   const draw = () => {
     frame = 0;
     if (!enabled || blocked) return;
@@ -122,10 +123,12 @@ export function story() {
       lastLead = lead;
     }
     const bounds = stage.getBoundingClientRect();
-    if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
+    if (bounds.bottom <= 0 || bounds.top >= innerHeight) {
+      if (bounds.bottom < -innerHeight || bounds.top > 2 * innerHeight) release();
+      return;
+    }
     if (!renderer) {
-      renderer = field(canvas, rasterWidth(), marker);
-      marker.hidden = false;
+      renderer = field(canvas, rasterWidth());
     }
     const center = mobile
       ? bounds.height + (innerHeight - bounds.height) * 0.43
@@ -155,11 +158,12 @@ export function story() {
     const entry = smooth(clamp(bounds.top / (innerHeight * 0.61)));
     const pose = idx + smooth(clamp((place - idx - 0.17) / 0.66)) - entry;
     const steps = mobile ? 62 : navigator.hardwareConcurrency <= 4 ? 78 : 120;
-    const sample = Math.round((place - entry + 1) * steps);
+    const local = (center - positions[nearest]) / boxes[nearest].height;
+    const travel = smooth(clamp(0.55 + local * 1.65));
+    const sample = Math.round((pose + 1) * steps) * 1000 + Math.round(travel * steps);
     if (sample === lastPose) return;
     lastPose = sample;
-    const local = (center - positions[nearest]) / boxes[nearest].height;
-    renderer.render(pose, smooth(clamp(0.63 + local * 1.35)));
+    renderer.render(pose, travel);
   };
   function schedule() {
     if (!enabled || blocked || frame) return;

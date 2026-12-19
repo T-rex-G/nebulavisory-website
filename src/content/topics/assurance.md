@@ -3,11 +3,11 @@ title: Continuous assurance & resilience
 figure: 4
 verb: Adapt
 kind: Research interest
-caption: A recovery loop
-summary: 'A change can invalidate yesterday’s evidence. Recovery calls for a fresh check of the conditions that made a system safe to use.'
-question: 'What would make earlier evidence trustworthy again?'
+caption: Fresh evidence after a change
+summary: 'A change in a dependency can invalidate an earlier check. Restoring service calls for a fresh test of the affected controls.'
+question: 'When is it safe to restore access?'
 ---
 
-After a service is restored, a successful request shows that it responds. It says little about whether access limits survived the interruption.
+A service responds again after an interruption. A replacement dependency now handles requests for protected data. Earlier access tests covered the original dependency.
 
-We’re interested in tracing each security conclusion back to the conditions behind it. When a dependency changes, that relationship could help people decide what to contain, what to reassess and when to resume operations.
+Our interest is in tracing each conclusion to the conditions it depends on. That link can help a team isolate the affected route, retest its controls and restore access in stages while monitoring for further changes.

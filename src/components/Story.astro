@@ -1,6 +1,12 @@
 ---
 import { orderedTopics } from '../topics';
 import Arrow from './Arrow.astro';
+const readings = [
+  'A credential reaches an asset through a workload. Dashed connections are possible routes. The solid path represents one that an authorized assessment confirms.',
+  'The service expects this credential. The decoy does not. A visit to the decoy warrants investigation before a defensive response.',
+  'An agent interprets untrusted input. A separate policy check may allow a read, block a change or refer a request for human review.',
+  'A changed dependency makes the earlier check stale. The lower path shows isolation and a fresh check before access is restored.',
+];
 const topics = (await orderedTopics()).map(({ id, data }) => ({ id, ...data }));
 ---
 
@@ -10,7 +16,7 @@ const topics = (await orderedTopics()).map(({ id, data }) => ({ id, ...data }));
       <i aria-hidden="true"></i>Our vision
     </div>
     <h2 id="question">
-      A signal is only the beginning. <span>What changes when we see the connections?</span>
+      What turns a signal <span>into security intelligence?</span>
     </h2>
     <svg class="convergence" viewBox="0 0 260 100" fill="none" aria-hidden="true">
       {Array.from({ length: 17 }, (_, i) => (
@@ -21,15 +27,15 @@ const topics = (await orderedTopics()).map(({ id, data }) => ({ id, ...data }));
           pathLength="1"
         />
       ))}
-      <circle cx="131" cy="50" r="4.5" fill="var(--signal)" stroke="black" />
+      <path d="M131 42l8 8-8 8-8-8Z" fill="var(--signal)" stroke="black" />
       {Array.from({ length: 5 }, (_, i) => (
         <circle cx="255" cy={10 + i * 20} r="2" fill="#ddd" />
       ))}
     </svg>
     <p class="context">
-      A weakness uncovered in testing can change what defenders look for. An incident can reveal a
-      gap in the tests themselves. Our vision is to connect assessment, defense and recovery through
-      security intelligence. These four research interests guide that ambition.
+      Our ambition is to connect authorized testing, adaptive defense and recovery across software
+      and infrastructure. Follow the orange diamond through four research questions about a single
+      credential.
     </p>
   </div>
   <div id="story" class="inset">
@@ -57,7 +63,7 @@ const topics = (await orderedTopics()).map(({ id, data }) => ({ id, ...data }));
     <div class="chapters">
       {topics.map(({ id, verb, title, caption, summary }, i) => (
         <article class="chapter" id={id} tabindex="-1" aria-labelledby={'topic' + i}>
-          <div class={'frame study s' + i} aria-hidden="true">
+          <div role="img" aria-label={readings[i]} class={'frame study s' + i}>
             <div class="caption">
               <span>
                 <b>Fig. 0{i + 1}</b> {caption}
@@ -70,6 +76,7 @@ const topics = (await orderedTopics()).map(({ id, data }) => ({ id, ...data }));
             </div>
             <h3 id={'topic' + i}>{title}</h3>
             <p>{summary}</p>
+            <span class="sr-only animated-reading">{readings[i]}</span>
             <a class="topic-link" href={'/research/#' + id} aria-label={'Explore topic — ' + title}>
               Explore topic <Arrow />
             </a>

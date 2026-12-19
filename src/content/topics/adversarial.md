@@ -3,11 +3,11 @@ title: Adversarial intelligence
 figure: 1
 verb: Challenge
 kind: Research interest
-caption: Paths across an exposure surface
-summary: 'Permissions that seem harmless on their own can combine into a path across a security boundary.'
-question: 'When does a chain of ordinary permissions become a risk?'
+caption: A path across a trust boundary
+summary: 'A credential can reach further than its owner expects. An authorized test distinguishes a possible route from a verified exposure.'
+question: 'When do two ordinary permissions create an exposure?'
 ---
 
-A finance team separates the person requesting a change from the service approving it. If one account controls both, the two steps may offer little independence.
+A credential lets a team start a workload. The workload has its own right to read a protected asset. Whether the team can reach that asset depends on what the workload actually does.
 
-We’re interested in how agents could help assessors decide what to test. If a system runs a test autonomously, its scope and stopping conditions need the owner’s explicit authorization. Repeatable checks could distinguish a plausible path from one the actual permissions allow.
+Our interest is in combining deterministic analysis of code and infrastructure with agent-assisted testing. An assessment needs explicit authorization, agreed limits and a way to stop. Its value lies in showing which relationships the evidence confirms and which remain uncertain.
