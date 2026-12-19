@@ -1,6 +1,7 @@
 // Run against npm run review. Optional filters in any order, e.g.
 // node scripts/capture.mjs phone stills research
 // node scripts/capture.mjs desktop motion
+import { exploreCompany, travel } from './capture-company.mjs';
 import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -57,34 +58,6 @@ async function ready(page) {
   });
 }
 
-// The driver changes only native scroll position. All geometry and transitions
-// come from the running website, including the sticky chapter illustration.
-async function travel(destination, align, duration) {
-  await destination.evaluate(
-    async (node, { align, duration }) => {
-      const box = node.getBoundingClientRect();
-      const from = scrollY;
-      const max = document.documentElement.scrollHeight - innerHeight;
-      const target = Math.min(
-        max,
-        Math.max(0, from + box.top + (align ? box.height / 2 - innerHeight * align : 0)),
-      );
-      await new Promise((resolve) => {
-        const start = performance.now();
-        function frame(now) {
-          const t = duration ? Math.max(0, Math.min(1, (now - start) / duration)) : 1;
-          const eased = t * t * (3 - 2 * t);
-          scrollTo({ top: from + (target - from) * eased, behavior: 'instant' });
-          if (t < 1) requestAnimationFrame(frame);
-          else resolve();
-        }
-        requestAnimationFrame(frame);
-      });
-    },
-    { align, duration },
-  );
-}
-
 async function activeState(page, route, touch, duration) {
   const technology = route === 'technology';
   const node = technology
@@ -94,7 +67,8 @@ async function activeState(page, route, touch, duration) {
   await travel(target, technology ? (touch ? 0.45 : 0.71) : 0.32, duration);
   await page.waitForTimeout(duration ? 440 : 100);
   if (technology || !(await node.evaluate((el) => el.open))) await press(target, touch);
-  if (!technology) {
+  if (technology) assert.equal(await target.getAttribute('aria-pressed'), 'true');
+  else {
     await page.waitForTimeout(350);
     assert.ok(await node.evaluate((el) => el.open));
     await travel(page.locator('#defense'), 0.5, duration ? 650 : 0);
@@ -137,7 +111,7 @@ async function stills(label, options) {
   for (const route of selected(routes)) {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const response = await page.goto(origin + pathFor(route));
-    assert.ok(response.ok() || (route === '404' && response.status() === 404));
+    assert.equal(response.status(), route === '404' ? 404 : 200);
     await ready(page);
     await page.waitForTimeout(1250);
     await snap(route);
@@ -175,7 +149,7 @@ async function stills(label, options) {
       await page.waitForTimeout(1300);
       await snap('map');
     }
-    if (label !== 'tablet' && ['technology', 'research'].includes(route)) {
+    if (['technology', 'research'].includes(route)) {
       await activeState(page, route, touch, 0);
       await snap(route + '-active');
     }
@@ -245,7 +219,7 @@ function exportTour(input, label, elapsed, mapStart, mapEnd) {
     '-pix_fmt',
     'yuv420p',
     '-crf',
-    '21',
+    '24',
     '-preset',
     'faster',
     '-movflags',
@@ -255,11 +229,11 @@ function exportTour(input, label, elapsed, mapStart, mapEnd) {
   // GitHub's raw server can offer MP4 as a download. WebP plays inline.
   encode(
     '-vf',
-    'fps=9,scale=' + (label === 'phone' ? 360 : 720) + ':-2:flags=lanczos',
+    'fps=8,scale=' + (label === 'phone' ? 360 : 720) + ':-2:flags=lanczos',
     '-c:v',
     'libwebp_anim',
     '-quality',
-    '73',
+    '72',
     '-compression_level',
     '3',
     '-loop',
@@ -318,6 +292,11 @@ async function tour(label, options) {
   });
   const video = page.video();
   const beat = (ms) => page.waitForTimeout(ms);
+  const chaptersSeen = [];
+  const mark = (route) => {
+    chaptersSeen.push(route);
+    console.log(label, ((performance.now() - start) / 1000).toFixed(2) + ' s', route);
+  };
   const go = async (route, back) => {
     await travel(page.locator('body'), 0, back);
     await beat(320);
@@ -332,23 +311,36 @@ async function tour(label, options) {
       await link.hover();
       await beat(270);
     }
-    await press(link, touch);
+    const [result] = await Promise.all([
+      page.waitForResponse((r) => r.url() === origin + path && r.request().isNavigationRequest()),
+      press(link, touch),
+    ]);
+    assert.equal(result.status(), 200);
     await page.waitForURL(origin + path);
     await ready(page);
-    await beat(1350);
+    mark(route);
+    await beat(1650);
   };
 
-  await page.goto(origin + '/');
+  assert.equal((await page.goto(origin + '/')).status(), 200);
   await ready(page);
   await beat(160);
   const start = performance.now();
+  mark('home');
   await beat(1180);
   const optic = page.locator('.focus-control');
-  await press(optic, touch);
+  if (touch) await optic.tap();
+  else {
+    await page.keyboard.press('Tab');
+    await optic.focus();
+    await beat(520);
+    await optic.press('Enter');
+  }
   await beat(2420);
   assert.equal(await optic.getAttribute('aria-pressed'), 'true');
   await press(optic, touch);
   await beat(1900);
+  assert.equal(await optic.getAttribute('aria-pressed'), 'false');
   await travel(page.locator('#research'), 0, 1900);
   await beat(700);
   const chapters = await page.locator('#story .chapter').all();
@@ -357,22 +349,49 @@ async function tour(label, options) {
     await travel(chapter, touch ? 0.7 : 0.5, 1490);
     await beat(850);
   }
-  await go('technology', 1760);
+  for (const selector of ['.approach', '#access']) {
+    await travel(page.locator(selector), 0.5, 1100);
+    await beat(950);
+  }
+  await go('technology', 2140);
   await travel(page.locator('.atlas'), touch ? 0.49 : 0.44, 950);
   const mapStart = (performance.now() - start) / 1000;
   await beat(760);
   for (const index of [1, 3, 4]) {
-    await press(page.locator('.pins button').nth(index), touch);
+    const pin = page.locator('.pins button').nth(index);
+    await press(pin, touch);
+    assert.equal(await pin.getAttribute('aria-pressed'), 'true');
     await beat(1510);
   }
   const mapEnd = (performance.now() - start) / 1000;
   await activeState(page, 'technology', touch, 960);
-  await go('research', 950);
-  await activeState(page, 'research', touch, 1220);
-  await go('early-access', 1040);
-  await beat(650);
+  const lastStep = page.locator('.switches button').nth(2);
+  await press(lastStep, touch);
+  assert.equal(await lastStep.getAttribute('aria-pressed'), 'true');
+  await beat(1220);
+  await go('research', 1300);
+  await activeState(page, 'research', touch, 1630);
+  await beat(800);
+  await go('company', 1200);
+  await exploreCompany(page, touch);
+  await go('trust', 1190);
+  await travel(page.locator('#ethics'), 0.42, 1400);
+  await beat(1580);
+  await go('contact', 930);
+  await beat(630);
+  await travel(page.locator('main'), 0.45, 820);
+  await beat(720);
+  await go('early-access', 820);
+  await beat(810);
   await travel(page.locator('footer'), 0, 1480);
-  await beat(1020);
+  await beat(1550);
+  // Request an actual missing path and verify the server's HTTP response.
+  const missing = await page.goto(origin + '/missing/');
+  assert.equal(missing.status(), 404);
+  await ready(page);
+  mark('404');
+  await beat(2350);
+  assert.deepEqual(chaptersSeen, routes);
   const elapsed = (performance.now() - start) / 1000;
   await ctx.close();
   exportTour(await video.path(), label, elapsed, mapStart, mapEnd);

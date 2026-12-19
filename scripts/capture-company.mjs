@@ -1,4 +1,5 @@
-// Run against npm run review. Optionally pass phone or desktop for one take.
+// Run against npm run review. Optional arguments select individual takes, e.g.
+// node scripts/capture-company.mjs phone reduced
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,8 +13,116 @@ const layouts = {
   reduced: { width: 390, height: 844 },
   desktop: { width: 1440, height: 900 },
 };
-const selected = process.argv.slice(2);
-for (const name of selected) assert.ok(Object.hasOwn(layouts, name), 'Unknown size ' + name);
+
+// The driver only changes scroll position. The site owns the scroll effects.
+export async function travel(destination, align, duration) {
+  await destination.evaluate(
+    async (node, { align, duration }) => {
+      const box = node.getBoundingClientRect();
+      const from = scrollY;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const target = Math.min(
+        max,
+        Math.max(0, from + box.top + (align ? box.height / 2 - innerHeight * align : 0)),
+      );
+      await new Promise((resolve) => {
+        const start = performance.now();
+        function frame(now) {
+          const t = duration ? Math.max(0, Math.min(1, (now - start) / duration)) : 1;
+          const eased = t * t * (3 - 2 * t);
+          scrollTo({ top: from + (target - from) * eased, behavior: 'instant' });
+          if (t < 1) requestAnimationFrame(frame);
+          else resolve();
+        }
+        requestAnimationFrame(frame);
+      });
+    },
+    { align, duration },
+  );
+}
+
+// The phone path uses Chromium's input pipeline, including touch-action and
+// pointer capture. Never dispatch synthetic pointer events to the page.
+async function drag(page, cdp, boundary, touch) {
+  const box = await boundary.boundingBox();
+  assert.ok(box && box.width > 100);
+  const scroll = await page.evaluate(() => scrollY);
+  const span = Math.min(box.width * 0.72, 105);
+  const point = (t) => ({
+    x: box.x + box.width / 2 + (t - 0.5) * span,
+    y: box.y + box.height / 2 - Math.sin(t * Math.PI) * span * 0.085,
+  });
+  const finger = (type, t) =>
+    cdp.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: type === 'touchEnd' ? [] : [{ ...point(t), id: 1, radiusX: 4, radiusY: 4 }],
+    });
+  const move = (t) => page.mouse.move(point(t).x, point(t).y);
+  if (touch) await finger('touchStart', 0);
+  else {
+    await move(0);
+    await page.waitForTimeout(180);
+    await page.mouse.down();
+  }
+  const start = performance.now();
+  for (let i = 1; i <= 30; i++) {
+    const t = i / 30;
+    await page.waitForTimeout(Math.max(0, start + 850 * t - performance.now()));
+    const position = t * (0.35 + 0.65 * t);
+    if (touch) await finger('touchMove', position);
+    else await move(position);
+  }
+  if (touch) await finger('touchEnd', 1);
+  else await page.mouse.up();
+  assert.equal(await page.evaluate(() => scrollY), scroll);
+  assert.equal(await boundary.getAttribute('aria-pressed'), 'false', 'Drag must not activate tap');
+}
+
+export async function exploreCompany(page, touch, snapshot, reduced = false) {
+  const cdp = await page.context().newCDPSession(page);
+  const boundary = page.locator('.boundary');
+  const toggle = page.locator('.toggle-core');
+  const layers = page.locator('.layers button');
+  const pause = (ms) => page.waitForTimeout(ms);
+  const activate = (el) => (touch ? el.tap() : el.click());
+  const opened = async (expected) => {
+    await page.locator('.boundary[aria-pressed="' + expected + '"]').waitFor({ state: 'visible' });
+  };
+  await opened(false);
+  // Keep the art and its labels together in the narrow viewport.
+  if (touch) await travel(page.locator('.exhibit'), 0.51, reduced ? 0 : 850);
+  await pause(430);
+  await drag(page, cdp, boundary, touch);
+  await pause(reduced ? 520 : 1100);
+  await activate(boundary);
+  await opened(true);
+  await layers.first().waitFor({ state: 'visible' });
+  assert.equal(await layers.count(), 4);
+  await pause(reduced ? 800 : 1550);
+  if (snapshot) await snapshot('open');
+  for (const index of [1, 2, 3]) {
+    const layer = layers.nth(index);
+    if (touch) await layer.tap();
+    else await layer.press('Enter');
+    assert.equal(await layer.getAttribute('aria-pressed'), 'true');
+    await pause(snapshot ? 1650 : 1220);
+    if (index === 2 && snapshot) await snapshot('layer');
+  }
+  await activate(toggle);
+  await opened(false);
+  await pause(reduced ? 700 : 1150);
+  if (snapshot && !reduced) {
+    await activate(toggle);
+    await opened(true);
+    await pause(1250);
+    await activate(toggle);
+    await opened(false);
+    await pause(1150);
+  }
+  await travel(page.locator('#mission'), 0, reduced ? 0 : 2150);
+  await pause(1300);
+  await cdp.detach();
+}
 
 function encode(input, label, elapsed) {
   const seconds = Number(
@@ -28,7 +137,6 @@ function encode(input, label, elapsed) {
     ]).toString(),
   );
   assert.ok(seconds > 0);
-  // Keep one continuous take. Only trim the browser's initial load frames.
   const start = Math.max(0, seconds - elapsed).toFixed(3);
   const width = label === 'desktop' ? 864 : 390;
   execFileSync('ffmpeg', [
@@ -42,11 +150,11 @@ function encode(input, label, elapsed) {
     input,
     '-an',
     '-vf',
-    'fps=15,scale=' + width + ':-2:flags=lanczos',
+    'fps=16,scale=' + width + ':-2:flags=lanczos',
     '-c:v',
     'libwebp_anim',
     '-quality',
-    '79',
+    '80',
     '-compression_level',
     '3',
     '-loop',
@@ -58,103 +166,75 @@ function encode(input, label, elapsed) {
 async function capture(browser, dir, label) {
   const viewport = layouts[label];
   const touch = label !== 'desktop';
+  const reduced = label === 'reduced';
   const context = await browser.newContext({
     viewport,
     isMobile: touch,
     hasTouch: touch,
     deviceScaleFactor: touch ? 2 : 1,
-    reducedMotion: label === 'reduced' ? 'reduce' : 'no-preference',
-    recordVideo: { dir, size: viewport },
+    reducedMotion: reduced ? 'reduce' : 'no-preference',
+    recordVideo: label === 'tablet' ? undefined : { dir, size: viewport },
   });
   const page = await context.newPage();
   const video = page.video();
-  const cdp = await context.newCDPSession(page);
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.setDefaultTimeout(8000);
   const response = await page.goto('http://127.0.0.1:4326/company/');
   assert.ok(response.ok());
-  const boundary = page.locator('.boundary');
-  const press = () => (touch ? boundary.tap() : boundary.click());
   await page.evaluate(async () => {
     await document.fonts.ready;
-    const visible = [...document.images].filter(
-      (image) => image.currentSrc && image.getBoundingClientRect().top < innerHeight,
+    await Promise.all(
+      [...document.images]
+        .filter((img) => img.currentSrc && img.getClientRects().length)
+        .map((img) => img.decode()),
     );
-    await Promise.all(visible.map((image) => image.decode()));
     await new Promise(requestAnimationFrame);
   });
-  await boundary.scrollIntoViewIfNeeded();
-  assert.equal(await boundary.getAttribute('aria-pressed'), 'false');
-  const start = performance.now();
-  const waitUntil = (ms) => page.waitForTimeout(Math.max(0, start + ms - performance.now()));
-  if (!touch) {
-    const box = await boundary.boundingBox();
-    assert.ok(box);
-    // A short arc across the actual hit area, ending at the click position.
-    for (let i = 0; i <= 24; i++) {
-      const t = i / 24;
-      await waitUntil(1050 + 800 * t);
-      await page.mouse.move(
-        box.x + box.width * (0.22 + 0.28 * t),
-        box.y + box.height * (0.5 - 0.19 * Math.sin(t * Math.PI)),
-      );
-    }
-  }
-  await waitUntil(2050);
-  await press();
-  await page.waitForTimeout(1550);
-  assert.equal(await boundary.getAttribute('aria-pressed'), 'true');
-  // The portrait tablet scene extends below the first screen. Keep the
-  // standard opening in capture.mjs and show the complete hand in this detail.
-  const clip = label === 'tablet'
-    ? { x: 0, y: 0, width: viewport.width, height: await page.locator('.company').evaluate(
-        el => Math.ceil(el.getBoundingClientRect().bottom + scrollY)), scale: 1 }
-    : undefined;
-  const { data } = await cdp.send('Page.captureScreenshot', {
-    format: 'webp',
-    quality: 92,
-    captureBeyondViewport: !!clip,
-    clip,
-  });
-  await page.waitForTimeout(2000);
-  await press();
-  await page.waitForTimeout(1650);
-  assert.equal(await boundary.getAttribute('aria-pressed'), 'false');
-  // Let the authored scroll timelines carry the artwork into the mission.
-  await page.evaluate(async () => {
-    const origin = scrollY;
-    const end = document.getElementById('mission').getBoundingClientRect().top;
-    const t0 = performance.now();
-    await new Promise((resolve) => {
-      function advance(now) {
-        const p = Math.min(1, Math.max(0, (now - t0) / 2450));
-        scrollTo({ top: origin + end * p * p * (3 - 2 * p), behavior: 'instant' });
-        if (p === 1) resolve();
-        else requestAnimationFrame(advance);
-      }
-      requestAnimationFrame(advance);
+  const snapshot = async (state) => {
+    if (reduced) return;
+    // This detail includes the entire illustration even when it extends
+    // below the fold. The unscrolled opening is in capture.mjs.
+    const height = await page
+      .locator('.company')
+      .evaluate((el) => Math.ceil(el.getBoundingClientRect().bottom + scrollY));
+    const clip = { x: 0, y: 0, width: viewport.width, height, scale: 1 };
+    const cdp = await page.context().newCDPSession(page);
+    const { data } = await cdp.send('Page.captureScreenshot', {
+      format: 'webp',
+      quality: 93,
+      captureBeyondViewport: true,
+      clip,
     });
-  });
-  await page.waitForTimeout(1050);
+    await cdp.detach();
+    writeFileSync(
+      'docs/previews/' + label + '-company-' + state + '.webp',
+      Buffer.from(data, 'base64'),
+    );
+  };
+  const start = performance.now();
+  await page.waitForTimeout(1350);
+  await exploreCompany(page, touch, snapshot, reduced);
   const elapsed = (performance.now() - start) / 1000;
   await context.close();
   assert.deepEqual(errors, []);
-  if (label !== 'tablet') encode(await video.path(), label, elapsed);
-  if (label !== 'reduced')
-    writeFileSync('docs/previews/' + label + '-company-open.webp', Buffer.from(data, 'base64'));
+  if (video) encode(await video.path(), label, elapsed);
   console.log('Captured Company', label, elapsed.toFixed(2) + ' s');
 }
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
-const scratch = mkdtempSync(join(tmpdir(), 'nv-company-'));
-try {
-  mkdirSync('docs/previews', { recursive: true });
-  mkdirSync('docs/motion', { recursive: true });
-  for (const name of selected.length ? selected : Object.keys(layouts)) {
-    await capture(browser, scratch, name);
+if (import.meta.main) {
+  const selected = process.argv.slice(2);
+  for (const name of selected) assert.ok(Object.hasOwn(layouts, name), 'Unknown size ' + name);
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  const scratch = mkdtempSync(join(tmpdir(), 'nv-company-'));
+  try {
+    mkdirSync('docs/previews', { recursive: true });
+    mkdirSync('docs/motion', { recursive: true });
+    for (const name of selected.length ? selected : Object.keys(layouts)) {
+      await capture(browser, scratch, name);
+    }
+  } finally {
+    await browser.close();
+    rmSync(scratch, { recursive: true, force: true });
   }
-} finally {
-  await browser.close();
-  rmSync(scratch, { recursive: true, force: true });
 }

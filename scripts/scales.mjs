@@ -99,8 +99,8 @@ try {
           const ring = box('.boundary');
           const intro = box('.introduction');
           const hand = box('.hand img');
-          // The uppermost contour starts 247 px down the 1024 px master.
-          if (hand.top + hand.height * (247 / 1024) < ring.bottom + ring.width * 0.02) {
+          // The uppermost contour starts 301 px down the 1024 px master.
+          if (hand.top + hand.height * (301 / 1024) < ring.bottom + ring.width * 0.02) {
             errors.push('Insufficient clearance above the hand');
           }
           if (ring.width < 44 || (ring.left < intro.right && ring.top < intro.bottom)) {

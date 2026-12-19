@@ -101,27 +101,41 @@ test('keyboard controls motion and reaches the four research interests', async (
 });
 
 test('reflow and action placement across narrow, tablet and wide layouts', async ({ page }) => {
+  const actions = page.locator(
+    '#motion, .focus-control, .join, .chapter h3, .chapter .topic-link, footer a:visible',
+  );
   for (const [width, height] of layouts) {
     await page.setViewportSize({ width, height });
     await page.evaluate(() => document.fonts.ready);
     const label = width + ' × ' + height;
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-      label,
-    ).toBeLessThanOrEqual(width);
-    for (const selector of ['#overview .join', '.focus-control', 'h1', '.tools']) {
-      const box = (await page.locator(selector).boundingBox())!;
-      expect(box.y, label).toBeGreaterThan(0);
-      expect(box.y + box.height, label).toBeLessThanOrEqual(height + 1);
+    // Read one layout per viewport instead of crossing the browser protocol
+    // for every box. Keep Playwright's own visibility test for the entire set.
+    const { scrollWidth, opening, controls } = await actions.evaluateAll((nodes) => {
+      const rect = (node: Element) => {
+        const { left, right, top, bottom } = node.getBoundingClientRect();
+        return { left, right, top, bottom };
+      };
+      return {
+        scrollWidth: document.documentElement.scrollWidth,
+        opening: ['#overview .join', '.focus-control', 'h1', '.tools'].map((selector) => ({
+          selector,
+          boxes: Array.from(document.querySelectorAll(selector), rect),
+        })),
+        controls: nodes.map(rect),
+      };
+    });
+    expect(scrollWidth, label).toBeLessThanOrEqual(width);
+    for (const { selector, boxes } of opening) {
+      const target = label + ' ' + selector;
+      expect(boxes, target).toHaveLength(1);
+      expect(boxes[0].top, target).toBeGreaterThan(0);
+      expect(boxes[0].bottom, target).toBeLessThanOrEqual(height + 1);
     }
-    const actions = page.locator(
-      '#motion, .focus-control, .join, .chapter h3, .chapter .topic-link, footer a:visible',
-    );
-    for (const action of await actions.all()) {
-      await expect(action).toBeVisible();
-      const box = await action.boundingBox();
-      expect(box!.x, label).toBeGreaterThanOrEqual(-1);
-      expect(box!.x + box!.width, label).toBeLessThanOrEqual(width + 1);
+    expect(controls.length, label).toBeGreaterThan(0);
+    await expect(actions.filter({ visible: true }), label).toHaveCount(controls.length);
+    for (const box of controls) {
+      expect(box.left, label).toBeGreaterThanOrEqual(-1);
+      expect(box.right, label).toBeLessThanOrEqual(width + 1);
     }
   }
 });
