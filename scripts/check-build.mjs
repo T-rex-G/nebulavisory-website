@@ -16,7 +16,7 @@ for (const file of files.filter((p) => /\.(html|m?js|css|json|map)$/i.test(p))) 
   const source = read(file);
   assert.doesNotMatch(
     source,
-    /@example\.test|waitlist|subscription confirmed|simulate confirmation|\bcheckout\b|<form\b|<input\b|<select\b|\bmailto:[^"']+\?/i,
+    /@example\.test|Draft sentinel|Template sentinel|waitlist|subscription confirmed|simulate confirmation|\bcheckout\b|<form\b|<input\b|<select\b|\bmailto:[^"']+\?/i,
     file,
   );
   if (file.endsWith('.html')) {
@@ -27,3 +27,10 @@ for (const file of files.filter((p) => /\.(html|m?js|css|json|map)$/i.test(p))) 
 assert.match(read('robots.txt'), /Disallow: \//);
 assert.match(read('_headers'), /X-Robots-Tag: noindex, nofollow/);
 console.log('Checked preview isolation on all ' + pages.length + ' pages and built client assets.');
+const release = JSON.parse(readFileSync('review/launch.json', 'utf8'));
+assert.equal(release.enabled, false);
+assert.equal(release.indexing.enabled, false);
+assert.equal(release.registrationEnabled, false);
+assert.equal(release.securityTxtEnabled, false);
+assert.deepEqual(release.indexing.approvedPaths, []);
+assert.ok(!files.some(f => /(^|\/)(security\.txt|sitemap[^/]*\.xml|launch\.json)$/.test(f)));

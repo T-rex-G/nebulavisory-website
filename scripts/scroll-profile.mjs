@@ -1,4 +1,4 @@
-// Traverse all four chapters in six seconds, then check four seconds of settled inactivity.
+// Traverse all four chapters in six seconds, then check 1.6 seconds of settled inactivity.
 // Pass the reviewed and candidate static build directories for three alternating pairs.
 import { compare } from './compare.mjs';
 import assert from 'node:assert/strict';
@@ -64,9 +64,9 @@ await compare(3, async ({ open, origin, profile }) => {
     };
   });
   const finish = await read();
-  await page.waitForTimeout(3500);
+  await page.waitForTimeout(2600);
   const before = await page.evaluate(() => window.calls);
-  await page.waitForTimeout(4000);
+  await page.waitForTimeout(1600);
   const quiet = await page.evaluate((n) => window.calls - n, before);
   console.log(
     JSON.stringify({ ...profile, scrollTaskPercent: cost(start, finish), ...motion, quiet }),

@@ -113,6 +113,9 @@ try {
       if ((route === '/' || route === '/company/') && openings.has(size)) {
         const label = route === '/' ? 'home' : 'company';
         await page.evaluate(async () => {
+          // Let picture select a new responsive source before decoding on resize.
+          await new Promise(requestAnimationFrame);
+          await new Promise(requestAnimationFrame);
           await Promise.all([...document.images].map((image) => image.decode()));
           await new Promise(requestAnimationFrame);
           await new Promise(requestAnimationFrame);

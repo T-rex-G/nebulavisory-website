@@ -1,0 +1,42 @@
+{
+  "enabled": false,
+  "status": "draft",
+  "canonicalOrigin": "https://nebulavisory.com",
+  "candidatePaths": [
+    "/",
+    "/technology/",
+    "/research/",
+    "/company/",
+    "/trust/",
+    "/contact/",
+    "/early-access/"
+  ],
+  "indexing": {
+    "enabled": false,
+    "approvedPaths": [],
+    "proposedSitemapPath": "/sitemap.xml"
+  },
+  "sharing": {
+    "path": "/share.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "redirects": [],
+  "expectedHttpStatus": {
+    "canonicalPage": 200,
+    "permanentRedirect": 308,
+    "unknownPath": 404
+  },
+  "headersBaseline": "public/_headers",
+  "registrationEnabled": false,
+  "securityTxtEnabled": false,
+  "approvals": {
+    "designAndClaims": false,
+    "releaseMilestone": false,
+    "legalAndPrivacy": false,
+    "hostingLogsAndTransfers": false,
+    "routingAndHeaders": false,
+    "operationsAndRollback": false,
+    "release": false
+  }
+}

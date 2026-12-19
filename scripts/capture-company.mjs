@@ -8,6 +8,8 @@ import { chromium } from '@playwright/test';
 
 const layouts = {
   phone: { width: 390, height: 844 },
+  tablet: { width: 768, height: 1024 },
+  reduced: { width: 390, height: 844 },
   desktop: { width: 1440, height: 900 },
 };
 const selected = process.argv.slice(2);
@@ -28,7 +30,7 @@ function encode(input, label, elapsed) {
   assert.ok(seconds > 0);
   // Keep one continuous take. Only trim the browser's initial load frames.
   const start = Math.max(0, seconds - elapsed).toFixed(3);
-  const width = label === 'phone' ? 390 : 864;
+  const width = label === 'desktop' ? 864 : 390;
   execFileSync('ffmpeg', [
     '-y',
     '-hide_banner',
@@ -55,13 +57,13 @@ function encode(input, label, elapsed) {
 
 async function capture(browser, dir, label) {
   const viewport = layouts[label];
-  const touch = label === 'phone';
+  const touch = label !== 'desktop';
   const context = await browser.newContext({
     viewport,
     isMobile: touch,
     hasTouch: touch,
     deviceScaleFactor: touch ? 2 : 1,
-    reducedMotion: 'no-preference',
+    reducedMotion: label === 'reduced' ? 'reduce' : 'no-preference',
     recordVideo: { dir, size: viewport },
   });
   const page = await context.newPage();
@@ -131,8 +133,9 @@ async function capture(browser, dir, label) {
   const elapsed = (performance.now() - start) / 1000;
   await context.close();
   assert.deepEqual(errors, []);
-  encode(await video.path(), label, elapsed);
-  writeFileSync('docs/previews/' + label + '-company-open.webp', Buffer.from(data, 'base64'));
+  if (label !== 'tablet') encode(await video.path(), label, elapsed);
+  if (label !== 'reduced')
+    writeFileSync('docs/previews/' + label + '-company-open.webp', Buffer.from(data, 'base64'));
   console.log('Captured Company', label, elapsed.toFixed(2) + ' s');
 }
 

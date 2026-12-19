@@ -91,13 +91,13 @@ async function activeState(page, route, touch, duration) {
     ? page.locator('.switches').first()
     : page.locator('details.topic').nth(1);
   const target = technology ? node.locator('button').nth(1) : node.locator('summary').first();
-  await travel(target, technology ? 0.58 : 0.32, duration);
+  await travel(target, technology ? (touch ? 0.45 : 0.71) : 0.32, duration);
   await page.waitForTimeout(duration ? 440 : 100);
   if (technology || !(await node.evaluate((el) => el.open))) await press(target, touch);
   if (!technology) {
     await page.waitForTimeout(350);
     assert.ok(await node.evaluate((el) => el.open));
-    await travel(node, 0.5, duration ? 650 : 0);
+    await travel(page.locator('#defense'), 0.5, duration ? 650 : 0);
   }
   await page.waitForTimeout(1200);
 }
@@ -164,7 +164,14 @@ async function stills(label, options) {
         await page.waitForTimeout(360);
         await snap('defense');
       }
-    } else if (label !== 'tablet' && ['technology', 'research'].includes(route)) {
+    }
+    if (route === 'technology') {
+      await travel(page.locator('.atlas'), label === 'desktop' ? 0.44 : label === 'tablet' ? 0.48 : 0.49, 0);
+      await press(page.locator('.pins button').nth(3), touch);
+      await page.waitForTimeout(1300);
+      await snap('map');
+    }
+    if (label !== 'tablet' && ['technology', 'research'].includes(route)) {
       await activeState(page, route, touch, 0);
       await snap(route + '-active');
     }
@@ -201,7 +208,7 @@ async function stills(label, options) {
   await page.close();
 }
 
-function exportTour(input, label, elapsed) {
+function exportTour(input, label, elapsed, mapStart, mapEnd) {
   const stem = 'docs/motion/' + label;
   const seconds = Number(
     execFileSync(
@@ -257,10 +264,25 @@ function exportTour(input, label, elapsed) {
   );
   if (label === 'phone') {
     encode(
-      '-t', '5.45',
-      '-vf', 'fps=15,scale=376:-2:flags=lanczos',
-      '-c:v', 'libwebp_anim', '-quality', '80', '-compression_level', '3',
-      '-loop', '0', 'docs/motion/iris.webp',
+      '-t',
+      '5.45',
+      '-vf',
+      'fps=15,scale=376:-2:flags=lanczos',
+      '-c:v',
+      'libwebp_anim',
+      '-quality',
+      '80',
+      '-compression_level',
+      '3',
+      '-loop',
+      '0',
+      'docs/motion/iris.webp',
+    );
+    encode(
+      '-ss', mapStart.toFixed(3), '-t', (mapEnd-mapStart).toFixed(3),
+      '-vf','fps=15,scale=390:-2:flags=lanczos',
+      '-c:v','libwebp_anim','-quality','82','-compression_level','3','-loop','0',
+      'docs/motion/map.webp',
     );
   }
   console.log('Captured tour', label, elapsed.toFixed(2) + ' s');
@@ -321,6 +343,14 @@ async function tour(label, options) {
     await beat(850);
   }
   await go('technology', 1760);
+  await travel(page.locator('.atlas'), touch ? 0.49 : 0.44, 950);
+  const mapStart = (performance.now() - start) / 1000;
+  await beat(760);
+  for (const index of [1, 3, 4]) {
+    await press(page.locator('.pins button').nth(index), touch);
+    await beat(1510);
+  }
+  const mapEnd = (performance.now() - start) / 1000;
   await activeState(page, 'technology', touch, 960);
   await go('research', 950);
   await activeState(page, 'research', touch, 1220);
@@ -330,7 +360,7 @@ async function tour(label, options) {
   await beat(1020);
   const elapsed = (performance.now() - start) / 1000;
   await ctx.close();
-  exportTour(await video.path(), label, elapsed);
+  exportTour(await video.path(), label, elapsed, mapStart, mapEnd);
 }
 
 try {

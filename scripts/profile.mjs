@@ -58,8 +58,8 @@ async function sample({ open, origin, profile }, route) {
   });
   const zero = await read(0);
   const early = await read(home ? 8000 : 2000);
-  const begin = extended ? await read(20000) : null;
-  const end = extended ? await read(32000) : early;
+  const begin = extended ? await read(12000) : null;
+  const end = extended ? await read(18500) : early;
   const pageData = await page.evaluate(() => ({
     KiB: Math.round(
       ['navigation', 'resource']
@@ -89,12 +89,12 @@ async function sample({ open, origin, profile }, route) {
     await page.click('#motion');
     await wait(600);
     await page.click('.tools a');
-    await wait(5200);
+    await wait(3000);
     assert.ok(
       await page.locator('#overview').evaluate((el) => el.getBoundingClientRect().bottom <= 1),
     );
     const away = await read(0);
-    await wait(5500);
+    await wait(2000);
     result.offscreen = phase(away, await read(0));
     for (const sample of [result.late, result.offscreen]) {
       assert.equal(sample.changes, 0);

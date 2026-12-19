@@ -124,7 +124,7 @@ test('direct visits preserve headers, links, closed status and local-only resour
         await expect(page.locator('main a[href="' + href + '"]').first()).toBeVisible();
     }
     if (route === '/early-access/')
-      await expect(page.locator('main')).toContainText(/registration is closed/i);
+      await expect(page.locator('main')).toContainText(/early access\s*is not yet open/i);
     fragments.set(route, new Set(info.ids));
     for (const url of info.anchors) links.add(url);
     expect(await page.context().cookies()).toEqual([]);
@@ -222,7 +222,7 @@ test('touch and keyboard menu pauses optics, dismisses, returns focus and naviga
   if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await link.tap();
   else await link.click();
   await expect(page).toHaveURL(/\/early-access\/$/);
-  await expect(page.locator('main')).toContainText(/registration is closed/i);
+  await expect(page.locator('main')).toContainText(/early access\s*is not yet open/i);
   await expect(menu).not.toHaveAttribute('open', '');
   await page.goBack();
   await expect(menu).not.toHaveAttribute('open', '');
@@ -325,7 +325,11 @@ test.describe('native navigation', () => {
         await expect(page.locator('.still')).toBeVisible();
         await expect(page.locator('.boundary')).toBeHidden();
       }
-      if (route === '/technology/') await expect(page.locator('.notes h2:visible')).toHaveCount(3);
+      if (route === '/technology/') {
+        await expect(page.locator('.notes h2:visible')).toHaveCount(3);
+        await expect(page.locator('.readout article:visible')).toHaveCount(6);
+        await expect(page.locator('.pins')).toBeHidden();
+      }
       await expect(page.locator('.bar .brand').first()).toBeVisible();
       await expect(
         page.locator('.switches button:visible, #motion:visible, .focus-control:visible'),
@@ -370,7 +374,10 @@ for (const [width, height] of [
           .evaluate((el) => {
             (el as HTMLDetailsElement).open = true;
           });
-      if (route === '/technology/') await page.locator('.switches button').nth(1).click();
+      if (route === '/technology/') {
+        await page.locator('.pins button').nth(3).click();
+        await page.locator('.switches button').nth(1).click();
+      }
       if (route === '/company/') await page.locator('.boundary').click();
       await scan(page, route);
       if (route === '/') {
@@ -485,9 +492,7 @@ test('Company illustration separates on demand and releases its backing store on
   await expect.poll(reflection).toBe(warm);
 });
 
-test('Company keeps the hand and static sphere when Canvas is unavailable', async ({
-  page,
-}) => {
+test('Company keeps the hand and static sphere when Canvas is unavailable', async ({ page }) => {
   await page.addInitScript(() =>
     Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null }),
   );
@@ -527,4 +532,68 @@ test('native scroll lifts the signal from the palm and reverses without moving t
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect.poll(width).toBeCloseTo(initial, 0);
+});
+
+test('technology map links disciplines, wraps and responds to keys and preference changes', async ({
+  page,
+}) => {
+  await open(page, '/technology/');
+  const pins = page.locator('.pins button');
+  await expect(pins).toHaveCount(6);
+  const select = async (i: number) => {
+    await expect(pins.nth(i)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.pins [aria-pressed=true]')).toHaveCount(1);
+    await expect(page.locator('.readout article:visible')).toHaveId('area-' + i);
+    await expect(page.locator('.readout article:visible .connections span')).toHaveCount(2);
+    await expect(page.locator('.links[data-lit=yes] path')).toHaveCount(2);
+  };
+  await select(0);
+  await pins.first().press('ArrowLeft');
+  await select(5);
+  await expect(pins.last()).toBeFocused();
+  await page.getByRole('button', { name: 'Next discipline' }).click();
+  await select(0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const i of [2, 1, 5, 4, 3]) {
+    await pins.nth(i).click();
+    await select(i);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('button', { name: 'Previous discipline' }).click();
+  await select(2);
+  await expect
+    .poll(() => page.locator('.atlas').evaluate((el) => el.getAnimations({ subtree: true }).length))
+    .toBe(0);
+});
+test('site directory links to a complete research example with related reading', async ({
+  page,
+}) => {
+  await open(page, '/company/');
+  const nav = page.getByRole('navigation', { name: 'Site directory' });
+  await expect(nav.locator('div')).toHaveCount(4);
+  await nav.locator('a[href="/research/#autonomy"]').click();
+  await expect(page.locator('#autonomy details')).toHaveJSProperty('open', true);
+  await expect(page.locator('#autonomy figcaption')).toBeVisible();
+  await page.locator('#autonomy .essay a').click();
+  await expect(page.locator('#assurance details')).toHaveJSProperty('open', true);
+  await page.goBack();
+  await expect(page).toHaveURL(/#autonomy$/);
+});
+test('rapid sphere reversal and rotation preserve the hand, explanation and focus', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await open(page, '/company/');
+  const key = page.locator('#core-key'),
+    toggle = page.locator('.boundary');
+  await expect(key).toBeHidden();
+  for (let i = 0; i < 3; i++) await toggle.press('Enter');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(key).toBeVisible();
+  await expect(page.locator('.hand img')).toBeVisible();
+  await expect(toggle).toBeFocused();
+  await toggle.press('Space');
+  await expect(key).toBeHidden();
 });
