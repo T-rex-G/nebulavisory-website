@@ -2,19 +2,19 @@
 const layers = [
   [
     'Evidence',
-    'An unusual sign-in is an observation. Its source, time and surrounding activity help establish what it can support.',
+    'Consider an unfamiliar sign-in. Its time, source and device form a record that others can inspect.',
   ],
   [
     'Inference',
-    'A new location might suggest account misuse. A legitimate change of network could explain the same sign-in.',
+    'Two explanations fit the record. Someone else used the account, or its owner changed networks.',
   ],
   [
     'Verification',
-    'An independent device record can challenge the first explanation. Conflicting evidence calls for review.',
+    'Compare the event with an independent device log. A match supports the explanation. A conflict calls for review.',
   ],
   [
     'Authority',
-    'Even a well-supported conclusion grants no permission. Policy determines who may suspend access and how to restore it.',
+    'Policy might allow a request for confirmation while reserving account suspension for a named reviewer.',
   ],
 ];
 ---
@@ -125,7 +125,7 @@ const layers = [
     top: 40%;
     isolation: isolate;
     mix-blend-mode: screen;
-    mask-image: linear-gradient(to right, black 81%, transparent 100%);
+    mask-image: linear-gradient(to right, black 65%, #000c 79%, transparent 99%);
   }
   .hand img {
     width: 100%;
@@ -134,28 +134,43 @@ const layers = [
     filter: saturate(0.31) brightness(0.83);
     transition: filter 0.75s;
   }
+  /* The upper edge of the thumb faces the shell. A softer, wider reflection
+     reaches across the curved fingers without lifting the black background. */
+  .hand:before,
   .hand:after {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-      ellipse 40% 26% at 43% 39%,
-      #ff993e 0%,
-      #dc4c18 31%,
-      transparent 94%
-    );
     mix-blend-mode: overlay;
-    opacity: 0.34;
     transition:
       transform 0.82s cubic-bezier(0.18, 0.7, 0.16, 1),
       opacity 0.7s;
   }
+  .hand:before {
+    z-index: 1;
+    background:
+      radial-gradient(ellipse 16% 13% at 42% 29%, #ffc284 0%, transparent 94%),
+      radial-gradient(ellipse 25% 14% at 29% 43%, #ff8135 1%, transparent 96%),
+      radial-gradient(ellipse 29% 24% at 47% 49%, #e46728 0%, transparent 91%);
+    opacity: 0.58;
+  }
+  .hand:after {
+    z-index: 2;
+    background:
+      radial-gradient(ellipse 20% 22% at 29% 45%, #ff8b30, transparent 92%),
+      radial-gradient(ellipse 15% 17% at 60% 46%, #ff9842, transparent 96%);
+    opacity: 0;
+    transform: scaleX(0.65);
+  }
   .custody:has([aria-pressed='true']) .hand img {
-    filter: saturate(0.4) brightness(0.88);
+    filter: saturate(0.34) brightness(0.79);
+  }
+  .custody:has([aria-pressed='true']) .hand:before {
+    opacity: 0.18;
   }
   .custody:has([aria-pressed='true']) .hand:after {
-    transform: scaleX(1.6) translateX(4%);
-    opacity: 0.24;
+    transform: none;
+    opacity: 0.46;
   }
   .aperture {
     position: absolute;
@@ -189,6 +204,14 @@ const layers = [
     touch-action: pan-y pinch-zoom;
     pointer-events: auto;
   }
+  .boundary[aria-pressed='true']::before {
+    content: '';
+    position: absolute;
+    inset: 17% -15%;
+  }
+  .boundary[aria-pressed='true'].over-row {
+    cursor: pointer;
+  }
   .boundary:active {
     cursor: grabbing;
   }
@@ -203,7 +226,7 @@ const layers = [
     transition: opacity 0.5s;
   }
   .boundary[aria-pressed='true']:after {
-    opacity: 0.18;
+    opacity: 0;
   }
   .boundary canvas,
   .still {
@@ -370,6 +393,7 @@ const layers = [
   }
   @media (prefers-reduced-motion: reduce) {
     .hand img,
+    .hand:before,
     .hand:after,
     .boundary:after,
     .aperture:before {

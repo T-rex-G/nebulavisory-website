@@ -21,7 +21,7 @@ try {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 648;
     surface(canvas, 4000)(0, 0, 0);
-    return canvas.toDataURL('image/webp', 0.91).split(',')[1];
+    return canvas.toDataURL('image/webp', 0.82).split(',')[1];
   }, code);
   writeFileSync('public/art/boundary.webp', Buffer.from(image, 'base64'));
 } finally {

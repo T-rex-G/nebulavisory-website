@@ -1,4 +1,4 @@
-import { surface } from './surface';
+import { layerAt, surface } from './surface';
 
 const button = document.querySelector<HTMLButtonElement>('.boundary');
 const canvas = button?.querySelector('canvas');
@@ -9,6 +9,8 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   const menu = document.querySelector<HTMLDetailsElement>('.menu');
   const controls = document.querySelector<HTMLElement>('.sphere-controls')!;
   const key = document.getElementById('core-key')!;
+  const hint = document.getElementById('gesture-help')!;
+  const closedHint = hint.textContent;
   const toggle = controls.querySelector<HTMLButtonElement>('.toggle-core')!;
   const choices = controls.querySelectorAll<HTMLButtonElement>('.layers button');
   const annotations = controls.querySelectorAll<HTMLElement>('.reading p');
@@ -23,6 +25,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     split = 0,
     tilt = 0,
     layer = 0;
+  let progress = 1;
   let pulse = 0,
     force = 0,
     mx = 0,
@@ -48,7 +51,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     last = frame = 0;
   }
   function paint() {
-    draw?.(turn, split * split * (3 - 2 * split), tilt, layer, pulse, mx, my, force);
+    draw?.(turn, split * split * (3 - 2 * split), tilt, layer, pulse, mx, my, force, progress);
   }
   function step(now: number) {
     frame = 0;
@@ -64,6 +67,11 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     split = ease(split, Number(open), 182);
     turn = ease(turn, target, grip ? 32 : 198);
     layer = ease(layer, selected, 85);
+    if (!open || reduced.matches) progress = 1;
+    else if (split > 0.78 && Math.abs(layer - selected) < 0.32 && progress < 1) {
+      progress = Math.min(1, progress + delta / 825);
+      moving = true;
+    }
     pulse = ease(pulse, 0, 110);
     const respond = hover && !reduced.matches;
     force = ease(force, respond ? 0.57 : 0, 83);
@@ -95,6 +103,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     button.setAttribute('aria-pressed', String(open));
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? 'Reassemble' : 'Open sphere';
+    hint.textContent = open ? 'Select a diagram. Drag to rotate.' : closedHint;
     key.hidden = !open;
     choices.forEach((el, i) => {
       el.setAttribute('aria-pressed', String(i === selected));
@@ -103,7 +112,10 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   }
   function reveal() {
     open = !open;
-    if (open) selected = 0;
+    if (open) {
+      selected = 0;
+      progress = 0;
+    }
     pulse = 0.8;
     target += open ? 0.62 : -0.62;
     indicate();
@@ -128,16 +140,23 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   controls
     .querySelectorAll('button[data-turn]')
     .forEach((el, i) => el.addEventListener('click', () => rotate(i ? 1 : -1)));
-  choices.forEach((el, i) =>
-    el.addEventListener('click', () => {
-      selected = i;
-      indicate();
-      request();
-    }),
-  );
+  function select(index: number) {
+    selected = index;
+    progress = 0;
+    indicate();
+    request();
+  }
+  choices.forEach((el, i) => el.addEventListener('click', () => select(i)));
   toggle.addEventListener('click', reveal);
   button.addEventListener('click', (e) => {
-    if (!suppress || !e.detail) reveal();
+    // One semantic toggle. The four native controls below also work independently
+    // of the direct pointer shortcuts, including when motion is disabled.
+    if (!e.detail) reveal();
+    else if (!suppress) {
+      const hit = open ? layerAt(e, canvas.getBoundingClientRect()) : -1;
+      if (hit >= 0) select(hit);
+      else reveal();
+    }
     suppress = false;
   });
   button.addEventListener('keydown', (e) => {
@@ -163,6 +182,12 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   });
   button.addEventListener('pointermove', (e) => {
     if (!active() || !e.isPrimary) return;
+    if (e.pointerType === 'mouse') {
+      button.classList.toggle(
+        'over-row',
+        open && !grip?.drag && layerAt(e, canvas.getBoundingClientRect()) >= 0,
+      );
+    }
     const box = button.getBoundingClientRect();
     mx = ((e.clientX - box.left) / box.width) * 2 - 1;
     my = ((e.clientY - box.top) / box.height) * 2 - 1;
@@ -196,6 +221,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   button.addEventListener('pointercancel', release);
   button.addEventListener('pointerleave', () => {
     hover = false;
+    button.classList.remove('over-row');
     request();
   });
   const observer = new IntersectionObserver((entries) => {
