@@ -105,10 +105,17 @@ async function capture(browser, dir, label) {
   await press();
   await page.waitForTimeout(1550);
   assert.equal(await boundary.getAttribute('aria-pressed'), 'true');
+  // The portrait tablet scene extends below the first screen. Keep the
+  // standard opening in capture.mjs and show the complete hand in this detail.
+  const clip = label === 'tablet'
+    ? { x: 0, y: 0, width: viewport.width, height: await page.locator('.company').evaluate(
+        el => Math.ceil(el.getBoundingClientRect().bottom + scrollY)), scale: 1 }
+    : undefined;
   const { data } = await cdp.send('Page.captureScreenshot', {
     format: 'webp',
     quality: 92,
-    captureBeyondViewport: false,
+    captureBeyondViewport: !!clip,
+    clip,
   });
   await page.waitForTimeout(2000);
   await press();
