@@ -1,89 +1,111 @@
-# v0.3 qualification · 18 December 2026
+# v0.4 qualification · 18–19 December 2026
 
-**Development review only.** The findings [register](Findings.md) records the original issues, fixes and regressions. [Measurements](measurements.json) include individual visits and all paired scrolls. The [review index](../README.md) links responsive evidence for each page.
+Local review on Linux. See the [raw samples](measurements.json), [findings](Findings.md), [stack decisions](Stack.md) and [visual index](../README.md). These checks do not certify conformance or production security.
 
-## Interaction and isolation
+## Verified behavior
 
-- **84/84 checks passed** in Chromium 156, Firefox 162 and WebKit 27.2 on Linux. The suite replaces the single-page v0.2 checks with route tests and separate fixture tests. Astro and TypeScript diagnostics on 47 files returned zero errors, warnings or hints. npm audit reported zero known vulnerabilities on the review date. Package versions match v0.2.
-- The [home suite](../tests/prototype.spec.ts) covers 320–2560 px, 568 × 320 and 844 × 390 landscape, motion preferences and changes, rapid focus reversal, vertical alignment, keyboard and touch navigation, image selection, a simulated visibility change and simulated cache restoration. The [route suite](../tests/routes.spec.ts) checks history in both motion modes, menu dismissal, fragment destinations, controls, 404, the hand reflection and single sphere canvas through a cache restoration, the reversible scroll transition, static reading, reflow and doubled paragraph text at 320 px.
-- A WebKit history check initially missed a keypress during navigation. After waiting for the destination control to become visible, the focused test passed nine times across the three engines.
-- The separate Chromium [scale review](../scripts/scales.mjs) checked 44 viewport sizes on eight documents, including 320 × 568, 844 × 390, 1280 × 600, 3440 × 1440 and 3840 × 2160. It tested document overflow, visible navigation, headings, controls and the two-line tagline. It also checked clearance between the optical rim and header and between the action and lower controls. The same sweep checked that the Company control clears the introduction and leaves space above the top of the hand at every width.
-- Axe returned zero violations under selected WCAG 2.0/2.1 A and AA and 2.2 AA tags at 390 and 1440 px, across all eight documents and selected open states. Signal orange on ink is 6.47:1 and on graphite 6.14:1. Active controls also use placement, line weight, text or programmatic state. Visual review included intro, focus, each chapter, menu, reading pages, diagrams and short landscape.
-- Verified local headers, no remote page requests, no live inputs, cookies or local/session storage. Unslashed paths reached the correct document. Missing pages and fixture paths returned 404. A local empty POST received 405. In temporary copies of the output, inserting a select element or fixture confirmation text failed the [build guard](../scripts/check-build.mjs). This check catches known regressions and does not replace code review.
-- The [isolated fixture checks](../review/test.mjs) passed independently in all three engines. They cover invalid and missing values, synthetic consent, cancellation, duplicates, confirmation, withdrawal, outage and quota recovery. No real addresses or providers. The Node type-stripping API used by local tooling printed an experimental feature notice.
+- **95 passed and one timed out** in the final 96-case Playwright run, 32 per engine. The Firefox Home reflow check reached its 30 s limit reading layout during a concurrent clean build. It passed twice in isolation in 17.1 s total with unchanged assertions and timeout. All three new module-delay checks passed. The earlier 93-case run passed in full after correcting the map names. System Chromium 156.0.8078.79, Playwright Firefox 162.0.1 and WebKit 27.2. The [Home suite](../tests/prototype.spec.ts) covers optical control, visibility, live motion preferences, alignment, image selection, palette, route metadata, short screens and scroll reversal. The [route suite](../tests/routes.spec.ts) includes keyboard and touch controls, history, route fragments, native menus, external request detection, no script, missing Canvas, simulated page restoration, orientation changes, rapid reversal and focus return.
+- **352/352 Chromium layout checks** across eight documents at 44 viewport sizes, from 320 × 568 to 3840 × 2160, including 568 × 320 and 3440 × 1440. Checked horizontal bounds, navigation spacing, tagline wrap, controls, hand and optical clearance. Separately doubled paragraph sizes at 320 px. Reviewed phone, tablet and desktop renders, open states and sampled recording frames. The initial resize decode race and visual corrections are in [Findings](Findings.md).
+- **Axe** found zero violations in the final selected A and AA rule sets at 390 and 1440 px across all routes, including the open sphere, menu, active map, decision, research example and Home narrative. The first pass failed all six axe tests on map naming. Native text now supplies number and label together. Orange on ink is about 6.47 to 1. State is also communicated with shape, text and button semantics. Static illustrations have adjacent explanations. No human assistive-technology assessment.
+- **Build and dependencies.** A clean offline install from the committed lock and a fresh source archive reproduced all 50 output SHA-256 values. Strict Astro diagnostics and TypeScript no-emit passed. npm audit returned zero known vulnerabilities at review. The [separate publication test](../review/publication.mjs) validates malformed, future and unapproved cases, then compiles an approved report alongside a draft in a temporary project. It found only the eligible marker in that output. The [registration fixtures](../review/test.mjs) passed in all three engines, including consent, validation, cancellation, duplicate, confirmation, withdrawal, failure and recovery.
+- **Visitor isolation.** Eight allowed documents, no external page requests, signup controls, cookies or browser storage. CSP denies network connections, forms and framing. The local review server returned 308 for unslashed routes, 404 for unknown and fixture paths, 405 for POST. The build failed as intended on injected input, signup confirmation and both publication marker strings in disposable output copies. The [inactive settings](../review/launch.json) do not ship. Indexing stays disabled. No optional tracking means no cookie prompt in this implementation.
 
-## Repeated measurements
+## Opening and scroll
 
-Unthrottled loopback with Chromium 156.0.8078.79. Phone 390 × 844 at 2×, desktop 1440 × 900 at 1×. Fresh contexts, two opening visits per size. Active task share is DevTools main-thread task duration divided by wall time over the first eight seconds after fonts. The extended visit also samples 20–32 s and 5.5 s after replaying the opening, navigating away from it and settling. Transfer uses encoded body sizes with no server compression. Local times vary with host load.
+Two visits per width in fresh Chromium contexts, alternating v0.3 and v0.4 order. Phone 390 × 844 at 2× and desktop 1440 × 900 at 1×. Loopback, no CPU or network throttling, no compression. Encoded body sizes include local fonts and one responsive iris. LCP is a local lab observation. Task share divides DevTools main-thread task duration by elapsed time in the first eight seconds after fonts. It does not measure processor utilization, displayed FPS or energy.
 
-| Home | KiB | LCP (ms) | Active task share | CLS |
+| Home | KiB | LCP ms | Task share % | CLS |
 | --- | ---: | --- | --- | --- |
-| Phone v0.2 | 325 | 284, 224 | 12.51%, 8.82% | 0, 0 |
-| Phone v0.3 | 328 | 292, 320 | 10.93%, 12.24% | 0, 0 |
-| Desktop v0.2 | 547 | 520, 304 | 7.55%, 8.21% | 0.0008, 0.0001 |
-| Desktop v0.3 | 551 | 704, 276 | 8.5%, 8.36% | 0.0017, 0.0011 |
+| v0.3 phone | 331 | 392, 232 | 11.17, 8.40 | 0, 0 |
+| v0.4 phone | 334 | 272, 208 | 8.92, 9.00 | 0, 0 |
+| v0.3 desktop | 554 | 560, 360 | 8.08, 7.94 | .0011, .0017 |
+| v0.4 desktop | 557 | 356, 264 | 7.38, 7.73 | .0017, .0017 |
 
-Both revisions reached **zero frame callbacks and zero observed main-element attribute mutations** in the late and offscreen intervals on both layouts. Each opening loaded one iris size. The new navigation and optics added 3 KiB on phone and 4 KiB on desktop. The paired Home and Lighthouse measurements preceded the final Company artwork. The Home scripts, type, layout and optical plates were unchanged. Generated shared CSS changed slightly. One earlier phone quiet interval overlapped a reference page running elsewhere on this host, so interpret only its callback and mutation counts. An earlier session on the same Chromium version is included separately in the JSON to illustrate host variability. Two samples cannot predict field experience.
+The paired trials preceded final copy tightening below the Home chapters and secondary-page refinements. The final opening transfer was rechecked at 334/557 KiB. Both widths met the 5% growth budget. The extended visit had zero animation callbacks and zero main-element attribute changes between 15.5 and 18.5 seconds and during a two-second offscreen sample after replay and navigation.
 
-**Six-second continuous scroll.** Three paired trials per width, alternating revision order. Same driver, start at the research question, end at the last chapter’s reading position. The new phone layout is shorter. The driver covers the whole narrative at each size, so pixel velocity varies by layout.
+The scroll driver traverses the complete narrative in six seconds. Each width had three pairs in alternating order. Distances changed with the new introduction. Timing ranges overlap on desktop. All 12 trials reached chapters 01–04, had p95 driver intervals of 16.7–16.8 ms, none above 50 ms and zero callbacks in the 1.6-second quiet window. One desktop pair cost more in v0.4.
 
-| Layout | v0.2 task share | v0.3 task share | Median v0.2 → v0.3 | Distance in CSS px |
+| Layout | v0.3 task share % | v0.4 task share % | Median | Distance px |
 | --- | --- | --- | --- | --- |
-| Phone | 26.34%, 17.31%, 20.13% | 19.30%, 18.60%, 26.99% | 20.13% → 19.30% | 1550 → 1300 |
-| Desktop | 56.12%, 55.37%, 60.36% | 23.16%, 23.50%, 21.33% | 56.12% → 23.16% | 2353 → 2353 |
+| Phone | 18.22, 16.27, 17.24 | 15.89, 15.40, 14.87 | 17.24 → 15.40 | 1300 → 1433 |
+| Desktop | 23.04, 21.83, 18.52 | 20.47, 17.81, 19.97 | 21.83 → 19.97 | 2353 → 2394 |
 
-Desktop drawing work fell substantially. The phone ranges overlap, and v0.3 cost more on two of the three paired phone visits. All 12 samples reached chapters 01–04. Driver intervals at the 95th percentile were 16.7–16.8 ms. None exceeded 50 ms. Every four-second quiet window after the 3.5-second settling period recorded zero frame callbacks. These are scheduling observations. They cannot measure displayed FPS, battery use or thermals. The scroll runs preceded adjustments to the menu, transitions and layout at other widths. The four poses, renderer and scroll geometry at the two measured sizes stayed the same.
+## Company and Technology
 
-**Route budgets.** Keep the opening within roughly 5% of v0.2’s initial 325/547 KiB. Reading-only documents should stay below 150 KiB, including the shared fonts. Illustrated routes allow 250 KiB on phone and 520 KiB desktop for the full-width artwork. Each secondary route had two visits at each size. The static profiler reads the 404 document as an asset. Separate HTTP checks require a real 404 response. The values below use the larger transfer.
+Company starts with a short turn and responds to pointer, touch and keyboard. The [profile](../scripts/profile-company.mjs) uses a 3.5 s introduction, 2 s rest, opening input plus 1.8 s, a reversed close, an interruption by the phone menu and 2 s offscreen. The first candidate phone introduction overlapped the end of screenshot capture. A second candidate run was isolated. These are observations from the same host, with limited sample size.
 
-| Page | Phone KiB | Desktop KiB | Max CLS |
+| Profile | v0.3 intro / open % | v0.4 intro / open % | v0.4 isolated intro / open % |
+| --- | --- | --- | --- |
+| Phone | 22.6 / 30.15 | 25.08 / 24.85 | 17.82 / 21.87 |
+| Desktop | 38.87 / 50.06 | 26.76 / 35.49 | 23.82 / 29.2 |
+
+Stationary, covered and offscreen phases showed zero JavaScript frame callbacks. Company reported six CSS animations in the running state, all tied to view progress. [Layer inspection](../scripts/idle.mjs) found no change in those timelines and zero layer paints in each 1.8 s stationary and offscreen window. The [WebGL comparison](Graphics.md) covers software rendering, initialization, source cost, context loss and recovery.
+
+Six rapid interactions per control measured from click event timestamp to the second animation frame callback. Map feedback took 46–80 ms phone and 29–30 ms desktop. Sphere feedback took 37–43 ms phone and 22–30 ms desktop. These include scheduling and exclude hardware input, scan-out and full transition duration. They are not field INP.
+
+## Secondary route budgets and Lighthouse
+
+Two visits per size. Larger body size per route, max observed layout shift across both sizes. Target ≤150 KiB for text-led pages and ≤250/520 KiB for illustrated phone/desktop routes. The profiler reads 404 as a file. HTTP semantics are checked on the review server.
+
+| Route | Phone KiB | Desktop KiB | Max CLS |
 | --- | ---: | ---: | ---: |
-| technology | 112 | 112 | 0.002 |
-| research | 229 | 383 | 0.0019 |
-| company | 169 | 217 | 0.0008 |
-| trust | 108 | 108 | 0.0025 |
-| contact | 220 | 372 | 0.0012 |
-| early-access | 165 | 243 | 0.0019 |
-| 404.html | 98 | 98 | 0.0012 |
+| /404.html | 100 | 100 | 0.0012 |
+| /company/ | 170 | 218 | 0.0008 |
+| /contact/ | 221 | 373 | 0.0012 |
+| /early-access/ | 167 | 245 | 0.0017 |
+| /research/ | 235 | 390 | 0.0018 |
+| /technology/ | 203 | 326 | 0.0024 |
+| /trust/ | 110 | 110 | 0.0025 |
 
-**Company motion.** Across the two opening visits, the first two seconds used 29.58%, 35.3% task share on the phone profile and 57.26%, 57.56% on desktop. The following interaction measurements used one additional Chromium session per size. During the first 3.5 seconds, task share was 22.32% on phone and 41.27% on desktop. During the tap or click and the next 1.8 seconds it was 28.13% and 50.05% respectively. Only the sphere needs a drawing surface. The hand is a responsive image. Its reflection and angle change in CSS. Each two-second idle and offscreen window had zero observed frame callbacks, as did the open phone menu. Escape resumed the interrupted gesture. Native scroll timelines can run without a JavaScript callback. These samples do not measure their compositor cost.
+One first-pass desktop Technology visit reached **0.3175 CLS**. A delayed module exposed the shift. The six unenhanced descriptions centered the map in a tall row before collapsing to one reading position. The illustration now starts at the top of its own column. Initial and enhanced text offsets depend on column width. With module delivery delayed 700 ms the wheel and first explanation stayed fixed relative to the map at 390, 900, 1024, 1440 and 1920 px. A separate automated regression delays JS by 1.1 s across all three engines. The table uses four new Technology samples. Both sets remain in the measurements file. The tour videos predate that initial alignment correction. Updated Technology stills show the final spacing.
 
-**Lighthouse 13.8.0.** One simulated mobile and one desktop run on the local homepage. Both scored 100 for accessibility and best practices, with 20 ms total blocking time. Performance was 98 mobile and 100 desktop, compared with the earlier v0.2 report of 99 and 100. Largest contentful paint was 2.4 s mobile and 0.7 s desktop. Layout shift was 0.001 at both sizes. These single runs use Lighthouse throttling and differ from the loopback profiles above.
+**Lighthouse 13.8.0** · one simulated run per preset on the final loopback Home. Indexing is deliberately blocked. SEO scores do not measure production visibility. The lab browser also used the no-sandbox flag for this local run.
 
-Both SEO scores were 58. The preview blocks indexing by design, and the restrictive content policy blocked Lighthouse’s robots fetch. A separate HTTP request returned a disallow-all robots file. Both agentic browsing scores were 50. There is no discovery manifest or llms.txt, and the latter fetch was also blocked. We kept the restrictive policy. No automated score establishes accessibility conformance or security.
+| Preset | Performance | Accessibility | Best practices | SEO | LCP ms | Blocking ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mobile | 96 | 100 | 100 | 58 | 2630 | 52 |
+| desktop | 100 | 100 | 100 | 58 | 741 | 0 |
+
+v0.3 previously reported 98 mobile and 100 desktop performance. Mobile is two points lower here. The simulated mobile LCP of about 2.6 s merits follow-up on real connections. The older Lighthouse scores were recorded separately. Use the paired opening samples for comparisons on this host. The preview deliberately serves disallow-all robots and noindex, and connect-src restricts fetches. No attempt was made to improve crawler scores by changing those controls.
 
 ## Reproduce
 
-Run from the checkout using Node 24.22.3 and npm 11.19.1. The comparison expects a built sibling checkout of [v0.2](https://github.com/T-rex-G/nebulavisory-website/tree/e2e46e2cc910d778983bb7a2fbb3bc4519edb12f). Install Playwright 1.66.0 browser dependencies as needed. CHROMIUM_PATH selects system Chromium. Run profiles separately from capture and tests.
+Use the [pinned runtime](Stack.md), FFmpeg and FFprobe. Install the Playwright browsers and their OS prerequisites on a suitable test host. Use CHROMIUM_PATH to specify the lab browser or omit it for bundled Chromium. Run against build output. For paired tests put a clean build of [c04ead9](https://github.com/T-rex-G/nebulavisory-website/commit/c04ead981f46e96d4ded205d955dc32a3a7a4ef1) in a sibling corporate-v03 directory using that checkout’s own pinned runtime and lock.
 
 ```sh
-npm ci
+npm ci --ignore-scripts --no-audit --no-fund
 npm run check
+npx --no-install tsc --noEmit
 npm run build
 npm audit
-npm test
 npm run test:fixtures
-node scripts/profile.mjs --home ../corporate-v02/dist dist
-node scripts/profile.mjs --routes dist
-node scripts/scroll-profile.mjs ../corporate-v02/dist dist
 npm run review
 ```
 
-In a second shell, with FFmpeg, FFprobe and Lighthouse 13.8.0 available, use the following commands. The optional image generators depend on the reference Chromium rasterizer. The website build uses the committed files directly.
+In another terminal, run separately for timing work. The Chromium-based graphics lab needs a WebGL 2 context for its hybrid trials. Lighthouse 13.8.0 is external test tooling.
 
 ```sh
-node scripts/sphere.mjs
-node scripts/plates.mjs
-node scripts/illustrate.mjs
-node scripts/share.mjs
+npm test
+node scripts/scales.mjs
+node scripts/profile.mjs --home ../corporate-v03/dist dist
+node scripts/scroll-profile.mjs ../corporate-v03/dist dist
+node scripts/profile.mjs --routes dist
+node scripts/profile.mjs --routes --technology dist
+node scripts/profile-company.mjs
+node scripts/interaction.mjs
+node scripts/idle.mjs
+node scripts/graphics.mjs
 node scripts/capture.mjs
 node scripts/capture-company.mjs
-node scripts/profile-company.mjs
-node scripts/scales.mjs
-lighthouse http://127.0.0.1:4326/ --quiet --chrome-flags="--headless --disable-dev-shm-usage --no-sandbox" --output=json --output-path=/tmp/nv-mobile.json
-lighthouse http://127.0.0.1:4326/ --quiet --chrome-flags="--headless --disable-dev-shm-usage --no-sandbox" --preset=desktop --output=json --output-path=/tmp/nv-desktop.json
+lighthouse http://127.0.0.1:4326/ --quiet --chrome-flags="--headless --disable-dev-shm-usage" --output=json --output-path=/tmp/phone.json
+lighthouse http://127.0.0.1:4326/ --quiet --chrome-flags="--headless --disable-dev-shm-usage" --preset=desktop --output=json --output-path=/tmp/desktop.json
 ```
 
-## Boundaries
+## Manual acceptance on iPhone · outstanding
 
-These checks used browser emulation. Physical iPhone Safari, VoiceOver with a human user, physical touch, sustained real-device energy and thermal behavior, network conditions, production headers, email delivery and legal compliance remain unverified. The preview sets no tracking cookies and includes no consent banner. Reassess the actual hosting and processing before launch. The [claim and privacy register](Claims.md) states the outstanding decisions.
+1. Open the approved local review build in Safari. Check first paint, larger text, portrait and short landscape. Expand and dismiss browser chrome while scrolling.
+2. Tap Focus, reverse halfway and try each motion setting. Toggle Reduce Motion while the site is open. Check that the four chapters stay reachable with VoiceOver and without motion.
+3. Use the menu and Back. Select all six map points and listen for one coherent explanation at a time. Check the research deep links and expand an example.
+4. Open and close the sphere rapidly, rotate, switch apps and return. Look for drift, dropped frames, heating and unnecessary activity at rest. Inspect Contact without sending mail. Verify early access has no data entry.
+
+No physical Safari, VoiceOver, battery, GPU power, thermal or production host validation was performed.
