@@ -78,7 +78,7 @@ async function drag(page, cdp, boundary, touch) {
   assert.equal(await boundary.getAttribute('aria-pressed'), 'false', 'Drag must not activate tap');
 }
 
-export async function exploreCompany(page, touch, snapshot, reduced = false) {
+export async function exploreCompany(page, touch, detailed = false, reduced = false) {
   const cdp = await page.context().newCDPSession(page);
   const boundary = page.locator('.boundary');
   const toggle = page.locator('.toggle-core');
@@ -99,19 +99,17 @@ export async function exploreCompany(page, touch, snapshot, reduced = false) {
   await layers.first().waitFor({ state: 'visible' });
   assert.equal(await layers.count(), 4);
   await pause(reduced ? 800 : 1550);
-  if (snapshot) await snapshot('open');
   for (const index of [1, 2, 3]) {
     const layer = layers.nth(index);
     if (touch) await layer.tap();
     else await layer.press('Enter');
     assert.equal(await layer.getAttribute('aria-pressed'), 'true');
-    await pause(snapshot ? 1650 : 1220);
-    if (index === 2 && snapshot) await snapshot('layer');
+    await pause(detailed ? 1650 : 1220);
   }
   await activate(toggle);
   await opened(false);
   await pause(reduced ? 700 : 1150);
-  if (snapshot && !reduced) {
+  if (detailed && !reduced) {
     await activate(toggle);
     await opened(true);
     await pause(1250);
@@ -163,7 +161,7 @@ function encode(input, label, elapsed) {
   ]);
 }
 
-async function capture(browser, dir, label) {
+async function capture(browser, dir, label, stills) {
   const viewport = layouts[label];
   const touch = label !== 'desktop';
   const reduced = label === 'reduced';
@@ -172,8 +170,8 @@ async function capture(browser, dir, label) {
     isMobile: touch,
     hasTouch: touch,
     deviceScaleFactor: touch ? 2 : 1,
-    reducedMotion: reduced ? 'reduce' : 'no-preference',
-    recordVideo: label === 'tablet' ? undefined : { dir, size: viewport },
+    reducedMotion: reduced || stills ? 'reduce' : 'no-preference',
+    recordVideo: stills ? undefined : { dir, size: viewport },
   });
   const page = await context.newPage();
   const video = page.video();
@@ -193,8 +191,11 @@ async function capture(browser, dir, label) {
   });
   const snapshot = async (state) => {
     if (reduced) return;
-    // This detail includes the entire illustration even when it extends
-    // below the fold. The unscrolled opening is in capture.mjs.
+    // Full-height CDP captures use the document origin. A fixed skip link
+    // above a scrolled viewport would otherwise appear over earlier content.
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(120);
+    assert.equal(await page.evaluate(() => scrollY), 0);
     const height = await page
       .locator('.company')
       .evaluate((el) => Math.ceil(el.getBoundingClientRect().bottom + scrollY));
@@ -213,8 +214,19 @@ async function capture(browser, dir, label) {
     );
   };
   const start = performance.now();
-  await page.waitForTimeout(1350);
-  await exploreCompany(page, touch, snapshot, reduced);
+  if (stills) {
+    const activate = (el) => (touch ? el.tap() : el.click());
+    await activate(page.locator('.boundary'));
+    await page.locator('#core-key').waitFor();
+    await snapshot('open');
+    const layer = page.locator('.layers button').nth(2);
+    await activate(layer);
+    assert.equal(await layer.getAttribute('aria-pressed'), 'true');
+    await snapshot('layer');
+  } else {
+    await page.waitForTimeout(1350);
+    await exploreCompany(page, touch, true, reduced);
+  }
   const elapsed = (performance.now() - start) / 1000;
   await context.close();
   assert.deepEqual(errors, []);
@@ -223,7 +235,8 @@ async function capture(browser, dir, label) {
 }
 
 if (import.meta.main) {
-  const selected = process.argv.slice(2);
+  const stillsOnly = process.argv.includes('stills');
+  const selected = process.argv.slice(2).filter((x) => x !== 'stills');
   for (const name of selected) assert.ok(Object.hasOwn(layouts, name), 'Unknown size ' + name);
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const scratch = mkdtempSync(join(tmpdir(), 'nv-company-'));
@@ -231,7 +244,8 @@ if (import.meta.main) {
     mkdirSync('docs/previews', { recursive: true });
     mkdirSync('docs/motion', { recursive: true });
     for (const name of selected.length ? selected : Object.keys(layouts)) {
-      await capture(browser, scratch, name);
+      if (!stillsOnly && name !== 'tablet') await capture(browser, scratch, name, false);
+      if (name !== 'reduced') await capture(browser, scratch, name, true);
     }
   } finally {
     await browser.close();
