@@ -5,54 +5,54 @@ const domains = [
   [
     'Intelligence',
     'Security intelligence',
-    'A change in ownership can turn routine access into a question worth investigating.',
-    [1, 'Test the limits of the new owner’s access.'],
-    [2, 'Compare activity with the owner’s role.'],
+    'Security intelligence connects an observation to a source, identity and history. Context helps distinguish expected activity from a change worth investigating.',
+    [1, 'Test whether the identity can reach the asset.'],
+    [2, 'Compare its behavior at a service and a decoy.'],
     'defense',
     'How context changes a signal',
   ],
   [
     'Assessment',
     'Adversarial assessment',
-    'An authorized assessment can reveal a path across a boundary that two teams believe is secure.',
-    [2, 'Use the path to improve a control.'],
-    [4, 'Repeat the assessment after the change.'],
+    'Authorized tests of software and infrastructure can distinguish a route suggested by code or configuration from one that actually crosses a trust boundary.',
+    [2, 'A confirmed route identifies where prevention matters.'],
+    [4, 'Retest the route to check whether a change closed it.'],
     'adversarial',
     'When permissions combine',
   ],
   [
     'Defense',
     'Adaptive defense',
-    'A decoy can help distinguish unexpected behavior from everyday traffic. A single visit alone is weak evidence.',
-    [0, 'Check the source against maintenance plans.'],
-    [5, 'Weigh containment against service disruption.'],
+    'A decoy gives defenders a point of comparison for routine traffic. The challenge is to interrupt malicious activity while preserving legitimate access.',
+    [3, 'Look for signs of manipulation before trusting an agent’s report.'],
+    [5, 'Contain the affected route without isolating the entire service.'],
     'defense',
     'What a decoy can reveal',
   ],
   [
     'Autonomy',
     'Agent security',
-    'An agent can help investigate a threat. A separate authority should constrain the actions it can take in response.',
-    [0, 'Trace a recommendation to its sources.'],
-    [4, 'Check each action against its mandate.'],
+    'Agents can assist with authorized testing and analysis. They also need protection from manipulation by the material they inspect.',
+    [0, 'Trace an agent’s proposal back to its sources.'],
+    [4, 'Check that a proposed action stays within the owner’s limits.'],
     'autonomy',
-    'Who can authorize an agent',
+    'Where an agent’s authority ends',
   ],
   [
     'Assurance',
     'Continuous assurance',
-    'A deterministic check gives a repeatable answer to a defined question. Changes to the system can make that question incomplete.',
-    [1, 'Challenge the assumptions behind the rules.'],
-    [5, 'Recheck critical limits before recovery.'],
+    'A finding depends on the code, identities and rules in place when it was verified. A change to any of them can invalidate the evidence.',
+    [1, 'Challenge the affected assumption in a new test.'],
+    [5, 'Verify access limits before reopening a service.'],
     'assurance',
     'When evidence expires',
   ],
   [
     'Resilience',
     'Cyber resilience',
-    'Containment can buy time. Deciding when to restore a service depends on what it needs to do and which risks remain.',
-    [4, 'Verify access boundaries after restoration.'],
-    [2, 'Watch for the behavior that led to isolation.'],
+    'Restoring a service and restoring its protections are separate tasks. Containment can limit disruption while a team checks what changed.',
+    [4, 'Confirm the replacement enforces the intended controls.'],
+    [2, 'Monitor for the behavior that prompted containment.'],
     'assurance',
     'What recovery needs to prove',
   ],
@@ -61,7 +61,25 @@ const point = (i: number) => [
   300 + Math.round(236 * Math.sin((Math.PI * i) / 3)),
   300 - Math.round(236 * Math.cos((Math.PI * i) / 3)),
 ];
-const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + point(j).join(' ');
+// The arrow stays on the actual quadratic, before the destination pin.
+function route(i: number, j: number) {
+  const [x, y] = point(i),
+    [u, v] = point(j);
+  const opposite = Math.abs(i - j) === 3;
+  const cx = opposite ? 300 + (v - y) * 0.3 : 300 + (x + u - 600) * 0.24;
+  const cy = opposite ? 300 - (u - x) * 0.3 : 300 + (y + v - 600) * 0.24;
+  const t = 0.65,
+    a = 1 - t;
+  const px = a * a * x + 2 * t * a * cx + t * t * u,
+    py = a * a * y + 2 * t * a * cy + t * t * v;
+  const angle =
+    (Math.atan2(a * (cy - y) + t * (v - cy), a * (cx - x) + t * (u - cx)) * 180) / Math.PI;
+  return {
+    d: 'M' + x + ' ' + y + 'Q' + cx + ' ' + cy + ' ' + u + ' ' + v,
+    arrow:
+      'translate(' + px.toFixed(1) + ' ' + py.toFixed(1) + ') rotate(' + angle.toFixed(2) + ')',
+  };
+}
 ---
 
 <section class="systems inset" id="systems" aria-label="Security systems map">
@@ -87,11 +105,22 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
       >
         {domains.map(([, , , a, b], i) => (
           <g class="links" data-lit={i === 0 ? 'yes' : 'no'}>
-            <path d={path(i, a[0])} pathLength="1" />
-            <path d={path(i, b[0])} pathLength="1" />
-            {[a, b].map(([k]) => (
-              <circle cx={point(k)[0]} cy={point(k)[1]} r="29" stroke-dasharray="3 4" />
-            ))}
+            {[a, b].map(([k], branch) => {
+              const r = route(i, k);
+              return (
+                <g class={'branch leg' + branch}>
+                  <path d={r.d} pathLength="1" />
+                  <circle cx={point(k)[0]} cy={point(k)[1]} r="32" stroke-dasharray="4 6" />
+                  <polygon
+                    points="-9,-7 8,0 -9,7"
+                    transform={r.arrow}
+                    fill="currentColor"
+                    stroke="#020202"
+                    stroke-width="2"
+                  />
+                </g>
+              );
+            })}
           </g>
         ))}
       </svg>
@@ -119,6 +148,14 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
                   0{target + 1} {domains[target][0]}
                 </span>
                 {reason}
+                <button
+                  hidden
+                  data-target={target}
+                  aria-label={'Explore ' + domains[target][1]}
+                  aria-controls={'area-' + target}
+                >
+                  <Arrow />
+                </button>
               </div>
             ))}
           </div>
@@ -172,6 +209,20 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
         buttons[current].focus();
       }
     };
+    notes.forEach((note) =>
+      note.querySelectorAll<HTMLButtonElement>('button[data-target]').forEach((link) => {
+        link.hidden = false;
+        link.onclick = () => {
+          const i = Number(link.dataset.target);
+          show(i);
+          buttons[i].focus({ preventScroll: true });
+          const rect = buttons[i].getBoundingClientRect();
+          if (rect.top < 0 || rect.bottom > innerHeight) {
+            controls.closest('.wheel')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+          }
+        };
+      }),
+    );
     show(0);
     controls.hidden = steps.hidden = false;
     document.querySelector('.wheel .hint')?.removeAttribute('hidden');
@@ -230,6 +281,14 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
     translate: -50% -50%;
     filter: drop-shadow(0 0 7px black);
   }
+  .branch {
+    color: var(--signal);
+    stroke: currentColor;
+    stroke-width: 3;
+  }
+  .leg1 {
+    color: #ececec;
+  }
   .links[data-lit='no'],
   .pins[hidden],
   .steps[hidden] {
@@ -240,7 +299,7 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
       stroke-dasharray: 1;
       animation: connect 0.85s cubic-bezier(0.25, 0.62, 0.3, 1) both;
     }
-    .links path:nth-child(2) {
+    .links .leg1 path {
       animation-delay: 0.12s !important;
     }
     .readout article {
@@ -364,8 +423,11 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
     line-height: 1.38;
   }
   .connections div {
+    position: relative;
+    padding-right: 2.1em;
+    min-height: 46px;
     border-top: 1px solid var(--edge);
-    padding: 0.78em 0;
+    padding-block: 0.78em;
     display: grid;
     grid-template-columns: minmax(9em, 33%) 1fr;
     align-items: baseline;
@@ -374,6 +436,32 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
   .connections span {
     color: var(--paper);
     letter-spacing: 0;
+  }
+  .connections div:first-child span {
+    color: #ff845f;
+  }
+  .connections button:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    color: var(--silver);
+    width: 100%;
+    height: 100%;
+  }
+  .connections button :global(svg) {
+    width: 1.15em;
+    height: auto;
+    transition: transform var(--snap);
+  }
+  .connections button:hover :global(svg) {
+    transform: translateX(4px);
+    color: var(--signal);
+  }
+  .connections div:has(button:hover) {
+    color: var(--paper);
+    border-color: #aaa;
   }
   .readout .topic-link {
     margin: 0 0 0.9em;
