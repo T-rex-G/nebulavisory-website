@@ -597,3 +597,29 @@ test('rapid sphere reversal and rotation preserve the hand, explanation and focu
   await toggle.press('Space');
   await expect(key).toBeHidden();
 });
+
+test('a delayed module leaves the desktop wheel and first explanation in place', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  // Delay only module delivery. Some engines resolve fonts.ready after deferred
+  // scripts, so measure offsets from the map instead of awaiting the load event.
+  await page.route('**/*.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1100));
+    await route.continue();
+  });
+  const position = () =>
+    page.evaluate(() => {
+      const top = document.querySelector('.atlas')!.getBoundingClientRect().top;
+      return ['.wheel', '#area-0'].map((selector) =>
+        Math.round(document.querySelector(selector)!.getBoundingClientRect().top - top),
+      );
+    });
+  await page.goto('/technology/', { waitUntil: 'commit' });
+  await expect(page.locator('.readout article:visible')).toHaveCount(6);
+  await expect(page.locator('.atlas')).toHaveCSS('display', 'grid');
+  const before = await position();
+  await expect(page.locator('.pins button').first()).toBeVisible();
+  await expect(page.locator('.readout article:visible')).toHaveCount(1);
+  expect(await position()).toEqual(before);
+});

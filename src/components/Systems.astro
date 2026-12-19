@@ -176,13 +176,15 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
   .atlas {
     display: grid;
     grid-template-columns: 55% 38%;
-    align-items: center;
+    /* The no-script text stack must never recenter the wheel on enhancement. */
+    align-items: start;
+    container-type: inline-size;
     gap: 7%;
   }
   .wheel {
     position: relative;
     width: 92%;
-    margin: auto;
+    margin: 0 auto;
   }
   .wheel picture img {
     width: 100%;
@@ -307,6 +309,11 @@ const path = (i: number, j: number) => 'M' + point(i).join(' ') + 'Q300 300 ' + 
   }
   .pins button[aria-pressed='true'] span {
     font-weight: 600;
+  }
+  @media (min-width: 861px) {
+    .readout {
+      margin-top: clamp(0px, 18cqi - 8.25rem, 7.5cqi);
+    }
   }
   .readout h2 {
     margin: 0.46em 0;

@@ -110,6 +110,7 @@ await compare(2, async (target) => {
   if (!process.argv.includes('--home')) {
     const files = globSync('**/*.html', { cwd: target.dir }).sort();
     for (const file of files) {
+      if (process.argv.includes('--technology') && file !== 'technology/index.html') continue;
       if (file !== 'index.html') await sample(target, '/' + file.replace(/index\.html$/, ''));
     }
   }
