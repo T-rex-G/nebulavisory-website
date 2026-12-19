@@ -1,35 +1,28 @@
-# Nebulavisory · Corporate website v0.4 concept
+# Nebulavisory · v0.5 review
 
 **See Beyond The Unseen** · Cybersecurity Research & Engineering
 
-[Watch the systems map](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.4/docs/motion/map.webp) · [Watch the sphere open](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.4/docs/motion/company-phone.webp) · [Watch the phone tour](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.4/docs/motion/phone.webp) · [See the iris focus](docs/motion/iris.webp) · [Read all four research interests](docs/previews/phone-research-full.webp)
+Start with the [phone sphere demonstration](docs/motion/company-phone.webp), then [follow the full mobile tour](docs/motion/phone.webp). The first shows a horizontal drag, an unfamiliar sign-in examined through four layers, reassembly and the transition into the mission. Both recordings come from the compiled site. Registration is closed.
 
-[![Nebulavisory corporate opening, silver iris and optical controls](docs/previews/desktop-home.webp)](docs/previews/desktop-home-full.webp)
+## Recordings
 
-The map connects six security disciplines. Four illustrated essays explore the research interests behind them. The systems are an ambition and early access is not yet open. This branch is for review only. Nothing has been deployed.
-
-[![An illustrative map of relationships between security disciplines](docs/previews/desktop-map.webp)](docs/previews/phone-map.webp)
-
-## Watch the actual browser
-
-Watch the sphere open on [phone](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.4/docs/motion/company-phone.webp) or [desktop](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.4/docs/motion/company-desktop.webp). On the Company page, tap the **+** to separate the sphere and reveal the core. Tap **−** to close it.
-
-| Device | Animated WebP | Browser recording |
+| Experience | Phone | Desktop |
 | --- | --- | --- |
-| Phone | [Inline tour](docs/motion/phone.webp) | [H.264](docs/motion/phone.mp4) |
-| Desktop | [Inline tour](docs/motion/desktop.webp) | [H.264](docs/motion/desktop.mp4) |
+| All seven pages, followed by a real 404 | [Animated WebP](docs/motion/phone.webp) · [MP4](docs/motion/phone.mp4) | [Animated WebP](docs/motion/desktop.webp) · [MP4](docs/motion/desktop.mp4) |
+| Hand, rotation and all four layers | [Touch](docs/motion/company-phone.webp) · [Reduced motion](docs/motion/company-reduced.webp) | [Mouse and keyboard](docs/motion/company-desktop.webp) |
+| Short studies | [Iris](docs/motion/iris.webp) · [Technology map](docs/motion/map.webp) | See full tour |
 
-[Watch the reduced-motion phone interaction](https://raw.githubusercontent.com/T-rex-G/nebulavisory-website/refs/heads/creative/corporate-v0.4/docs/motion/company-reduced.webp). Tap the WebP links for a direct visual review. GitHub can serve MP4 as a download and HTML as source. Neither screenshots nor recordings require a ZIP or a local server.
+The tours follow Home → Technology → Research → Company → Trust → Contact → Early Access → 404. Company begins around 0:49 on both devices. Trust starts at 1:06, Contact at 1:13 and Early Access at 1:19. The 404 closes the tour around 1:24.
 
-## Browse each page
+GitHub shows files and source. It cannot run the Astro application in a repository view. If an animation does not play inline, open the file and choose View raw or Download, or use the stills below. Phone footage uses Chromium touch emulation. Playback and browser behavior on physical iPhones require a separate check.
 
-Extra reduced-motion openings cover [320 × 568](docs/previews/home-320x568.webp), [600 × 700](docs/previews/home-600x700.webp), [844 × 390](docs/previews/home-844x390.webp), [1280 × 600](docs/previews/home-1280x600.webp), [2560 × 1440](docs/previews/home-2560x1440.webp) and [3840 × 2160](docs/previews/home-3840x2160.webp).
+[![The open Company sphere with the verification layer selected](docs/previews/desktop-company-layer.webp)](docs/motion/company-desktop.webp)
 
-Check the hand and sphere at [320 × 568](docs/previews/company-320x568.webp), [600 × 700](docs/previews/company-600x700.webp), [844 × 390](docs/previews/company-844x390.webp), [1280 × 600](docs/previews/company-1280x600.webp), [2560 × 1440](docs/previews/company-2560x1440.webp) and [3840 × 2160](docs/previews/company-3840x2160.webp).
+## Opening frames and full pages
 
-Each pair opens the **first screen** and **full page**. The full Home uses the motion-free reading layout. Research is expanded for the full-page stills. The tablet’s open sphere detail includes the whole scene below the first screen. The recordings show the normal interactive layouts.
+Full-page captures use the motion-free layout to include every illustration. Research examples are expanded. Each link resolves relative to this revision.
 
-| Page | Phone | Tablet | Desktop |
+| Page | Phone 390 × 844 | Tablet 768 × 1024 | Desktop 1440 × 900 |
 | --- | --- | --- | --- |
 | Home | [Open](docs/previews/phone-home.webp) · [Full](docs/previews/phone-home-full.webp) | [Open](docs/previews/tablet-home.webp) · [Full](docs/previews/tablet-home-full.webp) | [Open](docs/previews/desktop-home.webp) · [Full](docs/previews/desktop-home-full.webp) |
 | Technology | [Open](docs/previews/phone-technology.webp) · [Full](docs/previews/phone-technology-full.webp) | [Open](docs/previews/tablet-technology.webp) · [Full](docs/previews/tablet-technology-full.webp) | [Open](docs/previews/desktop-technology.webp) · [Full](docs/previews/desktop-technology-full.webp) |
@@ -40,32 +33,43 @@ Each pair opens the **first screen** and **full page**. The full Home uses the m
 | Early access | [Open](docs/previews/phone-early-access.webp) · [Full](docs/previews/phone-early-access-full.webp) | [Open](docs/previews/tablet-early-access.webp) · [Full](docs/previews/tablet-early-access-full.webp) | [Open](docs/previews/desktop-early-access.webp) · [Full](docs/previews/desktop-early-access-full.webp) |
 | 404 | [Open](docs/previews/phone-404.webp) · [Full](docs/previews/phone-404-full.webp) | [Open](docs/previews/tablet-404.webp) · [Full](docs/previews/tablet-404-full.webp) | [Open](docs/previews/desktop-404.webp) · [Full](docs/previews/desktop-404-full.webp) |
 
-| Interaction | Phone | Desktop |
-| --- | --- | --- |
-| Navigation | [Menu](docs/previews/phone-menu.webp) · [Tablet](docs/previews/tablet-menu.webp) | [Keyboard focus](docs/previews/desktop-menu.webp) |
-| Focus | [Warm iris](docs/previews/phone-focused.webp) | [Warm iris](docs/previews/desktop-focused.webp) |
-| Scrolling | [Adaptive defense](docs/previews/phone-defense.webp) | [Adaptive defense](docs/previews/desktop-defense.webp) |
-| Systems map | [Agent security](docs/previews/phone-map.webp) · [Tablet](docs/previews/tablet-map.webp) | [Agent security](docs/previews/desktop-map.webp) |
-| Decision diagram | [Authority](docs/previews/phone-technology-active.webp) | [Authority](docs/previews/desktop-technology-active.webp) |
-| Company illustration | [Open sphere](docs/previews/phone-company-open.webp) · [Tablet](docs/previews/tablet-company-open.webp) | [Open sphere](docs/previews/desktop-company-open.webp) |
-| Research disclosure | [Decoy comparison](docs/previews/phone-research-active.webp) | [Decoy comparison](docs/previews/desktop-research-active.webp) |
+## Interaction details
 
-[Social card](public/share.jpg) · [Comparison with v0.3 and design system](docs/Brief.md) · [Claims](docs/Claims.md) · [References](docs/Research.md) · [Provenance](docs/Provenance.md) · [Release gates](docs/Launch.md) · [Stack](docs/Stack.md) · [Graphics](docs/Graphics.md) · [Findings](docs/Findings.md) · [Qualification](docs/Checks.md) · [Measurements](docs/measurements.json)
+| State | Phone | Tablet | Desktop |
+| --- | --- | --- | --- |
+| Menu or keyboard focus | [View](docs/previews/phone-menu.webp) | [View](docs/previews/tablet-menu.webp) | [View](docs/previews/desktop-menu.webp) |
+| Warm Iris | [View](docs/previews/phone-focused.webp) | See full Home | [View](docs/previews/desktop-focused.webp) |
+| Defense chapter | [View](docs/previews/phone-defense.webp) | See full Home | [View](docs/previews/desktop-defense.webp) |
+| Map selection | [View](docs/previews/phone-map.webp) | [View](docs/previews/tablet-map.webp) | [View](docs/previews/desktop-map.webp) |
+| Restoring access | [View](docs/previews/phone-technology-active.webp) | [View](docs/previews/tablet-technology-active.webp) | [View](docs/previews/desktop-technology-active.webp) |
+| Decoy example | [View](docs/previews/phone-research-active.webp) | [View](docs/previews/tablet-research-active.webp) | [View](docs/previews/desktop-research-active.webp) |
+| Evidence | [View](docs/previews/phone-company-open.webp) | [View](docs/previews/tablet-company-open.webp) | [View](docs/previews/desktop-company-open.webp) |
+| Independent verification | [View](docs/previews/phone-company-layer.webp) | [View](docs/previews/tablet-company-layer.webp) | [View](docs/previews/desktop-company-layer.webp) |
 
-## Local interaction
+[Hand anatomy, same scale](docs/previews/hand-comparison.webp) · [Earlier master](docs/previews/hand-before.webp) · [New master](docs/previews/hand-after.webp). The skin lighting on the visitor page is applied separately.
 
-Reference environment uses Node 26.15.1 LTS, npm 11.21.3 and the committed lockfile. Run from the repository root.
+**Home** · [320x568](docs/previews/home-320x568.webp) · [600x700](docs/previews/home-600x700.webp) · [844x390](docs/previews/home-844x390.webp) · [1280x600](docs/previews/home-1280x600.webp) · [2560x1440](docs/previews/home-2560x1440.webp) · [3840x2160](docs/previews/home-3840x2160.webp)
+
+**Company** · [320x568](docs/previews/company-320x568.webp) · [600x700](docs/previews/company-600x700.webp) · [844x390](docs/previews/company-844x390.webp) · [1280x600](docs/previews/company-1280x600.webp) · [2560x1440](docs/previews/company-2560x1440.webp) · [3840x2160](docs/previews/company-3840x2160.webp)
+
+## Review notes
+
+- [What changed and design rules](docs/Brief.md) · [Reference research](docs/Research.md) · [Public claims](docs/Claims.md)
+- [Renderer and lighting](docs/Graphics.md) · [React comparison](docs/React.md) · [Stack and CI](docs/Stack.md) · [Provenance](docs/Provenance.md)
+- [Qualification and iPhone checklist](docs/Checks.md) · [Measurements](docs/measurements.json) · [Remaining issues](docs/Findings.md) · [Inactive launch gates](docs/Launch.md)
+
+## Local interactive review
+
+Use the version in `.nvmrc` and npm 11.21.3. From this checkout run
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
 npm run check
-npx --no-install tsc --noEmit
+./node_modules/.bin/tsc --noEmit
 npm run build
 npm run review
 ```
 
-Open [the loopback site](http://127.0.0.1:4326/). Try **Focus**, then **Release**. Scroll to the chapter rail, jump to Trusted autonomy and open its illustrated example. On Technology, choose a point on the map or use the arrow keys. Below it, change Evidence to Authority and Review. On Company, focus the illustration and press Enter or Space twice. Try the mobile menu, Back, reduced motion and the [missing route](http://127.0.0.1:4326/missing/).
+Open [Home](http://127.0.0.1:4326/) or [Company](http://127.0.0.1:4326/company/) locally. Drag horizontally or use the rotation buttons. Tap the sphere or choose Open sphere. Compare the four layers and choose Reassemble. The fallback disclosure explains the same example without JavaScript. See [qualification](docs/Checks.md) for browser setup and capture commands.
 
-The build verifies the preview policy, page list and absence of signup controls or test strings. The internal simulation has an independent entry point, **npm run fixtures**, at [port 4337](http://127.0.0.1:4337/). It accepts fictional choices only. No visitor link starts it. See [qualification commands](docs/Checks.md) to reproduce the evidence.
-
-This branch starts at [the reviewed v0.3 commit](https://github.com/T-rex-G/nebulavisory-website/commit/c04ead981f46e96d4ded205d955dc32a3a7a4ef1). Founder and TREX review remains pending. Hosting, collection, mailing and launch need separate authorization.
+Review only. There is no deployment, subscription endpoint, client account or live publication feed.

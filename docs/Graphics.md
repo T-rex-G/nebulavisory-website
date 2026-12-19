@@ -1,28 +1,28 @@
-# Company sphere renderer decision
+# The Company sphere · v0.5
 
-Keep the adaptive Canvas 2D renderer. It draws the shell and explanatory paths on one surface, without a GPU requirement. The responsive hand remains a separate image. The hybrid prototype preserved the silhouette and interior but showed harder point edges in a side-by-side open-state inspection. It added a context, a layer copy and shader setup without a clear pacing advantage here.
+**Keep Canvas 2D for the candidate.** Both paths sustained similar frame intervals on the test host. WebGL 2 used less main-thread time. In the open view, Canvas made the four ideas easier to tell apart. Each disc has a distinct drawing and the chosen one expands, brightens and gains two markers. The shader study gave the shell a softer grain but reduced the center to four faint, similar rings at phone scale.
 
-## Local experiment · 19 December 2026
+## What the visitor sees
 
-Run `node scripts/graphics.mjs` with Playwright and optionally `CHROMIUM_PATH`. The [harness](../scripts/graphics.mjs) uses the live surface source in isolated blank pages. The hybrid replaces just the two point passes with original WebGL 2 vertex and fragment shaders, then composites onto the same 2D core. Each sample runs two open/close cycles over 96 animation callbacks. At each resolution the order is Canvas, hybrid, hybrid, Canvas.
+The [illustration](../src/components/Boundary.astro) follows one unfamiliar sign-in through evidence, inference, independent verification and authority. A conclusion alone cannot authorize action. The company introduction stays visible. The new hand is a static generated image. A localized reflection spreads and softens over the palm as the shell separates. The lighting is art-directed. There is no finger rig or physical light simulation.
 
-| Side · samples | Pass | Init ms | Median submit ms | p95 interval ms | Task / wall ms | Final JS heap KiB |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 640 · 2,900 | canvas | 97.3 | 0.5 | 33.4 | 1217 / 1983 | 1,935 |
-| 640 · 2,900 | hybrid | 117.6 | 5.9 | 16.8 | 837 / 1685 | 2,014 |
-| 640 · 2,900 | hybrid | 109.1 | 7.9 | 33.4 | 1216 / 1794 | 2,043 |
-| 640 · 2,900 | canvas | 16.9 | 0.5 | 50 | 1462 / 2177 | 2,077 |
-| 900 · 4,800 | canvas | 183.7 | 0.7 | 66.6 | 2427 / 2697 | 2,355 |
-| 900 · 4,800 | hybrid | 719.5 | 30.6 | 233.4 | 6857 / 7052 | 2,094 |
-| 900 · 4,800 | hybrid | 272.9 | 49.9 | 150 | 6246 / 6392 | 2,139 |
-| 900 · 4,800 | canvas | 29.9 | 0.9 | 49.9 | 1519 / 2015 | 2,309 |
+The independent [renderer](../src/scripts/surface.ts) samples a sphere in three dimensions at golden-angle intervals. It rotates and projects the samples in perspective, batches them by shade in reusable buffers and draws the cutaway in the same canvas. Small canvases or devices reporting at most two logical processors use 2,450 samples and up to 640 px per side. The higher tier uses 4,000 and up to 896 px.
 
-Initialization includes first submission. Submit time covers synchronous drawing calls. Task time is DevTools main-thread work during the cycles, excluding initialization and final readback. Interval is the gap between animation callbacks. Browser qualification ran concurrently. These samples on headless Linux Chromium 156 using ANGLE SwiftShader cannot establish physical GPU performance, displayed frame rate or battery impact. The hybrid also pays for copying a GL layer into Canvas. A fully GPU-native scene would need a separate test.
+The [controller](../src/scripts/boundary.ts) separates horizontal drag from activation. Drag displaces nearby points and releases with bounded momentum. A tap briefly scatters the surface as it opens or closes. Native buttons and arrow keys provide alternatives. Reduced motion snaps to the selected state. Frames stop when settled, offscreen, covered by the menu or hidden. The static sphere and text disclosure remain available without a render context.
 
-The hybrid sometimes paced better at 640. At 900, overlapping test activity made all timings noisy, especially the WebGL path. An earlier pass without DevTools task sampling gave 900-side p95 intervals of 16.7 and 16.7 ms for Canvas, 33.4 and 16.7 ms for the hybrid. Its median submit times were 0.7 and 0.7 ms versus 9.7 and 5.5 ms. Rerun alone on target hardware before treating the difference as a speed estimate.
+## Direct WebGL 2 comparison
 
-## Cost and recovery
+Run `node scripts/graphics.mjs --images ../sphere-review` with Playwright Chromium installed. The [study](../scripts/graphics.mjs) presents each renderer directly to its own visible canvas. Original GLSL computes particle positions from vertex IDs and draws points in one call. Both paths receive the same 96-frame sequence of rotation, tilt, separation, scatter and selection. Screen captures and pixel reads occur outside the timed loop.
 
-- Gzipping the unminified, type-stripped drawing source gives 2,033 bytes for Canvas and 3,244 for the hybrid. This estimates incremental code only, excluding the hand, host controller and build transforms. No graphics framework ships.
-- The reusable point, grain, shade and offset arrays account for about 351 and 581 KiB at 2,900 and 4,800 samples. Both modes keep them for fallback. One extra RGBA8 layer alone costs about 1.56 or 3.09 MiB before driver overhead. DevTools JS heap samples exclude GPU allocations.
-- After timed drawing, the harness requires lit pixels on both sides, forces context loss where supported and compares fallback counts with the matching Canvas sample. Both hemispheres matched in all four forced-loss samples. Shipping this variant would add context recovery and disposal responsibilities. The review build keeps the existing static image for unavailable Canvas.
+Chromium 156.0.8078.79 on Linux ran Canvas, WebGL, WebGL, Canvas at each size. Ranges span two trials per row. Task share divides Chromium task time by elapsed time. Intervals measure animation callbacks. Submission excludes any asynchronous completion.
+
+| Side | Path | Setup through first submission | Task share | p95 submission | p95 interval |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 640 px | Canvas | 12.7–16.7 ms | 28.6–29.5% | 1.0–1.1 ms | 16.7 ms |
+| 640 px | WebGL 2 | 10.2–14.5 ms | 19.2–23.7% | 0.1 ms | 16.7–16.8 ms |
+| 896 px | Canvas | 17.4–23.0 ms | 44.1–44.2% | 0.8–1.0 ms | 16.7 ms |
+| 896 px | WebGL 2 | 6.7–12.4 ms | 35.4–40.3% | 0.1–0.2 ms | 16.8 ms |
+
+No sampled interval exceeded 50 ms. In all four WebGL trials, forced context loss suspended drawing. Rebuilding the program restored matching lit-pixel counts across the left, center and right regions. All eight trials released their canvases.
+
+**Limits.** The shader uses simpler point-sampled discs, so visual workload differs. ANGLE reported SwiftShader software rendering. Physical GPU time, display latency, energy use and iPhone thermals remain unknown. Revisit the shader if a version with equally legible layers shows a meaningful device benefit. The shader stays outside the visitor build. See [page-level measurements](Checks.md) and the [React comparison](React.md).
