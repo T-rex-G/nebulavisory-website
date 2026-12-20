@@ -48,6 +48,9 @@ test('official identity and neutral and signal-orange artwork on phone and deskt
     await page.setViewportSize({ width, height });
     await page.evaluate(async () => {
       await document.fonts.ready;
+      // Let responsive pictures select their new source before decoding.
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
       await Promise.all(
         [...document.images].filter((img) => img.loading !== 'lazy').map((img) => img.decode()),
       );

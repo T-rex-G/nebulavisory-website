@@ -15,7 +15,12 @@ export default defineConfig({
       name: 'chromium',
       use: {
         browserName: 'chromium',
-        launchOptions: { executablePath: process.env.CHROMIUM_PATH },
+        // LCD subpixel smoothing adds panel-specific RGB fringes to neutral
+        // glyphs. Keep screenshot colors independent of the host's fontconfig.
+        launchOptions: {
+          executablePath: process.env.CHROMIUM_PATH,
+          args: ['--disable-lcd-text'],
+        },
       },
     },
     { name: 'firefox', use: { browserName: 'firefox' } },

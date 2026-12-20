@@ -2,7 +2,7 @@
 
 [Source tested](https://github.com/T-rex-G/nebulavisory-website/tree/9b9ec9db5b206950a72c09eb1de1a455f3babde3) · [Reviewed v0.5](https://github.com/T-rex-G/nebulavisory-website/tree/1eeed946d7fc0e1d810718b394677fcbe6d0fc91) · [Raw observations](measurements.json) · [Review index](../README.md)
 
-Local Linux checks on 19–20 December 2026. The two revisions identify visitor source. Later review commits add documentation, scripts and media outside the build. All phone results are browser simulations.
+Local Linux checks on 19–20 December 2026. The two revisions identify visitor source. Later changes cover evidence and test configuration. The visitor build is byte-identical. All phone results are browser simulations.
 
 ## Acceptance
 
@@ -10,8 +10,16 @@ Local Linux checks on 19–20 December 2026. The two revisions identify visitor 
 - **352/352 Chromium layouts passed** across eight documents and 44 sizes. Reviewed actual frames including 320 × 568, 390 × 844, 768 × 1024, 844 × 390, 1440 × 900 and 2200 × 1220. The separate scale sweep reaches 3840 × 2160. See [findings](Findings.md).
 - Tests cover native history, fragments and 404, keyboard, enlarged text, menus, reduced motion, no script, fast reversal, page lifecycle, missing Canvas and simulated context loss and recovery. Chromium input emulation also exercised horizontal drag, a vertical swipe and a separate two-finger zoom. Zoom grew from 1× to 1.56× closed and 1.40× open without toggling the sphere.
 - Automated axe WCAG A/AA checks at 390 and 1440 px passed across the routes and selected interactions in all three engines. Signal orange on ink measures 6.47:1. Shapes, labels, pressed states and text supplement color. Automated checks cannot establish conformance or human comprehension.
-- Node 26.15.1 and npm 11.21.3. Locked installation with scripts disabled, Astro diagnostics on 61 files with zero errors, warnings or hints, strict TypeScript and static output checks passed. A second installation and build reproduced all 46 output files by SHA-256. [Dependency check](Stack.md) reported zero known advisories at review time.
+- Node 26.15.1 and npm 11.21.3. Locked installation with scripts disabled, Final Astro diagnostics on 63 files with zero errors, warnings or hints, strict TypeScript and static output checks passed. A second installation and build reproduced all 46 output files by SHA-256. [Dependency check](Stack.md) reported zero known advisories at review time.
 - Registration fixtures passed in all three engines. The separate publication build exercised schema validation, draft exclusion and a synthetic entry. The visitor build contains seven pages and a 404 with no registration, tracking, third-party requests or publications. CSP, permissions restrictions, noindex, robots exclusion and launch flags remain in place. No optional tracking requires a consent banner in this build. [Release gates](Launch.md) remain closed.
+
+## Hosted rendering discrepancy
+
+The [first public push](https://github.com/T-rex-G/nebulavisory-website/actions/runs/50614673968) passed 116 of 117 tests. Chromium reported RGB (2, 9, 32) at (62, 28) on the white wordmark in the 390 px screenshot. Registration and publication checks therefore did not run on that push.
+
+Chrome Headless Shell 161.0.8219.4 with RGB font smoothing reproduced the exact coordinate and color locally. LCD text rendering places colored fringes around glyphs to suit a specific display. The [Chromium test project](../playwright.config.ts) now uses grayscale text smoothing. The [test](../tests/prototype.spec.ts) lets responsive images choose their new sources before decoding, retaining the same full-page scan, image checks and color thresholds. In a separate local negative control, an actual 2 × 2 patch of the reported color at the same location still failed the color predicate at both widths. The page CSS, image assets, workflow and launch flags were unchanged.
+
+The original local suite with Chromium 156 passed. The local rerun used the hosted Chromium revision and RGB font configuration, plus Playwright Firefox and WebKit. Both used the same 117 cases. The hosted result must be read against the new push.
 
 ## Paired performance
 
@@ -55,7 +63,7 @@ The [index](../README.md) covers 85 preview stills, 18 before/after pairs, four 
 
 ## Reproduce
 
-Follow the [local setup](../README.md) and install the Playwright browsers and their operating system libraries. The local run used system Chromium and skipped Playwright’s host dependency preflight. The [hosted job](../.github/workflows/review.yml) installs its own browser revisions and dependencies. The hosted result belongs to the exact final push, separately from these local measurements.
+Follow the [local setup](../README.md) and install the Playwright browsers and their operating system libraries. Local recording and profiling used system Chromium. The follow-up suite used the locked browser revisions. Local Playwright host dependency preflight was skipped. The [hosted job](../.github/workflows/review.yml) installs its own browser revisions and dependencies. The hosted result belongs to the exact final push, separately from these local measurements.
 
 Use the review server for the scale, pinch, size, idle and capture commands. Build the reviewed v0.5 separately in a sibling directory named reviewed. Run the paired trials alone. Install FFmpeg and ffprobe for recording.
 
