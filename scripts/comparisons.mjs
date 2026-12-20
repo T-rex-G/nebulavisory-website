@@ -203,4 +203,9 @@ if (args.includes('--clip')) {
     '+faststart',
     join(output, 'chapters.mp4'),
   ]);
+  execFileSync('ffmpeg', [
+    '-y', '-loglevel', 'error', '-i', join(output, 'chapters.mp4'),
+    '-vf', 'fps=14', '-c:v', 'libwebp_anim', '-quality', '78',
+    '-compression_level', '3', '-loop', '0', join(output, 'chapters.webp'),
+  ]);
 }

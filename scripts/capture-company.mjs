@@ -144,6 +144,13 @@ function encode(input, label, elapsed) {
   );
   assert.ok(seconds > 0);
   const start = Math.max(0, seconds - elapsed).toFixed(3);
+  if (label === 'phone') {
+    execFileSync('ffmpeg', [
+      '-y', '-loglevel', 'error', '-ss', start, '-i', input, '-an',
+      '-c:v', 'libx264', '-threads', '2', '-crf', '20', '-pix_fmt', 'yuv420p',
+      '-movflags', '+faststart', 'docs/motion/company-phone.mp4',
+    ]);
+  }
   const width = label === 'desktop' ? 864 : 390;
   execFileSync('ffmpeg', [
     '-y',
