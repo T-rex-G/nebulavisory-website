@@ -101,7 +101,15 @@ export async function exploreCompany(page, touch, detailed = false, reduced = fa
   await pause(reduced ? 800 : 1550);
   for (const index of [1, 2, 3]) {
     const layer = layers.nth(index);
-    if (touch) await layer.tap();
+    if (index === 2) {
+      // Pick Verification directly on the illustration, alongside the named controls.
+      const box = await boundary.boundingBox();
+      assert.ok(box);
+      const x = box.x + box.width * 0.57;
+      const y = box.y + box.height * 0.612;
+      if (touch) await page.touchscreen.tap(x, y);
+      else await page.mouse.click(x, y);
+    } else if (touch) await layer.tap();
     else await layer.press('Enter');
     assert.equal(await layer.getAttribute('aria-pressed'), 'true');
     await pause(detailed ? 1650 : 1220);

@@ -363,6 +363,9 @@ async function tour(label, options) {
     assert.equal(await pin.getAttribute('aria-pressed'), 'true');
     await beat(1510);
   }
+  await press(page.locator('.readout article:visible .connections button').first(), touch);
+  assert.equal(await page.locator('.pins button').nth(1).getAttribute('aria-pressed'), 'true');
+  await beat(1240);
   const mapEnd = (performance.now() - start) / 1000;
   await activeState(page, 'technology', touch, 960);
   const lastStep = page.locator('.switches button').nth(2);
