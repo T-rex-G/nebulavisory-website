@@ -1,16 +1,24 @@
-# The Company sphere · v0.5
+# Drawing the evidence · v0.5
 
-**Keep Canvas 2D for the candidate.** Both paths sustained similar frame intervals on the test host. WebGL 2 used less main-thread time. In the open view, Canvas made the four ideas easier to tell apart. Each disc has a distinct drawing and the chosen one expands, brightens and gains two markers. The shader study gave the shell a softer grain but reduced the center to four faint, similar rings at phone scale.
+## From the Iris to a security question
 
-## What the visitor sees
+The [Home renderer](../src/scripts/geometry.ts) draws four original illustrations at a common scale. The [story controller](../src/scripts/story.ts) reads native scroll position. A moving diamond follows the identified route and crosses a moving seam during the handover. Clipping the two drawings keeps their labels separate. This replaces the former continuous interpolation between unrelated surfaces.
 
-The [illustration](../src/components/Boundary.astro) follows one unfamiliar sign-in through evidence, inference, independent verification and authority. A conclusion alone cannot authorize action. The company introduction stays visible. The new hand is a static generated image. A localized reflection spreads and softens over the palm as the shell separates. The lighting is art-directed. There is no finger rig or physical light simulation.
+One visible canvas and at most two cached drawings share the same raster width, 708, 960 or 1200 pixels. Resizing within a tier preserves the cache. Moving well outside the stage or leaving the page releases its buffers. The same drawing code produces the [static figures](../scripts/illustrate.mjs). In short windows or with reduced motion, each chapter owns its own figure. The accessible description appears once per chapter in either mode.
 
-The independent [renderer](../src/scripts/surface.ts) samples a sphere in three dimensions at golden-angle intervals. It rotates and projects the samples in perspective, batches them by shade in reusable buffers and draws the cutaway in the same canvas. Small canvases or devices reporting at most two logical processors use 2,450 samples and up to 640 px per side. The higher tier uses 4,000 and up to 896 px.
+## The sphere and the hand
 
-The [controller](../src/scripts/boundary.ts) separates horizontal drag from activation. Drag displaces nearby points and releases with bounded momentum. A tap briefly scatters the surface as it opens or closes. Native buttons and arrow keys provide alternatives. Reduced motion snaps to the selected state. Frames stop when settled, offscreen, covered by the menu or hidden. The static sphere and text disclosure remain available without a render context.
+The [original v0.5 hand](../studies/hand.png) stays still. The [lighting](../src/components/Boundary.astro) follows the shell opening. A highlight over the thumb and fingers softens, two smaller reflections spread to the sides, and the wrist fades earlier into the background. These are layered CSS masks over the image.
 
-## Direct WebGL 2 comparison
+The [Canvas 2D renderer](../src/scripts/surface.ts) projects an uneven shell sampled at golden-angle intervals. Small offsets break up the grid. Perspective, depth and two shallow ridges affect the projected radii and brightness. Rounded samples are batched into ten tones. Only brighter grains get a soft outer edge. On canvases under 380 CSS pixels or devices reporting at most two logical processors, use 2,450 samples and at most 640 pixels per side. Otherwise use 4,000 and at most 896 pixels.
+
+Open the sphere to compare four readings of an unfamiliar sign-in. Three observations converge on a record. A fork represents competing explanations. An independent record can corroborate the first. The final gate separates a permitted action from one requiring further authority. Select a numbered diagram directly or use its native button. The selected path draws once, with shape, size, contrast, text and pressed state identifying the selection.
+
+The [controller](../src/scripts/boundary.ts) separates sideways drag from a tap and preserves native vertical scrolling and pinch zoom. Arrow keys and rotation buttons provide alternatives. Local displacement, opening scatter and momentum settle. Motion stops when covered by the menu, hidden or offscreen. Reduced motion snaps to the selected state. Static artwork and text remain available without a render context.
+
+## Earlier WebGL 2 study
+
+The comparison below concerns the [previous renderer](https://github.com/T-rex-G/nebulavisory-website/tree/1eeed946d7fc0e1d810718b394677fcbe6d0fc91). Its timings apply to the old square samples and discs. Reproduce them at that revision. The new paths and round profiles work within the current browser drawing and input model. See [current measurements](Checks.md) for the costs of this choice. There was no new GPU trial.
 
 Run `node scripts/graphics.mjs --images ../sphere-review` with Playwright Chromium installed. The [study](../scripts/graphics.mjs) presents each renderer directly to its own visible canvas. Original GLSL computes particle positions from vertex IDs and draws points in one call. Both paths receive the same 96-frame sequence of rotation, tilt, separation, scatter and selection. Screen captures and pixel reads occur outside the timed loop.
 

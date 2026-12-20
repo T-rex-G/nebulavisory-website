@@ -1,16 +1,21 @@
-# From observation to a decision · v0.5
+# What a signal means · v0.5
 
-The Iris asks what becomes visible. Technology asks what a signal might mean. Company separates the evidence for a conclusion from the authority to act on it. The illustrations have to make those questions easier to answer.
+The Iris introduces observation. Home follows a credential across a trust boundary, into two environments and through a decision that may need revisiting. Each chapter asks one question. Technology connects the disciplines and Research gives each question its own example. These are illustrations of research interests. No chart represents customer traffic, a product interface or a deployed architecture.
 
-We used running pages in Chromium on 19 December 2026. Desktop viewports were 1120 or 1180 px wide. The 390 × 844 tests used mobile emulation, including synthetic touch input for the 3D comparisons. These observations describe the captured states only.
+## Refinement studies
 
-| Reference and experiment | Decision for Nebulavisory |
-| --- | --- |
-| [Model Viewer annotations](https://modelviewer.dev/examples/annotations/) and [Lights and Shadows](https://ciechanow.ski/lights-and-shadows/) | Both scenes turned under a horizontal touch drag. A 125 px upward swipe over the model advanced the page 110 px. The same swipe tilted the lighting diagram and left the page still. Give the sphere lateral drag, reserve vertical movement and pinch for the browser, and provide separate controls for opening and exploring it. |
-| [Lights and Shadows](https://ciechanow.ski/lights-and-shadows/) and [OriginKit Hero 19](https://www.originkit.dev/sections/hero-19) | Turning the lighting diagram made the relationship between source, surface and shadow legible. The gallery preview showed an orange sphere with a warm palm beneath. Use a localized reflection on the hand, keep detail on the unlit side and let the core explain what changed. The gallery view did not establish interaction quality or grant rights to reuse it. |
-| [Three.js interactive cubes](https://threejs.org/examples/webgl_interactive_cubes.html) | A full-viewport moving field conveyed depth, but individual targets became hard to follow in the narrow view. Give the instrument a finite footprint. Keep the layer labels in HTML, readable even when points overlap. |
-| [Apple AirPods Pro](https://www.apple.com/airpods-pro/) and [Vercel BFCM](https://vercel.com/bfcm) | Apple’s phone layout moves from a single object to an editorial sequence with a pause control. Vercel exposes motion preferences at the top. Keep pause and replay next to the Iris and direct access to Technology and Research. Vercel’s full map could not be verified. |
-| [Linear Method](https://linear.app/method) | Opening the first chapter from the numbered index kept the header in place and started the article at the top. Back returned to the index at 1082 px on desktop and 605 px on mobile. Use ordinary links, stable fragments and a shared header. A page transition must leave history navigation intact. |
-| [XBOW Labs](https://xbow.com/labs) and [Anthropic Engineering](https://www.anthropic.com/engineering) | On mobile, XBOW’s expanding menu and Anthropic’s full-screen navigation gave way to a distinct illustration per article. Carry each research diagram from the index into its example. Label the four entries as interests and keep the separate publication collection empty until approved work exists. |
+We inspected running pages in Chromium on 19 December 2026 at 1140 × 760 and in a 390 × 844 touch viewport. These are observations of particular screen states, with no physical device testing.
 
-The reference pages supplied no code, media or models to the candidate. See [rendering decisions](Graphics.md), [provenance](Provenance.md) and [candidate checks](Checks.md).
+| Study | What changed on screen | Design decision |
+| --- | --- | --- |
+| [AuthZed](https://authzed.com/) | Its authorization diagram places the agent, permission check and resource at different levels. At phone width the introduction occupied most of the viewport before the diagram appeared. | Give the proposal, independent check and permitted or blocked consequence their own positions. Keep the outcome legible next to the path on small screens. |
+| [Red Blob Games on graph search](https://www.redblobgames.com/pathfinding/a-star/introduction.html) | Hovering a phrase isolated the path on the map. Starting and pausing the grid animation held the search front at the selected step on both desktop and touch. | Trace one candidate path through ordinary relationships. Give each chapter a complete resting image that explains what changed. Hover and playback should be optional. |
+| [Bartosz Ciechanowski’s Airfoil](https://ciechanow.ski/airfoil/) | The first canvas went from 704 × 352 to 352 × 176. A fixed yellow wing section remained recognizable as the surrounding flow advanced. The prose names that section in the same color. | Keep the observed credential recognizable across the service and decoy branches. Use a destination and a text cue alongside color. Carry the same principle into the last chapter, where a change invalidates earlier evidence. |
+
+## Decisions carried forward
+
+- [Model Viewer annotations](https://modelviewer.dev/examples/annotations/) and [Lights and Shadows](https://ciechanow.ski/lights-and-shadows/) showed different responses to the same vertical swipe. Preserve page scroll and pinch over the sphere, use sideways drag for rotation and give every reading a native control. Keep the hand still and localize reflected light.
+- [Linear Method](https://linear.app/method), [XBOW Labs](https://xbow.com/labs) and [Anthropic Engineering](https://www.anthropic.com/engineering) informed chapter links, browser history and the reuse of a recognizable figure between index and article. Nebulavisory labels its four entries as interests. Publications remain separate.
+- [OriginKit Hero 19](https://www.originkit.dev/sections/hero-19) informed the desired feel of the particle interaction. The project’s existing renderer remains the foundation. The reference studies supplied no code, media, shaders, presets or models to the site.
+
+See [rendering decisions](Graphics.md), [provenance](Provenance.md) and [candidate checks](Checks.md).

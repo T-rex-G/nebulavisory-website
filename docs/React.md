@@ -2,7 +2,9 @@
 
 **Keep native controls in v0.5.** A single selected layer plus a closed state fit one small controller. React made the pressed states and teardown easy to express, but pointer capture, projection and redraw still needed the same imperative code. Revisit islands if coordination across multiple components becomes a substantial part of the interaction.
 
-## What ran
+## Earlier v0.5 experiment
+
+These measurements are from the original control study. The refinement retains the native controller and adds direct selection within the drawing.
 
 A separate Astro 7.5.2 static build used the [official integration](https://docs.astro.build/en/guides/integrations-guide/react/) 7.1.10, React and React DOM 19.3.1, Node 26.15.1 and TypeScript 6.0.3. Two server-rendered islands used state, refs and effect cleanup. An Astro page used native buttons and a module. All three shared an original, demand-drawn Canvas study with 966 perspective samples, draggable rotation, a split shell and four selectable interior rings. This isolates control overhead. It does not benchmark the visitor artwork or GPU.
 

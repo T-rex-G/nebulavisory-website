@@ -1,76 +1,10 @@
 {
-  "baseline": "b62fa1a998b88383191146c33206f13cdad7027e",
-  "candidate": "fef292ec4243374c0751219ce57295a2fc4d08b1",
-  "conditions": "Linux, Chromium loopback. See Checks.md for scope, profiles and limitations.",
+  "reviewed": "1eeed946d7fc0e1d810718b394677fcbe6d0fc91",
+  "refined": "9b9ec9db5b206950a72c09eb1de1a455f3babde3",
+  "conditions": "Compiled website revisions. Linux, fresh Chromium contexts, local HTTP. See Checks.md for scope, profiles and limitations.",
   "paired": [
     {
-      "build": "corporate-v04",
-      "run": 1,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/company/",
-      "bodyKiB": 170,
-      "transferKiB": 173,
-      "domInteractiveMs": 46,
-      "fcpMs": 248,
-      "readyMs": 205.79999999701977,
-      "firstFrameMs": 240.70000000298023,
-      "lcpMs": 248,
-      "intro": {
-        "ms": 3353,
-        "taskMs": 446.05,
-        "taskPercent": 13.3,
-        "callbacks": 136,
-        "layerPaints": 0,
-        "intervals": 200,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
-      },
-      "idle": {
-        "ms": 619,
-        "taskMs": 0.65,
-        "taskPercent": 0.1,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "open": {
-        "ms": 1893,
-        "taskMs": 329.35,
-        "taskPercent": 17.39,
-        "callbacks": 92,
-        "layerPaints": 0,
-        "intervals": 114,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
-      },
-      "clickToRafMs": 13.6,
-      "offscreen": {
-        "ms": 1036,
-        "taskMs": 8.24,
-        "taskPercent": 0.8,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "heapMiB": 2.08
-    },
-    {
-      "build": "corporate-v04",
-      "run": 1,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 334,
-      "transferKiB": 337,
-      "domInteractiveMs": 31.5,
-      "fcpMs": 212,
-      "lcpMs": 212
-    },
-    {
-      "build": "corporate-v05",
+      "build": "reviewed",
       "run": 1,
       "width": 390,
       "height": 844,
@@ -79,50 +13,50 @@
       "route": "/company/",
       "bodyKiB": 221,
       "transferKiB": 224,
-      "domInteractiveMs": 30.69999999552965,
-      "fcpMs": 188,
-      "readyMs": 152.09999999403954,
-      "firstFrameMs": 170.89999999850988,
-      "lcpMs": 188,
+      "domInteractiveMs": 30.799999997019768,
+      "fcpMs": 220,
+      "readyMs": 211.3999999910593,
+      "firstFrameMs": 221.59999999403954,
+      "lcpMs": 220,
       "intro": {
-        "ms": 3357,
-        "taskMs": 391.33,
-        "taskPercent": 11.66,
-        "callbacks": 71,
+        "ms": 3371,
+        "taskMs": 422.24,
+        "taskPercent": 12.53,
+        "callbacks": 67,
         "layerPaints": 0,
-        "intervals": 201,
-        "p95GapMs": 16.8,
+        "intervals": 202,
+        "p95GapMs": 16.7,
         "maxGapMs": 16.8
       },
       "idle": {
         "ms": 603,
-        "taskMs": 0.44,
-        "taskPercent": 0.07,
+        "taskMs": 0.62,
+        "taskPercent": 0.1,
         "callbacks": 0,
         "layerPaints": 0
       },
       "open": {
-        "ms": 1892,
-        "taskMs": 282.98,
-        "taskPercent": 14.96,
-        "callbacks": 70,
+        "ms": 1895,
+        "taskMs": 326.35,
+        "taskPercent": 17.23,
+        "callbacks": 69,
         "layerPaints": 0,
-        "intervals": 113,
+        "intervals": 112,
         "p95GapMs": 16.8,
-        "maxGapMs": 16.8
+        "maxGapMs": 33.3
       },
-      "clickToRafMs": 14.4,
+      "clickToRafMs": 12.8,
       "offscreen": {
-        "ms": 1009,
-        "taskMs": 5.33,
-        "taskPercent": 0.53,
+        "ms": 1025,
+        "taskMs": 1.33,
+        "taskPercent": 0.13,
         "callbacks": 0,
         "layerPaints": 0
       },
       "heapMiB": 2.14
     },
     {
-      "build": "corporate-v05",
+      "build": "reviewed",
       "run": 1,
       "width": 390,
       "height": 844,
@@ -131,78 +65,78 @@
       "route": "/",
       "bodyKiB": 336,
       "transferKiB": 339,
-      "domInteractiveMs": 92.5,
-      "fcpMs": 244,
-      "lcpMs": 244
+      "domInteractiveMs": 57.70000000298023,
+      "fcpMs": 264,
+      "lcpMs": 264
     },
     {
-      "build": "corporate-v04",
+      "build": "refined",
       "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/company/",
-      "bodyKiB": 218,
-      "transferKiB": 222,
-      "domInteractiveMs": 24.700000002980232,
-      "fcpMs": 216,
-      "readyMs": 166,
-      "firstFrameMs": 172.60000000149012,
-      "lcpMs": 216,
+      "bodyKiB": 227,
+      "transferKiB": 230,
+      "domInteractiveMs": 34.6000000089407,
+      "fcpMs": 200,
+      "readyMs": 193.40000000596046,
+      "firstFrameMs": 194.5,
+      "lcpMs": 200,
       "intro": {
-        "ms": 3357,
-        "taskMs": 743.25,
-        "taskPercent": 22.14,
-        "callbacks": 133,
+        "ms": 3359,
+        "taskMs": 802.26,
+        "taskPercent": 23.88,
+        "callbacks": 61,
         "layerPaints": 0,
-        "intervals": 200,
-        "p95GapMs": 16.7,
-        "maxGapMs": 33.3
+        "intervals": 194,
+        "p95GapMs": 16.8,
+        "maxGapMs": 83.3
       },
       "idle": {
         "ms": 603,
-        "taskMs": 0.26,
-        "taskPercent": 0.04,
+        "taskMs": 0.41,
+        "taskPercent": 0.07,
         "callbacks": 0,
         "layerPaints": 0
       },
       "open": {
-        "ms": 1880,
-        "taskMs": 549.01,
-        "taskPercent": 29.2,
-        "callbacks": 92,
+        "ms": 1887,
+        "taskMs": 611.8,
+        "taskPercent": 32.43,
+        "callbacks": 68,
         "layerPaints": 0,
-        "intervals": 113,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
+        "intervals": 112,
+        "p95GapMs": 16.8,
+        "maxGapMs": 49.9
       },
-      "clickToRafMs": 15.3,
+      "clickToRafMs": 13,
       "offscreen": {
-        "ms": 1007,
-        "taskMs": 6.1,
-        "taskPercent": 0.61,
+        "ms": 1039,
+        "taskMs": 1.17,
+        "taskPercent": 0.11,
         "callbacks": 0,
         "layerPaints": 0
       },
-      "heapMiB": 2.09
+      "heapMiB": 2.13
     },
     {
-      "build": "corporate-v04",
+      "build": "refined",
       "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/",
-      "bodyKiB": 557,
-      "transferKiB": 560,
-      "domInteractiveMs": 16.5,
-      "fcpMs": 212,
-      "lcpMs": 212
+      "bodyKiB": 342,
+      "transferKiB": 345,
+      "domInteractiveMs": 96.80000001192093,
+      "fcpMs": 232,
+      "lcpMs": 232
     },
     {
-      "build": "corporate-v05",
+      "build": "reviewed",
       "run": 1,
       "width": 1440,
       "height": 900,
@@ -211,50 +145,50 @@
       "route": "/company/",
       "bodyKiB": 260,
       "transferKiB": 263,
-      "domInteractiveMs": 53.899999998509884,
-      "fcpMs": 200,
-      "readyMs": 163.29999999701977,
-      "firstFrameMs": 170.60000000149012,
-      "lcpMs": 200,
+      "domInteractiveMs": 20.700000002980232,
+      "fcpMs": 312,
+      "readyMs": 207.20000000298023,
+      "firstFrameMs": 218.20000000298023,
+      "lcpMs": 312,
       "intro": {
-        "ms": 3360,
-        "taskMs": 597.57,
-        "taskPercent": 17.78,
-        "callbacks": 71,
+        "ms": 3377,
+        "taskMs": 661.43,
+        "taskPercent": 19.58,
+        "callbacks": 68,
         "layerPaints": 0,
-        "intervals": 199,
-        "p95GapMs": 16.8,
-        "maxGapMs": 33.4
+        "intervals": 201,
+        "p95GapMs": 16.7,
+        "maxGapMs": 33.3
       },
       "idle": {
-        "ms": 603,
-        "taskMs": 0.38,
-        "taskPercent": 0.06,
+        "ms": 604,
+        "taskMs": 0.65,
+        "taskPercent": 0.11,
         "callbacks": 0,
         "layerPaints": 0
       },
       "open": {
-        "ms": 1890,
-        "taskMs": 420.47,
-        "taskPercent": 22.25,
-        "callbacks": 70,
+        "ms": 1895,
+        "taskMs": 517.22,
+        "taskPercent": 27.29,
+        "callbacks": 69,
         "layerPaints": 0,
-        "intervals": 113,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
+        "intervals": 112,
+        "p95GapMs": 16.8,
+        "maxGapMs": 33.3
       },
-      "clickToRafMs": 15.1,
+      "clickToRafMs": 14.3,
       "offscreen": {
-        "ms": 1003,
-        "taskMs": 0.47,
-        "taskPercent": 0.05,
+        "ms": 1027,
+        "taskMs": 1.18,
+        "taskPercent": 0.12,
         "callbacks": 0,
         "layerPaints": 0
       },
       "heapMiB": 2.15
     },
     {
-      "build": "corporate-v05",
+      "build": "reviewed",
       "run": 1,
       "width": 1440,
       "height": 900,
@@ -263,12 +197,144 @@
       "route": "/",
       "bodyKiB": 559,
       "transferKiB": 562,
-      "domInteractiveMs": 41.29999999701977,
-      "fcpMs": 300,
-      "lcpMs": 300
+      "domInteractiveMs": 25.19999998807907,
+      "fcpMs": 288,
+      "lcpMs": 288
     },
     {
-      "build": "corporate-v05",
+      "build": "refined",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "bodyKiB": 266,
+      "transferKiB": 269,
+      "domInteractiveMs": 27.399999991059303,
+      "fcpMs": 252,
+      "readyMs": 236.8999999910593,
+      "firstFrameMs": 251.59999999403954,
+      "lcpMs": 252,
+      "intro": {
+        "ms": 3372,
+        "taskMs": 982.87,
+        "taskPercent": 29.15,
+        "callbacks": 63,
+        "layerPaints": 0,
+        "intervals": 203,
+        "p95GapMs": 16.7,
+        "maxGapMs": 16.8
+      },
+      "idle": {
+        "ms": 603,
+        "taskMs": 0.29,
+        "taskPercent": 0.05,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "open": {
+        "ms": 1885,
+        "taskMs": 795.73,
+        "taskPercent": 42.21,
+        "callbacks": 66,
+        "layerPaints": 0,
+        "intervals": 109,
+        "p95GapMs": 16.8,
+        "maxGapMs": 50
+      },
+      "clickToRafMs": 15.6,
+      "offscreen": {
+        "ms": 1008,
+        "taskMs": 2.69,
+        "taskPercent": 0.27,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "heapMiB": 2.15
+    },
+    {
+      "build": "refined",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "bodyKiB": 564,
+      "transferKiB": 567,
+      "domInteractiveMs": 92.20000000298023,
+      "fcpMs": 328,
+      "lcpMs": 328
+    },
+    {
+      "build": "refined",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "bodyKiB": 227,
+      "transferKiB": 230,
+      "domInteractiveMs": 32.400000005960464,
+      "fcpMs": 232,
+      "readyMs": 203.90000000596046,
+      "firstFrameMs": 225,
+      "lcpMs": 228,
+      "intro": {
+        "ms": 3357,
+        "taskMs": 596.87,
+        "taskPercent": 17.78,
+        "callbacks": 68,
+        "layerPaints": 0,
+        "intervals": 200,
+        "p95GapMs": 16.8,
+        "maxGapMs": 33.3
+      },
+      "idle": {
+        "ms": 603,
+        "taskMs": 0.58,
+        "taskPercent": 0.1,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "open": {
+        "ms": 1896,
+        "taskMs": 515.13,
+        "taskPercent": 27.17,
+        "callbacks": 69,
+        "layerPaints": 0,
+        "intervals": 113,
+        "p95GapMs": 16.8,
+        "maxGapMs": 33.3
+      },
+      "clickToRafMs": 14.9,
+      "offscreen": {
+        "ms": 1011,
+        "taskMs": 3.77,
+        "taskPercent": 0.37,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "heapMiB": 2.13
+    },
+    {
+      "build": "refined",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "bodyKiB": 342,
+      "transferKiB": 345,
+      "domInteractiveMs": 35.29999999701977,
+      "fcpMs": 192,
+      "lcpMs": 192
+    },
+    {
+      "build": "reviewed",
       "run": 2,
       "width": 390,
       "height": 844,
@@ -277,20 +343,152 @@
       "route": "/company/",
       "bodyKiB": 221,
       "transferKiB": 224,
-      "domInteractiveMs": 44.20000000298023,
-      "fcpMs": 172,
-      "readyMs": 153.30000000447035,
-      "firstFrameMs": 158.30000000447035,
-      "lcpMs": 172,
+      "domInteractiveMs": 32.70000000298023,
+      "fcpMs": 212,
+      "readyMs": 131.40000000596046,
+      "firstFrameMs": 142.5,
+      "lcpMs": 212,
       "intro": {
         "ms": 3359,
-        "taskMs": 343.48,
-        "taskPercent": 10.23,
-        "callbacks": 71,
+        "taskMs": 384.75,
+        "taskPercent": 11.46,
+        "callbacks": 67,
         "layerPaints": 0,
-        "intervals": 201,
+        "intervals": 200,
         "p95GapMs": 16.7,
-        "maxGapMs": 16.8
+        "maxGapMs": 33.4
+      },
+      "idle": {
+        "ms": 604,
+        "taskMs": 0.62,
+        "taskPercent": 0.1,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "open": {
+        "ms": 1891,
+        "taskMs": 328.87,
+        "taskPercent": 17.39,
+        "callbacks": 68,
+        "layerPaints": 0,
+        "intervals": 112,
+        "p95GapMs": 16.7,
+        "maxGapMs": 50.1
+      },
+      "clickToRafMs": 12.3,
+      "offscreen": {
+        "ms": 1017,
+        "taskMs": 6.27,
+        "taskPercent": 0.62,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "heapMiB": 2.14
+    },
+    {
+      "build": "reviewed",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "bodyKiB": 336,
+      "transferKiB": 339,
+      "domInteractiveMs": 74.40000000596046,
+      "fcpMs": 188,
+      "lcpMs": 188
+    },
+    {
+      "build": "refined",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "bodyKiB": 266,
+      "transferKiB": 269,
+      "domInteractiveMs": 67,
+      "fcpMs": 284,
+      "readyMs": 175.6000000089407,
+      "firstFrameMs": 234.1000000089407,
+      "lcpMs": 284,
+      "intro": {
+        "ms": 3367,
+        "taskMs": 1216.48,
+        "taskPercent": 36.13,
+        "callbacks": 66,
+        "layerPaints": 0,
+        "intervals": 197,
+        "p95GapMs": 16.8,
+        "maxGapMs": 66.7
+      },
+      "idle": {
+        "ms": 604,
+        "taskMs": 0.86,
+        "taskPercent": 0.14,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "open": {
+        "ms": 1901,
+        "taskMs": 881.97,
+        "taskPercent": 46.4,
+        "callbacks": 62,
+        "layerPaints": 0,
+        "intervals": 107,
+        "p95GapMs": 33.3,
+        "maxGapMs": 50
+      },
+      "clickToRafMs": 14.9,
+      "offscreen": {
+        "ms": 1003,
+        "taskMs": 0.69,
+        "taskPercent": 0.07,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "heapMiB": 2.15
+    },
+    {
+      "build": "refined",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "bodyKiB": 564,
+      "transferKiB": 567,
+      "domInteractiveMs": 89.5,
+      "fcpMs": 376,
+      "lcpMs": 376
+    },
+    {
+      "build": "reviewed",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "bodyKiB": 260,
+      "transferKiB": 263,
+      "domInteractiveMs": 46.70000000298023,
+      "fcpMs": 244,
+      "readyMs": 194.29999999701977,
+      "firstFrameMs": 195.29999999701977,
+      "lcpMs": 244,
+      "intro": {
+        "ms": 3354,
+        "taskMs": 673.02,
+        "taskPercent": 20.07,
+        "callbacks": 69,
+        "layerPaints": 0,
+        "intervals": 199,
+        "p95GapMs": 16.7,
+        "maxGapMs": 33.3
       },
       "idle": {
         "ms": 602,
@@ -300,159 +498,27 @@
         "layerPaints": 0
       },
       "open": {
-        "ms": 1884,
-        "taskMs": 254.37,
-        "taskPercent": 13.5,
-        "callbacks": 70,
-        "layerPaints": 0,
-        "intervals": 113,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
-      },
-      "clickToRafMs": 14.6,
-      "offscreen": {
-        "ms": 1003,
-        "taskMs": 0.9,
-        "taskPercent": 0.09,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "heapMiB": 2.14
-    },
-    {
-      "build": "corporate-v05",
-      "run": 2,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 336,
-      "transferKiB": 339,
-      "domInteractiveMs": 49,
-      "fcpMs": 168,
-      "lcpMs": 168
-    },
-    {
-      "build": "corporate-v04",
-      "run": 2,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/company/",
-      "bodyKiB": 170,
-      "transferKiB": 173,
-      "domInteractiveMs": 53.20000000298023,
-      "fcpMs": 164,
-      "readyMs": 111.39999999850988,
-      "firstFrameMs": 153.39999999850988,
-      "lcpMs": 164,
-      "intro": {
-        "ms": 3352,
-        "taskMs": 457.97,
-        "taskPercent": 13.66,
-        "callbacks": 140,
-        "layerPaints": 0,
-        "intervals": 201,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
-      },
-      "idle": {
-        "ms": 604,
-        "taskMs": 0.29,
-        "taskPercent": 0.05,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "open": {
-        "ms": 1882,
-        "taskMs": 347.81,
-        "taskPercent": 18.49,
-        "callbacks": 92,
-        "layerPaints": 0,
-        "intervals": 113,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
-      },
-      "clickToRafMs": 14.9,
-      "offscreen": {
-        "ms": 1002,
-        "taskMs": 0.55,
-        "taskPercent": 0.05,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "heapMiB": 2.08
-    },
-    {
-      "build": "corporate-v04",
-      "run": 2,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 334,
-      "transferKiB": 337,
-      "domInteractiveMs": 28.099999994039536,
-      "fcpMs": 180,
-      "lcpMs": 180
-    },
-    {
-      "build": "corporate-v05",
-      "run": 2,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/company/",
-      "bodyKiB": 260,
-      "transferKiB": 263,
-      "domInteractiveMs": 50.19999999552965,
-      "fcpMs": 304,
-      "readyMs": 167.09999999403954,
-      "firstFrameMs": 176.29999999701977,
-      "lcpMs": 304,
-      "intro": {
-        "ms": 3352,
-        "taskMs": 594.34,
-        "taskPercent": 17.73,
-        "callbacks": 71,
-        "layerPaints": 0,
-        "intervals": 200,
-        "p95GapMs": 16.8,
-        "maxGapMs": 33.3
-      },
-      "idle": {
-        "ms": 603,
-        "taskMs": 0.36,
-        "taskPercent": 0.06,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "open": {
-        "ms": 1884,
-        "taskMs": 377.3,
-        "taskPercent": 20.03,
+        "ms": 1891,
+        "taskMs": 480.98,
+        "taskPercent": 25.44,
         "callbacks": 69,
         "layerPaints": 0,
         "intervals": 112,
         "p95GapMs": 16.8,
         "maxGapMs": 33.3
       },
-      "clickToRafMs": 15.3,
+      "clickToRafMs": 14.6,
       "offscreen": {
-        "ms": 1009,
-        "taskMs": 0.71,
-        "taskPercent": 0.07,
+        "ms": 1003,
+        "taskMs": 1.02,
+        "taskPercent": 0.1,
         "callbacks": 0,
         "layerPaints": 0
       },
-      "heapMiB": 2.11
+      "heapMiB": 2.15
     },
     {
-      "build": "corporate-v05",
+      "build": "reviewed",
       "run": 2,
       "width": 1440,
       "height": 900,
@@ -461,78 +527,254 @@
       "route": "/",
       "bodyKiB": 559,
       "transferKiB": 562,
-      "domInteractiveMs": 21.5,
-      "fcpMs": 224,
-      "lcpMs": 224
-    },
-    {
-      "build": "corporate-v04",
-      "run": 2,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/company/",
-      "bodyKiB": 218,
-      "transferKiB": 222,
-      "domInteractiveMs": 22.899999998509884,
-      "fcpMs": 212,
-      "readyMs": 163.19999999552965,
-      "firstFrameMs": 183.5,
-      "lcpMs": 212,
-      "intro": {
-        "ms": 3351,
-        "taskMs": 759.26,
-        "taskPercent": 22.66,
-        "callbacks": 134,
-        "layerPaints": 0,
-        "intervals": 200,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
-      },
-      "idle": {
-        "ms": 610,
-        "taskMs": 1.66,
-        "taskPercent": 0.27,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "open": {
-        "ms": 1903,
-        "taskMs": 557.1,
-        "taskPercent": 29.27,
-        "callbacks": 92,
-        "layerPaints": 0,
-        "intervals": 115,
-        "p95GapMs": 16.8,
-        "maxGapMs": 16.8
-      },
-      "clickToRafMs": 16.5,
-      "offscreen": {
-        "ms": 1003,
-        "taskMs": 0.55,
-        "taskPercent": 0.06,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "heapMiB": 2.09
-    },
-    {
-      "build": "corporate-v04",
-      "run": 2,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 557,
-      "transferKiB": 560,
-      "domInteractiveMs": 44.100000001490116,
-      "fcpMs": 212,
-      "lcpMs": 360
+      "domInteractiveMs": 36.3999999910593,
+      "fcpMs": 252,
+      "lcpMs": 252
     }
   ],
-  "layerTree": [
+  "scroll": [
+    {
+      "build": "reviewed",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 16.21,
+      "distancePx": 1501,
+      "intervals": 360,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "refined",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 14.33,
+      "distancePx": 1756,
+      "intervals": 360,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "reviewed",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 23.05,
+      "distancePx": 2427,
+      "intervals": 361,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "refined",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 17.7,
+      "distancePx": 2320,
+      "intervals": 361,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "refined",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 16.83,
+      "distancePx": 1756,
+      "intervals": 359,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "reviewed",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 15.49,
+      "distancePx": 1501,
+      "intervals": 359,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "refined",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 20.79,
+      "distancePx": 2320,
+      "intervals": 359,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "reviewed",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 22.16,
+      "distancePx": 2427,
+      "intervals": 360,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "reviewed",
+      "run": 3,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 14.28,
+      "distancePx": 1501,
+      "intervals": 360,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "refined",
+      "run": 3,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 11.77,
+      "distancePx": 1756,
+      "intervals": 361,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "reviewed",
+      "run": 3,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 23.79,
+      "distancePx": 2427,
+      "intervals": 361,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    },
+    {
+      "build": "refined",
+      "run": 3,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 16.4,
+      "distancePx": 2320,
+      "intervals": 361,
+      "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0
+    }
+  ],
+  "settled": [
     {
       "width": 390,
       "height": 844,
@@ -557,17 +799,17 @@
         [
           "read-in",
           "ViewTimeline",
-          "-2.28567%"
+          "-2.28145%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-7.13182%"
+          "-7.25207%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-7.13182%"
+          "-7.25207%"
         ]
       ],
       "after": [
@@ -589,17 +831,17 @@
         [
           "read-in",
           "ViewTimeline",
-          "-2.28567%"
+          "-2.28145%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-7.13182%"
+          "-7.25207%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-7.13182%"
+          "-7.25207%"
         ]
       ]
     },
@@ -635,17 +877,17 @@
         [
           "read-in",
           "ViewTimeline",
-          "-3.1095%"
+          "-3.04423%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-8.21184%"
+          "-8.55014%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-8.21184%"
+          "-8.55014%"
         ]
       ],
       "after": [
@@ -667,17 +909,17 @@
         [
           "read-in",
           "ViewTimeline",
-          "-3.1095%"
+          "-3.04423%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-8.21184%"
+          "-8.55014%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-8.21184%"
+          "-8.55014%"
         ]
       ]
     },
@@ -690,13 +932,13 @@
       "after": []
     }
   ],
-  "initialRouteBodies": [
+  "sizes": [
     {
       "route": "/technology/",
       "width": 390,
       "height": 844,
       "dpr": 2,
-      "kiB": 205,
+      "kiB": 212,
       "art": [
         "weave-small.webp"
       ]
@@ -706,7 +948,7 @@
       "width": 390,
       "height": 844,
       "dpr": 2,
-      "kiB": 130,
+      "kiB": 133,
       "art": []
     },
     {
@@ -714,7 +956,7 @@
       "width": 390,
       "height": 844,
       "dpr": 2,
-      "kiB": 221,
+      "kiB": 227,
       "art": [
         "hand-small.webp",
         "boundary.webp"
@@ -759,7 +1001,7 @@
       "width": 1440,
       "height": 900,
       "dpr": 1,
-      "kiB": 328,
+      "kiB": 335,
       "art": [
         "weave.webp"
       ]
@@ -769,7 +1011,7 @@
       "width": 1440,
       "height": 900,
       "dpr": 1,
-      "kiB": 130,
+      "kiB": 133,
       "art": []
     },
     {
@@ -777,7 +1019,7 @@
       "width": 1440,
       "height": 900,
       "dpr": 1,
-      "kiB": 260,
+      "kiB": 266,
       "art": [
         "hand.webp",
         "boundary.webp"
@@ -818,270 +1060,38 @@
       "art": []
     }
   ],
-  "graphics": {
-    "browser": "156.0.8078.79",
-    "smoke": false,
-    "frames": 96,
-    "sourceGzipBytes": {
-      "canvas": 2656,
-      "webgl2": 1828
+  "pinchSimulation": [
+    {
+      "opened": false,
+      "before": 1,
+      "after": 1.5644292831420898
     },
-    "samples": [
-      {
-        "side": 640,
-        "count": 2450,
-        "mode": "canvas",
-        "initAndFirstSubmitMs": 12.7,
-        "taskMs": 477.89,
-        "wallMs": 1620.32,
-        "taskPercent": 29.49,
-        "startHeapKiB": 942,
-        "endHeapKiB": 1648,
-        "medianSubmitMs": 0.4,
-        "p95SubmitMs": 1.1,
-        "p95IntervalMs": 16.7,
-        "over50ms": 0,
-        "closed": [
-          29754,
-          71309,
-          29195
-        ],
-        "opened": [
-          17440,
-          11716,
-          17416
-        ],
-        "released": true
-      },
-      {
-        "side": 640,
-        "count": 2450,
-        "mode": "webgl2",
-        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-        "initAndFirstSubmitMs": 14.5,
-        "taskMs": 308.23,
-        "wallMs": 1606.92,
-        "taskPercent": 19.18,
-        "startHeapKiB": 1976,
-        "endHeapKiB": 2052,
-        "medianSubmitMs": 0,
-        "p95SubmitMs": 0.1,
-        "p95IntervalMs": 16.7,
-        "over50ms": 0,
-        "closed": [
-          23895,
-          65386,
-          22558
-        ],
-        "opened": [
-          16966,
-          4004,
-          16702
-        ],
-        "restored": [
-          16966,
-          4004,
-          16702
-        ],
-        "released": true
-      },
-      {
-        "side": 640,
-        "count": 2450,
-        "mode": "webgl2",
-        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-        "initAndFirstSubmitMs": 10.2,
-        "taskMs": 381.2,
-        "wallMs": 1606.87,
-        "taskPercent": 23.72,
-        "startHeapKiB": 1976,
-        "endHeapKiB": 2052,
-        "medianSubmitMs": 0,
-        "p95SubmitMs": 0.1,
-        "p95IntervalMs": 16.8,
-        "over50ms": 0,
-        "closed": [
-          23895,
-          65386,
-          22558
-        ],
-        "opened": [
-          16966,
-          4004,
-          16702
-        ],
-        "restored": [
-          16966,
-          4004,
-          16702
-        ],
-        "released": true
-      },
-      {
-        "side": 640,
-        "count": 2450,
-        "mode": "canvas",
-        "initAndFirstSubmitMs": 16.7,
-        "taskMs": 462.74,
-        "wallMs": 1616.7,
-        "taskPercent": 28.62,
-        "startHeapKiB": 1555,
-        "endHeapKiB": 1601,
-        "medianSubmitMs": 0.3,
-        "p95SubmitMs": 1,
-        "p95IntervalMs": 16.7,
-        "over50ms": 0,
-        "closed": [
-          29754,
-          71309,
-          29195
-        ],
-        "opened": [
-          17440,
-          11716,
-          17416
-        ],
-        "released": true
-      },
-      {
-        "side": 896,
-        "count": 4000,
-        "mode": "canvas",
-        "initAndFirstSubmitMs": 17.4,
-        "taskMs": 722.19,
-        "wallMs": 1637.52,
-        "taskPercent": 44.1,
-        "startHeapKiB": 1267,
-        "endHeapKiB": 1118,
-        "medianSubmitMs": 0.4,
-        "p95SubmitMs": 0.8,
-        "p95IntervalMs": 16.7,
-        "over50ms": 0,
-        "closed": [
-          57763,
-          137978,
-          56517
-        ],
-        "opened": [
-          33627,
-          19143,
-          33504
-        ],
-        "released": true
-      },
-      {
-        "side": 896,
-        "count": 4000,
-        "mode": "webgl2",
-        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-        "initAndFirstSubmitMs": 6.7,
-        "taskMs": 580.66,
-        "wallMs": 1639.34,
-        "taskPercent": 35.42,
-        "startHeapKiB": 1976,
-        "endHeapKiB": 2052,
-        "medianSubmitMs": 0,
-        "p95SubmitMs": 0.1,
-        "p95IntervalMs": 16.8,
-        "over50ms": 0,
-        "closed": [
-          45609,
-          126461,
-          43255
-        ],
-        "opened": [
-          32559,
-          7827,
-          32243
-        ],
-        "restored": [
-          32559,
-          7827,
-          32243
-        ],
-        "released": true
-      },
-      {
-        "side": 896,
-        "count": 4000,
-        "mode": "webgl2",
-        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-        "initAndFirstSubmitMs": 12.4,
-        "taskMs": 679.06,
-        "wallMs": 1683.38,
-        "taskPercent": 40.34,
-        "startHeapKiB": 1976,
-        "endHeapKiB": 2053,
-        "medianSubmitMs": 0,
-        "p95SubmitMs": 0.2,
-        "p95IntervalMs": 16.8,
-        "over50ms": 0,
-        "closed": [
-          45609,
-          126461,
-          43255
-        ],
-        "opened": [
-          32559,
-          7827,
-          32243
-        ],
-        "restored": [
-          32559,
-          7827,
-          32243
-        ],
-        "released": true
-      },
-      {
-        "side": 896,
-        "count": 4000,
-        "mode": "canvas",
-        "initAndFirstSubmitMs": 23,
-        "taskMs": 721.29,
-        "wallMs": 1630.93,
-        "taskPercent": 44.23,
-        "startHeapKiB": 1032,
-        "endHeapKiB": 1377,
-        "medianSubmitMs": 0.5,
-        "p95SubmitMs": 1,
-        "p95IntervalMs": 16.7,
-        "over50ms": 0,
-        "closed": [
-          57763,
-          137978,
-          56517
-        ],
-        "opened": [
-          33627,
-          19143,
-          33504
-        ],
-        "released": true
-      }
-    ]
-  },
+    {
+      "opened": true,
+      "before": 1,
+      "after": 1.4000775814056396
+    }
+  ],
   "lighthouse": {
     "mobile": {
       "version": "13.8.0",
-      "categories": {
-        "performance": 0.98,
+      "scores": {
+        "performance": 0.97,
         "accessibility": 1,
         "best-practices": 1,
         "seo": 0.58,
         "agentic-browsing": 0.5
       },
       "metrics": {
-        "first-contentful-paint": 1202.9226,
-        "largest-contentful-paint": 2402.9226,
-        "total-blocking-time": 29.5,
-        "cumulative-layout-shift": 0.00142,
-        "speed-index": 1439.18012
-      }
+        "largest-contentful-paint": 2551.3434,
+        "total-blocking-time": 16.5,
+        "cumulative-layout-shift": 0.000991
+      },
+      "warnings": []
     },
     "desktop": {
       "version": "13.8.0",
-      "categories": {
+      "scores": {
         "performance": 1,
         "accessibility": 1,
         "best-practices": 1,
@@ -1089,12 +1099,11 @@
         "agentic-browsing": 0.5
       },
       "metrics": {
-        "first-contentful-paint": 289.1894,
-        "largest-contentful-paint": 709.1894,
+        "largest-contentful-paint": 743.7873,
         "total-blocking-time": 0,
-        "cumulative-layout-shift": 0.00157,
-        "speed-index": 315.61952
-      }
+        "cumulative-layout-shift": 0.001037
+      },
+      "warnings": []
     }
   }
 }

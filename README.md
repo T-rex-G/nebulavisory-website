@@ -2,21 +2,44 @@
 
 **See Beyond The Unseen** · Cybersecurity Research & Engineering
 
-Start with the [phone sphere demonstration](docs/motion/company-phone.webp), then [follow the full mobile tour](docs/motion/phone.webp). The first shows a horizontal drag, an unfamiliar sign-in examined through four layers, reassembly and the transition into the mission. Both recordings come from the compiled site. Registration is closed.
+[Quick phone review with embedded clips](docs/Phone.md)
 
-## Recordings
+Start with the [12.5-second Home story](docs/comparisons/chapters.webp). Follow the diamond from a permission path to a decoy, a policy decision and a recovery check. Then [open the sphere](docs/motion/company-phone.webp) to see how one sign-in can support different explanations.
+
+## Browser recordings
 
 | Experience | Phone | Desktop |
 | --- | --- | --- |
-| All seven pages, followed by a real 404 | [Animated WebP](docs/motion/phone.webp) · [MP4](docs/motion/phone.mp4) | [Animated WebP](docs/motion/desktop.webp) · [MP4](docs/motion/desktop.mp4) |
-| Hand, rotation and all four layers | [Touch](docs/motion/company-phone.webp) · [Reduced motion](docs/motion/company-reduced.webp) | [Mouse and keyboard](docs/motion/company-desktop.webp) |
+| Four Home chapters | [Animated WebP](docs/comparisons/chapters.webp) · [MP4](docs/comparisons/chapters.mp4) | See full tour |
+| Hand, rotation, direct selection and reassembly | [Animated WebP](docs/motion/company-phone.webp) · [MP4](docs/motion/company-phone.mp4) · [Reduced motion](docs/motion/company-reduced.webp) | [Mouse and keyboard](docs/motion/company-desktop.webp) |
+| All seven pages and a real 404 | [Animated WebP](docs/motion/phone.webp) · [MP4](docs/motion/phone.mp4) | [Animated WebP](docs/motion/desktop.webp) · [MP4](docs/motion/desktop.mp4) |
 | Short studies | [Iris](docs/motion/iris.webp) · [Technology map](docs/motion/map.webp) | See full tour |
 
-The tours follow Home → Technology → Research → Company → Trust → Contact → Early Access → 404. Company begins around 0:49 on both devices. Trust starts at 1:06, Contact at 1:13 and Early Access at 1:19. The 404 closes the tour around 1:24.
+Approximate start times in each full tour, measured from Home. The chapter sequence starts around 0:08.
 
-GitHub shows files and source. It cannot run the Astro application in a repository view. If an animation does not play inline, open the file and choose View raw or Download, or use the stills below. Phone footage uses Chromium touch emulation. Playback and browser behavior on physical iPhones require a separate check.
+| Tour | Home | Technology | Research | Company | Trust | Contact | Early access | 404 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Phone | 0:00.0 | 0:25.4 | 0:41.4 | 0:50.7 | 1:08.2 | 1:15.0 | 1:20.9 | 1:26.5 |
+| Desktop | 0:00.0 | 0:25.6 | 0:40.9 | 0:49.7 | 1:07.3 | 1:13.7 | 1:19.1 | 1:24.7 |
 
-[![The open Company sphere with the verification layer selected](docs/previews/desktop-company-layer.webp)](docs/motion/company-desktop.webp)
+GitHub displays source and media. Interactive review requires a running local build. If your browser does not play an animation inline, open its raw file or choose a still below. Phone footage uses Chromium touch emulation. Physical iPhone behavior and playback in the GitHub app remain unverified.
+
+## Before and after
+
+[Reviewed v0.5](https://github.com/T-rex-G/nebulavisory-website/tree/1eeed946d7fc0e1d810718b394677fcbe6d0fc91) comes first. Phone pairs run left to right. Desktop pairs run top to bottom.
+
+| Scene | Home | Research |
+| --- | --- | --- |
+| Adversarial intelligence | [Trust boundary](docs/comparisons/story-adversarial.webp) | [Combined permissions](docs/comparisons/research-adversarial.webp) |
+| Adaptive defense | [Two destinations](docs/comparisons/story-defense.webp) · [Phone](docs/comparisons/phone-defense.webp) | [Decoy](docs/comparisons/research-defense.webp) |
+| Trusted autonomy | [Policy decision](docs/comparisons/story-autonomy.webp) | [Untrusted input](docs/comparisons/research-autonomy.webp) |
+| Continuous assurance and resilience | [Recheck](docs/comparisons/story-assurance.webp) | [Recovery](docs/comparisons/research-assurance.webp) |
+
+- **Company** · [Closed sphere](docs/comparisons/company-closed.webp) · [Open](docs/comparisons/company-open.webp) · [Phone cutaway](docs/comparisons/phone-open.webp) · [Mission](docs/comparisons/mission.webp)
+- **Technology** · [Relationships](docs/comparisons/technology.webp) · [Restoring access](docs/comparisons/decision.webp)
+- **Guidance** · [Trust](docs/comparisons/trust.webp) · [Contact](docs/comparisons/contact.webp) · [Early access](docs/comparisons/early-access.webp)
+
+[![The selected verification path inside the Company sphere](docs/previews/desktop-company-layer.webp)](docs/motion/company-desktop.webp)
 
 ## Opening frames and full pages
 
@@ -46,7 +69,7 @@ Full-page captures use the motion-free layout to include every illustration. Res
 | Evidence | [View](docs/previews/phone-company-open.webp) | [View](docs/previews/tablet-company-open.webp) | [View](docs/previews/desktop-company-open.webp) |
 | Independent verification | [View](docs/previews/phone-company-layer.webp) | [View](docs/previews/tablet-company-layer.webp) | [View](docs/previews/desktop-company-layer.webp) |
 
-[Hand anatomy, same scale](docs/previews/hand-comparison.webp) · [Earlier master](docs/previews/hand-before.webp) · [New master](docs/previews/hand-after.webp). The skin lighting on the visitor page is applied separately.
+[Hand anatomy, v0.4 and original v0.5 at the same scale](docs/previews/hand-comparison.webp) · [v0.4 crop](docs/previews/hand-before.webp) · [Retained v0.5 crop](docs/previews/hand-after.webp). The skin lighting on the visitor page is applied separately.
 
 **Home** · [320x568](docs/previews/home-320x568.webp) · [600x700](docs/previews/home-600x700.webp) · [844x390](docs/previews/home-844x390.webp) · [1280x600](docs/previews/home-1280x600.webp) · [2560x1440](docs/previews/home-2560x1440.webp) · [3840x2160](docs/previews/home-3840x2160.webp)
 
@@ -70,6 +93,6 @@ npm run build
 npm run review
 ```
 
-Open [Home](http://127.0.0.1:4326/) or [Company](http://127.0.0.1:4326/company/) locally. Drag horizontally or use the rotation buttons. Tap the sphere or choose Open sphere. Compare the four layers and choose Reassemble. The fallback disclosure explains the same example without JavaScript. See [qualification](docs/Checks.md) for browser setup and capture commands.
+Open [Home](http://127.0.0.1:4326/) or [Company](http://127.0.0.1:4326/company/) locally. Drag horizontally or use the rotation buttons. Tap the sphere or choose Open sphere. Tap a numbered diagram or choose a reading below it. Select Reassemble to close the sphere. The fallback disclosure explains the same example without JavaScript. See [qualification](docs/Checks.md) for browser setup and capture commands.
 
 Review only. There is no deployment, subscription endpoint, client account or live publication feed.
