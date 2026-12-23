@@ -342,8 +342,21 @@ test('orange control and focal marks use the original accessible ink pair', asyn
 test('story moves in both directions, resolves each distinct exposure and provides a static alternative', async ({
   page,
 }) => {
-  await expect(page.locator('.stage')).toBeHidden();
+  const stage = page.locator('.stage');
+  await expect(stage).toBeHidden();
+  await expect(page.locator('html')).toHaveClass(/\bstatic-story\b/);
+  await expect(page.locator('#motion')).toHaveAccessibleName('Play motion');
+  // Observe the initial static layout for a paint. CDP can acknowledge a
+  // media override before the change event and the new layout take effect.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }),
+  );
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(stage).toBeVisible();
+  await expect(page.locator('html')).toHaveClass(/\bstory-on\b/);
   const canvas = page.locator('.stage canvas');
   const pictures = new Set<string>();
   for (const index of [0, 1, 2, 3, 0]) {
