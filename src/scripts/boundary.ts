@@ -25,7 +25,8 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     split = 0,
     tilt = 0,
     layer = 0;
-  let progress = 1;
+  let progress = 1,
+    cut = 0;
   let pulse = 0,
     force = 0,
     mx = 0,
@@ -51,7 +52,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     last = frame = 0;
   }
   function paint() {
-    draw?.(turn, split * split * (3 - 2 * split), tilt, layer, pulse, mx, my, force, progress);
+    draw?.(turn, split * split * (3 - 2 * split), tilt, layer, pulse, mx, my, force, progress, cut);
   }
   function step(now: number) {
     frame = 0;
@@ -60,16 +61,16 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     last = now;
     let moving = false;
     function ease(from: number, to: number, speed: number) {
-      if (reduced.matches || Math.abs(to - from) < 0.002) return to;
+      if (reduced.matches || Math.abs(to - from) < 0.005) return to;
       moving = true;
       return to + (from - to) * Math.exp(-delta / speed);
     }
-    split = ease(split, Number(open), 182);
-    turn = ease(turn, target, grip ? 32 : 198);
+    split = ease(split, Number(open), 127);
+    turn = ease(turn, target, grip ? 24 : 146);
     layer = ease(layer, selected, 85);
     if (!open || reduced.matches) progress = 1;
     else if (split > 0.78 && Math.abs(layer - selected) < 0.32 && progress < 1) {
-      progress = Math.min(1, progress + delta / 825);
+      progress = Math.min(1, progress + delta / 475);
       moving = true;
     }
     pulse = ease(pulse, 0, 110);
@@ -103,7 +104,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     button.setAttribute('aria-pressed', String(open));
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? 'Reassemble' : 'Open sphere';
-    hint.textContent = open ? 'Select a diagram. Drag to rotate.' : closedHint;
+    hint.textContent = open ? 'Select a layer. Drag to rotate.' : closedHint;
     key.hidden = !open;
     choices.forEach((el, i) => {
       el.setAttribute('aria-pressed', String(i === selected));
@@ -114,19 +115,33 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     open = !open;
     if (open) {
       selected = 0;
+      if (split === 0) cut = turn;
       progress = 0;
     }
     pulse = 0.8;
-    target += open ? 0.62 : -0.62;
+    if (open) target = cut + 0.62;
+    else {
+      // Rejoin along the original seam without unwinding whole revolutions.
+      const offset = turn - cut;
+      turn = cut + Math.atan2(Math.sin(offset), Math.cos(offset));
+      target = cut;
+    }
     indicate();
     // Only bring the newly requested explanation into view if the sphere fits too.
     if (open) {
       const top = button.getBoundingClientRect().top;
       const bottom = key.getBoundingClientRect().bottom;
       const alongside = getComputedStyle(button.closest('.custody')!).position === 'sticky';
-      if (bottom > innerHeight - 16 && (alongside || bottom - top < innerHeight - 36)) {
+      const fits = bottom - top <= innerHeight - 36;
+      const by =
+        bottom > innerHeight - 16 && (alongside || fits)
+          ? bottom - innerHeight + 16
+          : !alongside && fits && top < 16
+            ? top - 16
+            : 0;
+      if (by) {
         window.scrollBy({
-          top: bottom - innerHeight + 16,
+          top: by,
           behavior: reduced.matches ? 'instant' : 'smooth',
         });
       }
@@ -148,6 +163,20 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   }
   choices.forEach((el, i) => el.addEventListener('click', () => select(i)));
   toggle.addEventListener('click', reveal);
+  controls.querySelector('.reset-core')!.addEventListener('click', () => {
+    // Return by the shortest route, even after several full rotations.
+    const cycle = 2 * Math.PI;
+    const rounds = Math.round(turn / cycle) * cycle;
+    turn -= rounds;
+    cut -= rounds;
+    cut -= Math.round((cut - turn) / cycle) * cycle;
+    target = 0;
+    selected = 0;
+    open = hover = false;
+    pulse = 0;
+    indicate();
+    request();
+  });
   button.addEventListener('click', (e) => {
     // One semantic toggle. The four native controls below also work independently
     // of the direct pointer shortcuts, including when motion is disabled.

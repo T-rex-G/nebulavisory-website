@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Company cutaway', () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-  test('tapping each numbered path selects its reading and updates the artwork after a resize', async ({
+  test('tapping each volume selects its reading and updates the artwork after a resize', async ({
     page,
   }) => {
     await page.goto('/company/');
@@ -17,7 +17,7 @@ test.describe('Company cutaway', () => {
       await globe.scrollIntoViewIfNeeded();
       const box = (await globe.boundingBox())!;
       const before = await bytes();
-      // The diagram centers sit close to 16, 39, 61, and 84% of the hit area.
+      // The layer centers sit close to 16, 39, 61, and 84% of the hit area.
       await page.touchscreen.tap(
         box.x + box.width * 0.57,
         box.y + box.height * (0.16 + index * 0.226),
@@ -30,4 +30,50 @@ test.describe('Company cutaway', () => {
     await globe.press('Enter');
     await expect(page.locator('#core-key')).toBeHidden();
   });
+});
+
+test.describe('Rest and recovery', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('keyboard reset returns to the original pose after opening and rotation', async ({
+    page,
+  }) => {
+    await page.goto('/company/');
+    const globe = page.locator('.boundary');
+    await globe.scrollIntoViewIfNeeded();
+    const pixels = () =>
+      globe.locator('canvas').evaluate((el) => (el as HTMLCanvasElement).toDataURL());
+    const first = await pixels();
+    await globe.press('Enter');
+    await page.getByRole('button', { name: 'Rotate sphere left' }).press('Space');
+    await page.locator('.layers button').last().press('Enter');
+    await expect.poll(async () => (await pixels()) !== first).toBe(true);
+    const reset = page.getByRole('button', { name: 'Reset sphere' });
+    await reset.press('Enter');
+    await expect(reset).toBeFocused();
+    await expect(globe).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#core-key')).toBeHidden();
+    await expect.poll(async () => (await pixels()) === first).toBe(true);
+    await globe.press('Enter');
+    await expect(page.locator('.layers button').first()).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
+test('opening from a scrolled portrait tablet keeps the sphere and reading together', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto('/company/');
+  await page.evaluate(() => document.fonts.ready);
+  const globe = page.locator('.boundary');
+  await expect(globe).toBeVisible();
+  await globe.evaluate((el) =>
+    window.scrollBy({ top: el.getBoundingClientRect().top + 58, behavior: 'instant' }),
+  );
+  expect((await globe.boundingBox())!.y).toBeLessThan(0);
+  await page.locator('.toggle-core').click();
+  await expect(page.locator('#core-key')).toBeInViewport({ ratio: 0.99 });
+  await expect(globe).toBeInViewport({ ratio: 0.99 });
+  await page.locator('.layers button').nth(2).press('Enter');
+  await expect(page.locator('.reading p:visible')).toBeInViewport({ ratio: 0.99 });
+  await expect(globe).toBeInViewport({ ratio: 0.99 });
 });

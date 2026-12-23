@@ -2,6 +2,7 @@
 import Shell from '../layouts/Shell.astro';
 import Boundary from '../components/Boundary.astro';
 import Next from '../components/Next.astro';
+import Arrow from '../components/Arrow.astro';
 ---
 
 <Shell
@@ -20,8 +21,8 @@ import Next from '../components/Next.astro';
           <span>Human judgment.</span>
         </h1>
         <p class="lead">
-          Nebulavisory is an emerging cybersecurity systems company. We aim to connect security
-          research and engineering across software, infrastructure and autonomous systems.
+          Nebulavisory is an emerging cybersecurity systems company. Our aim is to help teams
+          uncover exposure, defend changing systems and recover with confidence.
         </p>
         <a class="topic-link" href="#mission">
           Our mission{' '}
@@ -45,23 +46,26 @@ import Next from '../components/Next.astro';
       <i aria-hidden="true"></i>Our mission
     </div>
     <div>
-      <h2>
-        Connect the discovery of an exposure to the defense and recovery of the systems it affects.
-      </h2>
+      <h2>Help teams find where protection breaks down and verify that it holds after recovery.</h2>
       <p>
-        Our vision is an ecosystem of intelligent security systems that can exchange evidence across
-        providers. An authorized assessment can reveal a gap in protection. A change in behavior can
-        prompt a new test. Recovery can expose an assumption that needs to change.
+        Code security is our starting point. A team deciding whether to ship a release needs to know
+        which dependencies it contains and what an attacker could actually reach. Those answers can
+        change as software, infrastructure and autonomous systems evolve.
       </p>
       <p>
-        We want teams to keep the reasoning behind those findings when tools or providers change.
-        That means preserving what was checked, the conditions at the time and who can authorize a
-        response.
+        Our vision is for teams to carry the evidence behind a security decision across tools and
+        providers. That means preserving what was checked, the conditions at the time and who can
+        authorize a response.
       </p>
     </div>
   </section>
   <section class="inset sheet principles" id="principles">
-    <h2>What guides us</h2>
+    <div>
+      <h2>What guides us</h2>
+      <a class="topic-link" href="/trust/#ethics">
+        Research ethics <Arrow />
+      </a>
+    </div>
     <dl>
       <dt>Keep evidence open to challenge</dt>
       <dd>Identify what a finding depends on and what change would invalidate it.</dd>
@@ -76,7 +80,7 @@ import Next from '../components/Next.astro';
       </dd>
     </dl>
   </section>
-  <Next label="Technology" href="/technology/" title="Six connected security disciplines" />
+  <Next label="Technology" href="/technology/" title="Where evidence changes a decision" />
 </Shell>
 <style>
   .company {

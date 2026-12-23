@@ -8,10 +8,13 @@ import { stripTypeScriptTypes } from 'node:module';
 import { gzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 
-function instrument(canvas, count) {
+// One point sprite per grain, the same camera, same radius quantisation,
+// same 512-entry colour ramp. No framebuffer passes, no image uploads.
+function instrument(canvas, count, lib) {
   const gl = canvas.getContext('webgl2', { depth: false, antialias: false });
   if (!gl) return null;
-  let program, pose, pulse;
+  const { pose, output } = lib.projection(canvas.width, count);
+  let program, buffer, texture;
   function install() {
     program = gl.createProgram();
     function attach(kind, text) {
@@ -26,101 +29,69 @@ function instrument(canvas, count) {
     attach(
       gl.VERTEX_SHADER,
       `#version 300 es
-      uniform float samples, widthPx, burst;
-      uniform vec4 motion;
-      out vec4 ink;
-      const float tau=6.283185307;
-      const vec3 copper=vec3(1.,.24,.057), silver=vec3(1.,.92,.84);
-      mat2 rotateBy(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+      layout(location=0) in vec4 grain;
+      uniform float side;
+      flat out vec2 center;
+      flat out float radius;
+      flat out float energy;
       void main(){
-        float i=float(gl_VertexID), angle=motion.x, aperture=motion.y;
-        vec3 p;
-        float diameter;
-        if (i<samples) {
-          // A golden-angle spiral on the unit sphere. Split in camera
-          // space, then tip each rim outwards to expose the four planes.
-          float y=(2.*i+1.)/samples-1.;
-          float a=i*2.39996323+angle;
-          vec2 radial=sqrt(1.-y*y)*vec2(cos(a),sin(a));
-          vec3 u=vec3(radial.x,y,radial.y);
-          u.yz=rotateBy(motion.z)*u.yz;
-          float end=sign(u.x);
-          u.xz=rotateBy(end*aperture*.28)*u.xz;
-          float noise=fract(71.37*sin(i*4.58));
-          float impulse=burst*(.07+.26*noise);
-          float edge=1.-abs(u.z);
-          float key=clamp(.17-.2*u.x+.29*u.y+.75*edge*edge+.28*noise,0.,1.);
-          vec3 base=mix(vec3(.35,.043,.007),copper,smoothstep(.01,.71,key));
-          ink=vec4(mix(base,silver,smoothstep(.71,1.,key)),u.z<0.?.31:.97);
-          p=u*(mix(.321,.153,aperture)+impulse);
-          p.x+=end*.29*aperture;
-          diameter=widthPx*(.72+.23*u.z+.20*noise)*(1.-aperture*.39)/sqrt(samples);
-        } else {
-          // Four levels, each drawn as a rim, a broken inner trace,
-          // fan spokes and a short connecting column.
-          float k=i-samples, layer=floor(k/384.), slot=mod(k,384.);
-          float selected=max(0.,1.-abs(motion.w-layer));
-          float r=.149*(.88+.12*selected);
-          float a=slot*tau/196.;
-          if(slot>=196.) {
-            a=(slot-196.)*tau/96.+angle;
-            r*=slot<292.?.71:mod(slot,8.)/9.;
-            if(slot>=292.) a=floor((slot-292.)/8.)*tau/10.+angle;
-          }
-          vec2 track=r*vec2(cos(a),sin(a));
-          p=vec3(track.x,.15-.1*layer+.30*track.y,track.y);
-          if(slot>=372.) {
-            p=vec3(0.,.15-.1*layer-(layer<3.?mod(slot,12.)/120.:0.),0.);
-          }
-          p.xy=rotateBy(motion.z*.55)*p.xy;
-          p*=aperture;
-          ink=vec4(mix(silver,copper,selected),aperture*(slot<196.?.71:slot<372.?.43:1.));
-          diameter=widthPx*(.0029+.0021*selected);
-        }
-        float zoom=1.15/(1.15-p.z);
-        gl_Position=vec4(p.xy*zoom*2.,0.,1.);
-        gl_PointSize=max(1.,diameter*zoom);
+        radius=clamp(floor(grain.z+.5),2.,9.)*.5;
+        center=(floor(grain.xy*4.)+.5)*.25; vec2 p=center; center.y=side-center.y;
+        gl_Position=vec4((2.*p/side-1.)*vec2(1.,-1.),0.,1.);
+        gl_PointSize=2.*radius+1.;
+        energy=grain.w;
       }`,
     );
     attach(
       gl.FRAGMENT_SHADER,
       `#version 300 es
       precision highp float;
-      in vec4 ink;
-      out vec4 pixel;
+      uniform highp sampler2D palette;
+      flat in vec2 center;
+      flat in float radius;
+      flat in float energy;
+      out vec4 color;
       void main(){
-        float d=length(gl_PointCoord-.5);
-        float a=ink.a*(1.-smoothstep(.31,.5,d));
-        pixel=vec4(ink.rgb*a,a);
+        vec2 uv=(gl_FragCoord.xy-center)/radius; float f=max(0.,1.-dot(uv,uv));
+        int v=int(abs(energy)*255.*f*(1.5-.5*f));
+        vec4 pixel=texelFetch(palette,ivec2(v,energy<0.?1:0),0);
+        color=vec4(pixel.rgb*pixel.a,pixel.a);
       }`,
     );
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS))
       throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
+    gl.uniform1f(gl.getUniformLocation(program, 'side'), canvas.width);
+    buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, output.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+
+    texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, lib.palette());
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.uniform1f(gl.getUniformLocation(program, 'samples'), count);
-    gl.uniform1f(gl.getUniformLocation(program, 'widthPx'), canvas.width);
-    pose = gl.getUniformLocation(program, 'motion');
-    pulse = gl.getUniformLocation(program, 'burst');
+    gl.blendEquation(gl.MAX);
   }
   install();
   return {
     gl,
     install,
-    draw(angle, aperture, tilt, layer, burst) {
+    draw(a, b, c, d, e, f, g, h, i, j) {
       if (gl.isContextLost()) return false;
+      const n = pose(a, b, c, d, e, f, g, h, i, j);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform4f(pose, angle, aperture, tilt, layer);
-      gl.uniform1f(pulse, burst);
-      gl.drawArrays(gl.POINTS, 0, count + (aperture > 0 ? 1536 : 0));
-      return true;
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, output, 0, n);
+      gl.drawArrays(gl.POINTS, 0, n / 4);
     },
     dispose() {
-      gl.useProgram(null);
+      gl.deleteBuffer(buffer);
+      gl.deleteTexture(texture);
       gl.deleteProgram(program);
-      if (gl.isProgram(program)) throw Error('Program retained');
     },
   };
 }
@@ -130,12 +101,10 @@ async function trial({ mode, side, count, code, smoke, save }) {
   document.body.style.cssText = 'margin:0;background:black';
   canvas.width = canvas.height = side;
   const raf = () => new Promise((resolve) => requestAnimationFrame(resolve));
-  const factory =
-    mode === 'canvas'
-      ? (await import('data:text/javascript,' + encodeURIComponent(code))).surface
-      : window.instrument;
+  const lib = await import('data:text/javascript,' + encodeURIComponent(code));
+  const factory = mode === 'canvas' ? lib.surface : window.instrument;
   const t0 = performance.now();
-  const app = factory(canvas, count);
+  const app = factory(canvas, count, lib);
   if (!app) return { unavailable: true };
   const gl = app.gl;
   const draw = gl ? app.draw : app;
@@ -145,6 +114,17 @@ async function trial({ mode, side, count, code, smoke, save }) {
   const renderer = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : undefined;
   await raf();
   await raf();
+  const firstTwoFramesMs = performance.now() - t0;
+  // A discrete synthetic input schedules one draw. Observe the first rAF
+  // after submission, not a claim of display latency.
+  const clicked = performance.now();
+  canvas.addEventListener('click', () => requestAnimationFrame(() => draw(0.3, 0.4, 0.1, 0, 0.4)), {
+    once: true,
+  });
+  canvas.click();
+  await raf();
+  await raf();
+  const clickTwoFramesMs = performance.now() - clicked;
   const start = await window.counters();
   const frames = [],
     submits = [];
@@ -152,18 +132,20 @@ async function trial({ mode, side, count, code, smoke, save }) {
   for (let i = 1; i <= (smoke ? 4 : 96); i++) {
     const t = (i % 48) / 48;
     const angle = i * 0.037;
-    const split = 0.5 - 0.5 * Math.cos(t * 2 * Math.PI);
+    const split = Math.min(1, 1.85 * (0.5 - 0.5 * Math.cos(t * 2 * Math.PI)));
     const burst = t < 0.18 ? 0.65 * Math.sin((Math.PI * t) / 0.18) : 0;
     const tilt = 0.18 * Math.cos(angle);
-    const layer = Math.floor(i / 12) % 4;
+    const layer = Math.floor(i / 8) % 4;
     const before = performance.now();
-    draw(angle, split, tilt, layer, burst);
+    draw(angle, split, tilt, layer, burst, 0.35, -0.25, 0.4, (i % 12) / 12, 0.8);
     submits.push(performance.now() - before);
     const now = await raf();
     frames.push(now - last);
     last = now;
   }
   const end = await window.counters();
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  const idle = await window.counters();
   // Both screenshots and readbacks are outside the timed loop. Require content
   // at both outer cuts and in the central stack on either renderer.
   const images = {};
@@ -177,14 +159,16 @@ async function trial({ mode, side, count, code, smoke, save }) {
     const lit = [0, 0, 0];
     for (let p = 0; p < rgba.length; p += 4) {
       const x = ((p / 4) % side) / side;
-      if (rgba[p] > 48 && rgba[p + 3] > 48) lit[x < 0.32 ? 0 : x > 0.68 ? 2 : 1]++;
+      const red = gl ? rgba[p] : Math.round((rgba[p] * rgba[p + 3]) / 255);
+      if (red > 48 && rgba[p + 3] > 48) lit[x < 0.32 ? 0 : x > 0.68 ? 2 : 1]++;
     }
     if (Math.min(...lit) < 30) throw Error('Missing region in ' + mode + ' ' + label);
     return lit;
   };
   const closed = inspect('closed', 0);
+  const split = inspect('split', 0.53);
   const opened = inspect('opened', 1);
-  let restored;
+  let restored, rebuildMs;
   const loss = gl?.getExtension('WEBGL_lose_context');
   if (loss) {
     const event = (name) =>
@@ -208,7 +192,10 @@ async function trial({ mode, side, count, code, smoke, save }) {
     const ready = event('webglcontextrestored');
     loss.restoreContext();
     await ready;
+    const rebuild = performance.now();
     app.install();
+    draw(1.1, 1, 0.07, 2, 0);
+    rebuildMs = performance.now() - rebuild;
     restored = inspect('restored', 1);
   }
   if (gl) app.dispose();
@@ -221,6 +208,10 @@ async function trial({ mode, side, count, code, smoke, save }) {
   return {
     renderer,
     initAndFirstSubmitMs: rounded(initAndFirstSubmitMs),
+    firstTwoFramesMs: rounded(firstTwoFramesMs),
+    clickTwoFramesMs: rounded(clickTwoFramesMs),
+    rebuildMs: rebuildMs === undefined ? undefined : rounded(rebuildMs),
+    idle400msTaskMs: rounded(1000 * (idle.TaskDuration - end.TaskDuration)),
     taskMs: rounded(taskMs),
     wallMs: rounded(wallMs),
     taskPercent: rounded((100 * taskMs) / wallMs),
@@ -231,6 +222,7 @@ async function trial({ mode, side, count, code, smoke, save }) {
     p95IntervalMs: quantile(frames, 0.95),
     over50ms: frames.filter((t) => t > 50).length,
     closed,
+    split,
     opened,
     restored,
     released: canvas.width === 0 && !canvas.isConnected,
@@ -255,17 +247,26 @@ const data = {
   browser: browser.version(),
   smoke,
   frames: smoke ? 4 : 96,
-  sourceGzipBytes: { canvas: gzipSync(source).length, webgl2: gzipSync(shader).length },
+  sourceGzipBytes: {
+    canvas: gzipSync(source).length,
+    webgl2: gzipSync(
+      source
+        .split('export function surface(')[0]
+        .replace(/function stamps[\s\S]*?(?=export function palette)/, '') + shader,
+    ).length,
+  },
   samples: [],
+  comparison: [],
 };
 try {
   for (const [side, count] of [
     [640, 2450],
     [896, 4000],
   ]) {
+    const comparison = {};
     const order = smoke ? ['canvas', 'webgl2'] : ['canvas', 'webgl2', 'webgl2', 'canvas'];
     for (const [index, mode] of order.entries()) {
-      const save = !!directory && index < 2;
+      const save = index < 2;
       const page = await browser.newPage({ viewport: { width: side, height: side } });
       if (mode === 'webgl2') await page.addScriptTag({ content: shader });
       const cdp = await page.context().newCDPSession(page);
@@ -288,7 +289,8 @@ try {
       });
       if (result.restored) assert.deepEqual(result.restored, result.opened);
       if (!result.unavailable) assert.ok(result.released);
-      if (save && images)
+      if (save && images) comparison[mode] = images;
+      if (directory && save && images)
         for (const [state, bytes] of Object.entries(images)) {
           writeFileSync(
             join(directory, mode + '-' + side + '-' + state + '.png'),
@@ -297,6 +299,35 @@ try {
         }
       data.samples.push({ side, count, mode, ...result });
       await page.close();
+    }
+    // Decode outside the browser measurements. Compare premultiplied
+    // colour on the union of visible artwork pixels, excluding empty space.
+    if (comparison.webgl2 && comparison.canvas) {
+      const { default: sharp } = await import('sharp');
+      for (const phase of ['closed', 'split', 'opened']) {
+        const rgb = (mode) =>
+          sharp(Buffer.from(comparison[mode][phase], 'base64'))
+            .flatten({ background: '#000' })
+            .raw()
+            .toBuffer();
+        const a = await rgb('canvas'),
+          b = await rgb('webgl2');
+        let sum = 0,
+          pixels = 0;
+        for (let i = 0; i < a.length; i += 3) {
+          if (!a[i] && !b[i]) continue;
+          pixels++;
+          for (let k = i; k < i + 3; k++) sum += Math.abs(a[k] - b[k]);
+        }
+        const meanDifference = sum / (3 * pixels);
+        assert.ok(meanDifference < 4, 'Renderer appearance mismatch in ' + phase);
+        data.comparison.push({
+          side,
+          phase,
+          pixels,
+          meanAbsoluteChannelErrorOnBlack: +meanDifference.toFixed(4),
+        });
+      }
     }
   }
 } finally {
