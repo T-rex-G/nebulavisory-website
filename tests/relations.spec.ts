@@ -1,31 +1,32 @@
 import { expect, test } from '@playwright/test';
 
-test('each relationship on the map follows its named discipline and returns focus to the active pin', async ({
+test('dependency illustration links to the right application and research examples', async ({
   page,
 }) => {
-  await page.goto('/technology/');
-  const pins = page.locator('.pins button');
-  const destinations = [
-    [1, 2],
-    [2, 4],
-    [3, 5],
-    [0, 4],
-    [1, 5],
-    [4, 2],
-  ];
-  for (const [from, pair] of destinations.entries()) {
-    for (const [edge, to] of pair.entries()) {
-      await pins.nth(from).click();
-      const links = page.locator('.readout article:visible .connections button');
-      const link = links.nth(edge);
-      await expect(link).toHaveAttribute('aria-controls', 'area-' + to);
-      if (edge === 0) await link.press('Enter');
-      else await link.click();
-      await expect(pins.nth(to)).toBeFocused();
-      await expect(pins.nth(to)).toHaveAttribute('aria-pressed', 'true');
-      await expect(page.locator('.readout article:visible')).toHaveId('area-' + to);
-      await expect(page.locator('.wheel .links[data-lit=yes] polygon')).toHaveCount(2);
+  for (const [i, [area, topic]] of [
+    ['software', 'adversarial'],
+    ['infrastructure', 'defense'],
+    ['decision', 'assurance'],
+    ['agents', 'autonomy'],
+  ].entries()) {
+    await page.goto('/technology/');
+    if (area === 'agents') {
+      await page.locator('.tech a').click();
+      await expect(page.locator('#applications h2')).toBeInViewport();
+    } else {
+      const pin = page.locator('.pins button').nth(i);
+      await pin.press('Enter');
+      await expect(pin).toHaveAttribute('aria-controls', 'area-' + i);
+      const link = page.locator('.readout article:visible a');
+      await expect(link).toHaveAttribute('href', '#' + area);
+      await link.click();
+      await expect(page.locator('#' + area)).toBeInViewport();
     }
+    await page.locator('#' + area + ' a[href="/research/#' + topic + '"]').click();
+    const target = page.locator('#' + topic);
+    await expect(target.locator('details')).toHaveJSProperty('open', true);
+    await expect(target.locator('figcaption')).toBeVisible();
+    await expect(target.locator('img')).toHaveJSProperty('naturalWidth', 720);
   }
 });
 

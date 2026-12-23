@@ -3,11 +3,11 @@ title: Adaptive defense
 figure: 2
 verb: Protect
 kind: Research interest
-caption: One credential, two destinations
-summary: 'Use of the same credential at a decoy warrants investigation. Maintenance can explain a visit, so context matters before blocking access.'
-question: 'Which behavior deserves a defensive response?'
+caption: One sequence departs from an otherwise regular pattern. A change in behavior is a clue that needs context.
+summary: Routine maintenance and hostile automation can look alike. Our interest is in how defenders can use context and deliberately placed decoys to distinguish the two.
+question: What explains a visit to a decoy?
 ---
 
-A service expects requests from its users. A decoy service, or honeypot, has no ordinary business traffic. A decoy credential, or honeytoken, offers another way to distinguish unexpected behavior.
+A decoy service has no ordinary business traffic. Someone contacts it just after a scheduled inventory check begins. An automated maintenance task could explain the visit. So could an unfamiliar agent using the same identity.
 
-We want to explore how continuous monitoring can distinguish malicious automation from routine maintenance as adversaries adapt their agents. The sequence of requests, their destinations and the identity behind them all matter when choosing a proportionate response.
+We want to explore how a team can compare timing, access history and the scope of the scheduled task before deciding whether to investigate further or restrict access. An unnecessary block could interrupt legitimate work.

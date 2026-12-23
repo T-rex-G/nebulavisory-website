@@ -1,13 +1,13 @@
 ---
-title: Adversarial intelligence
+title: Deterministic analysis & adversarial testing
 figure: 1
 verb: Challenge
 kind: Research interest
-caption: A path across a trust boundary
-summary: 'A credential can reach further than its owner expects. An authorized test distinguishes a possible route from a verified exposure.'
-question: 'When do two ordinary permissions create an exposure?'
+caption: Several code paths meet at a shared library. An authorized test can help establish which path reaches the affected function.
+summary: A rule can identify the same relationship every time it sees the same code. Whether that relationship creates an exposure in a running system is a separate question.
+question: Can a request reach the affected function?
 ---
 
-A credential lets a team start a workload. The workload has its own right to read a protected asset. Whether the team can reach that asset depends on what the workload actually does.
+Two services depend on a library with a known defect. One uses the affected function. The other includes the library only in a build step. A version match alone cannot tell the teams which service to prioritize.
 
-Our interest is in combining deterministic analysis of code and infrastructure with agent-assisted testing. An assessment needs explicit authorization, agreed limits and a way to stop. Its value lies in showing which relationships the evidence confirms and which remain uncertain.
+We’re interested in combining repeatable checks of code and build evidence with authorized adversarial testing. An agent could propose a path to examine. Independent validation would need to account for the actual settings, the limits of the test and anything left unobserved.

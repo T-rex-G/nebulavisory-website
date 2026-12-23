@@ -15,7 +15,7 @@ try {
       hasTouch: dpr === 2,
     });
     for (const [path, selector] of [
-      ['technology', '.steps button:last-child'],
+      ['technology', '.pins'],
       ['company', '.boundary'],
     ]) {
       await page.goto('http://127.0.0.1:4326/' + path + '/');
@@ -34,15 +34,17 @@ try {
         });
       });
       for (let i = 0; i < 6; i++) {
-        if (dpr === 2) await target.tap();
-        else await target.click();
+        const index = (i + 1) % 3;
+        const control = path === 'technology' ? target.locator('button').nth(index) : target;
+        if (dpr === 2) await control.tap();
+        else await control.click();
         const duration = await page.evaluate(() => window.result);
         assert.ok(Number.isFinite(duration));
         samples.push(duration);
         if (path === 'technology')
           assert.equal(
             await page.locator('.pins [aria-pressed="true"]').getAttribute('aria-controls'),
-            'area-' + ((i + 1) % 6),
+            'area-' + index,
           );
         else assert.equal(await target.getAttribute('aria-pressed'), String(i % 2 === 0));
         await page.waitForTimeout(270);

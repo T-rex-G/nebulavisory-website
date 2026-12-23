@@ -327,7 +327,7 @@ test.describe('native navigation', () => {
       }
       if (route === '/technology/') {
         await expect(page.locator('.notes h2:visible')).toHaveCount(3);
-        await expect(page.locator('.readout article:visible')).toHaveCount(6);
+        await expect(page.locator('.readout article:visible')).toHaveCount(3);
         await expect(page.locator('.pins')).toBeHidden();
       }
       await expect(page.locator('.bar .brand').first()).toBeVisible();
@@ -375,7 +375,7 @@ for (const [width, height] of [
             (el as HTMLDetailsElement).open = true;
           });
       if (route === '/technology/') {
-        await page.locator('.pins button').nth(3).click();
+        await page.locator('.pins button').nth(2).click();
         await page.locator('.switches button').nth(1).click();
       }
       if (route === '/company/') await page.locator('.boundary').click();
@@ -534,32 +534,32 @@ test('native scroll lifts the signal from the palm and reverses without moving t
   await expect.poll(width).toBeCloseTo(initial, 0);
 });
 
-test('technology map links disciplines, wraps and responds to keys and preference changes', async ({
+test('technology example wraps on keyboard input and respects motion preferences', async ({
   page,
 }) => {
   await open(page, '/technology/');
   const pins = page.locator('.pins button');
-  await expect(pins).toHaveCount(6);
+  await expect(pins).toHaveText(['Trace', 'Validate', 'Retest']);
   const select = async (i: number) => {
     await expect(pins.nth(i)).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.pins [aria-pressed=true]')).toHaveCount(1);
     await expect(page.locator('.readout article:visible')).toHaveId('area-' + i);
-    await expect(page.locator('.readout article:visible .connections span')).toHaveCount(2);
-    await expect(page.locator('.links[data-lit=yes] path')).toHaveCount(2);
+    await expect(page.locator('.atlas')).toHaveAttribute('data-state', String(i));
+    await expect(page.locator('.point.at' + i)).toHaveCSS('opacity', '1');
   };
   await select(0);
   await pins.first().press('ArrowLeft');
-  await select(5);
+  await select(2);
   await expect(pins.last()).toBeFocused();
-  await page.getByRole('button', { name: 'Next discipline' }).click();
+  await pins.last().press('ArrowRight');
   await select(0);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  for (const i of [2, 1, 5, 4, 3]) {
+  for (const i of [2, 1, 0]) {
     await pins.nth(i).click();
     await select(i);
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.getByRole('button', { name: 'Previous discipline' }).click();
+  await pins.first().press('End');
   await select(2);
   await expect
     .poll(() => page.locator('.atlas').evaluate((el) => el.getAnimations({ subtree: true }).length))
@@ -598,12 +598,12 @@ test('rapid sphere reversal and rotation preserve the hand, explanation and focu
   await expect(key).toBeHidden();
 });
 
-test('a delayed module leaves the desktop wheel and first explanation in place', async ({
+test('a delayed module leaves the dependency illustration and first explanation in place', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   // Delay only module delivery. Some engines resolve fonts.ready after deferred
-  // scripts, so measure offsets from the map instead of awaiting the load event.
+  // scripts, so measure offsets from the artwork instead of awaiting the load event.
   await page.route('**/*.js', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1100));
     await route.continue();
@@ -611,12 +611,12 @@ test('a delayed module leaves the desktop wheel and first explanation in place',
   const position = () =>
     page.evaluate(() => {
       const top = document.querySelector('.atlas')!.getBoundingClientRect().top;
-      return ['.wheel', '#area-0'].map((selector) =>
+      return ['.loom', '#area-0'].map((selector) =>
         Math.round(document.querySelector(selector)!.getBoundingClientRect().top - top),
       );
     });
   await page.goto('/technology/', { waitUntil: 'commit' });
-  await expect(page.locator('.readout article:visible')).toHaveCount(6);
+  await expect(page.locator('.readout article:visible')).toHaveCount(3);
   await expect(page.locator('.atlas')).toHaveCSS('display', 'grid');
   const before = await position();
   await expect(page.locator('.pins button').first()).toBeVisible();

@@ -3,11 +3,39 @@ import Shell from '../layouts/Shell.astro';
 import Decision from '../components/Decision.astro';
 import Systems from '../components/Systems.astro';
 import Next from '../components/Next.astro';
+import Arrow from '../components/Arrow.astro';
+
+const applications = [
+  [
+    'software',
+    'Initial focus',
+    'Code Security',
+    'A dependency warning alone tells a team little about what ships. We aim to connect repository changes and dependency analysis with build and release evidence, so engineers can prioritize the code that needs attention.',
+    'adversarial',
+    'Deterministic analysis',
+  ],
+  [
+    'infrastructure',
+    'Future direction',
+    'Digital infrastructure',
+    'A website, domain or service can change independently of its source code. We want to explore separately authorized assessments and ongoing observation of these assets to help owners spot unexpected exposure, investigate unusual behavior and test preventive controls.',
+    'defense',
+    'Adaptive defense',
+  ],
+  [
+    'agents',
+    'Research interest',
+    'AI and agent security',
+    'An agent may encounter instructions in material it was asked to read. We want to explore how to separate those instructions from legitimate requests and limit what an agent can do with connected tools.',
+    'autonomy',
+    'Agent security',
+  ],
+];
 ---
 
 <Shell
   title="Technology"
-  description="Explore how six security disciplines inform one another, from authorized assessment and adaptive defense to independent verification and recovery."
+  description="Explore Nebulavisory’s engineering approach to security, from examining changes in code to independently testing exposure and reassessing defenses."
 >
   <div class="tech inset">
     <div>
@@ -15,81 +43,172 @@ import Next from '../components/Next.astro';
         <i aria-hidden="true"></i>Technology
       </div>
       <h1>
-        Engineering intelligent
-        <br />
-        security systems
+        Where does <br />
+        risk travel?
       </h1>
     </div>
-    <p>
-      An exposure found in testing can change how a team defends a service. Explore how six
-      disciplines inform one another in our vision for cybersecurity.
-    </p>
+    <div>
+      <p>
+        A change in one library can affect many services. Our aim is to help teams trace the impact,
+        test their assumptions and decide where to intervene.
+      </p>
+      <a href="#applications">
+        Explore application areas <Arrow />
+      </a>
+    </div>
   </div>
   <Systems />
   <section class="bright inset sheet methods" id="principles">
     <div class="eyebrow">
-      <i aria-hidden="true"></i>Engineering philosophy
+      <i aria-hidden="true"></i>Engineering approach
     </div>
     <div>
-      <h2>Intelligence grounded in evidence</h2>
+      <h2>What would change the conclusion?</h2>
       <p>
-        Intelligence proposes an explanation. Deterministic verification checks a specific claim
-        against explicit rules. Authority to act comes from the responsible owner, within an agreed
-        scope.
+        An agent can connect observations and suggest an explanation. Deterministic analysis checks
+        a specific claim against explicit rules. With the same inputs and rules, the answer should
+        be reproducible.
       </p>
       <p>
-        We aim to apply that distinction across code, infrastructure and agent behavior. A
-        repeatable check makes a result easier to examine. It cannot establish that the evidence is
-        complete or the rules are sound.
+        An independent check asks whether that explanation holds in the environment that matters.
+        Even a strong result depends on the evidence available at the time. A change in code,
+        permissions or behavior can call for a fresh assessment.
+      </p>
+      <p>
+        Evidence can support a recommendation to restrict access or change a defense. The owner
+        still decides who may act, within what limits and when to stop.
       </p>
     </div>
   </section>
+  <section class="sheet inset" id="applications">
+    <div class="intro">
+      <h2>Application areas</h2>
+      <p>
+        Code Security is our starting point. These are intended uses and research interests. No
+        service is available yet.
+      </p>
+    </div>
+    {applications.map(([id, status, title, body, topic, label]) => (
+      <article id={id}>
+        <div>
+          <div class="eyebrow">
+            <i aria-hidden="true"></i>
+            {status}
+          </div>
+          <h3>{title}</h3>
+        </div>
+        <div>
+          <p>{body}</p>
+          <a href={'/research/#' + topic}>
+            {label}
+            <Arrow />
+          </a>
+        </div>
+      </article>
+    ))}
+  </section>
   <section class="sheet inset" id="decision">
-    <h2>Inside a security decision</h2>
+    <h2>When can access resume?</h2>
     <Decision />
+    <a href="/research/#assurance">
+      Assurance and recovery <Arrow />
+    </a>
   </section>
   <Next label="Research" href="/research/" title="Explore our research interests" />
 </Shell>
 <style>
   .tech,
-  .methods {
+  .methods,
+  .intro,
+  article {
     display: grid;
     align-items: end;
-    grid-template-columns: 62% 35%;
-    gap: 3%;
+    grid-template-columns: 53% 39%;
+    justify-content: space-between;
   }
   .tech {
-    padding-block: clamp(38px, 4.1vw, 90px) clamp(30px, 3vw, 62px);
+    padding-block: clamp(38px, 4vw, 84px) 0;
   }
   .tech h1 {
-    font-size: clamp(42px, 5.36vw, 6.85rem);
     margin-bottom: 0;
+    font-size: clamp(52px, 7.2vw, 8.75rem);
   }
-  .tech p {
-    padding-bottom: 0.18em;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75em;
+    margin-top: 1.25em;
+    min-height: 44px;
+    font-weight: 500;
+    font-size: clamp(1rem, 1.2vw, 1.35rem);
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  a :global(svg) {
+    color: var(--signal);
+    rotate: -45deg;
+    flex: none;
+  }
+  .tech a :global(svg) {
+    rotate: 90deg;
   }
   .methods {
     grid-template-columns: 28% 68%;
     align-items: start;
   }
   .methods p {
-    max-width: 40em;
-    margin-top: 1.5em;
+    max-width: 39em;
+    margin-top: 1.35em;
+  }
+  .intro,
+  article {
+    grid-template-columns: 44% 50%;
+    align-items: start;
+  }
+  .intro {
+    margin-bottom: clamp(32px, 5vw, 80px);
+  }
+  article {
+    padding-block: clamp(32px, 4vw, 74px);
+    border-top: 1px solid var(--edge);
+  }
+  article h3 {
+    font-size: clamp(2rem, 3.34vw, 4.25rem);
+    margin-top: 0.55em;
+    text-wrap: balance;
+  }
+  #applications {
+    padding-bottom: 0;
+  }
+  #decision {
+    border-top: 1px solid var(--edge);
+    background: #080808;
   }
   @media (max-width: 860px) {
     .tech,
-    .methods {
+    .methods,
+    article,
+    .intro {
       display: block;
     }
     .tech h1 {
-      font-size: clamp(26px, 8.1vw, 60px);
-      margin-block: 0.6em;
+      font-size: clamp(2.8rem, 12.5vw, 5.75rem);
+      margin-block: 0.42em;
     }
     .methods h2 {
       margin-top: 26px;
     }
     .tech p {
       font-size: 1.02rem;
+    }
+    .intro p,
+    article p {
+      margin-top: 1.2em;
+    }
+    .tech a {
+      margin-top: 0.5em;
     }
   }
 </style>
