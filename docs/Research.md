@@ -1,21 +1,24 @@
-# What a signal means · v0.5
+# How the artwork explains evidence · v0.5
 
-The Iris introduces observation. Home follows a credential across a trust boundary, into two environments and through a decision that may need revisiting. Each chapter asks one question. Technology connects the disciplines and Research gives each question its own example. These are illustrations of research interests. No chart represents customer traffic, a product interface or a deployed architecture.
+The Iris draws attention to a signal. Which of several possible paths does the evidence support? On Technology, a shared dependency branches toward several services. An independent check singles out one route. A change forces another test. The scene is synthetic and makes no claim about a deployed system.
 
-## Refinement studies
+## Visual studies · 22 December 2026
 
-We inspected running pages in Chromium on 19 December 2026 at 1140 × 760 and in a 390 × 844 touch viewport. These are observations of particular screen states, with no physical device testing.
+We compared live opening and later frames in Chromium at 1320 × 830 and 390 × 844 with touch emulation. Additional 980 × 632 passes followed Cerebrium and Crosswire through several scroll positions. These are observations of selected states on software graphics. We also consulted the authors’ technical accounts through Firecrawl.
 
-| Study | What changed on screen | Design decision |
+| Reference | Observation and constraint | Decision for Nebulavisory |
 | --- | --- | --- |
-| [AuthZed](https://authzed.com/) | Its authorization diagram places the agent, permission check and resource at different levels. At phone width the introduction occupied most of the viewport before the diagram appeared. | Give the proposal, independent check and permitted or blocked consequence their own positions. Keep the outcome legible next to the path on small screens. |
-| [Red Blob Games on graph search](https://www.redblobgames.com/pathfinding/a-star/introduction.html) | Hovering a phrase isolated the path on the map. Starting and pausing the grid animation held the search front at the selected step on both desktop and touch. | Trace one candidate path through ordinary relationships. Give each chapter a complete resting image that explains what changed. Hover and playback should be optional. |
-| [Bartosz Ciechanowski’s Airfoil](https://ciechanow.ski/airfoil/) | The first canvas went from 704 × 352 to 352 × 176. A fixed yellow wing section remained recognizable as the surrounding flow advanced. The prose names that section in the same color. | Keep the observed credential recognizable across the service and decoy branches. Use a destination and a text cue alongside color. Carry the same principle into the last chapter, where a change invalidates earlier evidence. |
+| [Cerebrium](https://cerebrium.ai/) · [Codrops study](https://tympanus.net/codrops/2026/07/23/building-cerebrium-making-serverless-infrastructure-tangible/) | A single bright crest picked out a diagonal band. The same folds continued under the next row. In our earliest phone frame the field behind the words was still empty. | Give the fiber volume a complete first frame. Keep its material still while a narrow highlight follows the supported route. |
+| [Crosswire](https://crosswire.unseen.co/) · [Codrops study](https://tympanus.net/codrops/2023/04/04/case-study-crosswire/) | Lit upper faces and dark vertical cuts made depth readable behind translucent panels. The study describes controlled bloom. Bright surfaces behind our fine lines would make changes harder to follow. | Separate foreground from background by overlap. Mark alternatives with dashed paths, a supported route with a continuous line and a restriction with a crossbar. Keep the explanation in HTML. |
+| [OriginKit Folding Particle Shell](https://www.originkit.dev/components/folding-particle-shell) · [Neural Filament Sphere](https://www.originkit.dev/components/neural-filament-sphere) | As the shell folded, the bright near rim concealed part of the darker interior. The filament example concentrated light at junctions. Fine details were hard to distinguish inside the small mobile previews. | Preserve a coherent silhouette around the Company cutaway. Let the viewer rotate it and identify interior forms by name and by selection. Pair each form with a short account of the same sign-in. |
+| [XBOW platform](https://xbow.com/platform) | A short claim led to two actions and an example. Copying the product demonstration format would suggest commercial availability. | Offer an immediate route into Technology. Present a labeled example, state what remains uncertain and link to related research interests. |
+| [Linear](https://linear.app/) | The desktop composition included a sidebar and several work areas. A phone crop kept the main task and discarded peripheral detail. Narrow text inside such a figure would be hard to read. | Compose the fork separately for phones. Keep controls, consequences and links outside the artwork at normal text sizes. |
+| [Cloudflare Trust Hub](https://www.cloudflare.com/trust-hub/) | Topic navigation stayed in view across several sections. The full strip extended beyond the phone viewport. | Give Trust a short local index. Link directly to disclosure, research ethics, privacy and legal information. Omit unearned assurance badges. |
 
-## Decisions carried forward
+## Scope and rights
 
-- [Model Viewer annotations](https://modelviewer.dev/examples/annotations/) and [Lights and Shadows](https://ciechanow.ski/lights-and-shadows/) showed different responses to the same vertical swipe. Preserve page scroll and pinch over the sphere, use sideways drag for rotation and give every reading a native control. Keep the hand still and localize reflected light.
-- [Linear Method](https://linear.app/method), [XBOW Labs](https://xbow.com/labs) and [Anthropic Engineering](https://www.anthropic.com/engineering) informed chapter links, browser history and the reuse of a recognizable figure between index and article. Nebulavisory labels its four entries as interests. Publications remain separate.
-- [OriginKit Hero 19](https://www.originkit.dev/sections/hero-19) informed the desired feel of the particle interaction. The project’s existing renderer remains the foundation. The reference studies supplied no code, media, shaders, presets or models to the site.
+Some captures timed out or only reached introductory frames. These included Crosswire on phones, [Lusion](https://lusion.co/), [Phantom](https://www.phantom.land/), [Until](https://www.untillabs.com/), [Hero 19](https://www.originkit.dev/sections/hero-19) and [Spiral Sphere](https://www.originkit.dev/components/spiral-sphere). The live shell previews and the longer desktop passes supplied the visual comparisons. We kept primary copy and navigation independent of scene readiness.
 
-See [rendering decisions](Graphics.md), [provenance](Provenance.md) and [candidate checks](Checks.md).
+The [OriginKit terms](https://www.originkit.dev/docs/licensing) distinguish use in an application from distributing components or templates. These previews informed behavior only. The website uses its own renderer. No reference code, visual assets, presets or third-party captures enter the site.
+
+See [earlier v0.5 studies](https://github.com/T-rex-G/nebulavisory-website/blob/0f905e19c28a80a73379c8856c8e0f88d22b46c0/docs/Research.md), [graphics](Graphics.md), [provenance](Provenance.md) and [qualification](Checks.md).

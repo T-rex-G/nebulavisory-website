@@ -4,7 +4,7 @@
 
 ## Earlier v0.5 experiment
 
-These measurements are from the original control study. The refinement retains the native controller and adds direct selection within the drawing.
+These measurements are from the original control study. The current [matched renderer comparison](Graphics.md) evaluates the actual cutaway, with the same material data for two rendering paths. The earlier trial below only informs how to bind controls. The selected layer and input belong to one component. Neither path needs cross-component state, a retained scene graph or a second animation scheduler.
 
 A separate Astro 7.5.2 static build used the [official integration](https://docs.astro.build/en/guides/integrations-guide/react/) 7.1.10, React and React DOM 19.3.1, Node 26.15.1 and TypeScript 6.0.3. Two server-rendered islands used state, refs and effect cleanup. An Astro page used native buttons and a module. All three shared an original, demand-drawn Canvas study with 966 perspective samples, draggable rotation, a split shell and four selectable interior rings. This isolates control overhead. It does not benchmark the visitor artwork or GPU.
 

@@ -1,35 +1,31 @@
-# Nebulavisory · corporate concept v0.5
+# Nebulavisory · corporate design system
 
-**See Beyond The Unseen**
-Cybersecurity Research & Engineering
+**See Beyond The Unseen** · Cybersecurity Research & Engineering
 
-One credential ties the story together. Seeing it near an asset raises a question about exposure. Seeing it at a decoy changes the question. A proposed response needs an independent check, and changing conditions can invalidate a previous conclusion. This is the ambition behind the website’s connected security disciplines. No diagram reports a real event.
+This v0.5 candidate is for review. A visitor should understand why a change to software can alter a security decision, what Nebulavisory aims to help with and where to ask a useful question. Code security provides the starting point. The company’s wider interests include the services that run software and the agents that interact with them. The site offers no commercial service.
 
-## Changes from the [reviewed v0.5](https://github.com/T-rex-G/nebulavisory-website/tree/1eeed946d7fc0e1d810718b394677fcbe6d0fc91)
+## Design decisions
 
-| Scene | What the visitor can learn |
-| --- | --- |
-| [Assessment](comparisons/story-adversarial.webp) | Follow the diamond from the credential through a workload to the asset. A plane marks the trust boundary. Dashed connections suggest exposure. The solid path shows what an authorized test could establish. |
-| [Defense](comparisons/story-defense.webp) | Two stacks share a route. The service expects the credential. The decoy warrants investigation, including the possibility of ordinary maintenance. |
-| [Agent security](comparisons/story-autonomy.webp) | An agent interprets untrusted input. A separate policy check distinguishes a permitted read, a blocked change and an exception for human review. |
-| [Assurance](comparisons/story-assurance.webp) | A change interrupts the evidence trail. The lower path isolates the affected route and tests the replacement before restoring access. |
-| [Technology](comparisons/technology.webp) | Each of six disciplines explains two connections. Follow any of the twelve paths by name. The [restoration example](comparisons/decision.webp) separates availability, verification and permission. |
-| [Research](comparisons/research-defense.webp) | Smaller editorial drawings expand the four questions with examples. The index and disclosures work without scripts. |
-| [Company](comparisons/company-open.webp) | A hand holds a sphere that opens into four selectable diagrams. Examine an unfamiliar sign-in without losing the introduction. The mission connects discovery, defense and recovery across providers. |
-| [Trust](comparisons/trust.webp), [Contact](comparisons/contact.webp) and [Early access](comparisons/early-access.webp) | Clarify who can stop an assessment, the scope of agents, what to include in a first email and the absence of an opening date. |
+| Destination | Visitor task | Visual decision |
+| --- | --- | --- |
+| [Home](previews/phone-home.webp) | Understand the intended value. Follow the story or go straight to Technology. | The existing Iris resolves into fibers. The bright route stands for the path under examination. On the final band the lens returns as a negative print, with the two next steps together on paper. |
+| [Technology](previews/desktop-technology-full.webp) | Trace one dependency, distinguish possible impact from tested exposure and reconsider a restriction. | A single, wide branching drawing replaces the radial inventory. Trace, Validate and Retest change the evidence on that drawing. A separate recovery example asks when a service may regain access. |
+| [Research](previews/phone-research-full.webp) | Find a relevant question and follow the reasoning. | A dark index leads into illustrated readings on paper. A crossing, a deviation, a permission boundary and interrupted histories distinguish topics. Native disclosures work without script. |
+| [Company](previews/phone-company-layer.webp) | Understand the mission and the distinction between evidence and permission. | A hand supports a sphere. The two halves remain visible as a single four-part core opens for closer inspection. The text explains an unfamiliar sign-in. |
+| Trust, Contact and Early access | Check scope, choose an email address or confirm availability. | A single passage through a boundary introduces authorization. Two separate paths identify contact channels. A still horizon accompanies the closed status and actionable links. |
+| Navigation | Reach the right destination without completing an animation. | Put Contact last in the masthead. Keep Early access accessible with its status on the page and mobile menu. The footer groups related reading, the two addresses and a return to the tagline. The real 404 offers a route home and a way to report a broken link. |
 
-## Visual and interaction rules
+## Reusable rules
 
-- **Light and ink.** Use #020202 and neutral graphite underneath silver #C5C5C5 and off-white #F5F5F5. Reserve #FF5427 for optical alignment, selected paths, action and emphasis. Think roughly 50/40/10 by visual weight. On paper, darken fine signal strokes. Use ink on orange. Pair changes of color with position, shape, numbers or text.
-- **Type and spacing.** Instrument Sans carries the voice. Use weight 500 and tight tracking on display type. Use Geist Mono for short, spaced indices. Align the masthead, copy and section dividers to the shared gutter, with a width limit on large screens. Let long-form text breathe at about 40em. Give interactive targets at least 44 CSS pixels where possible.
-- **Geometry.** Use calibrated marks for observation and explicit boundaries for decisions. Six projected bands meet at selectable points around the mark. The line density stays in local images. Only the selected relationships need live path drawing. All links are illustrative, never a sequence of operations.
-- **Motion.** Native document navigation and scrolling preserve direct links and history. The silver Iris and finite GSAP sequence introduce a scroll-linked diagram. The diamond moves along the evidence path. A narrow wipe separates the two sets of labels. On phones each drawing stays above its reading. The map draws connections over 850 ms with a short stagger, and text settles in 420 ms. Research switches from a dark index to paper, reversing the figure column on wide screens. On phones the map precedes the explanation and navigation moves above the changing title. Short screens, reduced motion and script-free reading keep the text available.
-- **Resources.** Preserve the Iris master. The sphere reuses buffers and draws in ten shades. The two tiers use 2,450 or 4,000 samples, with 640 and 896 px maximum backing widths. See [graphics](Graphics.md), the [island comparison](React.md) and [measurements](Checks.md).
+- **Identity.** Keep the [official mark](../public/mark.svg) intact. Use the two-line tagline as the primary Home heading and the exact name as the wordmark. Keep the descriptor distinct from the supporting proposition.
+- **Palette.** Start from ink `#020202` and neutral graphite, with silver `#C5C5C5` and paper `#F5F5F5`. Use `#FF5427` for action, optical alignment, selection and material changes. The approximate 50/40/10 balance describes emphasis. Keep readable type in ink on orange, use shape and wording alongside color, and avoid fine orange text on paper.
+- **Typography.** Instrument Sans at 500 carries the large, tightly spaced headings, with regular body text and short lines. Geist Mono is for small labels and calibration indices. Use normal capitalization for prose. Keep explanatory text outside bright artwork.
+- **Space.** Use the shared safe-area-aware gutter, broad editorial bands and fine rules. Keep primary controls around 44 CSS px or larger. Stack the phone lens above the headline and the short figure rail above the reading. Use inline figures on short screens.
+- **Motion.** The introduction settles and can be paused or replayed. A reversible focus control examines the Iris. Native scrolling changes the scale, illuminated route and meaning of the story. The Technology illustration draws only the selected connection. A direct drag rotates the sphere. The split, illumination and reassembly stop on settling. Every interaction has a named control and equivalent text.
+- **Expansion.** Add an application when it explains a distinct customer need. Add a separate destination only with enough approved material for a useful next step. Publish real research only after source, author, date, disclosure and approval checks. Keep unapproved or confidential material outside this public repository.
 
-## Architecture and editorial use
+## Implementation
 
-Astro builds eight static documents including the 404. Strict TypeScript, Tailwind and scoped CSS share a small shell. Technology uses native buttons, SVG and a polite text region. No client framework, second motion runtime or continuously rendered scene is needed. The publication template requires no browser code.
+[Astro](../astro.config.mjs) builds seven pages and the error document as HTML. The [shared layout](../src/layouts/Shell.astro), [site tokens](../src/styles/site.css) and [navigation](../src/styles/shell.css) keep typography, links and metadata consistent. Tailwind supplies layout utilities. TypeScript enhances local controls. Home alone loads GSAP. Each route owns its assets and lifecycle. No client router, account, third-party runtime or storage is needed.
 
-[Research interests](../src/content/topics) have four stable identifiers and figure numbers. Keep published writing separate. The [publication collection](../src/content/publications.json) starts as an empty object keyed by editorial ID. The [schema](../src/publication.ts) validates type, title, abstract, authors, dates, links to interests, sources, local figures with descriptions, section text and approval. A released item needs evidence sources, an issue date and explicit approval. Check eligibility before generating any future paths. The [template](../src/layouts/Report.astro) independently rejects drafts and future dates. There is no visitor publication route or empty listing.
-
-Drafts and confidential work belong outside this public repository. Schema validation cannot establish rights, source quality or editorial approval. The [local check](../review/publication.mjs) creates a temporary project, validates rejection cases and renders only the approved synthetic entry. A real release would need an editorial decision, route policy change and review of each asset, link, date and claim.
+The [graphics study](Graphics.md) compares equivalent point rendering paths. The [earlier island trial](React.md) covers control overhead only. Native controls suit this design because no other component shares the drawing state. See [visual references](Research.md), [claim boundaries](Claims.md), [checks](Checks.md) and [release review](Launch.md).

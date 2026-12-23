@@ -2,6 +2,8 @@
 
 **Inactive.** This document grants no testing permission and establishes no operational policy. [Candidate settings](../review/launch.json) sit outside the visitor build. No deployment process reads them. Changing a field cannot activate anything. The current preview must continue to deny indexing and exclude forms and external data collection.
 
+The corporate site can be reviewed for its own release independently of future products. Define the exact public scope, including whether to retain the closed Early access destination. Remove or qualify any language that could suggest an available service. Approve all synthetic examples, social crops and email instructions. The current static review has no optional storage or tracking that calls for a consent banner. Revisit consent with counsel if hosting, email, embedded content or analytics changes.
+
 ## Separate release review
 
 1. Require a demonstrable milestone, a named release owner, approved [public claims](Claims.md), design sign-off, a reviewed artifact and a rollback rehearsal. Keep signup and email delivery out of scope.

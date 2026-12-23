@@ -1,27 +1,48 @@
 # Nebulavisory · phone review
 
-**See Beyond The Unseen** · Cybersecurity Research & Engineering
+**See Beyond The Unseen**
+Cybersecurity Research & Engineering
 
-Captured from the compiled v0.5 website in a 390 × 844 touch viewport. The WebP clips below loop for review. The site itself moves in response to scrolling and input.
+[Full phone tour · MP4](motion/phone.mp4) · [Animated WebP](motion/phone.webp) · [Still images](../README.md#opening-frames-and-full-pages)
 
-## Follow one credential
+These are recordings of the compiled website in a Chromium touch viewport at 390 × 844. GitHub displays files and may download the MP4. To see the gestures inline, open the individual WebPs in a browser. The looping clips replay finite interactions. Use the stills above for a motion-free review.
 
-Watch the diamond cross the trust boundary. The same credential at a decoy warrants a closer look. A policy check limits what an agent can do. A change in a dependency calls for another test.
+## Start at the eye
 
-[![Four security illustrations linked by a moving credential](comparisons/chapters.webp)](comparisons/chapters.mp4)
+[Opening view](previews/phone-home.webp) · [Focus](previews/phone-focused.webp) · [Menu](previews/phone-menu.webp) · [Closing invitation](previews/phone-close.webp)
 
-[Play as MP4](comparisons/chapters.mp4) · [Compare the defense chapter](comparisons/phone-defense.webp)
+![Pressing Focus reveals the warm fibers inside the Iris, then returns to silver](motion/iris.webp)
 
-## Open the sphere
+## Follow a request
 
-Drag to turn the shell. Tap to separate it, then choose a numbered drawing. The four paths distinguish a record, possible explanations, a second source and permission to act.
+[Story clip · MP4](comparisons/chapters.mp4) · [Full Home](previews/phone-home-full.webp) · [Compare one scene](comparisons/phone-defense.webp)
 
-[![The Company demonstration with drag, tap, direct path selection and reassembly](motion/company-phone.webp)](motion/company-phone.mp4)
+One route reaches code. A request to a decoy raises a question. A proposed change needs permission. After a dependency changes, the earlier result has to be reconsidered.
 
-[Play as MP4](motion/company-phone.mp4) · [Reduced motion](motion/company-reduced.webp) · [Compare the cutaway](comparisons/phone-open.webp)
+![Scrolling through the four readings on the same service](comparisons/chapters.webp)
 
-## See the full site
+## Check the evidence
 
-[Phone tour in MP4](motion/phone.mp4) · [Animated WebP](motion/phone.webp) · [All screenshots, comparisons and timestamps](../README.md)
+[Technology](previews/phone-technology-full.webp) · [Application contexts](previews/phone-applications.webp) · [Research](previews/phone-research-full.webp)
 
-GitHub may offer a download for some formats. These browser recordings show the interaction. The repository view itself is static. Physical Safari and app playback still need verification.
+Trace, Validate and Retest change the interpretation of one dependency. Dashed branches preserve the unanswered questions.
+
+![The reader switches between possible paths, a confirmed path and a proposed restriction](motion/map.webp)
+
+## Inspect the sphere
+
+[Company clip · MP4](motion/company-phone.mp4) · [Reduced motion](motion/company-reduced.webp) · [Full Company](previews/phone-company-full.webp)
+
+The hand is a still illustration. The sphere rotates and opens above the palm. Select a volume or its name to see how an unfamiliar sign-in can be interpreted. Reassemble closes the sphere. Reset also restores the initial orientation.
+
+![Dragging and separating the sphere, selecting a reading and reassembling the shell](motion/company-phone.webp)
+
+## Check the next step
+
+[Trust](previews/phone-trust-full.webp) · [Contact](previews/phone-contact-full.webp) · [Early access](previews/phone-early-access-full.webp) · [Missing page](previews/phone-404.webp)
+
+General inquiries and security reports have separate addresses. Early access is closed. No personal details are requested.
+
+## Open device checks
+
+A physical iPhone and a separate accessibility review are still needed. With a locally served build, check Safari in both orientations with the address bar expanded and collapsed, large text, safe areas, pinch zoom and Reduce Motion. Try horizontal drag alongside vertical page scroll, VoiceOver navigation, menu return, selection and reassembly. Repeat after backgrounding the page, then assess sustained heat, frame pacing and battery impact. No device or user study is claimed here.
