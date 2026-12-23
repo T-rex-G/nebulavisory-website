@@ -30,18 +30,27 @@ const sections = [
       stroke="currentColor"
       aria-hidden="true"
     >
-      {Array.from({ length: 36 }, (_, i) => (
-        <path
-          d="M0 0l132 -59 132 59-132 59Z"
-          transform={`translate(${30 + i * 2} ${245 - i * 5})`}
-          stroke-width={i % 9 ? 1 : 2}
-          stroke={i === 18 ? 'var(--signal)' : undefined}
-          stroke-opacity={i % 9 ? 0.54 : 1}
-          stroke-dasharray={i % 9 ? '2 2' : undefined}
-        />
+      <!-- A narrow permission admits one path. Other attempts stop at the boundary. -->
+      {[-1, 1].map((direction) => (
+        <g transform={'translate(0 170) scale(1 ' + direction + ')'}>
+          {Array.from({ length: 24 }, (_, i) => (
+            <path
+              d={`M0 ${92 - i * 3} C85 ${10 + i * 5} 144 ${160 - i * 6} 225 ${153 - i * 6}`}
+              stroke-opacity={0.4 + i / 60}
+            />
+          ))}
+          {Array.from({ length: 22 }, (_, i) => (
+            <path
+              d={`M${232 + i * 3} 158 Q${201 + i * 8} 82 ${232 + i * 1.1} 14`}
+              stroke-opacity={0.92 - i / 30}
+            />
+          ))}
+          <path d="M228 158V14h31" stroke="#eee" stroke-width="2" />
+        </g>
       ))}
-      <path d="M198 25V315" stroke-dasharray="3 5" />
-      <circle cx="198" cy="155" r="5" fill="var(--signal)" stroke="none" />
+      <path d="M0 170H435" stroke="var(--signal)" stroke-width="2" />
+      <circle cx="244" cy="170" r="5" stroke="none" fill="var(--signal)" />
+      <path d="M420 158l12 12-12 12" stroke="#eee" stroke-width="2" />
     </svg>
   </div>
   <div class="bright inset sheet reading">
@@ -71,16 +80,29 @@ const sections = [
       </section>
       <section id="ethics">
         <h2>Research ethics</h2>
+        <p>These principles guide how we intend to approach security research.</p>
+        <h3>Verify ownership and scope</h3>
         <p>
-          Our guiding principle is written authorization from the responsible owner before an
-          assessment begins. The agreement should identify the assets, methods, time window and stop
-          conditions. An agent should have access only to the tools and data required for that
-          scope. Instructions in material under review cannot expand it.
+          Confirm who owns or controls the target. Obtain written authorization from the responsible
+          party for the specific assets, methods and time window. Permission to review code does not
+          extend to a running service.
         </p>
+        <h3>Limit tools and permissions</h3>
         <p>
-          A named person should be able to stop the work. If the scope becomes unclear, unexpected
-          data appears or a service is at risk, pause and seek review. Retain only the evidence
-          needed to explain the concern.
+          Check the source of tools and extensions. Give agents access only to the data and actions
+          the owner approved. Apply permission checks independently of model output. Instructions in
+          the material under review cannot extend that scope.
+        </p>
+        <h3>Stop and reassess</h3>
+        <p>
+          Give a named person the power to stop the work. Pause if the scope becomes unclear,
+          unexpected data appears or a service is at risk. Resolve the concern with the owner before
+          continuing.
+        </p>
+        <h3>Minimize evidence</h3>
+        <p>
+          Keep only what is needed to explain and verify a finding. Remove unrelated personal
+          information and secrets before sharing it with authorized recipients.
         </p>
       </section>
       <section id="privacy">
@@ -127,8 +149,8 @@ const sections = [
   .edge-dial {
     position: absolute;
     top: 50%;
-    right: 2vw;
-    width: 26vw;
+    right: max(2vw, var(--gutter) - 3vw);
+    width: min(26vw, calc(var(--measure) * 0.28));
     z-index: -1;
     color: #aaa;
     transform: translateY(-50%);
@@ -177,6 +199,16 @@ const sections = [
     margin-top: 60px;
     padding-top: 56px;
     border-top: 1px solid #0004;
+  }
+  .reading h3 {
+    margin-top: 2em;
+    font-size: clamp(1.22rem, 2vw, 2.1rem);
+    line-height: 1.17;
+    letter-spacing: -0.034em;
+    font-weight: 550;
+  }
+  .reading section h3 + p {
+    margin-top: 0.52em;
   }
   .reading section p {
     margin-top: 1.25em;

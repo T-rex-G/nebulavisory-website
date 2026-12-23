@@ -31,6 +31,7 @@ export function story() {
   const portrait = matchMedia('(max-width:720px),(max-width:1024px) and (max-aspect-ratio:9/10)');
   const compact = matchMedia('(max-height:570px), (max-height:33rem)');
   let renderer: ReturnType<typeof field> | undefined;
+  let lost = false;
   let enabled = false,
     blocked = false,
     preferenceOn = false,
@@ -123,12 +124,25 @@ export function story() {
       lastLead = lead;
     }
     const bounds = stage.getBoundingClientRect();
-    if (bounds.bottom <= 0 || bounds.top >= innerHeight) {
+    if (
+      bounds.bottom <= 0 ||
+      bounds.top >= innerHeight + 270 ||
+      (lead === 0 && bounds.top >= innerHeight)
+    ) {
       if (bounds.bottom < -innerHeight || bounds.top > 2 * innerHeight) release();
       return;
     }
     if (!renderer) {
-      renderer = field(canvas, rasterWidth());
+      renderer = field(canvas, rasterWidth(), () => {
+        lastPose = -1;
+        schedule();
+      });
+    }
+    // Once a visitor has left the opening, fetch the first exposure just ahead
+    // of the viewport. No draw or onward requests until the stage itself enters.
+    if (bounds.top >= innerHeight) {
+      renderer.prepare();
+      return;
     }
     const center = mobile
       ? bounds.height + (innerHeight - bounds.height) * 0.43
@@ -181,7 +195,7 @@ export function story() {
     if (!attached && pause) return;
     if (!attached) attach();
     preferenceOn = preference;
-    const run = preference && !compact.matches && !!canvas.getContext('2d');
+    const run = preference && !lost && !compact.matches && !!canvas.getContext('2d');
     blocked = pause;
     if (!run || pause) cancel();
     if (enabled !== run || !root.matches('.story-on,.static-story')) {
@@ -205,6 +219,10 @@ export function story() {
     }
     schedule();
   };
+  function contextChange(event: Event) {
+    lost = event.type === 'contextlost';
+    setState(preferenceOn, blocked);
+  }
   const studies = new IntersectionObserver(
     (entries) => {
       for (const entry of entries)
@@ -219,6 +237,8 @@ export function story() {
   function attach() {
     attached = true;
     document.querySelectorAll('.study:not(.ready)').forEach((el) => studies.observe(el));
+    canvas?.addEventListener('contextlost', contextChange);
+    canvas?.addEventListener('contextrestored', contextChange);
     window.addEventListener('resize', resize);
     compact.addEventListener('change', resize);
     portrait.addEventListener('change', resize);
@@ -230,6 +250,8 @@ export function story() {
     cancel();
     release();
     studies.disconnect();
+    canvas?.removeEventListener('contextlost', contextChange);
+    canvas?.removeEventListener('contextrestored', contextChange);
     window.removeEventListener('resize', resize);
     compact.removeEventListener('change', resize);
     portrait.removeEventListener('change', resize);

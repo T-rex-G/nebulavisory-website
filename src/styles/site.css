@@ -459,16 +459,6 @@ section h2 {
 #access .join:focus-visible {
   outline-color: black;
 }
-#access .detail {
-  position: absolute;
-  z-index: -1;
-  top: -14%;
-  width: 60%;
-  height: 134%;
-  right: -2%;
-  opacity: 0.67;
-  mask-image: linear-gradient(90deg, transparent, black 40%);
-}
 #access p {
   margin-top: 18px;
   color: #383838;
@@ -681,14 +671,6 @@ section h2 {
   #access p {
     max-width: 18em;
   }
-  #access .detail {
-    width: 90vw;
-    right: -46%;
-    height: 126%;
-    top: -5%;
-    opacity: 0.53;
-    mask-image: linear-gradient(90deg, transparent 1%, black 60%);
-  }
   #access {
     padding-block: 55px;
   }
@@ -703,9 +685,6 @@ section h2 {
   }
   .hero-copy p {
     width: 21.5em;
-  }
-  #access .detail {
-    right: -25%;
   }
 }
 @media (max-height: 745px) and (max-width: 720px) {

@@ -17,21 +17,22 @@ const pages = [
   ['/research/', 'Research'],
   ['/company/', 'Company'],
   ['/trust/', 'Trust'],
-  ['/contact/', 'Contact'],
   ['/early-access/', 'Early access'],
+  ['/contact/', 'Contact'],
 ];
 const sections = [
   [
     ['Technology', '/technology/'],
-    ['Systems map', '/technology/#systems'],
+    ['Dependency example', '/technology/#systems'],
+    ['Application areas', '/technology/#applications'],
     ['Engineering principles', '/technology/#principles'],
-    ['Security decisions', '/technology/#decision'],
+    ['Restoring access', '/technology/#decision'],
   ],
   [
     ['Research', '/research/'],
     ['Assessment', '/research/#adversarial'],
     ['Defense', '/research/#defense'],
-    ['Autonomy', '/research/#autonomy'],
+    ['Agent security', '/research/#autonomy'],
     ['Assurance', '/research/#assurance'],
   ],
   [
@@ -106,10 +107,10 @@ const current = (path: string) =>
             <a
               href={href}
               aria-current={current(href)}
-              class:list={[href === '/early-access/' && 'entrance']}
+              class:list={[href === '/contact/' && 'entrance']}
             >
               {name}
-              {href === '/early-access/' && <Arrow />}
+              {href === '/contact/' && <Arrow />}
             </a>
           ))}
         </nav>
@@ -124,6 +125,7 @@ const current = (path: string) =>
               <a href={href} aria-current={current(href)}>
                 <small aria-hidden="true">0{i + 1}</small>
                 {name}
+                {href === '/early-access/' && <span class="closed-label">Closed</span>}
                 <Arrow />
               </a>
             ))}
@@ -141,7 +143,7 @@ const current = (path: string) =>
           Nebulavisory
         </a>
         <div>
-          General inquiries
+          Business &amp; research
           <a href="mailto:contact@nebulavisory.com">
             contact@nebulavisory.com <Arrow />
           </a>

@@ -1,0 +1,69 @@
+import { expect, test } from '@playwright/test';
+
+test('skip the visual narrative, visit a relevant example and return by native history', async ({
+  page,
+}) => {
+  await page.goto('/#research');
+  const skip = page.getByRole('link', { name: 'Skip the story' });
+  await skip.press('Enter');
+  await expect(page).toHaveURL(/\/#applications$/);
+  await expect(page.locator('#areas-title')).toBeInViewport();
+  const cases = page.locator('.situations a');
+  await expect(cases).toHaveCount(3);
+  for (const [i, area] of ['software', 'infrastructure', 'agents'].entries()) {
+    await expect(cases.nth(i)).toHaveAttribute('href', '/technology/#' + area);
+  }
+  for (const link of await cases.all()) {
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+  }
+  await expect(cases.nth(2)).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/technology\/#agents$/);
+  await expect(page.locator('#agents h3')).toBeInViewport();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/#applications$/);
+  await expect(cases.nth(2)).toBeInViewport();
+  await page.locator('#access a[href="/contact/"]').press('Enter');
+  await expect(page).toHaveURL(/\/contact\/$/);
+});
+
+test('an unavailable drawing surface keeps all descriptions and all chapter destinations', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null });
+  });
+  await page.goto('/#autonomy');
+  await expect(page.locator('.stage')).toBeHidden();
+  await expect(page.locator('#story').getByRole('img')).toHaveCount(4);
+  await expect(page.locator('#autonomy .study')).toHaveCSS(
+    'background-image',
+    /study-2(-small)?\.webp/,
+  );
+  await page.locator('#autonomy .topic-link').click();
+  await expect(page.locator('#autonomy details.topic')).toHaveJSProperty('open', true);
+});
+
+test('the canvas releases on simulated context loss and renders again on restoration', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const canvas = page.locator('.stage canvas');
+  const chapter = page.locator('#defense');
+  const scroll = () =>
+    chapter.evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await scroll();
+  await expect(canvas).toHaveAttribute('data-frame', '1');
+  await canvas.dispatchEvent('contextlost');
+  await expect(page.locator('.stage')).toBeHidden();
+  await expect(page.locator('#story').getByRole('img')).toHaveCount(4);
+  await expect(canvas).toHaveAttribute('width', '0');
+  await canvas.dispatchEvent('contextrestored');
+  await scroll();
+  await expect(canvas).toHaveAttribute('data-frame', '1');
+  await expect(page.locator('.stage [aria-current]')).toHaveAttribute('href', '#defense');
+  await expect(page.locator('#story').getByRole('img')).toHaveCount(0);
+});

@@ -40,7 +40,7 @@ test('the static and animated chapters each expose a single equivalent descripti
   const descriptions = await figures.evaluateAll((items) =>
     items.map((item) => item.getAttribute('aria-label') ?? ''),
   );
-  for (const [index, word] of ['credential', 'decoy', 'policy', 'dependency'].entries()) {
+  for (const [index, word] of ['code', 'decoy', 'policy', 'dependency'].entries()) {
     expect(descriptions[index]).toContain(word);
   }
   const reading = page.locator('.animated-reading:visible');

@@ -1,41 +1,66 @@
 ---
-import { orderedTopics } from '../topics';
 import Arrow from './Arrow.astro';
-const readings = [
-  'A credential reaches an asset through a workload. Dashed connections are possible routes. The solid path represents one that an authorized assessment confirms.',
-  'The service expects this credential. The decoy does not. A visit to the decoy warrants investigation before a defensive response.',
-  'An agent interprets untrusted input. A separate policy check may allow a read, block a change or refer a request for human review.',
-  'A changed dependency makes the earlier check stale. The lower path shows isolation and a fresh check before access is restored.',
+const topics = [
+  {
+    id: 'adversarial',
+    verb: 'Trace',
+    title: 'Follow the exposure',
+    caption: 'One tested route through the code',
+    summary:
+      'A library in a build may never run. Here, an authorized test traces a request into the affected code. That confirms one path. The others remain untested.',
+    reading:
+      'Silver threads branch through code dependencies. One solid thread marks the path supported by the test.',
+  },
+  {
+    id: 'defense',
+    verb: 'Investigate',
+    title: 'Look for the exception',
+    caption: 'A request reaches a decoy',
+    summary:
+      'A request from that service reaches a decoy. It could be a misconfigured client or deliberate probing. The difference matters before blocking traffic.',
+    reading:
+      'One thread separates from the main flow and lands on an isolated decoy. The reason is still unknown.',
+  },
+  {
+    id: 'autonomy',
+    verb: 'Protect',
+    title: 'Set a limit on action',
+    caption: 'Read allowed · change held for review',
+    summary:
+      'An agent proposes isolating the service. It can read the evidence, but a separate policy holds the change for an authorized reviewer. A finding alone grants no permission.',
+    reading:
+      'The upper path crosses a policy boundary. A proposed change stops at the surface for review.',
+  },
+  {
+    id: 'assurance',
+    verb: 'Reassess',
+    title: 'Test what changed',
+    caption: 'Previous evidence · new dependency',
+    summary:
+      'A new dependency changes the route. The earlier test still describes the old build. Before relying on the replacement, check the exposure again and verify that its defenses work.',
+    reading:
+      'A dashed trace preserves the old route. A new path through a changed dependency needs a fresh check.',
+  },
 ];
-const topics = (await orderedTopics()).map(({ id, data }) => ({ id, ...data }));
 ---
 
 <section id="research" aria-labelledby="question">
   <div class="premise inset">
     <div class="eyebrow">
-      <i aria-hidden="true"></i>Our vision
+      <i aria-hidden="true"></i>The challenge
     </div>
     <h2 id="question">
-      What turns a signal <span>into security intelligence?</span>
+      Code changes. <span>Which defenses still hold?</span>
     </h2>
-    <svg class="convergence" viewBox="0 0 260 100" fill="none" aria-hidden="true">
-      {Array.from({ length: 17 }, (_, i) => (
-        <path
-          d={`M2 ${10 + 5 * i}C95 ${10 + 5 * i} 74 50 131 50S185 ${90 - 5 * i} 255 ${90 - 5 * i}`}
-          stroke={i === 3 || i === 11 ? 'var(--signal)' : '#ffffff47'}
-          stroke-width={i === 3 || i === 11 ? 1.8 : 0.8}
-          pathLength="1"
-        />
-      ))}
-      <path d="M131 42l8 8-8 8-8-8Z" fill="var(--signal)" stroke="black" />
-      {Array.from({ length: 5 }, (_, i) => (
-        <circle cx="255" cy={10 + i * 20} r="2" fill="#ddd" />
-      ))}
-    </svg>
+    <div class="bypass">
+      <a class="topic-link" href="#applications">
+        Skip the story <Arrow />
+      </a>
+    </div>
     <p class="context">
-      Our ambition is to connect authorized testing, adaptive defense and recovery across software
-      and infrastructure. Follow the orange diamond through four research questions about a single
-      credential.
+      A small change can expose a service or invalidate a security check. We want teams to see what
+      changed, trace the evidence and decide when to intervene.
+      <span>An illustrative example follows a change from code to recovery.</span>
     </p>
   </div>
   <div id="story" class="inset">
@@ -46,12 +71,12 @@ const topics = (await orderedTopics()).map(({ id, data }) => ({ id, ...data }));
           <div class="caption">
             {topics.map(({ caption }, i) => (
               <span>
-                <b>Fig. 0{i + 1}</b> {caption}
+                <b>0{i + 1} /</b> {caption}
               </span>
             ))}
           </div>
         </div>
-        <nav aria-label="Research chapters">
+        <nav aria-label="Security story">
           {topics.map(({ id, title }, i) => (
             <a href={'#' + id} title={title} aria-label={'0' + (i + 1) + ' ' + title}>
               0{i + 1}
@@ -61,12 +86,12 @@ const topics = (await orderedTopics()).map(({ id, data }) => ({ id, ...data }));
       </div>
     </div>
     <div class="chapters">
-      {topics.map(({ id, verb, title, caption, summary }, i) => (
+      {topics.map(({ id, verb, title, caption, summary, reading }, i) => (
         <article class="chapter" id={id} tabindex="-1" aria-labelledby={'topic' + i}>
-          <div role="img" aria-label={readings[i]} class={'frame study s' + i}>
+          <div role="img" aria-label={reading} class={'frame study s' + i}>
             <div class="caption">
               <span>
-                <b>Fig. 0{i + 1}</b> {caption}
+                <b>0{i + 1} /</b> {caption}
               </span>
             </div>
           </div>
@@ -76,7 +101,7 @@ const topics = (await orderedTopics()).map(({ id, data }) => ({ id, ...data }));
             </div>
             <h3 id={'topic' + i}>{title}</h3>
             <p>{summary}</p>
-            <span class="sr-only animated-reading">{readings[i]}</span>
+            <span class="sr-only animated-reading">{reading}</span>
             <a class="topic-link" href={'/research/#' + id} aria-label={'Explore topic — ' + title}>
               Explore topic <Arrow />
             </a>

@@ -9,7 +9,7 @@ import Story from '../components/Story.astro';
 
 <Shell
   description={
-    'Nebulavisory — Cybersecurity Research & Engineering. Engineering the next generation of intelligent cybersecurity systems.'
+    'Nebulavisory — Cybersecurity Research & Engineering. Our aim is to uncover hidden risks in software and test how defenses hold as systems change.'
   }
 >
   <section id="overview" aria-labelledby="headline" class="inset">
@@ -21,7 +21,7 @@ import Story from '../components/Story.astro';
       <h1 id="headline">
         <span>See Beyond</span> <span>The Unseen</span>
       </h1>
-      <p>Engineering the next generation of intelligent cybersecurity systems.</p>
+      <p>Building intelligent cybersecurity systems to uncover hidden risks and verify defenses.</p>
       <a class="join" href="/technology/">
         Explore technology <Arrow />
       </a>
@@ -31,7 +31,7 @@ import Story from '../components/Story.astro';
         <span class="round-control">
           <Arrow />
         </span>{' '}
-        Explore research
+        Follow the story
       </a>
       <span class="datum" aria-hidden="true">
         <i></i>
@@ -58,44 +58,74 @@ import Story from '../components/Story.astro';
   </section>
 
   <Story />
-  <section class="approach inset">
+  <section id="approach" class="approach inset" aria-labelledby="method">
     <div class="eyebrow">
-      <i aria-hidden="true"></i>Engineering principles
+      <i aria-hidden="true"></i>Our approach
     </div>
     <div>
-      <h2>
-        Intelligence can propose.
+      <h2 id="method">
+        What we know.
         <br />
-        <span>What earns our trust?</span>
+        <span>What we can do.</span>
       </h2>
       <p>
-        Intelligence can suggest where to look. Deterministic checks test specific claims against
-        evidence. Only an authorized person or policy can permit a response. We want these
-        distinctions to hold across tools and providers, even as systems change.
+        We aim to help teams trace a finding back to its evidence. An agent can suggest an
+        explanation. An independent test can challenge it. The system owner decides who can act.
       </p>
       <a class="topic-link" href="/technology/#decision">
         Follow a decision <Arrow />
       </a>
       <a class="topic-link" href="/trust/#ethics">
-        Research ethics <Arrow />
+        Responsible research <Arrow />
       </a>
+    </div>
+  </section>
+  <section id="applications" class="inset" aria-labelledby="areas-title">
+    <h2 id="areas-title" class="eyebrow">
+      <i aria-hidden="true"></i>Application areas
+    </h2>
+    <div class="situations">
+      <p>
+        Code security is our starting point. We also see a need for independent checks on services
+        and the agents that use them.
+      </p>
+      {[
+        ['software', 'Code security', 'Which dependencies expose a release to risk?'],
+        ['infrastructure', 'Digital assets', 'Has a change weakened a service’s defenses?'],
+        ['agents', 'Agent security', 'Can untrusted input change what an agent does?'],
+      ].map(([id, label, need]) => (
+        <a href={'/technology/#' + id}>
+          <span>{label}</span>
+          <small>{need}</small>
+          <Arrow />
+        </a>
+      ))}
     </div>
   </section>
   <section id="access" class="inset" aria-labelledby="next-title">
     <Detail />
     <div>
       <div class="eyebrow">
-        <i aria-hidden="true"></i>Research
+        <i aria-hidden="true"></i>Nebulavisory
       </div>
-      <h2 id="next-title">Research interests</h2>
+      <h2 id="next-title">
+        Beyond the
+        <br />
+        first finding
+      </h2>
       <p>
-        Explore how agents could help test defenses, how to protect the agents themselves and how to
-        recognize their misuse.
+        Explore the questions shaping our work, from testing defenses to restoring trust after a
+        change.
       </p>
+      <div class="closing">
+        <a class="join" href="/research/">
+          Explore research <Arrow />
+        </a>
+        <a class="topic-link" href="/contact/">
+          Contact us <Arrow />
+        </a>
+      </div>
     </div>
-    <a class="join" href="/research/">
-      Explore research <Arrow />
-    </a>
   </section>
   <noscript>
     <span hidden class="fallback"></span>

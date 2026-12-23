@@ -604,16 +604,35 @@ body:has(.fallback) :is(#motion, .focus-control) {
   display: flex;
   align-items: center;
   gap: 24px;
-  padding-top: 2rem;
-  font: var(--micro);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #ccc;
+  border-top: 1px solid var(--edge);
+  padding-block: clamp(25px, 3.6vw, 64px);
+  font-weight: 500;
+  font-size: clamp(1.22rem, 3.55vw, 4.5rem);
+  letter-spacing: -0.052em;
+  line-height: 1.1;
+  color: #eee;
 }
 .endmark span {
   flex: 1;
-  height: 11px;
-  border-right: 2px solid var(--signal);
+  height: clamp(12px, 1.45vw, 30px);
+  border-right: 3px solid var(--signal);
   background: repeating-linear-gradient(90deg, #ffffff70 0 1px, transparent 1px 8px);
   mask-image: linear-gradient(90deg, #0002, #000);
+}
+
+.closed-label {
+  font:
+    500 0.73rem/1.2 Mono,
+    monospace;
+  color: #c8c8c8;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@media (max-width: 360px) {
+  .menu nav a {
+    gap: 12px;
+  }
+  .closed-label {
+    font-size: 0.66rem;
+  }
 }

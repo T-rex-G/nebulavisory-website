@@ -78,7 +78,7 @@ test('official identity and neutral and signal-orange artwork on phone and deskt
   }
 });
 
-test('keyboard controls motion and reaches the four research interests', async ({ page }) => {
+test('keyboard controls motion and reaches the four security story chapters', async ({ page }) => {
   const motion = page.locator('#motion');
   await expect(motion).toHaveAccessibleName('Play motion');
   await motion.press('Enter');
@@ -90,10 +90,10 @@ test('keyboard controls motion and reaches the four research interests', async (
   await expect(page).toHaveURL(/#research$/);
   await expect(page.locator('#question')).toBeInViewport();
   await expect(page.locator('#story .chapter h3')).toHaveText([
-    'Adversarial intelligence',
-    'Adaptive defense',
-    'Trusted autonomy',
-    'Continuous assurance & resilience',
+    'Follow the exposure',
+    'Look for the exception',
+    'Set a limit on action',
+    'Test what changed',
   ]);
   for (const topic of ['adversarial', 'defense', 'autonomy', 'assurance']) {
     await expect(page.locator('#' + topic + ' .topic-link')).toHaveAttribute(
@@ -157,7 +157,10 @@ test('static identity, research and contact links work without client script', a
     await checkIdentity(page);
     await expect(page.locator('#story .chapter')).toHaveCount(4);
     await expect(page.locator('.chapter p').last()).toBeVisible();
-    await expect(page.locator('.study').last()).toHaveCSS('background-image', /study-3.webp/);
+    await expect(page.locator('.study').last()).toHaveCSS(
+      'background-image',
+      /study-3(-small)?\.webp/,
+    );
     await expect(page.locator('.stage')).toBeHidden();
     await expect(
       page.locator('[data-panel]:visible, #motion:visible, .focus-control:visible'),
@@ -307,7 +310,7 @@ test('metadata agrees with the visible identity and preview boundaries', async (
   for (const s of ['[property="og:description"]', '[name="twitter:description"]'])
     await expect(page.locator('meta' + s)).toHaveAttribute('content', text!);
   await expect(page.locator('#overview p')).toHaveText(
-    'Engineering the next generation of intelligent cybersecurity systems.',
+    'Building intelligent cybersecurity systems to uncover hidden risks and verify defenses.',
   );
   await expect(page.locator('#question')).not.toContainText('AI agents can act on both sides');
   await expect(page.locator('.optics')).toHaveAttribute('aria-hidden', 'true');
@@ -336,7 +339,7 @@ test('orange control and focal marks use the original accessible ink pair', asyn
   await expect(page.locator('.amber')).toHaveCSS('mask-image', /radial-gradient/);
 });
 
-test('story moves in both directions, holds its diagram and provides a static alternative', async ({
+test('story moves in both directions, resolves each distinct exposure and provides a static alternative', async ({
   page,
 }) => {
   await expect(page.locator('.stage')).toBeHidden();
@@ -352,7 +355,7 @@ test('story moves in both directions, holds its diagram and provides a static al
     await expect(page.locator('.caption .active')).toHaveCount(1);
     await expect(canvas).toBeInViewport();
     await expect(page.locator('.chapter h3').nth(index)).toBeInViewport();
-    await page.waitForTimeout(90);
+    await expect(canvas).toHaveAttribute('data-frame', String(index));
     const image = await canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL('image/png'));
     expect(image.length).toBeGreaterThan(10000);
     if (index !== 0 || !pictures.size) pictures.add(image);
@@ -361,7 +364,10 @@ test('story moves in both directions, holds its diagram and provides a static al
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(canvas).toBeHidden();
   await expect(canvas).toHaveAttribute('width', '0');
-  await expect(page.locator('.study').first()).toHaveCSS('background-image', /study-0.webp/);
+  await expect(page.locator('.study').first()).toHaveCSS(
+    'background-image',
+    /study-0(-small)?\.webp/,
+  );
 });
 
 test('motion-free short view and touch-size chapter navigation', async ({ page }) => {
