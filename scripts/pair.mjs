@@ -1,5 +1,5 @@
-// From the v0.5 checkout with both sites built, on an otherwise idle host:
-// node scripts/pair.mjs ../corporate-v04/dist dist > pairs.jsonl
+// From the v0.5 checkout with the comparison sites built, on an otherwise idle host:
+// node scripts/pair.mjs ../early/dist ../reviewed/dist dist > pairs.jsonl
 // Two alternating rounds, two viewports. Each JSON line is a fresh Chromium visit.
 import { compare } from './compare.mjs';
 import assert from 'node:assert/strict';

@@ -71,7 +71,7 @@ await compare(1, async ({ open, origin, profile }) => {
       await document.fonts.ready;
       await Promise.all(
         [...document.images]
-          .filter((i) => i.currentSrc && i.getClientRects().length)
+          .filter((i) => i.currentSrc && i.getClientRects().length && i.loading !== 'lazy')
           .map((i) => i.decode()),
       );
     });
@@ -110,6 +110,19 @@ await compare(1, async ({ open, origin, profile }) => {
   try {
     await visit('/');
     await page.locator('html.story-on .stage').waitFor();
+    await page.waitForTimeout(1250);
+    await frame(phone ? 'phone-hero' : 'hero');
+    if (phone) {
+      await page.locator('.menu summary').click();
+      await page.waitForTimeout(390);
+      await frame('phone-menu');
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(200);
+    }
+    await frame(phone ? 'phone-footer' : 'footer', 'footer');
+    await frame(phone ? 'phone-close' : 'close', '#access');
+    await frame(phone ? 'phone-approach' : 'approach', '.approach');
+    await frame(phone ? 'phone-intro' : 'intro', '.premise');
     for (const id of phone ? ['defense'] : chapters) {
       const section = page.locator('#story #' + id);
       if (phone) {
@@ -157,10 +170,16 @@ await compare(1, async ({ open, origin, profile }) => {
       assert.equal(await step.getAttribute('aria-pressed'), 'true');
       await frame('decision', '#decision');
       await visit('/research/');
+      await frame('research', 'main > .index');
       for (const id of chapters) {
         const topic = page.locator('#' + id + ' details.topic');
         if (!(await topic.evaluate((el) => el.open))) await topic.locator('summary').click();
         assert.ok(await topic.evaluate((el) => el.open));
+        const picture = page.locator('#' + id + ' .model img');
+        if (await picture.count()) {
+          await picture.scrollIntoViewIfNeeded();
+          await picture.evaluate((img) => img.decode());
+        }
         await frame('research-' + id, '#' + id);
       }
       await visit('/trust/');
@@ -176,7 +195,7 @@ await compare(1, async ({ open, origin, profile }) => {
   }
 });
 assert.equal(sources.size, 0);
-assert.equal(captures, 18);
+assert.equal(captures, 30);
 
 if (args.includes('--clip')) {
   // Continuous segment of the actual captured phone tour, no overlays or retiming.
@@ -189,7 +208,7 @@ if (args.includes('--clip')) {
     '-i',
     'docs/motion/phone.mp4',
     '-t',
-    '12.5',
+    '13.6',
     '-an',
     '-c:v',
     'libx264',
@@ -204,8 +223,21 @@ if (args.includes('--clip')) {
     join(output, 'chapters.mp4'),
   ]);
   execFileSync('ffmpeg', [
-    '-y', '-loglevel', 'error', '-i', join(output, 'chapters.mp4'),
-    '-vf', 'fps=14', '-c:v', 'libwebp_anim', '-quality', '78',
-    '-compression_level', '3', '-loop', '0', join(output, 'chapters.webp'),
+    '-y',
+    '-loglevel',
+    'error',
+    '-i',
+    join(output, 'chapters.mp4'),
+    '-vf',
+    'fps=14',
+    '-c:v',
+    'libwebp_anim',
+    '-quality',
+    '78',
+    '-compression_level',
+    '3',
+    '-loop',
+    '0',
+    join(output, 'chapters.webp'),
   ]);
 }

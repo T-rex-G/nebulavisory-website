@@ -137,6 +137,9 @@ async function stills(label, options) {
         await travel(page.locator('#story #defense'), touch ? 0.7 : 0.5, 0);
         await page.waitForTimeout(360);
         await snap('defense');
+        await travel(page.locator('#access'), 0.5, 0);
+        await page.waitForTimeout(350);
+        await snap('close');
       }
     }
     if (route === 'technology') {
@@ -145,16 +148,19 @@ async function stills(label, options) {
         label === 'desktop' ? 0.44 : label === 'tablet' ? 0.48 : 0.49,
         0,
       );
-      await press(page.locator('.pins button').nth(3), touch);
+      await press(page.locator('.pins button').nth(1), touch);
       await page.waitForTimeout(1300);
       await snap('map');
+      await travel(page.locator('#applications'), 0, 0);
+      await page.waitForTimeout(250);
+      await snap('applications');
     }
     if (['technology', 'research'].includes(route)) {
       await activeState(page, route, touch, 0);
       await snap(route + '-active');
     }
 
-    // Use a fresh, motion-free document so each home diagram is inline and
+    // Use a fresh, motion-free document so each story scene is inline and
     // route defaults are independent of the interactions recorded above.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(origin + pathFor(route));
@@ -227,19 +233,36 @@ function exportTour(input, label, elapsed, mapStart, mapEnd) {
     stem + '.mp4',
   );
   // GitHub's raw server can offer MP4 as a download. WebP plays inline.
-  encode(
+  // Use the trimmed MP4 as the source of the lighter full-length phone preview.
+  // Keep the short studies at native detail from the original capture below.
+  const phone = label === 'phone';
+  const preview = [
     '-vf',
-    'fps=8,scale=' + (label === 'phone' ? 360 : 720) + ':-2:flags=lanczos',
+    'fps=8,scale=' + (phone ? 360 : 720) + ':-2:flags=lanczos',
     '-c:v',
     'libwebp_anim',
     '-quality',
-    '72',
+    phone ? '60' : '72',
     '-compression_level',
-    '3',
+    phone ? '4' : '3',
     '-loop',
     '0',
     stem + '.webp',
-  );
+  ];
+  if (phone) {
+    execFileSync('ffmpeg', [
+      '-hide_banner',
+      '-loglevel',
+      'error',
+      '-y',
+      '-threads',
+      '1',
+      '-i',
+      stem + '.mp4',
+      '-an',
+      ...preview,
+    ]);
+  } else encode(...preview);
   if (label === 'phone') {
     encode(
       '-t',
@@ -342,14 +365,17 @@ async function tour(label, options) {
   await beat(1900);
   assert.equal(await optic.getAttribute('aria-pressed'), 'false');
   await travel(page.locator('#research'), 0, 1900);
-  await beat(700);
+  await beat(850);
   const chapters = await page.locator('#story .chapter').all();
   assert.equal(chapters.length, 4);
-  for (const chapter of chapters) {
+  for (const [index, chapter] of chapters.entries()) {
+    console.log(label, ((performance.now() - start) / 1000).toFixed(2) + ' s', 'story', index + 1);
     await travel(chapter, touch ? 0.7 : 0.5, 1490);
     await beat(850);
+    assert.equal(await page.locator('.stage canvas').getAttribute('data-frame'), String(index));
   }
-  for (const selector of ['.approach', '#access']) {
+  console.log(label, ((performance.now() - start) / 1000).toFixed(2) + ' s', 'approach');
+  for (const selector of ['.approach', '#applications', '#access']) {
     await travel(page.locator(selector), 0.5, 1100);
     await beat(950);
   }
@@ -357,16 +383,17 @@ async function tour(label, options) {
   await travel(page.locator('.atlas'), touch ? 0.49 : 0.44, 950);
   const mapStart = (performance.now() - start) / 1000;
   await beat(760);
-  for (const index of [1, 3, 4]) {
+  for (const index of [1, 2, 0]) {
     const pin = page.locator('.pins button').nth(index);
     await press(pin, touch);
     assert.equal(await pin.getAttribute('aria-pressed'), 'true');
     await beat(1510);
   }
-  await press(page.locator('.readout article:visible .connections button').first(), touch);
-  assert.equal(await page.locator('.pins button').nth(1).getAttribute('aria-pressed'), 'true');
-  await beat(1240);
   const mapEnd = (performance.now() - start) / 1000;
+  await travel(page.locator('#applications'), 0, 1460);
+  await beat(1380);
+  await travel(page.locator('#agents'), 0.43, 1150);
+  await beat(950);
   await activeState(page, 'technology', touch, 960);
   const lastStep = page.locator('.switches button').nth(2);
   await press(lastStep, touch);
@@ -375,14 +402,20 @@ async function tour(label, options) {
   await go('research', 1300);
   await activeState(page, 'research', touch, 1630);
   await beat(800);
-  await go('company', 1200);
+  const agentTopic = page.locator('#autonomy details.topic');
+  await travel(agentTopic.locator('summary'), 0.37, 1230);
+  await press(agentTopic.locator('summary'), touch);
+  assert.ok(await agentTopic.evaluate((e) => e.open));
+  await beat(1200);
+  await go('company', 1400);
   await exploreCompany(page, touch);
+  console.log(label, ((performance.now() - start) / 1000).toFixed(2) + ' s', 'mission');
   await go('trust', 1190);
   await travel(page.locator('#ethics'), 0.42, 1400);
   await beat(1580);
   await go('contact', 930);
   await beat(630);
-  await travel(page.locator('main'), 0.45, 820);
+  await travel(page.locator('.mail').last(), 0.51, 1020);
   await beat(720);
   await go('early-access', 820);
   await beat(810);

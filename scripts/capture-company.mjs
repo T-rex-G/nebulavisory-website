@@ -121,7 +121,7 @@ export async function exploreCompany(page, touch, detailed = false, reduced = fa
     await activate(toggle);
     await opened(true);
     await pause(1250);
-    await activate(toggle);
+    await activate(page.locator('.reset-core'));
     await opened(false);
     await pause(1150);
   }
@@ -146,9 +146,25 @@ function encode(input, label, elapsed) {
   const start = Math.max(0, seconds - elapsed).toFixed(3);
   if (label === 'phone') {
     execFileSync('ffmpeg', [
-      '-y', '-loglevel', 'error', '-ss', start, '-i', input, '-an',
-      '-c:v', 'libx264', '-threads', '2', '-crf', '20', '-pix_fmt', 'yuv420p',
-      '-movflags', '+faststart', 'docs/motion/company-phone.mp4',
+      '-y',
+      '-loglevel',
+      'error',
+      '-ss',
+      start,
+      '-i',
+      input,
+      '-an',
+      '-c:v',
+      'libx264',
+      '-threads',
+      '2',
+      '-crf',
+      '20',
+      '-pix_fmt',
+      'yuv420p',
+      '-movflags',
+      '+faststart',
+      'docs/motion/company-phone.mp4',
     ]);
   }
   const width = label === 'desktop' ? 864 : 390;
