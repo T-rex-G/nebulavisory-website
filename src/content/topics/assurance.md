@@ -1,7 +1,6 @@
 ---
 title: Assurance & recovery
 figure: 4
-verb: Adapt
 kind: Research interest
 caption: A change interrupts one of several parallel histories. Earlier evidence remains useful for comparison.
 summary: A service can return to normal operation while a security assumption is still in doubt. We want to explore how to tell which earlier conclusions need another test.

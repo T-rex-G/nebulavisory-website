@@ -356,6 +356,13 @@ test('story moves in both directions, resolves each distinct exposure and provid
     await expect(canvas).toBeInViewport();
     await expect(page.locator('.chapter h3').nth(index)).toBeInViewport();
     await expect(canvas).toHaveAttribute('data-frame', String(index));
+    // The body is now composited separately from the moving light. A healthy
+    // canvas alone must not let a missing or hidden exposure pass.
+    const body = page.locator(`.exposures img[src*="/study-${index}"]`);
+    await expect(body).toBeVisible();
+    await expect(body).toBeInViewport();
+    expect(await body.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    expect(await body.evaluate((el) => Number(getComputedStyle(el).opacity))).toBeGreaterThan(0.45);
     const image = await canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL('image/png'));
     expect(image.length).toBeGreaterThan(10000);
     if (index !== 0 || !pictures.size) pictures.add(image);
@@ -364,6 +371,7 @@ test('story moves in both directions, resolves each distinct exposure and provid
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(canvas).toBeHidden();
   await expect(canvas).toHaveAttribute('width', '0');
+  await expect(page.locator('.stage .exposures')).toHaveCount(0);
   await expect(page.locator('.study').first()).toHaveCSS(
     'background-image',
     /study-0(-small)?\.webp/,

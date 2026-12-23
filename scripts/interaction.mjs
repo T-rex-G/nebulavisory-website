@@ -16,7 +16,8 @@ try {
     });
     for (const [path, selector] of [
       ['technology', '.pins'],
-      ['company', '.boundary'],
+      // Center taps on an open sphere select a volume. Use the stable, named toggle for reversals.
+      ['company', '.toggle-core'],
     ]) {
       await page.goto('http://127.0.0.1:4326/' + path + '/');
       await page.evaluate(() => document.fonts.ready);
@@ -46,7 +47,11 @@ try {
             await page.locator('.pins [aria-pressed="true"]').getAttribute('aria-controls'),
             'area-' + index,
           );
-        else assert.equal(await target.getAttribute('aria-pressed'), String(i % 2 === 0));
+        else {
+          const opened = String(i % 2 === 0);
+          assert.equal(await target.getAttribute('aria-expanded'), opened);
+          assert.equal(await page.locator('.boundary').getAttribute('aria-pressed'), opened);
+        }
         await page.waitForTimeout(270);
       }
       await page.waitForTimeout(2100);

@@ -20,7 +20,16 @@ export const ends = [1, 0.763, 0.601, 1];
 // No ticking clock. The optical position is a reversible function of scroll.
 export function field(canvas: HTMLCanvasElement, width: number, invalidate: () => void) {
   const c = canvas.getContext('2d')!;
+  // Keep decoded images of the material off the moving light surface.
+  // The browser can composite each exposure without scaling and painting
+  // a million opaque pixels back into a canvas at every scroll sample.
   const plates = new Map<number, HTMLImageElement>();
+  const mount = document.createElement('div');
+  mount.className = 'exposures';
+  canvas.before(mount);
+  const offsets = Float32Array.from({ length: 62 }, (_, j) => Math.sin(j * 0.48) * j * 0.24);
+  const rows = new Float32Array(91);
+  let previousZoom = 0;
   canvas.width = width;
   canvas.height = Math.round((width * 5) / 6);
   function request(i: number) {
@@ -28,21 +37,29 @@ export function field(canvas: HTMLCanvasElement, width: number, invalidate: () =
     if (prior) return prior;
     const image = new Image();
     plates.set(i, image);
+    image.alt = '';
+    image.style.zIndex = String(i);
+    image.hidden = true;
+    mount.append(image);
     image.decoding = 'async';
     image.onload = invalidate;
     image.src = '/art/study-' + i + (width < 800 ? '-small' : '') + '.webp';
     return image;
   }
-  function expose(i: number, alpha: number, depth: number) {
-    const image = request(i);
-    if (!image.naturalWidth) return false;
-    c.save();
-    c.globalAlpha = alpha;
-    c.translate(720, 600);
-    c.scale(depth, depth);
-    c.drawImage(image, -720, -600, 1440, 1200);
-    c.restore();
-    return true;
+  function expose(i: number, next: number, mix: number, zoom: number) {
+    const first = request(i);
+    if (mix > 0) request(next);
+    for (const [j, image] of plates) {
+      const visible = !!image.naturalWidth && (i === j || (j === next && mix > 0));
+      if (image.hidden === visible) image.hidden = !visible;
+      if (!visible) continue;
+      const alpha = j === i || !first.naturalWidth ? '1' : mix.toFixed(3);
+      if (image.style.opacity !== alpha) image.style.opacity = alpha;
+    }
+    if (zoom !== previousZoom) {
+      mount.style.setProperty('--depth', zoom.toFixed(4));
+      previousZoom = zoom;
+    }
   }
   function render(pose: number, travel: number) {
     const idx = Math.max(0, Math.floor(pose)),
@@ -50,11 +67,9 @@ export function field(canvas: HTMLCanvasElement, width: number, invalidate: () =
     const mix = Math.max(0, pose - idx);
     const scale = width / 1440;
     c.setTransform(scale, 0, 0, scale, 0, 0);
-    c.fillStyle = '#060606';
-    c.fillRect(0, 0, 1440, 1200);
+    c.clearRect(0, 0, 1440, 1200);
     const focus = 1 + Math.max(0, -pose) * 0.25 + Math.sin(mix * Math.PI) ** 2 * 0.094;
-    const first = expose(idx, 1, focus);
-    if (mix > 0) expose(next, first ? mix : 1, focus);
+    expose(idx, next, mix, focus);
     const scene = Math.round(Math.max(0, pose));
     const loaded = request(scene).naturalWidth > 0;
     if (loaded && scene < 3 && travel > 0.52) request(scene + 1);
@@ -69,6 +84,7 @@ export function field(canvas: HTMLCanvasElement, width: number, invalidate: () =
     const wave = Math.sin(mix * Math.PI) ** 2;
     c.globalCompositeOperation = 'lighter';
     if (wave > 0.01 || !loaded) {
+      for (let n = 0; n <= 90; n++) rows[n] = y((n * edge) / 90);
       for (let j = -12; j <= 12; j++) {
         c.lineWidth = j === 0 ? 4 : 1.1;
         c.strokeStyle = j === 0 ? '#ff5427' : '#aaa';
@@ -78,7 +94,7 @@ export function field(canvas: HTMLCanvasElement, width: number, invalidate: () =
           const t = (n * edge) / 90;
           c.lineTo(
             t * 1440,
-            y(t) + j * 8 * Math.sin(t * 10 - mix * 4 + j * 0.036) * (loaded ? wave : 1),
+            rows[n] + j * 8 * Math.sin(t * 10 - mix * 4 + j * 0.036) * (loaded ? wave : 1),
           );
         }
         c.stroke();
@@ -98,7 +114,7 @@ export function field(canvas: HTMLCanvasElement, width: number, invalidate: () =
     for (let j = 0; j < 62; j++) {
       const t = x - j * 0.0024;
       c.globalAlpha = (1 - wave) * (1 - j / 62);
-      c.fillRect(1440 * t - 3, y(t) + Math.sin(j * 0.48) * j * 0.24 - 3, 6, 6);
+      c.fillRect(1440 * t - 3, y(t) + offsets[j] - 3, 6, 6);
     }
     c.globalAlpha = 1;
     c.globalCompositeOperation = 'source-over';
@@ -106,6 +122,7 @@ export function field(canvas: HTMLCanvasElement, width: number, invalidate: () =
   function dispose() {
     for (const image of plates.values()) image.onload = null;
     plates.clear();
+    mount.remove();
     canvas.width = canvas.height = 0;
     delete canvas.dataset.frame;
   }

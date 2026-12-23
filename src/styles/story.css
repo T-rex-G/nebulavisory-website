@@ -42,7 +42,23 @@
   background-repeat: no-repeat;
   isolation: isolate;
 }
+.exposures {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 6/5;
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent);
+}
+.exposures img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(var(--depth, 1));
+}
 .frame canvas {
+  mix-blend-mode: plus-lighter;
   position: absolute;
   inset: 0;
   width: 100%;

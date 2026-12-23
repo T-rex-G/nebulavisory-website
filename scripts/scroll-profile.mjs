@@ -17,6 +17,10 @@ await compare(3, async ({ open, origin, profile }) => {
     +((100 * (b.TaskDuration - a.TaskDuration)) / (b.Timestamp - a.Timestamp)).toFixed(2);
   await page.addInitScript(() => {
     window.calls = 0;
+    window.work = [];
+    new PerformanceObserver((l) => {
+      for (const entry of l.getEntries()) window.work.push([entry.startTime, entry.duration]);
+    }).observe({ type: 'longtask' });
     const raf = window.requestAnimationFrame.bind(window);
     window.requestAnimationFrame = (fn) =>
       raf((t) => {
@@ -32,6 +36,7 @@ await compare(3, async ({ open, origin, profile }) => {
   await page.waitForTimeout(750);
   const start = await read();
   const motion = await page.evaluate(async () => {
+    window.measureStart = performance.now();
     const rect = document.querySelector('#assurance').getBoundingClientRect();
     // Land at the center of the available reading area, accounting for either mobile rail.
     const inset =
@@ -54,6 +59,7 @@ await compare(3, async ({ open, origin, profile }) => {
       }
       requestAnimationFrame(drive);
     });
+    window.measureEnd = performance.now();
     gaps.sort((a, b) => a - b);
     return {
       distancePx: Math.round(distance),
@@ -68,8 +74,27 @@ await compare(3, async ({ open, origin, profile }) => {
   const before = await page.evaluate(() => window.calls);
   await page.waitForTimeout(1600);
   const quiet = await page.evaluate((n) => window.calls - n, before);
+  const delivery = await page.evaluate(() => ({
+    longTasksMs: window.work
+      .filter(([s]) => s >= window.measureStart && s < window.measureEnd)
+      .map(([, ms]) => ms),
+    deferred: performance
+      .getEntriesByType('resource')
+      .filter((r) => r.name.includes('/art/study-'))
+      .map((r) => [r.name.split('/').at(-1), r.encodedBodySize]),
+    canvas: [
+      document.querySelector('.stage canvas').width,
+      document.querySelector('.stage canvas').height,
+    ],
+  }));
   console.log(
-    JSON.stringify({ ...profile, scrollTaskPercent: cost(start, finish), ...motion, quiet }),
+    JSON.stringify({
+      ...profile,
+      scrollTaskPercent: cost(start, finish),
+      ...motion,
+      quiet,
+      ...delivery,
+    }),
   );
   assert.deepEqual(errors, []);
   assert.deepEqual(motion.chapters, ['01', '02', '03', '04']);

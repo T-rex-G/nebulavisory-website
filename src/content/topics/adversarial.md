@@ -1,7 +1,6 @@
 ---
 title: Deterministic analysis & adversarial testing
 figure: 1
-verb: Challenge
 kind: Research interest
 caption: Several code paths meet at a shared library. An authorized test can help establish which path reaches the affected function.
 summary: A rule can identify the same relationship every time it sees the same code. Whether that relationship creates an exposure in a running system is a separate question.

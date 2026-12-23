@@ -1,7 +1,6 @@
 ---
 title: Adaptive defense
 figure: 2
-verb: Protect
 kind: Research interest
 caption: One sequence departs from an otherwise regular pattern. A change in behavior is a clue that needs context.
 summary: Routine maintenance and hostile automation can look alike. Our interest is in how defenders can use context and deliberately placed decoys to distinguish the two.

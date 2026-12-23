@@ -7,7 +7,14 @@ import { setTimeout as wait } from 'node:timers/promises';
 
 // Installed in the test document before application scripts, never in the build.
 function observe(company) {
-  const data = { lcpMs: null, callbacks: 0, gaps: [] };
+  const data = { lcpMs: null, callbacks: 0, gaps: [], longTasks: [], shifts: [] };
+  new PerformanceObserver((list) => {
+    for (const e of list.getEntries()) data.longTasks.push([Math.round(e.startTime), e.duration]);
+  }).observe({ type: 'longtask', buffered: true });
+  new PerformanceObserver((list) => {
+    for (const e of list.getEntries())
+      if (!e.hadRecentInput) data.shifts.push([Math.round(e.startTime), e.value]);
+  }).observe({ type: 'layout-shift', buffered: true });
   window.probe = data;
   new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) data.lcpMs = entry.startTime;
@@ -153,6 +160,11 @@ await compare(2, async ({ open, origin, profile }) => {
       await page.evaluate(() => document.fonts.ready);
       if (!company) await wait(2200);
       const data = company ? await companySample(page) : await page.evaluate(timings);
+      const events = await page.evaluate(() => ({
+        longTasks: window.probe.longTasks,
+        shifts: window.probe.shifts,
+      }));
+      Object.assign(data, events);
       assert.deepEqual(faults, []);
       assert.equal(await page.evaluate(() => document.hidden), false);
       assert.ok(data.lcpMs > 0);
