@@ -630,7 +630,8 @@ section h2 {
   .hero-copy p {
     font-size: clamp(16px, min(4.55vw, 2.25svh), 24px);
     max-width: 100%;
-    width: 19em;
+    /* Keep three balanced lines through the swap from the system font. */
+    width: 18em;
     line-height: 1.41;
     margin: auto;
   }
@@ -701,7 +702,7 @@ section h2 {
   }
   .hero-copy p {
     font-size: 16px;
-    width: 19em;
+    width: 18em;
   }
   .bar {
     height: 64px;

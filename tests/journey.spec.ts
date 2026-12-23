@@ -67,3 +67,30 @@ test('the canvas releases on simulated context loss and renders again on restora
   await expect(page.locator('.stage [aria-current]')).toHaveAttribute('href', '#defense');
   await expect(page.locator('#story').getByRole('img')).toHaveCount(0);
 });
+
+test('phone Iris and primary action stay in place while local fonts load', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let release!: () => void;
+  const delay = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/*.woff2', async (route) => {
+    await delay;
+    await route.continue();
+  });
+  const positions = () =>
+    page.evaluate(() =>
+      ['.instrument', '.hero-copy .join'].map(
+        (selector) => document.querySelector(selector)!.getBoundingClientRect().top,
+      ),
+    );
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.hero-copy .join')).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe('loading');
+  const before = await positions();
+  release();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.fonts.check('500 1em Instrument'))).toBe(true);
+  const after = await positions();
+  for (const [i, top] of before.entries()) expect(Math.abs(after[i] - top)).toBeLessThan(2);
+});
