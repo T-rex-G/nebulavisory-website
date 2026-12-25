@@ -168,11 +168,107 @@ function engrave(kind: number, scale: number) {
       }
     }
   }
+  // Bake the fine specular finish into each engraving once. The view-dependent
+  // reflection on the exposed surface is drawn separately during projection.
+  c.fillStyle = gradient(c, ['#ffffff02', '#fff1', '#ffffff26', '#ffffff02', '#0001'], 750, 350);
+  c.fillRect(0, 0, 660, 440);
+  if (kind === 0 || kind === 1) {
+    c.fillStyle = gradient(c, ['#000c', '#0007', '#0001'], 560, 90);
+    c.fillRect(0, 0, 660, 440);
+  }
   return plate;
+}
+
+// The stationary calibration and shadow share the same surface at every angle.
+function registration(width: number) {
+  const image = document.createElement('canvas');
+  image.width = width;
+  image.height = Math.round((width * 5) / 6);
+  const c = image.getContext('2d')!;
+  c.scale(width / 1440, width / 1440);
+  c.fillStyle = '#060606';
+  c.fillRect(0, 0, 1440, 1200);
+  // Ground registration. The optic's four index marks frame the assembly.
+  const light = c.createRadialGradient(710, 590, 80, 720, 600, 620);
+  light.addColorStop(0, '#454545');
+  light.addColorStop(0.62, '#1a1a1a');
+  light.addColorStop(1, '#06060600');
+  c.fillStyle = light;
+  c.fillRect(0, 0, 1440, 1200);
+  c.lineWidth = 1;
+  c.strokeStyle = '#aaa4';
+  c.setLineDash([2, 11]);
+  for (const radius of [536, 550]) {
+    c.beginPath();
+    c.arc(720, 600, radius, 0, Math.PI * 2);
+    c.stroke();
+  }
+  c.setLineDash([]);
+  for (const [x, y] of [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ])
+    route(
+      c,
+      [
+        [720 + x * 522, 600 + y * 522],
+        [720 + x * 566, 600 + y * 566],
+      ],
+      orange,
+      2,
+    );
+  const shadow = c.createRadialGradient(720, 690, 0, 720, 690, 540);
+  shadow.addColorStop(0, '#000');
+  shadow.addColorStop(1, '#0000');
+  c.fillStyle = shadow;
+  c.fillRect(0, 0, 1440, 1200);
+  return image;
+}
+
+// Walk the rounded rim clockwise. Only the faces looking towards the camera
+// are visible. Project their narrow side wall once instead of stacking fills.
+const rim = Array.from({ length: 36 }, (_, i): Point => {
+  const corner = Math.floor(i / 9);
+  const angle = ((corner + (i % 9) / 8) * PI) / 2;
+  return [
+    (corner === 0 || corner === 3 ? 636 : 24) + 24 * cos(angle),
+    (corner < 2 ? 416 : 24) + 24 * sin(angle),
+  ];
+});
+function bevel(c: Pen, dx: number, dy: number, metal: CanvasGradient) {
+  c.beginPath();
+  for (let i = 0; i < rim.length; i++) {
+    const [x, y] = rim[i];
+    const [u, v] = rim[(i + 1) % rim.length];
+    if ((v - y) * dx <= (u - x) * dy) continue;
+    c.moveTo(x, y);
+    c.lineTo(u, v);
+    c.lineTo(u + dx, v + dy);
+    c.lineTo(x + dx, y + dy);
+    c.closePath();
+  }
+  c.fillStyle = metal;
+  c.fill();
+  for (const h of [1, 0.5]) {
+    c.beginPath();
+    for (let i = 0; i < rim.length; i++) {
+      const [x, y] = rim[i];
+      const [u, v] = rim[(i + 1) % rim.length];
+      if ((v - y) * dx <= (u - x) * dy) continue;
+      c.moveTo(x + dx * h, y + dy * h);
+      c.lineTo(u + dx * h, v + dy * h);
+    }
+    c.strokeStyle = h === 1 ? '#fffa' : '#fff8';
+    c.lineWidth = h === 1 ? 1.5 : 1;
+    c.stroke();
+  }
 }
 
 export function field(canvas: HTMLCanvasElement, width: number) {
   const c = canvas.getContext('2d')!;
+  const backdrop = registration(width);
   const scale = width / 1440;
   canvas.width = width;
   canvas.height = Math.round((width * 5) / 6);
@@ -189,50 +285,19 @@ export function field(canvas: HTMLCanvasElement, width: number) {
       t = p - k;
     const track = (...v: number[]) => v[k] + (v[k + 1] - v[k]) * t;
     const tilt = track(0.74, 0.844, 1.118, 0.71);
-    const spin = track(-0.44, 0.45, 0.74, -0.59) + 0.08 * (travel - 0.5);
+    const spin = track(-0.44, 0.45, 0.74, -0.59);
     const zoom = track(1.49, 1.13, 1.036, 1.094) + 0.085 * sin(t * PI) + min(0, pose) * 0.28;
     const a = cos(spin) * zoom,
       b = sin(spin) * cos(tilt) * zoom,
       d = -sin(spin) * zoom,
       e = cos(spin) * cos(tilt) * zoom;
-    const baseY = 600 + 22 * (travel - 0.5);
+    const baseY = 600;
     const project = (x: number, y: number, z: number): Point => [
       720 + x * a + y * d,
       baseY + x * b + y * e - z * zoom * sin(tilt),
     ];
     c.setTransform(scale, 0, 0, scale, 0, 0);
-    c.clearRect(0, 0, 1440, 1200);
-    // Ground registration. The optic's four index marks frame the assembly.
-    const light = c.createRadialGradient(710, 590, 80, 720, 600, 620);
-    light.addColorStop(0, '#454545');
-    light.addColorStop(0.62, '#1a1a1a');
-    light.addColorStop(1, '#06060600');
-    c.fillStyle = light;
-    c.fillRect(0, 0, 1440, 1200);
-    c.lineWidth = 1;
-    c.strokeStyle = '#aaa4';
-    c.setLineDash([2, 11]);
-    for (const radius of [536, 550]) {
-      c.beginPath();
-      c.arc(720, 600, radius, 0, Math.PI * 2);
-      c.stroke();
-    }
-    c.setLineDash([]);
-    for (const [x, y] of [
-      [1, 0],
-      [-1, 0],
-      [0, 1],
-      [0, -1],
-    ])
-      route(
-        c,
-        [
-          [720 + x * 522, 600 + y * 522],
-          [720 + x * 566, 600 + y * 566],
-        ],
-        orange,
-        2,
-      );
+    c.drawImage(backdrop, 0, 0, 1440, 1200);
     const gap = track(42, 180, 212, 63);
     const shift = track(0, 127, -84, 0);
     const eject = track(0, 0, 0, 1);
@@ -266,45 +331,20 @@ export function field(canvas: HTMLCanvasElement, width: number) {
           stud(c, ...s, 4, '#ccc');
         }
       }
-      if (n === 0) {
-        const ground = c.createRadialGradient(720, Y + 206, 0, 720, Y + 206, 530);
-        ground.addColorStop(0, '#000');
-        ground.addColorStop(1, '#0000');
-        c.fillStyle = ground;
-        c.fillRect(0, 0, 1440, 1200);
-      }
       c.transform(a, b, d, e, X, Y);
       const finish =
         kind === 1
           ? ['#792100', '#ffb477', '#ff5427', '#8b2202', '#ff692d']
           : ['#444', '#aaa', '#333', '#eee', '#222', '#bbb', '#444'];
       const metal = gradient(c, finish, 482, 125);
-      for (let j = 1; j > 0; j -= 0.1) {
-        c.save();
-        c.translate(
-          (j * h * sin(spin)) / (cos(tilt) * zoom),
-          (j * h * cos(spin)) / (cos(tilt) * zoom),
-        );
-        c.fillStyle = j > 0.92 || j < 0.15 ? '#111' : metal;
-        c.fill(edge);
-        if (j > 0.92 || Math.abs(j - 0.5) < 0.01) {
-          c.lineWidth = 1.2;
-          c.strokeStyle = '#fffa';
-          c.stroke(edge);
-        }
-        c.restore();
-      }
+      const thickness = h / (cos(tilt) * zoom);
+      bevel(c, thickness * sin(spin), thickness * cos(spin), metal);
       c.drawImage(texture(kind), 0, 0, 660, 440);
       c.save();
-      c.clip(edge);
-      const streak = gradient(
-        c,
-        ['#ffffff02', '#fff1', '#ffffff3b', '#ffffff02', '#0001'],
-        750 + spin * 480,
-        350,
-      );
-      c.fillStyle = streak;
-      c.fillRect(0, 0, 660, 440);
+      if (kind >= 3) {
+        c.fillStyle = gradient(c, ['#fff0', '#fff2', '#fff0'], 750 + spin * 480, 350);
+        c.fill(edge);
+      }
       const reveal = track(0, 1, 0, 0);
       if (kind === 2 && reveal > 0) {
         // This bright point traverses only the independently supported route.
@@ -315,21 +355,20 @@ export function field(canvas: HTMLCanvasElement, width: number) {
         pinpoint.addColorStop(1, '#ff542700');
         stud(c, x, 244, 44 * reveal, pinpoint);
       }
-      if (n < 3) {
-        const prior = c.globalAlpha;
-        if (kind === 2) c.globalAlpha *= 1 - reveal;
+      if (kind === 2 && reveal < 1) {
+        c.globalAlpha *= 1 - reveal;
         c.fillStyle = gradient(c, ['#000c', '#0007', '#0001'], 220 + 400 * cos(spin), 90);
-        c.fillRect(0, 0, 660, 440);
-        c.globalAlpha = prior;
+        c.fill(edge);
+        c.globalAlpha = 1;
       }
       if (kind === 3 && reveal > 0) {
         c.fillStyle = 'rgba(0,0,0,' + reveal * 0.5 + ')';
-        c.fillRect(0, 0, 660, 440);
+        c.fill(edge);
       }
       const inspection = track(0, 0, 1, 0);
       if (kind > 1 && inspection > 0) {
         c.fillStyle = 'rgba(0,0,0,' + inspection * 0.61 + ')';
-        c.fillRect(0, 0, 660, 440);
+        c.fill(edge);
       }
       if (kind === 1) {
         c.fillStyle = 'rgba(0,0,0,' + (0.63 - 0.63 * inspection) + ')';
@@ -343,6 +382,7 @@ export function field(canvas: HTMLCanvasElement, width: number) {
   function dispose() {
     for (const image of surfaces.values()) image.width = image.height = 0;
     surfaces.clear();
+    backdrop.width = backdrop.height = 0;
     canvas.width = canvas.height = 0;
     delete canvas.dataset.frame;
   }

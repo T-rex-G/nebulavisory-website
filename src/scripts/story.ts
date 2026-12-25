@@ -169,8 +169,8 @@ export function story() {
     const entry = smooth(clamp(bounds.top / (innerHeight * 0.61)));
     const pose = idx + smooth(clamp((place - idx - 0.17) / 0.66)) - entry;
     const steps = mobile ? 62 : navigator.hardwareConcurrency <= 4 ? 78 : 120;
-    const local = (center - positions[nearest]) / boxes[nearest].height;
-    const travel = smooth(clamp(0.55 + local * 1.65));
+    // Only the evidence plate has a moving marker. Hold the other poses still.
+    const travel = smooth(clamp(0.5 + ((center - positions[1]) / boxes[1].height) * 1.65));
     const sample = Math.round((pose + 1) * steps) * 1000 + Math.round(travel * steps);
     if (sample === lastPose) return;
     lastPose = sample;
