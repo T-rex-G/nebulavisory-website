@@ -1,167 +1,16 @@
 {
   "builds": {
-    "early": "1eeed946d7fc0e1d810718b394677fcbe6d0fc91",
-    "reviewed": "0f905e19c28a80a73379c8856c8e0f88d22b46c0",
-    "candidate": "aca96c790bffc245ce9f9b3b213423bd43ae0cae"
+    "reviewed": "4f0e8de006155a5ac2757276239c652fecde5164",
+    "candidate": "a232661b21911c1be388ff622573fce94824db09"
   },
   "visitorManifest": {
-    "fileCount": 58,
-    "sha256": "e1b56cfb4e49fcec5db0ab1a5f0931c27971a1ec24e8ae77033cdbc521e020c5"
+    "fileCount": 56,
+    "sha256": "cc043a6a958ae6234d62189b28ea722fd86399ec22d370a0391731bf57b8b56e"
   },
-  "conditions": "Debian 13 x86_64, Chromium 156.0.8078.79, fresh contexts on loopback, 23 December 2026 UTC. See Checks.md for windows, emulation, throttling, definitions and limitations.",
+  "conditions": "Debian 13 x86_64, Chromium 156.0.8078.79, fresh contexts on loopback, 25 December 2026 UTC. See Checks.md for windows, emulation, throttling, definitions and limitations.",
   "paired": [
     {
-      "build": "early",
-      "run": 1,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/company/",
-      "bodyKiB": 221,
-      "transferKiB": 224,
-      "domInteractiveMs": 88,
-      "fcpMs": 248,
-      "readyMs": 212.39999999850988,
-      "firstFrameMs": 232.60000000149012,
-      "lcpMs": 248,
-      "intro": {
-        "ms": 3365,
-        "taskMs": 458.12,
-        "taskPercent": 13.61,
-        "callbacks": 69,
-        "layerPaints": 0,
-        "intervals": 200,
-        "p95GapMs": 16.7,
-        "maxGapMs": 33.4
-      },
-      "idle": {
-        "ms": 603,
-        "taskMs": 0.43,
-        "taskPercent": 0.07,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "open": {
-        "ms": 1905,
-        "taskMs": 320.24,
-        "taskPercent": 16.81,
-        "callbacks": 70,
-        "layerPaints": 0,
-        "intervals": 115,
-        "p95GapMs": 16.8,
-        "maxGapMs": 16.8
-      },
-      "clickToRafMs": 11.3,
-      "offscreen": {
-        "ms": 1003,
-        "taskMs": 0.76,
-        "taskPercent": 0.08,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "heapMiB": 2.14,
-      "longTasks": [
-        [
-          89,
-          96
-        ]
-      ],
-      "shifts": []
-    },
-    {
-      "build": "early",
-      "run": 1,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 336,
-      "transferKiB": 339,
-      "domInteractiveMs": 42.80000000074506,
-      "fcpMs": 204,
-      "lcpMs": 204,
-      "longTasks": [],
-      "shifts": []
-    },
-    {
       "build": "reviewed",
-      "run": 1,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/company/",
-      "bodyKiB": 227,
-      "transferKiB": 230,
-      "domInteractiveMs": 56.69999999925494,
-      "fcpMs": 216,
-      "readyMs": 158.19999999925494,
-      "firstFrameMs": 190.10000000149012,
-      "lcpMs": 216,
-      "intro": {
-        "ms": 3364,
-        "taskMs": 613.8,
-        "taskPercent": 18.24,
-        "callbacks": 70,
-        "layerPaints": 0,
-        "intervals": 202,
-        "p95GapMs": 16.8,
-        "maxGapMs": 16.8
-      },
-      "idle": {
-        "ms": 608,
-        "taskMs": 1.83,
-        "taskPercent": 0.3,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "open": {
-        "ms": 1893,
-        "taskMs": 554.5,
-        "taskPercent": 29.29,
-        "callbacks": 70,
-        "layerPaints": 0,
-        "intervals": 114,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
-      },
-      "clickToRafMs": 14.9,
-      "offscreen": {
-        "ms": 1004,
-        "taskMs": 0.79,
-        "taskPercent": 0.08,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "heapMiB": 2.14,
-      "longTasks": [
-        [
-          59,
-          81
-        ]
-      ],
-      "shifts": []
-    },
-    {
-      "build": "reviewed",
-      "run": 1,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 342,
-      "transferKiB": 345,
-      "domInteractiveMs": 50.20000000298023,
-      "fcpMs": 192,
-      "lcpMs": 192,
-      "longTasks": [],
-      "shifts": []
-    },
-    {
-      "build": "candidate",
       "run": 1,
       "width": 390,
       "height": 844,
@@ -170,47 +19,63 @@
       "route": "/company/",
       "bodyKiB": 223,
       "transferKiB": 226,
-      "domInteractiveMs": 26.5,
-      "fcpMs": 156,
-      "readyMs": 155.19999999925494,
-      "firstFrameMs": 201.39999999850988,
-      "lcpMs": 208,
+      "domInteractiveMs": 54.70000000111759,
+      "fcpMs": 220,
+      "readyMs": 213,
+      "firstFrameMs": 220.2000000011176,
+      "lcpMs": 220,
       "intro": {
-        "ms": 3356,
-        "taskMs": 104.93,
-        "taskPercent": 3.13,
-        "callbacks": 44,
+        "ms": 3360,
+        "taskMs": 131.82,
+        "taskPercent": 3.92,
+        "callbacks": 43,
         "layerPaints": 0,
         "intervals": 201,
         "p95GapMs": 16.7,
         "maxGapMs": 16.8
       },
       "idle": {
-        "ms": 607,
-        "taskMs": 0.47,
-        "taskPercent": 0.08,
+        "ms": 624,
+        "taskMs": 0.7,
+        "taskPercent": 0.11,
         "callbacks": 0,
         "layerPaints": 0
       },
       "open": {
-        "ms": 1892,
-        "taskMs": 114.5,
-        "taskPercent": 6.05,
+        "ms": 1926,
+        "taskMs": 156.56,
+        "taskPercent": 8.13,
         "callbacks": 44,
         "layerPaints": 0,
-        "intervals": 113,
+        "intervals": 116,
         "p95GapMs": 16.7,
         "maxGapMs": 16.8
       },
-      "clickToRafMs": 17.6,
+      "clickToRafMs": 20.5,
       "offscreen": {
-        "ms": 1005,
-        "taskMs": 1.21,
-        "taskPercent": 0.12,
+        "ms": 1003,
+        "taskMs": 0.69,
+        "taskPercent": 0.07,
         "callbacks": 0,
         "layerPaints": 0
       },
       "heapMiB": 2.11,
+      "longTasks": [],
+      "shifts": []
+    },
+    {
+      "build": "reviewed",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "bodyKiB": 335,
+      "transferKiB": 338,
+      "domInteractiveMs": 67.09999999962747,
+      "fcpMs": 204,
+      "lcpMs": 204,
       "longTasks": [],
       "shifts": []
     },
@@ -221,201 +86,81 @@
       "height": 844,
       "dpr": 2,
       "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 335,
-      "transferKiB": 338,
-      "domInteractiveMs": 54.099999997764826,
-      "fcpMs": 240,
-      "lcpMs": 240,
-      "longTasks": [
-        [
-          57,
-          84
-        ]
-      ],
-      "shifts": []
-    },
-    {
-      "build": "early",
-      "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
       "route": "/company/",
-      "bodyKiB": 260,
-      "transferKiB": 263,
-      "domInteractiveMs": 27.300000000745058,
+      "bodyKiB": 227,
+      "transferKiB": 230,
+      "domInteractiveMs": 38.30000000074506,
       "fcpMs": 236,
-      "readyMs": 223.80000000074506,
-      "firstFrameMs": 239,
+      "readyMs": 153.7000000011176,
+      "firstFrameMs": 176.7000000011176,
       "lcpMs": 236,
       "intro": {
-        "ms": 3354,
-        "taskMs": 653.09,
-        "taskPercent": 19.47,
-        "callbacks": 69,
+        "ms": 3360,
+        "taskMs": 118.8,
+        "taskPercent": 3.54,
+        "callbacks": 41,
         "layerPaints": 0,
         "intervals": 201,
-        "p95GapMs": 16.8,
+        "p95GapMs": 16.7,
         "maxGapMs": 16.8
       },
       "idle": {
-        "ms": 603,
-        "taskMs": 0.4,
-        "taskPercent": 0.07,
+        "ms": 605,
+        "taskMs": 1.01,
+        "taskPercent": 0.17,
         "callbacks": 0,
         "layerPaints": 0
       },
       "open": {
-        "ms": 1897,
-        "taskMs": 529.59,
-        "taskPercent": 27.92,
-        "callbacks": 69,
+        "ms": 1895,
+        "taskMs": 141.24,
+        "taskPercent": 7.45,
+        "callbacks": 44,
         "layerPaints": 0,
-        "intervals": 113,
-        "p95GapMs": 16.8,
-        "maxGapMs": 33.4
-      },
-      "clickToRafMs": 14.1,
-      "offscreen": {
-        "ms": 1004,
-        "taskMs": 0.99,
-        "taskPercent": 0.1,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "heapMiB": 2.15,
-      "longTasks": [
-        [
-          142,
-          59
-        ]
-      ],
-      "shifts": [
-        [
-          240,
-          0.003017292038403421
-        ]
-      ]
-    },
-    {
-      "build": "early",
-      "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 559,
-      "transferKiB": 562,
-      "domInteractiveMs": 49.30000000074506,
-      "fcpMs": 432,
-      "lcpMs": 432,
-      "longTasks": [
-        [
-          66,
-          99
-        ],
-        [
-          166,
-          92
-        ]
-      ],
-      "shifts": [
-        [
-          361,
-          0.0011154855484825103
-        ]
-      ]
-    },
-    {
-      "build": "reviewed",
-      "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/company/",
-      "bodyKiB": 266,
-      "transferKiB": 269,
-      "domInteractiveMs": 67.39999999850988,
-      "fcpMs": 328,
-      "readyMs": 207.19999999925494,
-      "firstFrameMs": 209.39999999850988,
-      "lcpMs": 328,
-      "intro": {
-        "ms": 3386,
-        "taskMs": 944.52,
-        "taskPercent": 27.89,
-        "callbacks": 64,
-        "layerPaints": 0,
-        "intervals": 204,
-        "p95GapMs": 16.8,
+        "intervals": 114,
+        "p95GapMs": 16.7,
         "maxGapMs": 16.8
       },
-      "idle": {
-        "ms": 604,
-        "taskMs": 0.69,
-        "taskPercent": 0.11,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "open": {
-        "ms": 1896,
-        "taskMs": 746.53,
-        "taskPercent": 39.38,
-        "callbacks": 66,
-        "layerPaints": 0,
-        "intervals": 110,
-        "p95GapMs": 16.8,
-        "maxGapMs": 50
-      },
-      "clickToRafMs": 15.8,
+      "clickToRafMs": 19.9,
       "offscreen": {
-        "ms": 1003,
-        "taskMs": 0.56,
-        "taskPercent": 0.06,
+        "ms": 1012,
+        "taskMs": 0.84,
+        "taskPercent": 0.08,
         "callbacks": 0,
         "layerPaints": 0
       },
-      "heapMiB": 2.15,
+      "heapMiB": 2.12,
       "longTasks": [
         [
-          68,
-          90
+          42,
+          102
         ]
       ],
       "shifts": []
-    },
-    {
-      "build": "reviewed",
-      "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 564,
-      "transferKiB": 567,
-      "domInteractiveMs": 187.39999999850988,
-      "fcpMs": 324,
-      "lcpMs": 324,
-      "longTasks": [
-        [
-          192,
-          107
-        ]
-      ],
-      "shifts": [
-        [
-          357,
-          0.0002968203446502058
-        ]
-      ]
     },
     {
       "build": "candidate",
+      "run": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "bodyKiB": 349,
+      "transferKiB": 352,
+      "domInteractiveMs": 43.899999998509884,
+      "fcpMs": 248,
+      "lcpMs": 248,
+      "longTasks": [
+        [
+          51,
+          100
+        ]
+      ],
+      "shifts": []
+    },
+    {
+      "build": "reviewed",
       "run": 1,
       "width": 1440,
       "height": 900,
@@ -424,57 +169,147 @@
       "route": "/company/",
       "bodyKiB": 262,
       "transferKiB": 265,
-      "domInteractiveMs": 68.19999999925494,
-      "fcpMs": 312,
-      "readyMs": 192.09999999776483,
-      "firstFrameMs": 201.39999999850988,
-      "lcpMs": 312,
+      "domInteractiveMs": 140.09999999962747,
+      "fcpMs": 300,
+      "readyMs": 298.40000000037253,
+      "firstFrameMs": 304.2999999988824,
+      "lcpMs": 512,
       "intro": {
-        "ms": 3377,
-        "taskMs": 181.83,
-        "taskPercent": 5.38,
-        "callbacks": 42,
+        "ms": 3353,
+        "taskMs": 174.98,
+        "taskPercent": 5.22,
+        "callbacks": 48,
         "layerPaints": 0,
-        "intervals": 203,
+        "intervals": 200,
         "p95GapMs": 16.8,
         "maxGapMs": 16.8
       },
       "idle": {
         "ms": 603,
-        "taskMs": 0.66,
-        "taskPercent": 0.11,
+        "taskMs": 0.52,
+        "taskPercent": 0.09,
         "callbacks": 0,
         "layerPaints": 0
       },
       "open": {
-        "ms": 1902,
-        "taskMs": 198.41,
-        "taskPercent": 10.43,
-        "callbacks": 43,
+        "ms": 1885,
+        "taskMs": 164.27,
+        "taskPercent": 8.72,
+        "callbacks": 41,
         "layerPaints": 0,
-        "intervals": 114,
+        "intervals": 110,
         "p95GapMs": 16.8,
-        "maxGapMs": 33.3
+        "maxGapMs": 50
       },
       "clickToRafMs": 18.9,
       "offscreen": {
         "ms": 1003,
-        "taskMs": 0.57,
-        "taskPercent": 0.06,
+        "taskMs": 0.82,
+        "taskPercent": 0.08,
         "callbacks": 0,
         "layerPaints": 0
       },
       "heapMiB": 2.13,
       "longTasks": [
         [
-          68,
-          107
+          245,
+          52
         ]
       ],
       "shifts": [
         [
-          202,
-          0.0007438578036586935
+          306,
+          0.002850942947115591
+        ]
+      ]
+    },
+    {
+      "build": "reviewed",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "bodyKiB": 558,
+      "transferKiB": 561,
+      "domInteractiveMs": 79.60000000149012,
+      "fcpMs": 356,
+      "lcpMs": 356,
+      "longTasks": [
+        [
+          80,
+          97
+        ]
+      ],
+      "shifts": [
+        [
+          201,
+          0.0017116258409288195
+        ]
+      ]
+    },
+    {
+      "build": "candidate",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "bodyKiB": 266,
+      "transferKiB": 269,
+      "domInteractiveMs": 17.800000000745058,
+      "fcpMs": 316,
+      "readyMs": 309.90000000037253,
+      "firstFrameMs": 383.7000000011176,
+      "lcpMs": 316,
+      "intro": {
+        "ms": 3363,
+        "taskMs": 273.05,
+        "taskPercent": 8.12,
+        "callbacks": 43,
+        "layerPaints": 0,
+        "intervals": 200,
+        "p95GapMs": 16.7,
+        "maxGapMs": 33.3
+      },
+      "idle": {
+        "ms": 603,
+        "taskMs": 0.27,
+        "taskPercent": 0.04,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "open": {
+        "ms": 1885,
+        "taskMs": 195.73,
+        "taskPercent": 10.38,
+        "callbacks": 41,
+        "layerPaints": 0,
+        "intervals": 110,
+        "p95GapMs": 16.8,
+        "maxGapMs": 50
+      },
+      "clickToRafMs": 25.5,
+      "offscreen": {
+        "ms": 1019,
+        "taskMs": 5.83,
+        "taskPercent": 0.57,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "heapMiB": 2.13,
+      "longTasks": [
+        [
+          125,
+          171
+        ]
+      ],
+      "shifts": [
+        [
+          307,
+          0.0006847916800625857
         ]
       ]
     },
@@ -486,16 +321,16 @@
       "dpr": 1,
       "chromium": "156.0.8078.79",
       "route": "/",
-      "bodyKiB": 558,
-      "transferKiB": 561,
-      "domInteractiveMs": 148.40000000223517,
-      "fcpMs": 360,
-      "lcpMs": 360,
+      "bodyKiB": 572,
+      "transferKiB": 575,
+      "domInteractiveMs": 176.80000000074506,
+      "fcpMs": 264,
+      "lcpMs": 264,
       "longTasks": [],
       "shifts": [
         [
-          362,
-          0.0011041620450745885
+          242,
+          0.001042391385888203
         ]
       ]
     },
@@ -507,57 +342,53 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/company/",
-      "bodyKiB": 223,
-      "transferKiB": 226,
-      "domInteractiveMs": 33.80000000074506,
-      "fcpMs": 212,
-      "readyMs": 195.39999999850988,
-      "firstFrameMs": 261.19999999925494,
-      "lcpMs": 212,
+      "bodyKiB": 227,
+      "transferKiB": 230,
+      "domInteractiveMs": 37.09999999962747,
+      "fcpMs": 148,
+      "readyMs": 148.39999999850988,
+      "firstFrameMs": 154.5,
+      "lcpMs": 148,
       "intro": {
-        "ms": 3354,
-        "taskMs": 112.99,
-        "taskPercent": 3.37,
+        "ms": 3359,
+        "taskMs": 120.89,
+        "taskPercent": 3.6,
         "callbacks": 45,
         "layerPaints": 0,
-        "intervals": 200,
+        "intervals": 201,
         "p95GapMs": 16.7,
         "maxGapMs": 16.8
       },
       "idle": {
-        "ms": 603,
-        "taskMs": 0.29,
-        "taskPercent": 0.05,
+        "ms": 616,
+        "taskMs": 0.86,
+        "taskPercent": 0.14,
         "callbacks": 0,
         "layerPaints": 0
       },
       "open": {
-        "ms": 1887,
-        "taskMs": 121.86,
-        "taskPercent": 6.46,
+        "ms": 1893,
+        "taskMs": 157.26,
+        "taskPercent": 8.31,
         "callbacks": 44,
         "layerPaints": 0,
-        "intervals": 113,
-        "p95GapMs": 16.8,
+        "intervals": 114,
+        "p95GapMs": 16.7,
         "maxGapMs": 16.8
       },
-      "clickToRafMs": 17,
+      "clickToRafMs": 22.8,
       "offscreen": {
         "ms": 1003,
-        "taskMs": 0.59,
-        "taskPercent": 0.06,
+        "taskMs": 0.82,
+        "taskPercent": 0.08,
         "callbacks": 0,
         "layerPaints": 0
       },
-      "heapMiB": 2.11,
+      "heapMiB": 2.12,
       "longTasks": [
         [
-          106,
-          85
-        ],
-        [
-          195,
-          65
+          75,
+          72
         ]
       ],
       "shifts": []
@@ -570,12 +401,17 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/",
-      "bodyKiB": 335,
-      "transferKiB": 338,
-      "domInteractiveMs": 59.69999999925494,
-      "fcpMs": 188,
-      "lcpMs": 188,
-      "longTasks": [],
+      "bodyKiB": 349,
+      "transferKiB": 352,
+      "domInteractiveMs": 40.5,
+      "fcpMs": 192,
+      "lcpMs": 192,
+      "longTasks": [
+        [
+          605,
+          54
+        ]
+      ],
       "shifts": []
     },
     {
@@ -586,41 +422,121 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/company/",
-      "bodyKiB": 227,
-      "transferKiB": 230,
-      "domInteractiveMs": 27.699999999254942,
-      "fcpMs": 208,
-      "readyMs": 142,
-      "firstFrameMs": 146.30000000074506,
-      "lcpMs": 208,
+      "bodyKiB": 223,
+      "transferKiB": 226,
+      "domInteractiveMs": 43.29999999888241,
+      "fcpMs": 168,
+      "readyMs": 145.2999999988824,
+      "firstFrameMs": 153,
+      "lcpMs": 168,
       "intro": {
-        "ms": 3355,
-        "taskMs": 673.75,
-        "taskPercent": 20.08,
-        "callbacks": 68,
+        "ms": 3353,
+        "taskMs": 86.67,
+        "taskPercent": 2.58,
+        "callbacks": 39,
         "layerPaints": 0,
-        "intervals": 201,
+        "intervals": 200,
         "p95GapMs": 16.7,
         "maxGapMs": 16.8
       },
       "idle": {
-        "ms": 612,
-        "taskMs": 2.37,
-        "taskPercent": 0.39,
+        "ms": 604,
+        "taskMs": 0.48,
+        "taskPercent": 0.08,
         "callbacks": 0,
         "layerPaints": 0
       },
       "open": {
-        "ms": 1900,
-        "taskMs": 454.64,
-        "taskPercent": 23.93,
-        "callbacks": 70,
+        "ms": 1889,
+        "taskMs": 137.9,
+        "taskPercent": 7.3,
+        "callbacks": 44,
         "layerPaints": 0,
         "intervals": 114,
-        "p95GapMs": 16.8,
+        "p95GapMs": 16.7,
         "maxGapMs": 16.8
       },
-      "clickToRafMs": 12.9,
+      "clickToRafMs": 16.9,
+      "offscreen": {
+        "ms": 1009,
+        "taskMs": 2.72,
+        "taskPercent": 0.27,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "heapMiB": 2.11,
+      "longTasks": [
+        [
+          85,
+          58
+        ]
+      ],
+      "shifts": []
+    },
+    {
+      "build": "reviewed",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "bodyKiB": 335,
+      "transferKiB": 338,
+      "domInteractiveMs": 55.80000000074506,
+      "fcpMs": 272,
+      "lcpMs": 272,
+      "longTasks": [
+        [
+          78,
+          86
+        ]
+      ],
+      "shifts": []
+    },
+    {
+      "build": "candidate",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/company/",
+      "bodyKiB": 266,
+      "transferKiB": 269,
+      "domInteractiveMs": 61.40000000037253,
+      "fcpMs": 316,
+      "readyMs": 229.90000000037253,
+      "firstFrameMs": 292.19999999925494,
+      "lcpMs": 316,
+      "intro": {
+        "ms": 3355,
+        "taskMs": 177.54,
+        "taskPercent": 5.29,
+        "callbacks": 42,
+        "layerPaints": 0,
+        "intervals": 200,
+        "p95GapMs": 16.8,
+        "maxGapMs": 33.4
+      },
+      "idle": {
+        "ms": 603,
+        "taskMs": 0.58,
+        "taskPercent": 0.1,
+        "callbacks": 0,
+        "layerPaints": 0
+      },
+      "open": {
+        "ms": 1881,
+        "taskMs": 208.72,
+        "taskPercent": 11.1,
+        "callbacks": 41,
+        "layerPaints": 0,
+        "intervals": 110,
+        "p95GapMs": 16.8,
+        "maxGapMs": 49.9
+      },
+      "clickToRafMs": 22,
       "offscreen": {
         "ms": 1003,
         "taskMs": 0.78,
@@ -628,103 +544,43 @@
         "callbacks": 0,
         "layerPaints": 0
       },
-      "heapMiB": 2.14,
+      "heapMiB": 2.13,
       "longTasks": [
         [
-          57,
-          66
+          62,
+          134
         ]
       ],
-      "shifts": []
-    },
-    {
-      "build": "reviewed",
-      "run": 2,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 342,
-      "transferKiB": 345,
-      "domInteractiveMs": 47.899999998509884,
-      "fcpMs": 196,
-      "lcpMs": 196,
-      "longTasks": [],
-      "shifts": []
-    },
-    {
-      "build": "early",
-      "run": 2,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/company/",
-      "bodyKiB": 221,
-      "transferKiB": 224,
-      "domInteractiveMs": 51.600000001490116,
-      "fcpMs": 156,
-      "readyMs": 177.90000000223517,
-      "firstFrameMs": 181.90000000223517,
-      "lcpMs": 208,
-      "intro": {
-        "ms": 3354,
-        "taskMs": 366.6,
-        "taskPercent": 10.93,
-        "callbacks": 69,
-        "layerPaints": 0,
-        "intervals": 200,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
-      },
-      "idle": {
-        "ms": 614,
-        "taskMs": 0.4,
-        "taskPercent": 0.07,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "open": {
-        "ms": 1890,
-        "taskMs": 310.61,
-        "taskPercent": 16.43,
-        "callbacks": 70,
-        "layerPaints": 0,
-        "intervals": 114,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
-      },
-      "clickToRafMs": 13.6,
-      "offscreen": {
-        "ms": 1003,
-        "taskMs": 0.66,
-        "taskPercent": 0.07,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "heapMiB": 2.14,
-      "longTasks": [],
-      "shifts": []
-    },
-    {
-      "build": "early",
-      "run": 2,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 336,
-      "transferKiB": 339,
-      "domInteractiveMs": 82.19999999925494,
-      "fcpMs": 232,
-      "lcpMs": 232,
-      "longTasks": [],
-      "shifts": []
+      "shifts": [
+        [
+          226,
+          0.0006847916800625857
+        ]
+      ]
     },
     {
       "build": "candidate",
+      "run": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "route": "/",
+      "bodyKiB": 572,
+      "transferKiB": 575,
+      "domInteractiveMs": 63,
+      "fcpMs": 276,
+      "lcpMs": 276,
+      "longTasks": [],
+      "shifts": [
+        [
+          193,
+          0.001042391385888203
+        ]
+      ]
+    },
+    {
+      "build": "reviewed",
       "run": 2,
       "width": 1440,
       "height": 900,
@@ -733,62 +589,66 @@
       "route": "/company/",
       "bodyKiB": 262,
       "transferKiB": 265,
-      "domInteractiveMs": 23.100000001490116,
-      "fcpMs": 372,
-      "readyMs": 186.19999999925494,
-      "firstFrameMs": 198.19999999925494,
-      "lcpMs": 372,
+      "domInteractiveMs": 57.5,
+      "fcpMs": 380,
+      "readyMs": 181.30000000074506,
+      "firstFrameMs": 257.90000000037253,
+      "lcpMs": 380,
       "intro": {
-        "ms": 3363,
-        "taskMs": 196.47,
-        "taskPercent": 5.84,
+        "ms": 3355,
+        "taskMs": 167.84,
+        "taskPercent": 5,
         "callbacks": 43,
         "layerPaints": 0,
-        "intervals": 202,
-        "p95GapMs": 16.7,
+        "intervals": 200,
+        "p95GapMs": 16.8,
         "maxGapMs": 16.8
       },
       "idle": {
-        "ms": 603,
-        "taskMs": 0.48,
+        "ms": 602,
+        "taskMs": 0.49,
         "taskPercent": 0.08,
         "callbacks": 0,
         "layerPaints": 0
       },
       "open": {
-        "ms": 1891,
-        "taskMs": 169.23,
-        "taskPercent": 8.95,
-        "callbacks": 42,
+        "ms": 1895,
+        "taskMs": 177.87,
+        "taskPercent": 9.39,
+        "callbacks": 43,
         "layerPaints": 0,
-        "intervals": 111,
+        "intervals": 113,
         "p95GapMs": 16.7,
-        "maxGapMs": 33.4
+        "maxGapMs": 33.3
       },
-      "clickToRafMs": 17.7,
+      "clickToRafMs": 18.8,
       "offscreen": {
-        "ms": 1003,
-        "taskMs": 0.66,
-        "taskPercent": 0.07,
+        "ms": 1004,
+        "taskMs": 0.88,
+        "taskPercent": 0.09,
         "callbacks": 0,
         "layerPaints": 0
       },
       "heapMiB": 2.13,
       "longTasks": [
         [
-          51,
-          117
+          58,
+          104
+        ],
+        [
+          180,
+          73
         ]
       ],
       "shifts": [
         [
-          234,
+          267,
           0.0007438578036586935
         ]
       ]
     },
     {
-      "build": "candidate",
+      "build": "reviewed",
       "run": 2,
       "width": 1440,
       "height": 900,
@@ -797,192 +657,14 @@
       "route": "/",
       "bodyKiB": 558,
       "transferKiB": 561,
-      "domInteractiveMs": 50.600000001490116,
-      "fcpMs": 308,
-      "lcpMs": 308,
+      "domInteractiveMs": 63.5,
+      "fcpMs": 264,
+      "lcpMs": 264,
       "longTasks": [],
       "shifts": [
         [
-          269,
-          0.0011041620450745885
-        ]
-      ]
-    },
-    {
-      "build": "reviewed",
-      "run": 2,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/company/",
-      "bodyKiB": 266,
-      "transferKiB": 269,
-      "domInteractiveMs": 24.699999999254942,
-      "fcpMs": 248,
-      "readyMs": 244.09999999776483,
-      "firstFrameMs": 316.8999999985099,
-      "lcpMs": 248,
-      "intro": {
-        "ms": 3360,
-        "taskMs": 875,
-        "taskPercent": 26.04,
-        "callbacks": 52,
-        "layerPaints": 0,
-        "intervals": 196,
-        "p95GapMs": 16.8,
-        "maxGapMs": 33.3
-      },
-      "idle": {
-        "ms": 603,
-        "taskMs": 0.48,
-        "taskPercent": 0.08,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "open": {
-        "ms": 1888,
-        "taskMs": 810.11,
-        "taskPercent": 42.9,
-        "callbacks": 67,
-        "layerPaints": 0,
-        "intervals": 110,
-        "p95GapMs": 16.7,
-        "maxGapMs": 50
-      },
-      "clickToRafMs": 15.6,
-      "offscreen": {
-        "ms": 1003,
-        "taskMs": 0.87,
-        "taskPercent": 0.09,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "heapMiB": 2.15,
-      "longTasks": [
-        [
-          151,
-          71
-        ],
-        [
-          444,
-          72
-        ],
-        [
-          543,
-          55
-        ]
-      ],
-      "shifts": [
-        [
-          233,
-          0.0030149128980597353
-        ]
-      ]
-    },
-    {
-      "build": "reviewed",
-      "run": 2,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 564,
-      "transferKiB": 567,
-      "domInteractiveMs": 72.10000000149012,
-      "fcpMs": 288,
-      "lcpMs": 288,
-      "longTasks": [],
-      "shifts": [
-        [
-          272,
-          0.0011041620450745885
-        ]
-      ]
-    },
-    {
-      "build": "early",
-      "run": 2,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/company/",
-      "bodyKiB": 260,
-      "transferKiB": 263,
-      "domInteractiveMs": 33.899999998509884,
-      "fcpMs": 276,
-      "readyMs": 175.59999999776483,
-      "firstFrameMs": 230.89999999850988,
-      "lcpMs": 276,
-      "intro": {
-        "ms": 3360,
-        "taskMs": 665.62,
-        "taskPercent": 19.81,
-        "callbacks": 65,
-        "layerPaints": 0,
-        "intervals": 201,
-        "p95GapMs": 16.7,
-        "maxGapMs": 16.8
-      },
-      "idle": {
-        "ms": 603,
-        "taskMs": 0.51,
-        "taskPercent": 0.08,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "open": {
-        "ms": 1900,
-        "taskMs": 517.85,
-        "taskPercent": 27.26,
-        "callbacks": 68,
-        "layerPaints": 0,
-        "intervals": 112,
-        "p95GapMs": 16.8,
-        "maxGapMs": 33.4
-      },
-      "clickToRafMs": 13,
-      "offscreen": {
-        "ms": 1003,
-        "taskMs": 0.74,
-        "taskPercent": 0.07,
-        "callbacks": 0,
-        "layerPaints": 0
-      },
-      "heapMiB": 2.15,
-      "longTasks": [],
-      "shifts": [
-        [
-          232,
-          0.0008448859404471023
-        ]
-      ]
-    },
-    {
-      "build": "early",
-      "run": 2,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "route": "/",
-      "bodyKiB": 559,
-      "transferKiB": 562,
-      "domInteractiveMs": 73.10000000149012,
-      "fcpMs": 488,
-      "lcpMs": 488,
-      "longTasks": [
-        [
-          77,
-          205
-        ]
-      ],
-      "shifts": [
-        [
-          350,
-          0.0017280991291313014
+          174,
+          0.0016779263720100308
         ]
       ]
     }
@@ -995,39 +677,11 @@
       "height": 844,
       "dpr": 2,
       "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 12.74,
-      "distancePx": 1756,
-      "intervals": 358,
-      "p95ms": 16.7,
-      "over50ms": 0,
-      "chapters": [
-        "01",
-        "02",
-        "03",
-        "04"
-      ],
-      "quiet": 0,
-      "longTasksMs": [
-        55
-      ],
-      "deferred": [],
-      "canvas": [
-        708,
-        590
-      ]
-    },
-    {
-      "build": "candidate",
-      "run": 1,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 14.98,
+      "scrollTaskPercent": 16.14,
       "distancePx": 1770,
-      "intervals": 359,
-      "p95ms": 16.7,
-      "over50ms": 0,
+      "intervals": 351,
+      "p95ms": 16.8,
+      "over50ms": 1,
       "chapters": [
         "01",
         "02",
@@ -1060,15 +714,15 @@
       ]
     },
     {
-      "build": "reviewed",
+      "build": "candidate",
       "run": 1,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
       "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 18.09,
-      "distancePx": 2320,
-      "intervals": 361,
+      "scrollTaskPercent": 30.16,
+      "distancePx": 1421,
+      "intervals": 360,
       "p95ms": 16.8,
       "over50ms": 0,
       "chapters": [
@@ -1081,20 +735,20 @@
       "longTasksMs": [],
       "deferred": [],
       "canvas": [
-        960,
-        800
+        708,
+        590
       ]
     },
     {
-      "build": "candidate",
+      "build": "reviewed",
       "run": 1,
       "width": 1440,
       "height": 900,
       "dpr": 1,
       "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 20.13,
+      "scrollTaskPercent": 20.64,
       "distancePx": 2331,
-      "intervals": 356,
+      "intervals": 358,
       "p95ms": 16.8,
       "over50ms": 0,
       "chapters": [
@@ -1130,15 +784,71 @@
     },
     {
       "build": "candidate",
+      "run": 1,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 59.06,
+      "distancePx": 2272,
+      "intervals": 351,
+      "p95ms": 16.8,
+      "over50ms": 1,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0,
+      "longTasksMs": [],
+      "deferred": [],
+      "canvas": [
+        960,
+        800
+      ]
+    },
+    {
+      "build": "candidate",
       "run": 2,
       "width": 390,
       "height": 844,
       "dpr": 2,
       "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 15.64,
-      "distancePx": 1770,
-      "intervals": 356,
+      "scrollTaskPercent": 36,
+      "distancePx": 1421,
+      "intervals": 348,
       "p95ms": 16.8,
+      "over50ms": 3,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0,
+      "longTasksMs": [
+        52,
+        87,
+        59
+      ],
+      "deferred": [],
+      "canvas": [
+        708,
+        590
+      ]
+    },
+    {
+      "build": "reviewed",
+      "run": 2,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 17.76,
+      "distancePx": 1770,
+      "intervals": 361,
+      "p95ms": 16.7,
       "over50ms": 0,
       "chapters": [
         "01",
@@ -1172,16 +882,16 @@
       ]
     },
     {
-      "build": "reviewed",
+      "build": "candidate",
       "run": 2,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
       "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 12.71,
-      "distancePx": 1756,
-      "intervals": 356,
-      "p95ms": 16.8,
+      "scrollTaskPercent": 53.52,
+      "distancePx": 2272,
+      "intervals": 361,
+      "p95ms": 16.7,
       "over50ms": 0,
       "chapters": [
         "01",
@@ -1193,21 +903,64 @@
       "longTasksMs": [],
       "deferred": [],
       "canvas": [
-        708,
-        590
+        960,
+        800
       ]
     },
     {
-      "build": "candidate",
+      "build": "reviewed",
       "run": 2,
       "width": 1440,
       "height": 900,
       "dpr": 1,
       "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 22.75,
+      "scrollTaskPercent": 22.32,
       "distancePx": 2331,
-      "intervals": 354,
+      "intervals": 359,
       "p95ms": 16.7,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0,
+      "longTasksMs": [],
+      "deferred": [
+        [
+          "study-0.webp",
+          267976
+        ],
+        [
+          "study-1.webp",
+          222346
+        ],
+        [
+          "study-2.webp",
+          319556
+        ],
+        [
+          "study-3.webp",
+          161720
+        ]
+      ],
+      "canvas": [
+        960,
+        800
+      ]
+    },
+    {
+      "build": "reviewed",
+      "run": 3,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 17.43,
+      "distancePx": 1770,
+      "intervals": 354,
+      "p95ms": 16.8,
       "over50ms": 1,
       "chapters": [
         "01",
@@ -1217,103 +970,8 @@
       ],
       "quiet": 0,
       "longTasksMs": [
-        67
+        60
       ],
-      "deferred": [
-        [
-          "study-0.webp",
-          267976
-        ],
-        [
-          "study-1.webp",
-          222346
-        ],
-        [
-          "study-2.webp",
-          319556
-        ],
-        [
-          "study-3.webp",
-          161720
-        ]
-      ],
-      "canvas": [
-        960,
-        800
-      ]
-    },
-    {
-      "build": "reviewed",
-      "run": 2,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 22.96,
-      "distancePx": 2320,
-      "intervals": 359,
-      "p95ms": 16.7,
-      "over50ms": 0,
-      "chapters": [
-        "01",
-        "02",
-        "03",
-        "04"
-      ],
-      "quiet": 0,
-      "longTasksMs": [],
-      "deferred": [],
-      "canvas": [
-        960,
-        800
-      ]
-    },
-    {
-      "build": "reviewed",
-      "run": 3,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 17.51,
-      "distancePx": 1756,
-      "intervals": 358,
-      "p95ms": 16.8,
-      "over50ms": 0,
-      "chapters": [
-        "01",
-        "02",
-        "03",
-        "04"
-      ],
-      "quiet": 0,
-      "longTasksMs": [],
-      "deferred": [],
-      "canvas": [
-        708,
-        590
-      ]
-    },
-    {
-      "build": "candidate",
-      "run": 3,
-      "width": 390,
-      "height": 844,
-      "dpr": 2,
-      "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 20.94,
-      "distancePx": 1770,
-      "intervals": 361,
-      "p95ms": 16.7,
-      "over50ms": 0,
-      "chapters": [
-        "01",
-        "02",
-        "03",
-        "04"
-      ],
-      "quiet": 0,
-      "longTasksMs": [],
       "deferred": [
         [
           "study-0-small.webp",
@@ -1338,14 +996,40 @@
       ]
     },
     {
+      "build": "candidate",
+      "run": 3,
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 31.95,
+      "distancePx": 1421,
+      "intervals": 361,
+      "p95ms": 16.8,
+      "over50ms": 0,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0,
+      "longTasksMs": [],
+      "deferred": [],
+      "canvas": [
+        708,
+        590
+      ]
+    },
+    {
       "build": "reviewed",
       "run": 3,
       "width": 1440,
       "height": 900,
       "dpr": 1,
       "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 19.43,
-      "distancePx": 2320,
+      "scrollTaskPercent": 21.09,
+      "distancePx": 2331,
       "intervals": 360,
       "p95ms": 16.7,
       "over50ms": 0,
@@ -1357,32 +1041,6 @@
       ],
       "quiet": 0,
       "longTasksMs": [],
-      "deferred": [],
-      "canvas": [
-        960,
-        800
-      ]
-    },
-    {
-      "build": "candidate",
-      "run": 3,
-      "width": 1440,
-      "height": 900,
-      "dpr": 1,
-      "chromium": "156.0.8078.79",
-      "scrollTaskPercent": 22.01,
-      "distancePx": 2331,
-      "intervals": 357,
-      "p95ms": 16.8,
-      "over50ms": 0,
-      "chapters": [
-        "01",
-        "02",
-        "03",
-        "04"
-      ],
-      "quiet": 0,
-      "longTasksMs": [],
       "deferred": [
         [
           "study-0.webp",
@@ -1401,6 +1059,34 @@
           161720
         ]
       ],
+      "canvas": [
+        960,
+        800
+      ]
+    },
+    {
+      "build": "candidate",
+      "run": 3,
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "chromium": "156.0.8078.79",
+      "scrollTaskPercent": 55.86,
+      "distancePx": 2272,
+      "intervals": 352,
+      "p95ms": 16.8,
+      "over50ms": 2,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "quiet": 0,
+      "longTasksMs": [
+        87
+      ],
+      "deferred": [],
       "canvas": [
         960,
         800
@@ -1417,64 +1103,84 @@
         [
           "withdraw",
           "ViewTimeline",
-          "-28.7556%"
+          "-25.9047%"
         ],
         [
           "lift-signal",
           "ViewTimeline",
-          "-28.7556%"
+          "-25.9047%"
         ],
         [
           "turn-scale",
           "ViewTimeline",
-          "-28.7556%"
+          "-25.9047%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-2.28145%"
+          "-1.82339%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-7.25207%"
+          "-8.33355%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-7.25207%"
+          "-8.33355%"
+        ],
+        [
+          "read-in",
+          "ViewTimeline",
+          "-1.82339%"
+        ],
+        [
+          "read-in",
+          "ViewTimeline",
+          "-8.33355%"
         ]
       ],
       "after": [
         [
           "withdraw",
           "ViewTimeline",
-          "-28.7556%"
+          "-25.9047%"
         ],
         [
           "lift-signal",
           "ViewTimeline",
-          "-28.7556%"
+          "-25.9047%"
         ],
         [
           "turn-scale",
           "ViewTimeline",
-          "-28.7556%"
+          "-25.9047%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-2.28145%"
+          "-1.82339%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-7.25207%"
+          "-8.33355%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-7.25207%"
+          "-8.33355%"
+        ],
+        [
+          "read-in",
+          "ViewTimeline",
+          "-1.82339%"
+        ],
+        [
+          "read-in",
+          "ViewTimeline",
+          "-8.33355%"
         ]
       ]
     },
@@ -1510,17 +1216,27 @@
         [
           "read-in",
           "ViewTimeline",
-          "-3.08844%"
+          "-2.86146%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-8.32167%"
+          "-9.50566%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-8.32167%"
+          "-9.50566%"
+        ],
+        [
+          "read-in",
+          "ViewTimeline",
+          "-2.86146%"
+        ],
+        [
+          "read-in",
+          "ViewTimeline",
+          "-9.50566%"
         ]
       ],
       "after": [
@@ -1542,17 +1258,27 @@
         [
           "read-in",
           "ViewTimeline",
-          "-3.08844%"
+          "-2.86146%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-8.32167%"
+          "-9.50566%"
         ],
         [
           "read-in",
           "ViewTimeline",
-          "-8.32167%"
+          "-9.50566%"
+        ],
+        [
+          "read-in",
+          "ViewTimeline",
+          "-2.86146%"
+        ],
+        [
+          "read-in",
+          "ViewTimeline",
+          "-9.50566%"
         ]
       ]
     },
@@ -1571,10 +1297,8 @@
       "width": 390,
       "height": 844,
       "dpr": 2,
-      "kiB": 164,
-      "art": [
-        "fork-small.webp"
-      ],
+      "kiB": 139,
+      "art": [],
       "deferred": []
     },
     {
@@ -1582,8 +1306,9 @@
       "width": 390,
       "height": 844,
       "dpr": 2,
-      "kiB": 151,
+      "kiB": 187,
       "art": [
+        "research-small.webp",
         "strip-1.webp",
         "strip-2.webp",
         "strip-3.webp",
@@ -1593,15 +1318,15 @@
       "deferred": [
         [
           "section-2.webp",
-          47452
+          80252
         ],
         [
           "section-3.webp",
-          24982
+          49456
         ],
         [
           "section-4.webp",
-          24870
+          53898
         ]
       ]
     },
@@ -1610,7 +1335,7 @@
       "width": 390,
       "height": 844,
       "dpr": 2,
-      "kiB": 223,
+      "kiB": 227,
       "art": [
         "hand-small.webp",
         "boundary.webp"
@@ -1622,7 +1347,7 @@
       "width": 390,
       "height": 844,
       "dpr": 2,
-      "kiB": 107,
+      "kiB": 103,
       "art": [],
       "deferred": []
     },
@@ -1631,10 +1356,8 @@
       "width": 390,
       "height": 844,
       "dpr": 2,
-      "kiB": 221,
-      "art": [
-        "relay-small.webp"
-      ],
+      "kiB": 100,
+      "art": [],
       "deferred": []
     },
     {
@@ -1642,7 +1365,7 @@
       "width": 390,
       "height": 844,
       "dpr": 2,
-      "kiB": 74,
+      "kiB": 94,
       "art": [],
       "deferred": []
     },
@@ -1651,7 +1374,7 @@
       "width": 390,
       "height": 844,
       "dpr": 2,
-      "kiB": 99,
+      "kiB": 95,
       "art": [],
       "deferred": []
     },
@@ -1660,10 +1383,8 @@
       "width": 1440,
       "height": 900,
       "dpr": 1,
-      "kiB": 283,
-      "art": [
-        "fork.webp"
-      ],
+      "kiB": 139,
+      "art": [],
       "deferred": []
     },
     {
@@ -1671,11 +1392,12 @@
       "width": 1440,
       "height": 900,
       "dpr": 1,
-      "kiB": 197,
+      "kiB": 286,
       "art": [
+        "research.webp",
+        "strip-1.webp",
         "strip-2.webp",
         "strip-3.webp",
-        "strip-1.webp",
         "strip-4.webp",
         "section-1.webp",
         "section-2.webp"
@@ -1683,11 +1405,11 @@
       "deferred": [
         [
           "section-3.webp",
-          24982
+          49456
         ],
         [
           "section-4.webp",
-          24870
+          53898
         ]
       ]
     },
@@ -1696,7 +1418,7 @@
       "width": 1440,
       "height": 900,
       "dpr": 1,
-      "kiB": 262,
+      "kiB": 266,
       "art": [
         "hand.webp",
         "boundary.webp"
@@ -1708,7 +1430,7 @@
       "width": 1440,
       "height": 900,
       "dpr": 1,
-      "kiB": 107,
+      "kiB": 103,
       "art": [],
       "deferred": []
     },
@@ -1717,10 +1439,8 @@
       "width": 1440,
       "height": 900,
       "dpr": 1,
-      "kiB": 373,
-      "art": [
-        "relay.webp"
-      ],
+      "kiB": 100,
+      "art": [],
       "deferred": []
     },
     {
@@ -1728,7 +1448,7 @@
       "width": 1440,
       "height": 900,
       "dpr": 1,
-      "kiB": 74,
+      "kiB": 94,
       "art": [],
       "deferred": []
     },
@@ -1737,7 +1457,7 @@
       "width": 1440,
       "height": 900,
       "dpr": 1,
-      "kiB": 99,
+      "kiB": 95,
       "art": [],
       "deferred": []
     }
@@ -1749,12 +1469,12 @@
       "dpr": 2,
       "path": "technology",
       "samples": [
+        46,
+        46,
         45,
-        45,
-        47,
-        47,
-        47,
-        45
+        42,
+        46,
+        46
       ],
       "active": []
     },
@@ -1765,16 +1485,18 @@
       "path": "company",
       "samples": [
         46,
-        62,
-        60,
-        61,
-        62,
-        62
+        43,
+        41,
+        43,
+        44,
+        45
       ],
       "active": [
         "withdraw",
         "lift-signal",
         "turn-scale",
+        "read-in",
+        "read-in",
         "read-in",
         "read-in",
         "read-in"
@@ -1787,11 +1509,11 @@
       "path": "technology",
       "samples": [
         30,
-        30,
+        23,
         28,
-        26,
-        28,
-        30
+        29,
+        29,
+        29
       ],
       "active": []
     },
@@ -1801,17 +1523,19 @@
       "dpr": 1,
       "path": "company",
       "samples": [
-        44,
-        23,
-        23,
-        22,
-        24,
-        27
+        64,
+        26,
+        27,
+        26,
+        26,
+        23
       ],
       "active": [
         "withdraw",
         "lift-signal",
         "turn-scale",
+        "read-in",
+        "read-in",
         "read-in",
         "read-in",
         "read-in"
@@ -1822,7 +1546,7 @@
     {
       "opened": false,
       "before": 1,
-      "after": 1.40007746219635
+      "after": 1.4000775814056396
     },
     {
       "opened": true,
@@ -1839,26 +1563,22 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/",
-      "lcpMs": 2036,
+      "lcpMs": 1980,
       "shifts": [
         [
-          1711,
-          0.00130867116323023
+          1606,
+          0.0017195176980727622
         ]
       ],
       "tasks": [
         [
-          1813,
-          77
-        ],
-        [
-          1891,
-          70
+          1741,
+          51
         ]
       ],
-      "destinationMs": 1970,
-      "clickToTwoCallbacksMs": 37,
-      "fcpMs": 1080,
+      "destinationMs": 1840,
+      "clickToTwoCallbacksMs": 53,
+      "fcpMs": 972,
       "requests": 10
     },
     {
@@ -1869,54 +1589,17 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/company/",
-      "lcpMs": 1064,
-      "shifts": [
-        [
-          1598,
-          0.0004036201189124809
-        ]
-      ],
+      "lcpMs": 1152,
+      "shifts": [],
       "tasks": [
         [
-          1029,
-          62
-        ],
-        [
-          1167,
-          56
-        ],
-        [
-          1229,
-          55
-        ],
-        [
-          1346,
-          52
-        ],
-        [
-          1470,
-          65
-        ],
-        [
-          1587,
-          60
-        ],
-        [
-          2490,
-          52
-        ],
-        [
-          3629,
-          51
-        ],
-        [
-          3683,
-          54
+          979,
+          109
         ]
       ],
-      "destinationMs": 1127,
-      "clickToTwoCallbacksMs": 98,
-      "fcpMs": 1064,
+      "destinationMs": 1114,
+      "clickToTwoCallbacksMs": 83,
+      "fcpMs": 1004,
       "requests": 11
     },
     {
@@ -1927,26 +1610,17 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/",
-      "lcpMs": 1952,
+      "lcpMs": 2052,
       "shifts": [
         [
-          1626,
-          0.0017195176980727622
+          1661,
+          0.0012474179729322493
         ]
       ],
-      "tasks": [
-        [
-          1728,
-          63
-        ],
-        [
-          1793,
-          71
-        ]
-      ],
-      "destinationMs": 1867,
-      "clickToTwoCallbacksMs": 38,
-      "fcpMs": 1004,
+      "tasks": [],
+      "destinationMs": 1968,
+      "clickToTwoCallbacksMs": 28,
+      "fcpMs": 988,
       "requests": 10
     },
     {
@@ -1958,24 +1632,19 @@
       "chromium": "156.0.8078.79",
       "route": "/company/",
       "lcpMs": 1092,
-      "shifts": [
-        [
-          1564,
-          0.0004036201189124809
-        ]
-      ],
+      "shifts": [],
       "tasks": [
         [
-          1054,
-          103
+          1065,
+          76
         ],
         [
-          1903,
-          65
+          1896,
+          107
         ]
       ],
-      "destinationMs": 1177,
-      "clickToTwoCallbacksMs": 48,
+      "destinationMs": 1145,
+      "clickToTwoCallbacksMs": 54,
       "fcpMs": 1092,
       "requests": 11
     },
@@ -1987,30 +1656,22 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/",
-      "lcpMs": 1968,
+      "lcpMs": 2040,
       "shifts": [
         [
-          1631,
-          0.0017195176980727622
+          1703,
+          0.0012474179729322493
         ]
       ],
       "tasks": [
         [
-          1735,
-          58
-        ],
-        [
-          1794,
-          56
-        ],
-        [
-          5074,
-          66
+          1871,
+          57
         ]
       ],
-      "destinationMs": 1854,
-      "clickToTwoCallbacksMs": 42,
-      "fcpMs": 1024,
+      "destinationMs": 1979,
+      "clickToTwoCallbacksMs": 37,
+      "fcpMs": 1072,
       "requests": 10
     },
     {
@@ -2021,22 +1682,25 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/company/",
-      "lcpMs": 1092,
-      "shifts": [
-        [
-          1491,
-          0.0004036201189124809
-        ]
-      ],
+      "lcpMs": 1056,
+      "shifts": [],
       "tasks": [
         [
-          956,
-          82
+          1028,
+          87
+        ],
+        [
+          1888,
+          79
+        ],
+        [
+          3981,
+          97
         ]
       ],
-      "destinationMs": 1041,
-      "clickToTwoCallbacksMs": 60,
-      "fcpMs": 980,
+      "destinationMs": 1120,
+      "clickToTwoCallbacksMs": 79,
+      "fcpMs": 1056,
       "requests": 11
     },
     {
@@ -2047,30 +1711,17 @@
       "dpr": 2,
       "chromium": "156.0.8078.79",
       "route": "/",
-      "lcpMs": 1996,
+      "lcpMs": 1976,
       "shifts": [
         [
-          1679,
-          0.00130867116323023
+          1648,
+          0.0017195176980727622
         ]
       ],
-      "tasks": [
-        [
-          1801,
-          56
-        ],
-        [
-          1857,
-          57
-        ],
-        [
-          2771,
-          55
-        ]
-      ],
-      "destinationMs": 1920,
-      "clickToTwoCallbacksMs": 36,
-      "fcpMs": 1024,
+      "tasks": [],
+      "destinationMs": 1843,
+      "clickToTwoCallbacksMs": 37,
+      "fcpMs": 968,
       "requests": 10
     },
     {
@@ -2082,28 +1733,19 @@
       "chromium": "156.0.8078.79",
       "route": "/company/",
       "lcpMs": 1144,
-      "shifts": [
-        [
-          1559,
-          0.0004036201189124809
-        ]
-      ],
+      "shifts": [],
       "tasks": [
         [
-          950,
-          98
+          902,
+          167
         ],
         [
-          1303,
-          109
-        ],
-        [
-          3663,
-          50
+          1874,
+          65
         ]
       ],
-      "destinationMs": 1109,
-      "clickToTwoCallbacksMs": 87,
+      "destinationMs": 1114,
+      "clickToTwoCallbacksMs": 50,
       "fcpMs": 1144,
       "requests": 11
     }
@@ -2112,16 +1754,16 @@
     "mobile": {
       "version": "13.8.0",
       "scores": {
-        "performance": 0.98,
+        "performance": 0.97,
         "accessibility": 1,
         "best-practices": 1,
         "seo": 0.58,
         "agentic-browsing": 0.5
       },
       "metrics": {
-        "largest-contentful-paint": 2404.0944,
-        "total-blocking-time": 12,
-        "cumulative-layout-shift": 0.0013664
+        "largest-contentful-paint": 2554.9459,
+        "total-blocking-time": 7,
+        "cumulative-layout-shift": 0.0009919
       },
       "warnings": [],
       "settings": {
@@ -2154,9 +1796,9 @@
         "agentic-browsing": 0.5
       },
       "metrics": {
-        "largest-contentful-paint": 707.3006,
+        "largest-contentful-paint": 744.7406,
         "total-blocking-time": 0,
-        "cumulative-layout-shift": 0.001037
+        "cumulative-layout-shift": 0.0009752
       },
       "warnings": [],
       "settings": {

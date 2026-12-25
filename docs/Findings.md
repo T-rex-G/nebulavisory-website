@@ -1,24 +1,14 @@
-# Does the story make a decision clearer?
+# What changed for a visitor
 
-This is an engineering and visual self-review of the v0.5 candidate. No independent participant study, physical iPhone test or founder approval is implied. Compare the [reviewed checkpoint](https://github.com/T-rex-G/nebulavisory-website/tree/0f905e19c28a80a73379c8856c8e0f88d22b46c0) with the [paired images](../README.md#before-and-after).
+The [reviewed site](https://github.com/T-rex-G/nebulavisory-website/tree/4f0e8de006155a5ac2757276239c652fecde5164) already had a recognizable Iris. Its early message left the reader to work out which security decision the company wanted to improve. The new opening names the starting point. The three links directly below it separate the first focus from future work and open the relevant part of Technology.
 
-## A first visit
-
-- **Who is this for?** The descriptor, headline and next line identify a cybersecurity systems company aiming to uncover risks and verify defenses. An engineer can go straight to Technology. A security lead can read about decision boundaries and recovery. A prospective collaborator can inspect the research questions and use Contact. The first screen works independently of the illustration.
-- **What does the signal mean?** The orange thread marks the path being examined. On Home it follows a request into affected code. In the next scene a request reaches a decoy. That observation warrants investigation. It does not establish intent.
-- **What was verified?** Only one route in the example was tested. The other branches stay unresolved. A proposed isolation step needs separate permission. After a dependency changes, the old evidence may be stale. Restoring the service includes checking both legitimate use and the restriction.
-- **What is real?** The identity, contact information and review site are real. All events, cutaways and explanations are illustrative. The research questions describe interests. There are no customer results, live findings, product demonstrations, published papers or available sign-ups here.
-
-## Visible differences and residual risks
-
-| Review | Decision and remaining concern |
+| Compare | Judgment from the rendered candidate |
 | --- | --- |
-| [Opening](comparisons/hero.webp) and [phone](comparisons/phone-hero.webp) | Keep the detailed silver Iris and use the narrow orange signal for focus and action. The company line and direct destination carry the meaning even if the image is interpreted literally. A reader who associates an eye with surveillance should find no corresponding product promise or camera request. |
-| [Home sequence](comparisons/chapters.mp4) | The path now separates, stops or changes course as the text changes. A crossfade bridges the drawings during travel. The stop and the detour have distinct silhouettes. The decoy still needs the caption to identify it. It would be easy to overread the bright thread as an alert without that text. The story can be skipped or read as static figures. |
-| [Technology](comparisons/technology.webp) and [Research](comparisons/research.webp) | Remove the six-discipline wheel. One dependency is easier to interrogate than an inventory. Places to apply the approach are distinct from methods and authorization. The new drawings can be read at phone scale without tracing fine paths to find an interactive target. The index and expandable readings serve different depths of interest. |
-| [Company](comparisons/company-open.webp) | Keep the hand. The hemispheres now retain depth around a connected core and light changes near the palm. Direct selection is satisfying in the wider composition. On narrow displays the labeled buttons are easier than hitting a thin volume. The illustration needs its sign-in example to explain what a layer represents. |
-| [Menu](comparisons/phone-menu.webp), [closing](comparisons/phone-close.webp) and [footer](comparisons/phone-footer.webp) | A direct route to Contact replaces emphasis on closed enrollment. The negative Iris gives the story a visual ending and a choice of next steps. The lower pages use quieter variations on the same line, including the Trust boundary and separate contact paths. |
+| [Phone opening](comparisons/phone-hero.webp) and [focus areas](comparisons/phone-environments.webp) | The tagline still owns the opening. The next sentence gives an engineer a reason to continue. A closed registration link no longer occupies desktop primary navigation. |
+| [One tested route](comparisons/story-defense.webp) and [the hold](comparisons/story-autonomy.webp) | A single release stays in view while the viewer learns something new about it. The change of angle reveals the route. The striped plane makes a permission decision look different from an observation. The small inscriptions require the caption at phone size. |
+| [Technology](comparisons/technology.webp) and [Worker](previews/phone-worker.webp) | Keeping the same lens position while changing builds lets the visitor discover why a dependency warning alone can mislead. This is the strongest improvement in my review. |
+| [Research](comparisons/research.webp) and [agent question](comparisons/research-autonomy.webp) | The paper index gives the eye a break after the moving assembly. The physical studies suggest tests someone could design. The decoy illustration needs the text to clarify that intent is unknown. |
+| [Company](comparisons/phone-open.webp) | The branches now originate in one record. Selecting a band works at any rotation. The boundaries are easier to follow than separate floating objects, though it takes the example to explain the outer ring. |
+| [Trust](comparisons/trust.webp) and [Contact](comparisons/contact.webp) | Readers can go directly to disclosure or discuss a business problem. The site asks for minimal information and does not accept submissions. |
 
-## Next review
-
-On a real phone, ask a new reader to explain why a decoy contact is ambiguous, whether the agent can isolate the service and what happens after a release. Ask them to find the correct disclosure address without using the illustration. Confirm that they understand access is closed before discussing branding. [Device checklist](Phone.md) · [Measurement limits](Checks.md) · [Publication decisions](Launch.md) · [Earlier review](https://github.com/T-rex-G/nebulavisory-website/blob/0f905e19c28a80a73379c8856c8e0f88d22b46c0/docs/Findings.md)
+This is a heuristic critique. A separate editorial pass caught a deep-link problem. Entering at the second chapter skipped the example heading. Every chapter now visibly says “Example”. No independent customer, disability or comprehension study was conducted. The [review tasks](Brief.md#founder-review) and [device checklist](Phone.md#open-device-checks) remain open.

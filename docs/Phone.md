@@ -3,46 +3,51 @@
 **See Beyond The Unseen**
 Cybersecurity Research & Engineering
 
-[Full phone tour · MP4](motion/phone.mp4) · [Animated WebP](motion/phone.webp) · [Still images](../README.md#opening-frames-and-full-pages)
+[Complete tour · MP4](motion/phone.mp4) · [WebP](motion/phone.webp) · [Stills only](../README.md#opening-frames-and-full-pages) · [Before and after](../README.md#before-and-after)
 
-These are recordings of the compiled website in a Chromium touch viewport at 390 × 844. GitHub displays files and may download the MP4. To see the gestures inline, open the individual WebPs in a browser. The looping clips replay finite interactions. Use the stills above for a motion-free review.
+These are 390 × 844 Chromium touch captures. A GitHub file view can offer a download. Tap an image and choose **Raw** to view the WebP in Safari. GitHub displays the recordings without running the website. The clips repeat for review. The website’s motions settle.
 
-## Start at the eye
+## Opening
 
-[Opening view](previews/phone-home.webp) · [Focus](previews/phone-focused.webp) · [Menu](previews/phone-menu.webp) · [Closing invitation](previews/phone-close.webp)
+[First screen](previews/phone-home.webp) · [Menu](previews/phone-menu.webp) · [Focus areas](comparisons/phone-environments.webp) · [Last invitation](previews/phone-close.webp)
 
-![Pressing Focus reveals the warm fibers inside the Iris, then returns to silver](motion/iris.webp)
+![Focus reveals warm fibers and returns to silver](motion/iris.webp)
 
-## Follow a request
+## Follow one release · 0:11
 
-[Story clip · MP4](comparisons/chapters.mp4) · [Full Home](previews/phone-home-full.webp) · [Compare one scene](comparisons/phone-defense.webp)
+[MP4 excerpt](comparisons/chapters.mp4) · [All four stills in context](previews/phone-home-full.webp) · [Compare the second scene](comparisons/phone-defense.webp)
 
-One route reaches code. A request to a decoy raises a question. A proposed change needs permission. After a dependency changes, the earlier result has to be reconsidered.
+A code change reaches a release. One route is tested. The agent can read the result, but an owner must approve intervention. A later revision needs a fresh check.
 
-![Scrolling through the four readings on the same service](comparisons/chapters.webp)
+![A source plate separates from a build, one route lights up, a hold intervenes and a new revision enters](comparisons/chapters.webp)
 
-## Check the evidence
+## Compare the builds · 0:28
 
-[Technology](previews/phone-technology-full.webp) · [Application contexts](previews/phone-applications.webp) · [Research](previews/phone-research-full.webp)
+[Web](previews/phone-map.webp) · [Worker](previews/phone-worker.webp) · [Restoring access](previews/phone-technology-active.webp) · [Research at 0:52](previews/phone-research-full.webp)
 
-Trace, Validate and Retest change the interpretation of one dependency. Dashed branches preserve the unanswered questions.
+Watch what happens when the visitor keeps **Validate** selected and switches builds. The Worker uses an earlier revision.
 
-![The reader switches between possible paths, a confirmed path and a proposed restriction](motion/map.webp)
+![Changing build and question moves the lens and changes the scope of the evidence](motion/map.webp)
 
-## Inspect the sphere
+## Inspect the sphere · 1:04
 
-[Company clip · MP4](motion/company-phone.mp4) · [Reduced motion](motion/company-reduced.webp) · [Full Company](previews/phone-company-full.webp)
+[MP4](motion/company-phone.mp4) · [Reduced motion](motion/company-reduced.webp) · [No script](previews/company-static.webp) · [Open detail](previews/phone-company-layer.webp)
 
-The hand is a still illustration. The sphere rotates and opens above the palm. Select a volume or its name to see how an unfamiliar sign-in can be interpreted. Reassemble closes the sphere. Reset also restores the initial orientation.
+The sign-in record is in the center. The outer ring represents who can act. Both the illustration and the named buttons select a layer.
 
-![Dragging and separating the sphere, selecting a reading and reassembling the shell](motion/company-phone.webp)
+![Rotation, opening, selection, reassembly and return to the Company text](motion/company-phone.webp)
 
-## Check the next step
+## Decide what to do next
 
-[Trust](previews/phone-trust-full.webp) · [Contact](previews/phone-contact-full.webp) · [Early access](previews/phone-early-access-full.webp) · [Missing page](previews/phone-404.webp)
+[Trust · 1:22](previews/phone-trust-full.webp) · [Contact · 1:29](previews/phone-contact-full.webp) · [Closed access · 1:36](previews/phone-early-access-full.webp) · [404 · 1:41](previews/phone-404.webp)
 
-General inquiries and security reports have separate addresses. Early access is closed. No personal details are requested.
+[Compare the three studies](Brief.md#three-working-studies) · [All recordings and timestamps](../README.md#browser-recordings) · [Qualification](Checks.md)
 
 ## Open device checks
 
-A physical iPhone and a separate accessibility review are still needed. With a locally served build, check Safari in both orientations with the address bar expanded and collapsed, large text, safe areas, pinch zoom and Reduce Motion. Try horizontal drag alongside vertical page scroll, VoiceOver navigation, menu return, selection and reassembly. Repeat after backgrounding the page, then assess sustained heat, frame pacing and battery impact. No device or user study is claimed here.
+On an iPhone 13 with Safari and an authorized local build, record iOS version, zoom, orientation and power mode. No physical phone or human assistive technology session is represented here.
+
+1. Load cold with the browser bars expanded, then collapse them. Check the tagline, initial focus, primary action, safe areas and chapter controls. Repeat in landscape, with large text and at 200% zoom.
+2. With VoiceOver, navigate by heading and link. Open and dismiss the menu. Follow a chapter direct link, go back, switch builds and confirm the new state is spoken. Use named controls to inspect all four layers. Find both contact addresses without sending email.
+3. Verify a vertical swipe scrolls, a horizontal drag rotates, a tap selects and a pinch zooms. Reverse mid-transition, background Safari, restore it and repeat with Reduce Motion and Low Power Mode.
+4. With a fixed brightness and starting charge, repeat the full tour for ten minutes. Compare an idle interval of the same duration. Record stutter, temperature warnings, energy impact and any memory reloads with device tools. Check that returning to an inactive tab does not restart settled motion.

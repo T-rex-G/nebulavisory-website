@@ -1,48 +1,43 @@
-# From observation to action · v0.5
+# A code change, two builds and one decision
 
-## Home · following a change
+## What to look for
 
-The first frame is the original local Iris with HTML copy and links. A finite GSAP sequence animates the optics. Focus reveals warm inner fibers inside a mask. Scrolling draws a narrow bundle across the lens and into a larger field. This is a matched cut. No camera, biometric input or tracking is involved.
+| Scene | What moves and what that means | What stays uncertain or available without motion |
+| --- | --- | --- |
+| [Iris](motion/iris.webp) and [scope](previews/phone-applications.webp) | Focus brings out warm fibers. Scroll magnifies the lens. A separate index identifies software, digital assets and agents by stage. | A metaphor for examining context. No image input. The proposition, links and original macro plate are present immediately. |
+| [Release story](comparisons/chapters.webp) | A marked source line rides above the build record. The camera turns and the assembly opens. A solid line follows the tested path and two dashed paths remain untested. A striped **Hold** plate separates permission to read from permission to act. A replacement revision enters. | The check covers one route in the earlier build. A changed dependency needs another check. No measured security events. All four chapters have a heading, summary and image description. [Static reading](previews/phone-home-full.webp) uses stills of the same model. |
+| [Build comparison](motion/map.webp) | The optical barrel moves along a three-position track. Toggle Web and Worker while keeping the same question. A check in Web gives way to an absent revision in Worker, then a new question on retest. | A path through code alone cannot settle impact. This is an authored SVG illustration. Native buttons or the static reading expose all six explanations. |
+| [Access](previews/desktop-technology-active.webp) | The selected question changes the path through a permission boundary. | Two requests cannot establish a result for every route. Text provides each condition. |
+| [Research](previews/desktop-research-full.webp) | Compare one changed input, one decoy contact, a constrained channel and a restored setting that moved. The page changes from an index to full-sized plates with disclosures. | These are study proposals. The plates stay still so readers can compare the details. Every question has text and a native disclosure. |
+| [Company](motion/company-phone.webp) | A record is the nucleus. The grain of the surface moves aside, revealing forks for competing explanations and paired arcs for independent evidence. The outer rim limits authority. Tap center to edge or use the named controls. | An unusual sign-in alone cannot establish who used an account or authorize suspension. Drag to rotate, or use arrows. Reduced motion changes pose immediately. The [static version](previews/company-static.webp) includes the explanation. |
 
-The [renderer](../scripts/illustrate.mjs) samples deterministic strands with variable winding, depth, junctions and light. It produces a 1440 × 1200 and 744 × 620 exposure for each reading. The [path function](../src/scripts/geometry.ts) also drives the live inspection light. In the first scene one tested route crosses otherwise unresolved branches. In the second, an exceptional request ends at a decoy. The third shows a change held at the permission surface while a read passes. A dashed trace preserves the earlier result as the final path detours around a changed dependency. The [closing print](../src/components/Detail.astro) brings the visitor back to the opening lens.
+The hand is an unchanged generated still. Light on the palm comes from a separate CSS layer. The sphere is a 3D point model rendered onto a transparent plane. There is no rigged hand, real-world tracking or physical interaction. Trust, Contact and the missing page use the same layered materials for filing, correspondence and a broken connection. They carry no operational data.
 
-Each exposure is a responsive image, composited below a transparent Canvas 2D layer. Only the light, transition filaments and small path details need new strokes as the page moves. The image layer takes care of scale and crossfade. An unresolved image leaves a drawn filament in place. The [scroll measurements](Checks.md) include both the task cost and extra bytes of reaching these scenes.
+## How it runs
 
-[Scroll position](../src/scripts/story.ts) sets the scene, direction, brief hold and focus, so reverse travel does not depend on playback history. The stage enters on demand and releases its drawing surface when distant. Short or motion-free screens use static figures. Each chapter has the same description in the animated and inline versions. The story can be skipped. Text and links work without script.
+[Native scroll](../src/scripts/story.ts) determines chapter positions in both directions. A paused GSAP timeline follows the opening. The small-screen camera uses the space above the text. The first plate prepares near the viewport and the stage releases its textures when sufficiently far away. Short displays and reduced motion get the full reading sequence. The [plate renderer](../src/scripts/geometry.ts) projects each plane and edge, draws engraved textures, and changes reflection, occlusion and magnification with the viewing angle. This is a custom orthographic projection in Canvas 2D. No frame sequence or WebGL scene download.
 
-## Technology and Research
+Early measurements caught a heavy drawing path. It repeated a filled silhouette at multiple depths for every edge. One six-second drive on [that local iteration](https://github.com/T-rex-G/nebulavisory-website/commit/f76f17a920b46d2c80b51296c8528a23afcce682) took 93% browser task time on phone and 99% on desktop. The revised renderer walks the rounded rim, projects just the visible side wall and its two highlights, stores the stationary light and guide marks, and stops camera adjustments at the reading positions. Only the supported path carries a moving dot. See the [final measurements](Checks.md) against the earlier review.
 
-[Seeded line studies](../scripts/filaments.mjs) retain texture without a per-frame simulation. Three native choices in the same dependency example draw a path over a shared exposure. Possible paths are dashed, one tested path is continuous and a crossbar shows a restriction. [A second illustration](../src/components/Decision.astro) separates availability from evidence that access controls work. The research index uses small crops. The full-size figure and its caption sit beside or below the text.
+Five 660 × 440 textures, the 708 × 590 calibration surface and the same-sized stage would need about 8.7 MiB together at four bytes per pixel. At the maximum scale, five 990 × 660 textures and a 1200 × 1000 stage and backdrop are about 21.6 MiB. These are raw pixel estimates excluding browser copies, buffers, fonts, the Iris and compositor memory. Static fallback sizes are 744 × 620 and 1440 × 1200.
 
-## Company · from observation to action
+[The sphere](../src/scripts/surface.ts) samples one seeded material. The shell and core keep their sample identities through rotation, opening and reversal. A 512-entry ramp resolves accumulated light. Small renders use up to 640 pixels per side and 12,250 points, larger ones up to 896 and 20,000 points. [Input and lifecycle](../src/scripts/boundary.ts) distinguish a tap from a drag, allow page scroll and pinch, sleep after settling and handle suspension and context restoration.
 
-The [hand master](../studies/hand.png) remains the still v0.5 illustration. The thumb and finger joints, taper, nail edges and wrist fade survived inspection at the [rendered size](../src/components/Boundary.astro). A broad reflection on the thumb and fingers divides into two weaker highlights when the shell opens. Reviewing the no-script crop caught a rectangular edge over the thumb. Clipping the screen-blended fallback outside the sphere removes it. No camera, rig or tracking is involved.
+## Equivalent sphere trial
 
-The [previous cutaway](https://github.com/T-rex-G/nebulavisory-website/tree/0f905e19c28a80a73379c8856c8e0f88d22b46c0) switched to small diagrams on opening. Here the shell parts along a fixed seam. The two halves turn to reveal one column. Strands gather into a record, two possible explanations diverge, rings compare independent evidence and a narrow outlet stands for permission. This is a teaching example about a sign-in. The text carries the meaning because a silhouette alone cannot explain authorization. Selecting a layer expands its cross-section, sweeps light through it once and marks the corresponding named button.
+[Reproduce](../scripts/graphics.mjs) with `node scripts/graphics.mjs` in the browser used for [measurements](Checks.md). Each of two sizes runs Canvas, streamed WebGL 2 and resident WebGL 2, then reverses order. Each trial covers 96 requested animation frames, including opening, selecting, pointing and closing. The streamed variant uploads projected points. The resident variant uploads the material once and projects it in GLSL with uniform updates. Each draws directly to a visible surface. Readback for comparisons happens outside the timed loop.
 
-The [controller](../src/scripts/boundary.ts) supports direct taps, horizontal drag with bounded momentum, arrows, keyboard, reassembly and reset. Vertical scrolling and pinch zoom stay native. Hidden, covered, settled and offscreen states cancel motion. Reduced motion snaps to the pose. Page exit releases the canvas and buffers. A restored context reconstructs the pose. With no canvas or script, the still and a disclosure retain the example. Regenerate the still with `node scripts/sphere.mjs --sphere-only`.
+Chromium 156.0.8078.79 on Linux. The WebGL implementation was **SwiftShader**, a software renderer. Ranges span the two trials. Submit is JavaScript call time. A short submit can leave the actual rendering work queued. The interval and elapsed columns include that effect.
 
-## Choosing the renderer
+| Side | Renderer | Wall seconds | Task ms | p95 submit ms | p95 interval ms | Gaps over 50 ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| 640 | Canvas 2D | 1.64–1.65 | 266.7–295.53 | 4.3–5.1 | 16.7 | 0.0 |
+| 640 | WebGL 2 · streamed | 1.68–1.73 | 842.36–898.67 | 1.2–1.4 | 16.8 | 0.0–1.0 |
+| 640 | WebGL 2 · resident | 1.6–1.73 | 756.7–909.19 | 0.1 | 16.7 | 0.0–1.0 |
+| 896 | Canvas 2D | 1.61–1.7 | 360.58–441.2 | 5.0–6.4 | 16.7 | 0.0–1.0 |
+| 896 | WebGL 2 · streamed | 1.76–1.89 | 1408.56–1657.32 | 0.7–1.9 | 33.3–33.4 | 1.0–2.0 |
+| 896 | WebGL 2 · resident | 1.78–1.83 | 1419.05–1554.41 | 0.1–0.2 | 33.3 | 1.0 |
 
-Both paths project the [same deterministic cloud](../src/scripts/surface.ts) with persistent identities, shallow ridges, directional light, depth-dependent scale, edge highlights, scatter and local displacement. At widths below 380 CSS pixels or two or fewer reported logical processors the backing square is capped at 640 px with 7,350 shell grains and 4,900 interior grains. Otherwise the caps are 896 px and 12,000 + 8,000 grains.
+Across closed, partially open and open poses at both sizes, the largest mean absolute RGB channel difference from Canvas on black was 3.064 out of 255 on the visible artwork. Each WebGL trial suspended draws on simulated context loss, rebuilt the resources and recovered the three-region light counts. All trials removed the surface. [Raw trials](graphics.json) include submission, scheduling, task work, heap samples and pixel checks. A region count cannot establish perceptual equivalence.
 
-- **Canvas 2D** uses a reusable atlas of soft discs at quarter-pixel offsets, keeps the strongest exposure per pixel and submits one image. The image and exposure arrays need 1.95 or 3.83 MiB before browser backing stores. No readbacks in the animation.
-- **WebGL 2** uses one streamed point draw, original vertex and fragment shaders and a 512-entry color texture. The same pose stream costs at most 196,000 or 320,000 bytes per upload. GPU-side color channels use maximum blending, so overlaps can differ slightly. The comparison isolates rasterization. A fully GPU-resident simulation could change the outcome.
-- In the [new lab](../scripts/graphics.mjs) each path draws directly into a fresh visible canvas. No React reconciliation or scene graph is needed for one draw surface with native controls. The lab shader stays out of the public build.
-
-### Reproduction
-
-Run `node scripts/graphics.mjs --images ../sphere-review` with Playwright Chromium. [Raw measurements](graphics.json) include source gzip estimates, initialization through first submission, synthetic click through two animation callbacks, 96 frames per trial with rotation, tilt, scatter, separation, selection, traveling light and pointer displacement, then 400 ms without draws. Canvas, WebGL, WebGL, Canvas run in that order at each size. Captures and readbacks occur outside those windows. Compare the closed, partly open and fully open images on black over the union of visible pixels. The lab fails a mean absolute channel difference of four or more on a 0–255 scale.
-
-Chromium 156.0.8078.79 on Linux reported ANGLE SwiftShader software rendering. Ranges below span the two trials. Task share is Chromium task duration divided by wall time. Milliseconds measure callbacks and submissions, including outstanding work only where it blocks the next callback.
-
-| Side | Surface | Init + submit | Click to second callback | Task share | p95 submit | p95 interval |
-|---|---|---:|---:|---:|---:|---:|
-| 640 | Canvas | 88.6–93 ms | 49.9–50.1 ms | 17.0–20.5% | 3.4–6.4 ms | 16.7–16.8 ms |
-| 640 | WebGL 2 | 31.9–72.5 ms | 32.4–54 ms | 61.4–71.1% | 0.6–0.7 ms | 16.8 ms |
-| 896 | Canvas | 79.7–84.9 ms | 57–69 ms | 26.3–27.5% | 6.8–8.7 ms | 16.7–16.8 ms |
-| 896 | WebGL 2 | 36–69 ms | 57.3–90.4 ms | 97.0–97.7% | 0.9–1.2 ms | 50 ms |
-
-**Selection.** The WebGL path submitted commands quickly but had higher task time and less consistent large-surface intervals on this software renderer. Keep the Canvas version for now. The raw visible-pixel difference on black was 0–0.0502 per channel, with zero differences in the closed trial. All four forced WebGL losses suspended submission and restored the sampled counts. All eight trials released their drawing surfaces. The site also exercises a simulated 2D context loss and restoration on Company and Home.
-
-Startup costs include generation of the common point set. Task time is browser work, callback gaps are opportunities to animate and heap estimates exclude graphics memory. These tests do not measure a phone GPU, actual display latency, energy or warmth. A fully resident particle system on real hardware may behave differently. See [page profiles and constraints](Checks.md), [React assessment](React.md) and the [prior square-sample comparison](https://github.com/T-rex-G/nebulavisory-website/blob/0f905e19c28a80a73379c8856c8e0f88d22b46c0/docs/Graphics.md).
+The visitor path keeps Canvas 2D. It renders the intended material without a second shader implementation, a GPU capability check or a new framework. The resident experiment tests a different architecture from per-frame CPU uploads. Real mobile GPU scheduling, power, heat and memory remain open. Reconsider the resident renderer on representative devices before increasing point density or introducing multiple interacting volumes.

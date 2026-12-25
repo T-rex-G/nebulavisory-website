@@ -3,25 +3,61 @@
   "smoke": false,
   "frames": 96,
   "sourceGzipBytes": {
-    "canvas": 3715,
-    "webgl2": 4204
+    "canvas": 4038,
+    "combinedLabShaderAndProjection": 5672
   },
   "samples": [
     {
       "side": 640,
       "count": 2450,
       "mode": "canvas",
-      "initAndFirstSubmitMs": 93,
-      "firstTwoFramesMs": 103.2,
-      "clickTwoFramesMs": 50.1,
-      "idle400msTaskMs": 1.33,
-      "taskMs": 278.59,
-      "wallMs": 1635.3,
-      "taskPercent": 17.04,
-      "startHeapKiB": 1021,
-      "endHeapKiB": 1230,
-      "medianSubmitMs": 1.6,
-      "p95SubmitMs": 3.4,
+      "initAndFirstSubmitMs": 37.8,
+      "firstTwoFramesMs": 68.2,
+      "clickTwoFramesMs": 21.6,
+      "idle400msTaskMs": 1.12,
+      "taskMs": 295.53,
+      "wallMs": 1651.03,
+      "taskPercent": 17.9,
+      "startHeapKiB": 1793,
+      "endHeapKiB": 1324,
+      "medianSubmitMs": 1.4,
+      "p95SubmitMs": 5.1,
+      "p95IntervalMs": 16.7,
+      "over50ms": 0,
+      "closed": [
+        16662,
+        38918,
+        13573
+      ],
+      "split": [
+        15066,
+        37804,
+        10923
+      ],
+      "opened": [
+        14101,
+        34060,
+        10387
+      ],
+      "released": true
+    },
+    {
+      "side": 640,
+      "count": 2450,
+      "mode": "webgl2",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "initAndFirstSubmitMs": 56.1,
+      "firstTwoFramesMs": 108.9,
+      "clickTwoFramesMs": 24.8,
+      "rebuildMs": 1.5,
+      "idle400msTaskMs": 1.23,
+      "taskMs": 898.67,
+      "wallMs": 1680.9,
+      "taskPercent": 53.46,
+      "startHeapKiB": 2034,
+      "endHeapKiB": 2430,
+      "medianSubmitMs": 0.3,
+      "p95SubmitMs": 1.2,
       "p95IntervalMs": 16.8,
       "over50ms": 0,
       "closed": [
@@ -30,14 +66,101 @@
         13573
       ],
       "split": [
-        22281,
-        15702,
-        18600
+        15066,
+        37804,
+        10923
       ],
       "opened": [
-        15605,
-        25822,
-        13384
+        14102,
+        34061,
+        10387
+      ],
+      "restored": [
+        14102,
+        34061,
+        10387
+      ],
+      "released": true
+    },
+    {
+      "side": 640,
+      "count": 2450,
+      "mode": "resident",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "initAndFirstSubmitMs": 30.4,
+      "firstTwoFramesMs": 98,
+      "clickTwoFramesMs": 25.2,
+      "rebuildMs": 0.9,
+      "idle400msTaskMs": 1.17,
+      "taskMs": 909.19,
+      "wallMs": 1734.16,
+      "taskPercent": 52.43,
+      "startHeapKiB": 2416,
+      "endHeapKiB": 1760,
+      "medianSubmitMs": 0,
+      "p95SubmitMs": 0.1,
+      "p95IntervalMs": 16.7,
+      "over50ms": 1,
+      "closed": [
+        16654,
+        38895,
+        13562
+      ],
+      "split": [
+        15063,
+        37794,
+        10912
+      ],
+      "opened": [
+        14099,
+        34051,
+        10383
+      ],
+      "restored": [
+        14099,
+        34051,
+        10383
+      ],
+      "released": true
+    },
+    {
+      "side": 640,
+      "count": 2450,
+      "mode": "resident",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "initAndFirstSubmitMs": 24.1,
+      "firstTwoFramesMs": 83.4,
+      "clickTwoFramesMs": 44.4,
+      "rebuildMs": 0.9,
+      "idle400msTaskMs": 5.23,
+      "taskMs": 756.7,
+      "wallMs": 1603.98,
+      "taskPercent": 47.18,
+      "startHeapKiB": 2216,
+      "endHeapKiB": 2313,
+      "medianSubmitMs": 0,
+      "p95SubmitMs": 0.1,
+      "p95IntervalMs": 16.7,
+      "over50ms": 0,
+      "closed": [
+        16654,
+        38895,
+        13562
+      ],
+      "split": [
+        15063,
+        37794,
+        10912
+      ],
+      "opened": [
+        14099,
+        34051,
+        10383
+      ],
+      "restored": [
+        14099,
+        34051,
+        10383
       ],
       "released": true
     },
@@ -46,18 +169,18 @@
       "count": 2450,
       "mode": "webgl2",
       "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-      "initAndFirstSubmitMs": 72.5,
-      "firstTwoFramesMs": 171.2,
-      "clickTwoFramesMs": 32.4,
-      "rebuildMs": 1.9,
-      "idle400msTaskMs": 1.24,
-      "taskMs": 1067.21,
-      "wallMs": 1738.5,
-      "taskPercent": 61.39,
-      "startHeapKiB": 1800,
-      "endHeapKiB": 1915,
+      "initAndFirstSubmitMs": 39.5,
+      "firstTwoFramesMs": 96.8,
+      "clickTwoFramesMs": 32.6,
+      "rebuildMs": 0.9,
+      "idle400msTaskMs": 1.33,
+      "taskMs": 842.36,
+      "wallMs": 1725.63,
+      "taskPercent": 48.81,
+      "startHeapKiB": 2446,
+      "endHeapKiB": 1900,
       "medianSubmitMs": 0.3,
-      "p95SubmitMs": 0.6,
+      "p95SubmitMs": 1.4,
       "p95IntervalMs": 16.8,
       "over50ms": 1,
       "closed": [
@@ -66,60 +189,19 @@
         13573
       ],
       "split": [
-        22281,
-        15702,
-        18600
+        15066,
+        37804,
+        10923
       ],
       "opened": [
-        15605,
-        25822,
-        13384
+        14102,
+        34061,
+        10387
       ],
       "restored": [
-        15605,
-        25822,
-        13384
-      ],
-      "released": true
-    },
-    {
-      "side": 640,
-      "count": 2450,
-      "mode": "webgl2",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-      "initAndFirstSubmitMs": 31.9,
-      "firstTwoFramesMs": 113.4,
-      "clickTwoFramesMs": 54,
-      "rebuildMs": 1,
-      "idle400msTaskMs": 2.08,
-      "taskMs": 1237.92,
-      "wallMs": 1741.78,
-      "taskPercent": 71.07,
-      "startHeapKiB": 1695,
-      "endHeapKiB": 1791,
-      "medianSubmitMs": 0.3,
-      "p95SubmitMs": 0.7,
-      "p95IntervalMs": 16.8,
-      "over50ms": 2,
-      "closed": [
-        16662,
-        38918,
-        13573
-      ],
-      "split": [
-        22281,
-        15702,
-        18600
-      ],
-      "opened": [
-        15605,
-        25822,
-        13384
-      ],
-      "restored": [
-        15605,
-        25822,
-        13384
+        14102,
+        34061,
+        10387
       ],
       "released": true
     },
@@ -127,33 +209,231 @@
       "side": 640,
       "count": 2450,
       "mode": "canvas",
-      "initAndFirstSubmitMs": 88.6,
-      "firstTwoFramesMs": 96.1,
-      "clickTwoFramesMs": 49.9,
-      "idle400msTaskMs": 2.51,
-      "taskMs": 335.02,
-      "wallMs": 1632.8,
-      "taskPercent": 20.52,
-      "startHeapKiB": 1471,
-      "endHeapKiB": 1268,
-      "medianSubmitMs": 1.8,
+      "initAndFirstSubmitMs": 57.8,
+      "firstTwoFramesMs": 61.8,
+      "clickTwoFramesMs": 29.5,
+      "idle400msTaskMs": 1.31,
+      "taskMs": 266.7,
+      "wallMs": 1635.27,
+      "taskPercent": 16.31,
+      "startHeapKiB": 1140,
+      "endHeapKiB": 1442,
+      "medianSubmitMs": 1.5,
+      "p95SubmitMs": 4.3,
+      "p95IntervalMs": 16.7,
+      "over50ms": 0,
+      "closed": [
+        16662,
+        38918,
+        13573
+      ],
+      "split": [
+        15066,
+        37804,
+        10923
+      ],
+      "opened": [
+        14101,
+        34060,
+        10387
+      ],
+      "released": true
+    },
+    {
+      "side": 896,
+      "count": 4000,
+      "mode": "canvas",
+      "initAndFirstSubmitMs": 67.9,
+      "firstTwoFramesMs": 73,
+      "clickTwoFramesMs": 35,
+      "idle400msTaskMs": 1.14,
+      "taskMs": 441.2,
+      "wallMs": 1695.09,
+      "taskPercent": 26.03,
+      "startHeapKiB": 1749,
+      "endHeapKiB": 1883,
+      "medianSubmitMs": 2.6,
       "p95SubmitMs": 6.4,
       "p95IntervalMs": 16.7,
-      "over50ms": 0,
+      "over50ms": 1,
       "closed": [
-        16662,
-        38918,
-        13573
+        31543,
+        73700,
+        25437
       ],
       "split": [
-        22281,
-        15702,
-        18600
+        28602,
+        71226,
+        20974
       ],
       "opened": [
-        15605,
-        25822,
-        13384
+        26965,
+        64767,
+        19925
+      ],
+      "released": true
+    },
+    {
+      "side": 896,
+      "count": 4000,
+      "mode": "webgl2",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "initAndFirstSubmitMs": 82.5,
+      "firstTwoFramesMs": 121.9,
+      "clickTwoFramesMs": 60.8,
+      "rebuildMs": 1.3,
+      "idle400msTaskMs": 2.24,
+      "taskMs": 1657.32,
+      "wallMs": 1886.64,
+      "taskPercent": 87.85,
+      "startHeapKiB": 2512,
+      "endHeapKiB": 2018,
+      "medianSubmitMs": 0.4,
+      "p95SubmitMs": 1.9,
+      "p95IntervalMs": 33.4,
+      "over50ms": 2,
+      "closed": [
+        31543,
+        73700,
+        25437
+      ],
+      "split": [
+        28602,
+        71226,
+        20974
+      ],
+      "opened": [
+        26967,
+        64769,
+        19925
+      ],
+      "restored": [
+        26967,
+        64769,
+        19925
+      ],
+      "released": true
+    },
+    {
+      "side": 896,
+      "count": 4000,
+      "mode": "resident",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "initAndFirstSubmitMs": 32,
+      "firstTwoFramesMs": 138.6,
+      "clickTwoFramesMs": 30.5,
+      "rebuildMs": 1.4,
+      "idle400msTaskMs": 1.13,
+      "taskMs": 1419.05,
+      "wallMs": 1825.84,
+      "taskPercent": 77.72,
+      "startHeapKiB": 1675,
+      "endHeapKiB": 1772,
+      "medianSubmitMs": 0,
+      "p95SubmitMs": 0.2,
+      "p95IntervalMs": 33.3,
+      "over50ms": 1,
+      "closed": [
+        31539,
+        73672,
+        25448
+      ],
+      "split": [
+        28602,
+        71263,
+        20964
+      ],
+      "opened": [
+        26958,
+        64811,
+        19911
+      ],
+      "restored": [
+        26958,
+        64811,
+        19911
+      ],
+      "released": true
+    },
+    {
+      "side": 896,
+      "count": 4000,
+      "mode": "resident",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "initAndFirstSubmitMs": 41.6,
+      "firstTwoFramesMs": 134.4,
+      "clickTwoFramesMs": 63.5,
+      "rebuildMs": 1.1,
+      "idle400msTaskMs": 1.4,
+      "taskMs": 1554.41,
+      "wallMs": 1779.22,
+      "taskPercent": 87.36,
+      "startHeapKiB": 1702,
+      "endHeapKiB": 1799,
+      "medianSubmitMs": 0.1,
+      "p95SubmitMs": 0.1,
+      "p95IntervalMs": 33.3,
+      "over50ms": 1,
+      "closed": [
+        31539,
+        73672,
+        25448
+      ],
+      "split": [
+        28602,
+        71263,
+        20964
+      ],
+      "opened": [
+        26958,
+        64811,
+        19911
+      ],
+      "restored": [
+        26958,
+        64811,
+        19911
+      ],
+      "released": true
+    },
+    {
+      "side": 896,
+      "count": 4000,
+      "mode": "webgl2",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "initAndFirstSubmitMs": 40.2,
+      "firstTwoFramesMs": 121.9,
+      "clickTwoFramesMs": 38.5,
+      "rebuildMs": 1.1,
+      "idle400msTaskMs": 2.46,
+      "taskMs": 1408.56,
+      "wallMs": 1757.6,
+      "taskPercent": 80.14,
+      "startHeapKiB": 1824,
+      "endHeapKiB": 1881,
+      "medianSubmitMs": 0.4,
+      "p95SubmitMs": 0.7,
+      "p95IntervalMs": 33.3,
+      "over50ms": 1,
+      "closed": [
+        31543,
+        73700,
+        25437
+      ],
+      "split": [
+        28602,
+        71226,
+        20974
+      ],
+      "opened": [
+        26967,
+        64769,
+        19925
+      ],
+      "restored": [
+        26967,
+        64769,
+        19925
       ],
       "released": true
     },
@@ -161,17 +441,17 @@
       "side": 896,
       "count": 4000,
       "mode": "canvas",
-      "initAndFirstSubmitMs": 79.7,
-      "firstTwoFramesMs": 120.7,
-      "clickTwoFramesMs": 69,
-      "idle400msTaskMs": 1.1,
-      "taskMs": 420.82,
-      "wallMs": 1599.62,
-      "taskPercent": 26.31,
-      "startHeapKiB": 1288,
-      "endHeapKiB": 1408,
-      "medianSubmitMs": 2.7,
-      "p95SubmitMs": 6.8,
+      "initAndFirstSubmitMs": 69.7,
+      "firstTwoFramesMs": 77.3,
+      "clickTwoFramesMs": 28.3,
+      "idle400msTaskMs": 9.6,
+      "taskMs": 360.58,
+      "wallMs": 1612.03,
+      "taskPercent": 22.37,
+      "startHeapKiB": 1150,
+      "endHeapKiB": 1704,
+      "medianSubmitMs": 2.6,
+      "p95SubmitMs": 5,
       "p95IntervalMs": 16.7,
       "over50ms": 0,
       "closed": [
@@ -180,170 +460,102 @@
         25437
       ],
       "split": [
-        42820,
-        29910,
-        35562
+        28602,
+        71226,
+        20974
       ],
       "opened": [
-        30140,
-        49747,
-        25516
-      ],
-      "released": true
-    },
-    {
-      "side": 896,
-      "count": 4000,
-      "mode": "webgl2",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-      "initAndFirstSubmitMs": 36,
-      "firstTwoFramesMs": 127.3,
-      "clickTwoFramesMs": 57.3,
-      "rebuildMs": 3.2,
-      "idle400msTaskMs": 3.15,
-      "taskMs": 2099.14,
-      "wallMs": 2148.51,
-      "taskPercent": 97.7,
-      "startHeapKiB": 2452,
-      "endHeapKiB": 1794,
-      "medianSubmitMs": 0.4,
-      "p95SubmitMs": 0.9,
-      "p95IntervalMs": 50,
-      "over50ms": 1,
-      "closed": [
-        31543,
-        73700,
-        25437
-      ],
-      "split": [
-        42820,
-        29910,
-        35562
-      ],
-      "opened": [
-        30140,
-        49747,
-        25516
-      ],
-      "restored": [
-        30140,
-        49747,
-        25516
-      ],
-      "released": true
-    },
-    {
-      "side": 896,
-      "count": 4000,
-      "mode": "webgl2",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-      "initAndFirstSubmitMs": 69,
-      "firstTwoFramesMs": 127.2,
-      "clickTwoFramesMs": 90.4,
-      "rebuildMs": 1.1,
-      "idle400msTaskMs": 1.3,
-      "taskMs": 2270.72,
-      "wallMs": 2341.57,
-      "taskPercent": 96.97,
-      "startHeapKiB": 1876,
-      "endHeapKiB": 2174,
-      "medianSubmitMs": 0.5,
-      "p95SubmitMs": 1.2,
-      "p95IntervalMs": 50,
-      "over50ms": 4,
-      "closed": [
-        31543,
-        73700,
-        25437
-      ],
-      "split": [
-        42820,
-        29910,
-        35562
-      ],
-      "opened": [
-        30140,
-        49747,
-        25516
-      ],
-      "restored": [
-        30140,
-        49747,
-        25516
-      ],
-      "released": true
-    },
-    {
-      "side": 896,
-      "count": 4000,
-      "mode": "canvas",
-      "initAndFirstSubmitMs": 84.9,
-      "firstTwoFramesMs": 102.4,
-      "clickTwoFramesMs": 57,
-      "idle400msTaskMs": 2.65,
-      "taskMs": 446.01,
-      "wallMs": 1621.13,
-      "taskPercent": 27.51,
-      "startHeapKiB": 1134,
-      "endHeapKiB": 1535,
-      "medianSubmitMs": 3.1,
-      "p95SubmitMs": 8.7,
-      "p95IntervalMs": 16.8,
-      "over50ms": 0,
-      "closed": [
-        31543,
-        73700,
-        25437
-      ],
-      "split": [
-        42820,
-        29910,
-        35562
-      ],
-      "opened": [
-        30140,
-        49747,
-        25516
+        26965,
+        64767,
+        19925
       ],
       "released": true
     }
   ],
   "comparison": [
     {
+      "mode": "webgl2",
       "side": 640,
       "phase": "closed",
       "pixels": 92821,
       "meanAbsoluteChannelErrorOnBlack": 0
     },
     {
+      "mode": "webgl2",
       "side": 640,
       "phase": "split",
-      "pixels": 74831,
-      "meanAbsoluteChannelErrorOnBlack": 0.0418
+      "pixels": 89627,
+      "meanAbsoluteChannelErrorOnBlack": 0.411
     },
     {
+      "mode": "webgl2",
       "side": 640,
       "phase": "opened",
-      "pixels": 70131,
-      "meanAbsoluteChannelErrorOnBlack": 0.0502
+      "pixels": 79263,
+      "meanAbsoluteChannelErrorOnBlack": 1.3316
     },
     {
+      "mode": "resident",
+      "side": 640,
+      "phase": "closed",
+      "pixels": 93018,
+      "meanAbsoluteChannelErrorOnBlack": 0.572
+    },
+    {
+      "mode": "resident",
+      "side": 640,
+      "phase": "split",
+      "pixels": 89794,
+      "meanAbsoluteChannelErrorOnBlack": 0.866
+    },
+    {
+      "mode": "resident",
+      "side": 640,
+      "phase": "opened",
+      "pixels": 79618,
+      "meanAbsoluteChannelErrorOnBlack": 2.8417
+    },
+    {
+      "mode": "webgl2",
       "side": 896,
       "phase": "closed",
       "pixels": 176910,
       "meanAbsoluteChannelErrorOnBlack": 0
     },
     {
+      "mode": "webgl2",
       "side": 896,
       "phase": "split",
-      "pixels": 143703,
-      "meanAbsoluteChannelErrorOnBlack": 0.0359
+      "pixels": 170629,
+      "meanAbsoluteChannelErrorOnBlack": 0.3615
     },
     {
+      "mode": "webgl2",
       "side": 896,
       "phase": "opened",
-      "pixels": 134248,
-      "meanAbsoluteChannelErrorOnBlack": 0.0487
+      "pixels": 151655,
+      "meanAbsoluteChannelErrorOnBlack": 1.2231
+    },
+    {
+      "mode": "resident",
+      "side": 896,
+      "phase": "closed",
+      "pixels": 177363,
+      "meanAbsoluteChannelErrorOnBlack": 0.616
+    },
+    {
+      "mode": "resident",
+      "side": 896,
+      "phase": "split",
+      "pixels": 171040,
+      "meanAbsoluteChannelErrorOnBlack": 0.926
+    },
+    {
+      "mode": "resident",
+      "side": 896,
+      "phase": "opened",
+      "pixels": 152518,
+      "meanAbsoluteChannelErrorOnBlack": 3.0643
     }
   ]
 }
