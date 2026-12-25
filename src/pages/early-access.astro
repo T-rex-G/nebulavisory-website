@@ -1,114 +1,101 @@
 ---
 import Shell from '../layouts/Shell.astro';
 import Arrow from '../components/Arrow.astro';
+const links = [
+  [
+    'Technology',
+    'See how we aim to trace a change from source code to an affected release.',
+    '/technology/',
+  ],
+  [
+    'Research',
+    'Explore open questions about agent permissions, defense and recovery.',
+    '/research/',
+  ],
+  ['Contact', 'Discuss a security challenge or a research collaboration.', '/contact/'],
+];
 ---
 
 <Shell
   title="Early access"
-  description="Early access is not yet open. Explore the company vision and research interests."
+  description="Nebulavisory early access is closed. Explore Code Security, our research interests and ways to contact us."
 >
-  <div class="inset status">
-    <svg viewBox="0 0 1200 225" fill="none" stroke="currentColor" aria-hidden="true">
-      <defs>
-        <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
-          <stop stop-color="#fafafa" />
-          <stop offset=".5" stop-color="#737373" />
-          <stop offset="1" stop-color="#161616" />
-        </linearGradient>
-        <pattern id="bands" width="4" height="4" patternUnits="userSpaceOnUse">
-          <path d="M0 0H4" stroke="black" stroke-width="2" />
-        </pattern>
-      </defs>
-      <g class="horizon">
-        <path d="M438 197a162 162 0 0 1 324 0" fill="url(#dawn)" />
-        <path d="M438 197a162 162 0 0 1 324 0" fill="url(#bands)" />
-        {Array.from({ length: 36 }, (_, i) => (
-          <path
-            d={`M${280 - i * 8} 197Q600 ${60 + i * 3.8} ${920 + i * 8} 197Z`}
-            fill="#020202"
-            stroke-opacity={(36 - i) / 54}
-          />
-        ))}
-      </g>
-      <path d="M0 197H1200" stroke="#888" stroke-dasharray="2 4" />
-      <path d="M325 197H875M600 12V209" stroke="var(--signal)" stroke-width="2" />
-      <circle cx="600" cy="197" r="7" fill="var(--signal)" stroke="#020202" stroke-width="2" />
-    </svg>
+  <section class="inset sheet">
+    <div class="eyebrow">
+      <i aria-hidden="true"></i>Availability
+    </div>
     <h1>Early access is not yet open.</h1>
     <p class="lead">
-      We have no opening date to announce. You can explore our research or contact us about a
-      security challenge.
+      Code Security is our initial engineering focus. We have no opening date to announce and are
+      not accepting registrations or reservations.
     </p>
-    <div class="routes">
-      <a class="join" href="/research/">
-        Explore research <Arrow />
+  </section>
+  <nav aria-label="Explore Nebulavisory" class="inset bright pathways">
+    {links.map(([title, label, href], i) => (
+      <a href={href}>
+        <span>0{i + 1}</span>
+        <b>{title}</b>
+        <p>{label}</p>
+        <Arrow />
       </a>
-      <a class="topic-link" href="/contact/">
-        Contact us <Arrow />
-      </a>
-    </div>
-  </div>
+    ))}
+  </nav>
 </Shell>
 <style>
-  .status {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding-block: clamp(30px, 4vw, 84px) clamp(66px, 7vw, 116px);
-    min-height: min(76svh, 960px);
-  }
-  .status > svg {
-    width: 100%;
-    max-width: 1470px;
-    mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent);
-  }
-  .status h1 {
-    font-size: clamp(2.7rem, 6.3vw, 7.5rem);
-    margin-block: 0.3em 0.38em;
-  }
-  .status p.lead {
-    max-width: 32em;
+  .sheet h1 {
+    max-width: 10em;
     text-wrap: balance;
+    margin-block: 0.36em;
   }
-  .routes {
-    display: flex;
-    justify-content: center;
+  .sheet p.lead {
+    max-width: 33em;
+  }
+  .pathways {
+    padding-block: clamp(40px, 5vw, 105px);
+  }
+  .pathways a {
+    display: grid;
+    grid-template-columns: 6% 38% 44% auto;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 16px 3vw;
-    margin-top: clamp(28px, 3.5vw, 50px);
+    gap: 1%;
+    border-top: 1px solid #aaa;
+    padding-block: clamp(26px, 2.8vw, 56px);
   }
-  .routes .topic-link {
-    margin: 0;
+  .pathways a:last-child {
+    border-bottom: 1px solid #aaa;
   }
-  @media (max-width: 760px) {
-    .status h1 {
-      font-size: 11vw;
-    }
-    .status > svg {
-      width: 208%;
-      max-width: none;
-    }
-    .routes {
-      flex-direction: column;
-    }
+  .pathways span {
+    font: var(--micro);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .horizon {
-      animation: crest 1.3s cubic-bezier(0.2, 0.73, 0.32, 1);
-    }
+  .pathways b {
+    font-size: clamp(32px, 4.35vw, 84px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.05em;
   }
-  @keyframes crest {
-    from {
-      clip-path: inset(0 0 9%);
-      transform: translateY(26%);
-      opacity: 0.6;
+  .pathways :global(svg) {
+    justify-self: end;
+    width: clamp(28px, 3vw, 50px);
+    height: auto;
+    rotate: -45deg;
+    transition: rotate var(--snap);
+  }
+  .pathways a:hover :global(svg) {
+    rotate: 0deg;
+  }
+  @media (max-width: 740px) {
+    .sheet h1 {
+      font-size: clamp(42px, 10.5vw, 70px);
     }
-    to {
-      transform: none;
-      opacity: 1;
+    .pathways a {
+      grid-template-columns: 8% auto 10%;
+      gap: 14px;
+    }
+    .pathways a :global(svg) {
+      grid-area: 1/3;
+    }
+    .pathways a p {
+      grid-column: 2/-1;
     }
   }
 </style>

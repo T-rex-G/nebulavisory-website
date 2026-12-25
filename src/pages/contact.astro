@@ -1,138 +1,218 @@
 ---
 import Shell from '../layouts/Shell.astro';
-import Plate from '../components/Plate.astro';
 import Arrow from '../components/Arrow.astro';
+const entries = [
+  [
+    'Business inquiries',
+    'Which release, service or agent decision is difficult to assess? Describe the outcome you need and the constraints your team faces.',
+    'Explore technology',
+    '/technology/',
+  ],
+  [
+    'Research collaboration',
+    'Tell us the question you want to investigate and how we might work together. Keep unpublished material private.',
+    'Research interests',
+    '/research/',
+  ],
+  [
+    'Privacy questions',
+    'Describe the information or request you want to discuss. Please omit identity documents and personal records.',
+    'Privacy information',
+    '/trust/#privacy',
+  ],
+];
 ---
 
 <Shell
   title="Contact"
-  description="How to contact Nebulavisory about business, research collaboration, privacy or a security concern."
+  description="Discuss a security problem, research collaboration or privacy question with Nebulavisory. Use the separate disclosure address for security concerns."
 >
-  <div class="composition inset connect">
-    <div class="copy">
+  <section class="inset sheet heading">
+    <div>
       <div class="eyebrow">
         <i aria-hidden="true"></i>Contact
       </div>
       <h1>Get in touch</h1>
+      <p class="lead">
+        Tell us where your team needs a clearer picture of risk. Start with a brief, non-sensitive
+        message.
+      </p>
+    </div>
+    <svg class="post" viewBox="0 0 540 370" aria-hidden="true">
+      <defs>
+        {['#ededed', '#b6b6b6', '#747474'].map((color, i) => (
+          <linearGradient id={'fold' + i} x1={i === 2 ? 1 : 0} y1="0" x2={i === 1 ? 0 : 1} y2="1">
+            <stop stop-color={color} />
+            <stop offset="1" stop-color={i === 1 ? '#111' : '#373737'} />
+          </linearGradient>
+        ))}
+      </defs>
+      <g transform="translate(35 10) rotate(-9 270 185)">
+        {[3, 2, 1, 0].map((i) => (
+          <g transform={`translate(${i * -12} ${i * 12})`}>
+            <path d="M63 29H493V293H63Z" fill="url(#fold1)" stroke="#ccc" />
+            <path d="M63 29L278 246L493 29Z" fill="#111" />
+            <path d="M63 293L278 115L493 293Z" fill="url(#fold2)" stroke="#ddd" />
+            <path d="M63 29L278 221L493 29" fill="url(#fold0)" stroke="#eee" />
+          </g>
+        ))}
+        <path d="M63 29L278 221L493 29" fill="none" stroke="var(--signal)" stroke-width="6" />
+        <path d="M76 26H484" stroke="var(--signal)" stroke-width="4" stroke-dasharray="2 4" />
+      </g>
+    </svg>
+  </section>
+  <div class="inset bright letters">
+    <section aria-labelledby="general">
       <div class="mail">
-        <h2>General &amp; business inquiries</h2>
+        <h2 id="general">General inquiries</h2>
         <a href="mailto:contact@nebulavisory.com">
           contact@nebulavisory.com <Arrow />
         </a>
-        <p>
-          Describe the security problem you want to discuss. Leave private project details out of
-          your first email.
-        </p>
-        <h2>Research &amp; engineering</h2>
-        <p>
-          Send the research question and a brief description of the collaboration to the address
-          above. Do not include unpublished work.
-        </p>
-        <h2>Privacy questions</h2>
-        <p>
-          Use the same general address. Describe your question without sending identity documents or
-          personal records.
-        </p>
       </div>
-      <div class="mail">
-        <h2>Security reporting</h2>
-        <a href="mailto:security@nebulavisory.com">
-          security@nebulavisory.com <Arrow />
-        </a>
-        <p>Describe the concern briefly. Omit credentials, personal data and sensitive files.</p>
+      <div>
+        {entries.map(([title, summary, label, href]) => (
+          <div class="entry">
+            <h3>{title}</h3>
+            <p>{summary}</p>
+            <a href={href}>
+              {label}
+              <Arrow />
+            </a>
+          </div>
+        ))}
       </div>
-      <a class="topic-link" href="/trust/#security">
+    </section>
+  </div>
+  <section class="inset disclosure" aria-labelledby="disclose">
+    <div class="mail">
+      <h2 id="disclose">Security reporting</h2>
+      <a href="mailto:security@nebulavisory.com">
+        security@nebulavisory.com <Arrow />
+      </a>
+    </div>
+    <div class="entry">
+      <h3>Report a concern</h3>
+      <p>
+        For a potential issue affecting Nebulavisory, identify the affected page or service and
+        explain the impact. Omit credentials, sensitive details and attachments.
+      </p>
+      <a href="/trust/#security">
         Reporting guidance <Arrow />
       </a>
     </div>
-    <Plate name="relay" />
-  </div>
+  </section>
 </Shell>
 <style>
-  .connect {
-    grid-template-columns: 50% 50%;
-    padding-block: clamp(54px, 5vw, 104px);
+  section {
+    display: grid;
+    grid-template-columns: 48% 43%;
+    align-items: start;
+    justify-content: space-between;
+    padding-block: clamp(60px, 6vw, 112px);
   }
-  .connect :global(.relay) {
-    width: 120%;
-    margin-left: -4%;
-    mask-image: linear-gradient(90deg, transparent, black 28%);
+  .heading {
+    align-items: center;
   }
-  .connect h1 {
-    margin-bottom: 0.55em;
+  .heading h1 {
+    margin-bottom: 0.32em;
+  }
+  .post {
+    justify-self: center;
+    max-width: 540px;
+    width: 88%;
   }
   .mail {
-    border-top: 1px solid var(--edge);
-    padding-block: clamp(24px, 2.5vw, 54px);
-    max-width: 90%;
-  }
-  .mail p + h2 {
-    margin: 1.95em 0 0.88em;
-    color: var(--paper);
+    position: sticky;
+    top: 44px;
   }
   .mail h2 {
     font: var(--micro);
-    color: var(--silver);
     text-transform: uppercase;
     letter-spacing: 0.08em;
+    border-top: 1px solid;
+    padding-block: 22px;
+  }
+  .mail a,
+  .entry a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    min-height: 46px;
   }
   .mail a {
-    font-size: clamp(1.5rem, 2.45vw, 2.85rem);
-    letter-spacing: -0.042em;
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    min-height: 48px;
-    margin: 8px 0;
-    overflow-wrap: anywhere;
+    font-size: clamp(19px, 3.02vw, 58px);
+    letter-spacing: -0.055em;
+    line-height: 1.15;
   }
-  .mail a :global(svg) {
-    width: 0.96em;
+  .mail a :global(svg),
+  .entry a :global(svg) {
+    width: 0.9em;
     height: auto;
     rotate: -45deg;
+    transition: rotate var(--snap);
+  }
+  .mail a:hover :global(svg),
+  .entry a:hover :global(svg) {
+    rotate: 0deg;
+  }
+  .mail a:hover,
+  .entry a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.21em;
+  }
+  .entry {
+    border-top: 1px solid;
+    padding-top: 16px;
+  }
+  .entry + .entry {
+    margin-top: 30px;
+  }
+  .entry h3 {
+    font-size: clamp(27px, 2.2vw, 48px);
+    margin: 0 0 0.5em;
+  }
+  .entry a {
+    margin-top: 9px;
+    font-size: clamp(16px, 1.12vw, 22px);
+    font-weight: 550;
+  }
+  .disclosure .mail a :global(svg),
+  .disclosure .entry a :global(svg) {
     color: var(--signal);
-    transition: transform var(--snap);
-    flex-shrink: 0;
   }
-  .mail a:hover :global(svg) {
-    transform: translateX(6px);
-  }
-  .mail p {
-    font-size: clamp(1rem, 1.16vw, 1.32rem);
-    max-width: 30em;
-  }
-  .connect .topic-link {
-    margin-top: 0;
-  }
-  /* Leave room for the full address and its arrow in portrait tablet layouts. */
-  @media (min-width: 761px) and (max-width: 920px) {
-    .connect {
-      grid-template-columns: 56% 44%;
-    }
-  }
-  @media (max-width: 760px) {
-    .connect {
-      padding-block: 44px 52px;
-      position: relative;
-      isolation: isolate;
-    }
-    .connect h1 {
-      font-size: 10.4vw;
-      margin-bottom: 1em;
+  @media (max-width: 780px) {
+    section {
+      display: block;
+      padding-block: 42px;
     }
     .mail {
-      max-width: 100%;
+      position: static;
+      margin-bottom: 34px;
     }
     .mail a {
-      font-size: clamp(1.18rem, 6.2vw, 2rem);
+      font-size: min(6.45vw, 36px);
     }
-    .connect :global(.relay) {
+    .heading {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .heading h1 {
+      font-size: 11.4vw;
+      margin-block: 0.7em 0.45em;
+    }
+    .post {
       position: absolute;
-      width: 43%;
-      right: -5%;
-      top: 16px;
+      width: 33%;
+      right: 1%;
+      top: 4%;
       z-index: -1;
-      max-width: 390px;
+    }
+    .entry {
+      padding-top: 22px;
+    }
+    .mail h2 {
+      padding-bottom: 6px;
     }
   }
 </style>

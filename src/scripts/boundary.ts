@@ -104,7 +104,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     button.setAttribute('aria-pressed', String(open));
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? 'Reassemble' : 'Open sphere';
-    hint.textContent = open ? 'Select a layer. Drag to rotate.' : closedHint;
+    hint.textContent = open ? 'Select a layer or drag to rotate.' : closedHint;
     key.hidden = !open;
     choices.forEach((el, i) => {
       el.setAttribute('aria-pressed', String(i === selected));
@@ -121,7 +121,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     pulse = 0.8;
     if (open) target = cut + 0.62;
     else {
-      // Rejoin along the original seam without unwinding whole revolutions.
+      // Close the aperture without unwinding whole revolutions.
       const offset = turn - cut;
       turn = cut + Math.atan2(Math.sin(offset), Math.cos(offset));
       target = cut;
@@ -213,7 +213,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     if (!active() || !e.isPrimary) return;
     if (e.pointerType === 'mouse') {
       button.classList.toggle(
-        'over-row',
+        'over-layer',
         open && !grip?.drag && layerAt(e, canvas.getBoundingClientRect()) >= 0,
       );
     }
@@ -250,7 +250,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   button.addEventListener('pointercancel', release);
   button.addEventListener('pointerleave', () => {
     hover = false;
-    button.classList.remove('over-row');
+    button.classList.remove('over-layer');
     request();
   });
   const observer = new IntersectionObserver((entries) => {

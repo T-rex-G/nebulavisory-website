@@ -1,19 +1,20 @@
 // The drawing and the pointing surface use the same physical coordinates.
 // Radius of the assembled shell is 1, centered on the backing square.
 const radius = 0.335;
-const step = 0.5;
+
 export function layerAt(point: Pick<MouseEvent, 'clientX' | 'clientY'>, bounds: DOMRect) {
   const u = (point.clientX - bounds.left - bounds.width / 2) / (bounds.width * radius);
   const v = (point.clientY - bounds.top - bounds.height / 2) / (bounds.height * radius);
-  const row = Math.max(0, Math.min(3, Math.round(v / step + 1.5)));
-  return Math.abs(u) < 0.59 && Math.abs(v) < 1.095 ? row : -1;
+  // The outer shell surrounds three radial bands. A tap and a rotation use
+  // the same axis, so the map remains stable after direct manipulation.
+  const r = Math.hypot((u + 0.02) / 0.96, v);
+  return r < 0.24 ? 0 : r < 0.54 ? 1 : r < 0.78 ? 2 : r < 1.12 ? 3 : -1;
 }
-
 // Fixed material coordinates. Every sample keeps its identity through a cut,
 // rotation and reversal. The image and WebGL study use the same 3D scene.
 const { sin, cos, sqrt, abs, max, min, PI } = Math;
 const tau = 2 * PI;
-function material(count: number) {
+export function material(count: number) {
   let seed = 2077;
   function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -31,8 +32,8 @@ function material(count: number) {
     points[index++] = light;
     points[index++] = t;
   }
-  // Broken fine crests wrap a porous second surface. The cut exposes the
-  // darker lining, including grains behind the silhouette of each lip.
+  // Broken fine crests wrap a porous second surface. At full aperture the
+  // illuminated rim is made of the same grains that covered the front.
   for (let i = 0; i < shell; i++) {
     const y = 1 - (2 * (i + random())) / shell;
     const phi = i * 2.39996323 + (random() - 0.5) * 0.035;
@@ -52,46 +53,51 @@ function material(count: number) {
       random() ** 5,
     );
   }
-  // Four sections of a single luminous column. Local y=±.25 meets
-  // the adjacent inlet/outlet. All geometry is generated once, in 3D.
+  // One connected volume. Material coordinates are polar about the inspection
+  // axis. Both paths leave one source and arrive at a paired reference arc.
   for (let j = 0; j < 4; j++)
     for (let i = 0; i < rows; i++) {
-      const t = (i + 0.5) / rows,
-        a = t * tau;
+      const t = (i + 0.5) / rows;
+      const strand = i % 8;
+      const lane = strand % 2 === 0 ? 1 : -1;
+      const group = Math.floor(strand / 2);
+      const phase = (group * tau) / 4;
       const q = random();
-      let phase = 0,
-        width = 0;
+      let a = phase,
+        r = 0,
+        z = 0;
       if (j === 0) {
-        // A crown of sampling fibres gathered to a common focus.
-        phase = ((i % 29) / 29) * tau + 0.9 * t;
-        width =
-          0.38 * Math.pow(1 - t, 0.65) * (0.82 + 0.28 * sin(t * PI)) * (1 + 0.13 * sin(phase * 6));
+        // A single event, with the near face lit more strongly.
+        const elevation = 2 * t - 1;
+        a = i * 2.39996323;
+        r = 0.194 * Math.sqrt(1 - elevation * elevation) * (0.9 + 0.1 * q);
+        z = 0.22 * elevation;
       } else if (j === 1) {
-        // Two diverging, helically wound interpretations of one input.
-        phase = (i % 2) * PI + 2.52 * t + 0.58 * (random() - 0.5);
-        width = 0.37 * sin(t * PI) * (0.87 + 0.2 * q);
+        // A fork travels at different depths. The two possible readings
+        // remain distinguishable even when one of them is selected.
+        a +=
+          0.83 * t + lane * (t > 0.3 ? 0.53 * Math.pow(t - 0.3, 0.87) : 0.028) + 0.15 * (q - 0.5);
+        r = 0.152 + 0.448 * t;
+        z = 0.18 * lane * sin(PI * t) + 0.09 * cos(phase * 2);
       } else if (j === 2) {
-        // Independent, concentric reference planes, in registration on one axis.
-        phase = a * 49;
-        width = 0.41 * sin(PI * t) ** 0.3 * (0.35 + 0.65 * abs(cos(PI * t * 2)));
+        // Each pair must line up with the end of its corresponding fork.
+        const arc = 0.61 * (2 * t - 1);
+        a += 0.83 + arc;
+        r = 0.643 + 0.053 * lane - 0.021 * cos(PI * t * 2);
+        z = 0.19 * sin(phase + 2 * t) + 0.085 * lane;
       } else {
-        // A diaphragm with one narrow exit.
-        phase = ((i % 39) * tau) / 39 - 0.6 * t;
-        width = 0.38 * sin(PI * t) ** 0.68 * (1.1 - t) + 0.045;
+        // The stopping edge and the short radials connecting it to each arc.
+        a += 0.83 + (i % 5 ? 0.725 * (2 * t - 1) : 0.39 * lane);
+        r = i % 5 ? 0.854 + 0.019 * lane : 0.656 + 0.196 * t;
+        z = 0.084 * cos(a * 2);
       }
-      let y = (t - 0.5) * step;
-      if (j === 2) y *= 0.83;
-      if (i % 26 === 0) {
-        width = 0.018 * q;
-        y = (t - 0.5) * step;
-      }
-      const noise = (random() - 0.5) * 0.026;
+      const noise = (random() - 0.5) * (j === 2 ? 0.067 : 0.035);
       add(
-        (width + noise) * cos(phase),
-        y + noise,
-        (width + noise) * sin(phase),
-        0.38 + 0.32 * q,
-        0.49 + 0.42 * q,
+        (r + noise) * cos(a),
+        (r + noise) * sin(a),
+        z + noise,
+        0.38 + 0.35 * q,
+        0.53 + 0.39 * q,
         t,
       );
     }
@@ -119,74 +125,83 @@ export function projection(size: number, count: number) {
     cut = 0,
   ) {
     let n = 0;
-    // Lock the seam before separation. User turns are now about its
-    // normal. Restore the horizontal axis only when the lips meet.
-    const yaw = angle + (cut - angle) * min(1, opening * 12);
+    // The front recedes towards the rim as the shaft turns towards us.
+    // Its azimuth follows the user's gesture even at full aperture.
+    const yaw = angle + (cut - angle) * opening;
     const ca = cos(yaw),
       sa = sin(yaw);
     const roll = angle - yaw;
     const cr = cos(roll),
       sr = sin(roll);
-    const bend = 0.31 * opening,
-      cb = cos(bend),
-      sb = sin(bend);
     const ct = cos(tilt),
       st = sin(tilt);
-    const k = 1 - 0.38 * opening;
     const u = (mx * 0.37) / radius,
       v = (my * 0.37) / radius;
+    const shellFocus = max(0, layer - 2);
     for (let i = 0; i < shell * 6; i += 6) {
       const x = points[i] * ca + points[i + 2] * sa;
       const z0 = points[i + 2] * ca - points[i] * sa;
       const y = points[i + 1] * ct - z0 * st;
       const z = points[i + 1] * st + z0 * ct;
-      const side = x < 0 ? -1 : 1;
-      const ry = y * cr - z * sr,
-        rz = z * cr + y * sr;
-      const dx = x * cb + side * rz * sb,
-        dz = rz * cb - side * x * sb;
+      const rx = x * cr - y * sr,
+        ry = x * sr + y * cr;
+      const d = sqrt(x * x + y * y);
+      const bulge =
+        max(0, 0.87 + 0.063 * x + 0.07 * points[i + 5] - d) * min(1, max(0, z * 4 + 0.4));
       const scatter = points[i + 5] * pulse;
-      const s = k * (0.99 + 0.128 * dz + 0.23 * scatter);
-      let px = s * dx + opening * 0.79 * side,
+      const s =
+        0.99 +
+        0.128 * z * (1 - opening) +
+        0.23 * scatter +
+        opening * (0.048 + bulge / max(0.03, d));
+      let px = s * rx,
         py = s * ry;
       const distance = (px - u) * (px - u) + (py - v) * (py - v);
       const impulse = force * max(0, 1 - 10 * distance);
       px += (px - u) * impulse;
       py += (py - v) * impulse;
-      const rim = max(0, 1 - 2.6 * abs(dz + 0.12));
-      const key = max(0, 0.12 - 0.48 * dx - 0.82 * ry + 0.42 * dz);
-      const lip = max(0, 1 - abs(x) * 18) * opening;
-      const front = max(0, dz);
+      const rim = max(0, 1 - 2.6 * abs(z + 0.12));
+      const key = max(0, 0.12 - 0.48 * rx - 0.82 * ry + 0.42 * z);
       const exposure =
-        points[i + 4] *
-        (0.14 + 1.31 * rim * rim + 0.91 * key + 0.18 * front + 2.5 * lip + 0.63 * impulse);
+        points[i + 4] * (0.14 + 1.31 * rim * rim + 0.91 * key + 0.18 * max(0, z) + 0.63 * impulse);
+      // Leave a dim rear wall. Directional lighting picks out the thickness
+      // of the lip instead of a flat outline around the central plane.
+      const visibility = max(0, min(1, (d - 0.68) * 5 + z * 2));
+      const lit = 1 + opening * ((0.53 + 0.43 * shellFocus) * visibility - 0.88);
       output[n++] = half + unit * px;
       output[n++] = half + unit * py;
-      output[n++] =
-        grain * points[i + 3] * (1 + 0.43 * dz + 0.23 * rim + 0.35 * lip) * (1 - 0.26 * opening);
-      output[n++] = min(1, exposure * (1 - 0.13 * opening));
+      output[n++] = grain * points[i + 3] * (1 + 0.43 * z + 0.23 * rim) * (1 - 0.25 * opening);
+      output[n++] = (opening > 0.76 && layer < 2.5 && z > 0.52 ? -1 : 1) * min(1, exposure * lit);
     }
-    if (opening > 0.015)
+    if (opening > 0.015) {
+      const bearing = angle - 0.71;
+      const oblique = 0.28 + tilt * 0.5;
+      const cx = cos(oblique),
+        sx = sin(oblique);
+      const c = cos(bearing),
+        s = sin(bearing);
+      const sweep = 1.32 * progress - 0.16;
       for (let j = 0; j < 4; j++) {
         const focus = max(0, 1 - abs(j - layer));
-        const bearing = angle * (1 - 0.14 * j) + j * 1.9;
-        const c = cos(bearing),
-          s = sin(bearing);
-        const spread = opening * (0.82 + 0.27 * focus);
-        const center = (j - 1.5) * step;
+        const spread = opening * (0.97 + 0.046 * focus);
         for (let i = (shell + j * rows) * 6, end = i + rows * 6; i < end; i += 6) {
-          const x = points[i] * c + points[i + 2] * s;
-          const z = points[i + 2] * c - points[i] * s;
-          const wave = max(0, 1 - 5 * abs(points[i + 5] - 1.32 * progress + 0.16)) * focus;
-          const zoom = spread * (1 + 0.25 * z + 0.15 * wave);
-          const energy = (0.72 + 0.74 * focus + wave) * points[i + 4] * (0.84 + 1.52 * z) * opening;
-          output[n++] = half + unit * x * zoom;
-          output[n++] =
-            half + unit * (opening * (points[i + 1] + center) + (0.24 - tilt * 0.3) * z * zoom);
-          output[n++] = grain * points[i + 3] * (0.97 + 0.33 * focus + 0.48 * z + 0.4 * wave);
+          const x = points[i] * c - points[i + 1] * s;
+          const y = points[i + 1] * c + points[i] * s;
+          const z = points[i + 2];
+          const wave = max(0, 1 - 5 * abs(points[i + 5] - sweep)) * focus;
+          const zoom = spread * (1 + 0.18 * z + 0.05 * wave);
+          const energy =
+            (0.78 + 0.6 * focus + wave) *
+            points[i + 4] *
+            (0.87 + 1.66 * z - 0.26 * y - 0.12 * x) *
+            opening;
+          output[n++] = half + unit * ((x * cx - z * sx) * zoom - 0.02 * opening);
+          output[n++] = half + unit * (y * ct - z * st) * zoom;
+          output[n++] = grain * points[i + 3] * (1.03 + 0.25 * focus + 0.84 * z + 0.42 * wave);
           output[n++] = (focus > 0.5 ? 1 : -1) * min(1, energy);
         }
       }
+    }
     return n;
   }
   return { pose, output };

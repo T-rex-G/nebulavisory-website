@@ -1,167 +1,82 @@
 ---
-// A service returns after a dependency change. Compare evidence, restrict the response, validate the result.
-
-const gates = ['Evidence', 'Authority', 'Review'];
-const traces = [
-  [
-    'Which evidence still holds?',
-    'A replacement dependency brings a service back online. A health check confirms that it responds. An independent test must also compare the new access rules with the approved policy.',
-  ],
-  [
-    'Who can restore access?',
-    'An agent recommends reopening the service. The owner authorizes read access within the tested scope. Changes stay blocked until a person reviews the remaining risk.',
-  ],
-  [
-    'Did the controls hold?',
-    'Repeat both checks after restoration. An approved read should succeed and an unauthorized change should fail. If either result differs, isolate that route and reassess the evidence.',
-  ],
+const gates = [
+  {
+    name: 'Evidence',
+    title: 'Which evidence still holds?',
+    body: 'A health check shows that the service responds. The owner still needs evidence that access matches the approved policy.',
+    read: 'Awaiting test',
+    change: 'Awaiting test',
+  },
+  {
+    name: 'Authority',
+    title: 'Who can restore access?',
+    body: 'An agent recommends reopening the service. The owner permits reads within a limited scope and keeps changes blocked. These are the intended rules.',
+    read: 'Allow in scope',
+    change: 'Deny',
+  },
+  {
+    name: 'Review',
+    title: 'Did the controls hold?',
+    body: 'In this example an approved read succeeds and an unauthorized change fails. These checks cover two requests. Other routes remain untested.',
+    read: 'Read succeeded',
+    change: 'Change blocked',
+  },
 ];
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 ---
 
 <figure class="decision" data-view="0" aria-labelledby="figure-title">
-  <figcaption class="ink-label">
-    <span id="figure-title">Synthetic example</span>
-    <span>Service recovery</span>
+  <figcaption class="ink-label" id="figure-title">
+    Synthetic example <span>/</span> Service recovery
   </figcaption>
-  <div class="optic-table">
-    <svg
-      class="circuit"
-      aria-hidden="true"
-      viewBox="0 0 1200 336"
-      fill="none"
-      stroke="currentColor"
-    >
-      <defs>
-        <g id="pass">
-          <circle r="16" stroke-width="2.7" fill="#101010" />
-          <path d="M-8 0l5 6 11-12" stroke-width="3.6" />
-        </g>
-        <g id="stop">
-          <rect x="-15" y="-15" width="30" height="30" stroke-width="2.7" fill="#101010" />
-          <path d="M-7 -7l14 14m-14 0L7 -7" stroke-width="3.6" />
-        </g>
-      </defs>
-      <path d="M0 168H1200" stroke-dasharray="5 6" opacity=".7" />
-      <path
-        class="pathway"
-        d="M0 168H1200"
-        stroke="var(--signal)"
-        stroke-width="4"
-        pathLength="1200"
-        stroke-dasharray="1200"
-      />
-      <g transform="translate(200 168)">
-        <g class="gate g0">
-          {/* Two independently recorded sets of access rules, aligned at the check. */}
-          {[-1, 1].map((sign) => (
-            <g transform={`scale(1 ${sign})`}>
-              {range(13).map((i) => (
-                <path
-                  d={`M-200 ${4 * i}L-116 ${4 * i}L-66 ${50 + 4 * i}H55L${105 + i * 2} ${4 * i}H200`}
-                  stroke-opacity={i % 3 ? '.36' : '.91'}
-                  stroke-width="1.45"
-                />
-              ))}
-              {range(9).map((i) => (
-                <rect
-                  x={-56 + i * 13}
-                  y="60"
-                  width="6"
-                  height={i % 3 ? 25 : 17}
-                  fill="currentColor"
-                  stroke="none"
-                />
-              ))}
-            </g>
-          ))}
-          <path d="M-75 -117h129v91M-75 117H54V26" class="trace" />
-          <use href="#pass" x="54" y="0" />
-        </g>
-      </g>
-      <g transform="translate(600 168)">
-        <g class="gate g1">
-          {/* Both requests reach a policy boundary. One is held for review. */}
-          {range(14).map((i) => (
-            <path
-              d={`M${i * 4 - 26} -97l39 -29V97l-39 29z`}
-              stroke-opacity={i % 3 ? '.23' : '.85'}
-              fill="#020202"
-              fill-opacity=".12"
-            />
-          ))}
-          {range(13).map((i) => (
-            <path
-              d={`M-200 ${i * 4 - 24}H-122l78 -70H200M-122 ${i * 4 - 24}l78 70H-23`}
-              stroke-width="1.5"
-              stroke-opacity={i % 3 ? '.45' : '.85'}
-            />
-          ))}
-          <path d="M-200 0H-122l78 -70H200M-122 0l78 70H-23" class="trace" />
-          <path d="M-23 70H200" stroke-dasharray="6 8" />
-          <use href="#pass" x="74" y="-70" />
-          <use href="#stop" x="-23" y="70" />
-        </g>
-      </g>
-      <g transform="translate(1000 168)">
-        <g class="gate g2">
-          {/* Repeated probes compare expected successes and rejections after recovery. */}
-          {range(12).map((i) => (
-            <g transform={`translate(0 ${i * 4 - 22})`}>
-              <path
-                d="M-200 -70h99l30 -22h153l31 22h90"
-                stroke-width="1.4"
-                stroke-opacity={i % 3 ? '.34' : '.9'}
-              />
-              <path
-                d="M-200 70h99l30 22h153l31 -22h90"
-                stroke-width="1.4"
-                stroke-opacity={i % 3 ? '.29' : '.8'}
-                stroke-dasharray="6 3"
-              />
-            </g>
-          ))}
-          {[-66, 0, 66].map((x) => (
-            <g transform={'translate(' + x + ' 0)'}>
-              <path d="M0 -124V124" stroke-dasharray="3 4" />
-              <use href="#pass" y="-92" />
-              <use href="#stop" y="92" />
-            </g>
-          ))}
-          <path d="M-200 -70h99l30 -22h153l31 22h90" class="trace" />
-        </g>
-      </g>
-      <path
-        class="return"
-        d="M1000 117V145H200V117l-8 10m8-10l8 10"
-        transform="translate(0 168)"
-        stroke="var(--signal)"
-        stroke-width="3"
-        stroke-dasharray="8 5"
-      />
-      <g class="probe">
-        <path
-          d="M0 144l24 24 -24 24 -24 -24Z"
-          stroke="var(--signal)"
-          stroke-width="3"
-          fill="#020202"
-        />
-        <circle cy="168" r="7" fill="var(--signal)" stroke="none" />
-      </g>
-    </svg>
-  </div>
   <div class="switches" role="group" aria-label="Inspect a decision" hidden>
-    {gates.map((name, i) => (
+    {gates.map(({ name }, i) => (
       <button aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={'note-' + i}>
         {name}
       </button>
     ))}
   </div>
   <div class="notes" aria-live="polite">
-    {traces.map(([title, body], i) => (
+    {gates.map(({ title, body, read, change, name }, i) => (
       <div id={'note-' + i}>
-        <h2>{title}</h2>
-        <p>{body}</p>
+        <div class="conclusion">
+          <span class="step ink-label">{name}</span>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </div>
+        <dl>
+          {['Read', 'Change'].map((op, j) => (
+            <div>
+              <dt>{op}</dt>
+              <dd>
+                <svg viewBox="0 0 160 46" fill="none" aria-hidden="true" stroke-width="2">
+                  <path d="M0 23H160" stroke="#777" stroke-dasharray="4 5" />
+                  <path
+                    d={'M0 23H' + (i === 0 ? 48 : j === 1 ? 81 : 155)}
+                    class="travel"
+                    stroke="var(--signal)"
+                    pathLength="100"
+                  />
+                  {i === 0 ? (
+                    <g stroke="#eee">
+                      <circle cx="80" cy="23" r="13" fill="#0c0c0c" />
+                      <path d="M80 14V23L85 27" />
+                    </g>
+                  ) : j === 0 ? (
+                    <g stroke="#eee">
+                      <path d="M73 0V13H87V0M73 46V33H87V46M145 14L155 23L145 32" />
+                    </g>
+                  ) : (
+                    <g stroke="#eee">
+                      <path d="M81 1V45M89 1V45" />
+                      <path d="M119 16L133 30M119 30L133 16" />
+                    </g>
+                  )}
+                </svg>
+                {j === 0 ? read : change}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     ))}
   </div>
@@ -185,140 +100,118 @@ const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 </script>
 <style>
   .decision {
-    --gate: 200px;
-    --cut: 1000;
-    margin-top: clamp(34px, 3.4vw, 64px);
-    border-block: 1px solid var(--edge);
-    padding-top: 18px;
-  }
-  .decision[data-view='1'] {
-    --gate: 600px;
-    --cut: 600;
-  }
-  .decision[data-view='2'] {
-    --gate: 1000px;
-    --cut: 200;
+    margin-block: clamp(22px, 3vw, 64px) 0;
+    border-bottom: 1px solid var(--edge);
   }
   figcaption {
     display: flex;
-    justify-content: space-between;
-    color: #bbb;
-    gap: 10px;
+    gap: 1em;
+    color: var(--silver);
+    margin-bottom: 1.8em;
   }
-  figcaption :last-child {
-    text-align: right;
-  }
-  .trace {
-    stroke: currentColor;
-    stroke-width: 3;
-  }
-  .gate {
-    opacity: 0.65;
-    transition:
-      opacity 0.4s,
-      transform 0.6s cubic-bezier(0.3, 0.65, 0.3, 1);
-    transform: scaleY(0.83);
-  }
-  [data-view='0'] .g0,
-  [data-view='1'] .g1,
-  [data-view='2'] .g2 {
-    opacity: 1;
-    transform: scale(1);
-    color: #fff;
-  }
-  [data-view='0'] .g0 .trace,
-  [data-view='1'] .g1 .trace,
-  [data-view='2'] .g2 .trace {
-    stroke: var(--signal);
-    stroke-width: 4;
-  }
-  .pathway {
-    stroke-dashoffset: var(--cut);
-    transition: stroke-dashoffset 0.55s cubic-bezier(0.5, 0, 0.25, 1);
-  }
-  .probe {
-    transform: translateX(var(--gate));
-    transition: transform 0.55s cubic-bezier(0.5, 0, 0.25, 1);
-  }
-  .return {
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  [data-view='2'] .return {
-    opacity: 1;
-    transition-delay: 0.38s;
-  }
-  .circuit {
-    width: 100%;
-    margin: 1vw auto 1.45vw;
-    mask-image: linear-gradient(90deg, transparent, black 8% 92%, transparent);
+  figcaption span,
+  .step {
+    color: var(--signal);
   }
   .switches:not([hidden]) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .switches button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
+  button {
     border-block: 1px solid #555;
-    color: #bbb;
-    min-height: 68px;
+    color: var(--silver);
+    min-height: 62px;
     overflow-wrap: anywhere;
     font-weight: 500;
-    font-size: clamp(1.1rem, 1.54vw, 1.6rem);
+    font-size: clamp(1rem, 1.54vw, 1.6rem);
     letter-spacing: -0.025em;
-    transition: background var(--snap);
   }
-  .switches button[aria-pressed='true'] {
+  button[aria-pressed='true'] {
     color: white;
     box-shadow: inset 0 3px var(--signal);
     background: #151515;
   }
-  .switches button:hover {
+  button:hover {
     background: #222;
   }
-  .switches button:focus-visible {
+  button:focus-visible {
     outline-offset: -4px;
+  }
+  .switches:not([hidden]) + .notes .step {
+    display: none;
+  }
+  .step {
+    display: block;
+    margin-bottom: 1em;
   }
   .notes > div:not([hidden]) {
     padding-block: clamp(28px, 3.65vw, 60px);
     display: grid;
-    grid-template-columns: 44% 50%;
-    gap: 6%;
-    animation: resolve 0.32s ease-out;
+    grid-template-columns: 46% 48%;
+    justify-content: space-between;
+    align-items: center;
   }
   .notes h2 {
-    font-size: clamp(1.8rem, 3.12vw, 4rem);
-    max-width: 14em;
-    text-wrap: balance;
+    font-size: clamp(1.7rem, 2.78vw, 4rem);
     line-height: 1.08;
+    margin-bottom: 0.55em;
   }
-  @keyframes resolve {
-    from {
-      transform: translateY(6px);
+  dl > div {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 22% 78%;
+    column-gap: 0;
+    padding-block: 18px;
+  }
+  dl > div + div {
+    border-top: 1px solid #373737;
+  }
+  dt {
+    color: var(--silver);
+  }
+  dd {
+    display: flex;
+    align-items: center;
+    gap: 8%;
+    font-weight: 550;
+  }
+  dt,
+  dd {
+    font-size: clamp(15px, 1.27vw, 25px);
+    letter-spacing: -0.01em;
+  }
+  svg {
+    width: 38%;
+    max-width: 260px;
+    flex-shrink: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .notes .travel {
+      stroke-dasharray: 100;
+      animation: draw 0.5s ease-in-out;
+    }
+    @keyframes draw {
+      from {
+        stroke-dashoffset: 100;
+      }
     }
   }
-  @media (max-width: 760px) {
-    .switches button {
-      font-size: clamp(0.91rem, 3.7vw, 1.25rem);
-      gap: 2px;
-      flex-direction: column;
-      min-height: 62px;
-    }
+  @media (max-width: 870px) {
     .notes > div:not([hidden]) {
       display: block;
     }
-    .notes p {
-      margin-top: 16px;
+    dl {
+      margin-top: 24px;
     }
-    .circuit {
-      margin: 32px 0;
-      transform: scaleY(1.43);
+    .switches button {
+      font-size: clamp(15px, 3.7vw, 19px);
+      min-height: 54px;
     }
-    figcaption {
-      font-size: 10px;
+    dd {
+      gap: 5%;
+    }
+    dd svg {
+      width: 33%;
     }
   }
 </style>

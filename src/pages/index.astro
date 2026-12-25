@@ -3,13 +3,13 @@ import Shell from '../layouts/Shell.astro';
 import '../styles/story.css';
 import Arrow from '../components/Arrow.astro';
 import Iris from '../components/Iris.astro';
-import Detail from '../components/Detail.astro';
+import Environments from '../components/Environments.astro';
 import Story from '../components/Story.astro';
 ---
 
 <Shell
   description={
-    'Nebulavisory — Cybersecurity Research & Engineering. Our aim is to uncover hidden risks in software and test how defenses hold as systems change.'
+    'Nebulavisory — Cybersecurity Research & Engineering. Our initial focus is Code Security, tracing the impact of software changes from source to release.'
   }
 >
   <section id="overview" aria-labelledby="headline" class="inset">
@@ -21,7 +21,10 @@ import Story from '../components/Story.astro';
       <h1 id="headline">
         <span>See Beyond</span> <span>The Unseen</span>
       </h1>
-      <p>Building intelligent cybersecurity systems to uncover hidden risks and verify defenses.</p>
+      <p>
+        Building intelligent systems to trace risk from code to release. Our first focus is{' '}
+        <strong>Code Security.</strong>
+      </p>
       <a class="join" href="/technology/">
         Explore technology <Arrow />
       </a>
@@ -57,20 +60,21 @@ import Story from '../components/Story.astro';
     </div>
   </section>
 
+  <Environments />
   <Story />
-  <section id="approach" class="approach inset" aria-labelledby="method">
+  <section id="approach" class="approach inset" aria-labelledby="method" tabindex="-1">
     <div class="eyebrow">
       <i aria-hidden="true"></i>Our approach
     </div>
     <div>
       <h2 id="method">
-        What we know.
+        Confidence in a finding.
         <br />
-        <span>What we can do.</span>
+        <span>Control over the response.</span>
       </h2>
       <p>
-        We aim to help teams trace a finding back to its evidence. An agent can suggest an
-        explanation. An independent test can challenge it. The system owner decides who can act.
+        We want teams to see which assumptions a test supports and which remain open. An agent can
+        propose a response. The system owner decides who can act and within what limits.
       </p>
       <a class="topic-link" href="/technology/#decision">
         Follow a decision <Arrow />
@@ -80,42 +84,15 @@ import Story from '../components/Story.astro';
       </a>
     </div>
   </section>
-  <section id="applications" class="inset" aria-labelledby="areas-title">
-    <h2 id="areas-title" class="eyebrow">
-      <i aria-hidden="true"></i>Application areas
-    </h2>
-    <div class="situations">
-      <p>
-        Code security is our starting point. We also see a need for independent checks on services
-        and the agents that use them.
-      </p>
-      {[
-        ['software', 'Code security', 'Which dependencies expose a release to risk?'],
-        ['infrastructure', 'Digital assets', 'Has a change weakened a service’s defenses?'],
-        ['agents', 'Agent security', 'Can untrusted input change what an agent does?'],
-      ].map(([id, label, need]) => (
-        <a href={'/technology/#' + id}>
-          <span>{label}</span>
-          <small>{need}</small>
-          <Arrow />
-        </a>
-      ))}
-    </div>
-  </section>
   <section id="access" class="inset" aria-labelledby="next-title">
-    <Detail />
     <div>
       <div class="eyebrow">
-        <i aria-hidden="true"></i>Nebulavisory
+        <i aria-hidden="true"></i>Research interests
       </div>
-      <h2 id="next-title">
-        Beyond the
-        <br />
-        first finding
-      </h2>
+      <h2 id="next-title">Who sets the limits for an agent?</h2>
       <p>
-        Explore the questions shaping our work, from testing defenses to restoring trust after a
-        change.
+        How should an agent handle instructions it encounters in the material it reviews? Explore
+        our questions about agent security or bring us a problem from your environment.
       </p>
       <div class="closing">
         <a class="join" href="/research/">
@@ -126,6 +103,30 @@ import Story from '../components/Story.astro';
         </a>
       </div>
     </div>
+    <a href="/research/#autonomy" class="cover">
+      <span>
+        Research &amp; innovation <Arrow />
+      </span>
+      <span class="paper-art" aria-hidden="true">
+        {Array.from({ length: 38 }, (_, i) => (
+          <svg viewBox="0 0 400 440" fill="none">
+            <rect
+              x="82"
+              y="47"
+              width="236"
+              height="346"
+              rx="6"
+              transform={`rotate(${i * 2.85} 200 220)`}
+              stroke={i === 28 ? '#ff5427' : 'currentColor'}
+              stroke-width={i === 28 ? '4' : '.94'}
+            />
+          </svg>
+        ))}
+      </span>
+      <span>
+        Agent security <span aria-hidden="true">03</span>
+      </span>
+    </a>
   </section>
   <noscript>
     <span hidden class="fallback"></span>

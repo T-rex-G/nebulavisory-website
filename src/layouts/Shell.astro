@@ -23,7 +23,7 @@ const pages = [
 const sections = [
   [
     ['Technology', '/technology/'],
-    ['Dependency example', '/technology/#systems'],
+    ['Release example', '/technology/#systems'],
     ['Application areas', '/technology/#applications'],
     ['Engineering principles', '/technology/#principles'],
     ['Restoring access', '/technology/#decision'],
@@ -103,16 +103,19 @@ const current = (path: string) =>
           Nebulavisory
         </a>
         <nav class="wide" aria-label="Main">
-          {pages.slice(1).map(([href, name]) => (
-            <a
-              href={href}
-              aria-current={current(href)}
-              class:list={[href === '/contact/' && 'entrance']}
-            >
-              {name}
-              {href === '/contact/' && <Arrow />}
-            </a>
-          ))}
+          {pages
+            .slice(1)
+            .filter(([url]) => url !== '/early-access/')
+            .map(([href, name]) => (
+              <a
+                href={href}
+                aria-current={current(href)}
+                class:list={[href === '/contact/' && 'entrance']}
+              >
+                {name}
+                {href === '/contact/' && <Arrow />}
+              </a>
+            ))}
         </nav>
         <details class="menu">
           <summary>

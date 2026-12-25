@@ -3,43 +3,42 @@ import Arrow from './Arrow.astro';
 const topics = [
   {
     id: 'adversarial',
-    verb: 'Trace',
-    title: 'Follow the exposure',
-    caption: 'One tested route through the code',
+    verb: 'Source',
+    title: 'Locate the change',
+    caption: 'Source · one function changed',
     summary:
-      'A service can include a library without using it. Here, an authorized test traces a request into the affected code. That confirms one path. The others remain untested.',
-    reading:
-      'Silver threads branch through code dependencies. One solid thread marks the path supported by the test.',
+      'A new revision changes how a service reads a file. The change appears in the source. Does it affect the version people use?',
+    reading: 'One line on the top code plate is marked. The build record sits underneath.',
   },
   {
     id: 'defense',
-    verb: 'Investigate',
-    title: 'Look for the exception',
-    caption: 'A request reaches a decoy',
+    verb: 'Evidence',
+    title: 'Test the connection',
+    caption: 'One route tested · two unknown',
     summary:
-      'A request from the same service reaches a decoy. It could be a misconfigured client or deliberate probing. The difference matters before blocking traffic.',
+      'A build record connects the revision to a release. An authorized check reaches the function on one route. Two other routes remain untested.',
     reading:
-      'One thread separates from the main flow and lands on an isolated decoy. The reason is still unknown.',
+      'The plates separate. A solid route links the release to the tested function. Two dashed branches lack evidence.',
   },
   {
     id: 'autonomy',
-    verb: 'Protect',
-    title: 'Set a limit on action',
-    caption: 'Read allowed · change held for review',
+    verb: 'Authority',
+    title: 'Hold for review',
+    caption: 'Read allowed · change held',
     summary:
-      'An agent proposes isolating the service. It can read the evidence, but a separate policy holds the change for an authorized reviewer. A finding alone grants no permission.',
+      'An agent proposes restricting access. It can read the finding, but only an authorized owner can approve a change to the service.',
     reading:
-      'The upper path crosses a policy boundary. A proposed change stops at the surface for review.',
+      'A striped policy plate separates the proposed change from the build. Its label reads Hold.',
   },
   {
     id: 'assurance',
-    verb: 'Reassess',
-    title: 'Test what changed',
-    caption: 'Previous evidence · new dependency',
+    verb: 'Assurance',
+    title: 'Check the new release',
+    caption: 'Revision replaced · retest needed',
     summary:
-      'A new dependency changes the route. The earlier test still describes the old build. Before relying on the replacement, check the exposure again and verify that its defenses work.',
+      'A dependency changes in the next release. The earlier check still describes the old build. The team needs fresh evidence before relying on the fix.',
     reading:
-      'A dashed trace preserves the old route. A new path through a changed dependency needs a fresh check.',
+      'A new revision plate displaces the old one. The previous dependency check cannot establish the new result.',
   },
 ];
 ---
@@ -47,20 +46,18 @@ const topics = [
 <section id="research" aria-labelledby="question">
   <div class="premise inset">
     <div class="eyebrow">
-      <i aria-hidden="true"></i>The challenge
+      <i aria-hidden="true"></i>Illustrative example
     </div>
     <h2 id="question">
-      Code changes. <span>Which defenses still hold?</span>
+      A line changes. <span>Who is affected?</span>
     </h2>
     <div class="bypass">
-      <a class="topic-link" href="#applications">
+      <a class="topic-link" href="#approach">
         Skip the story <Arrow />
       </a>
     </div>
     <p class="context">
-      A small change can expose a service or invalidate a security check. We want teams to see what
-      changed, trace the evidence and decide when to intervene.
-      <span>An illustrative example follows a change from code to recovery.</span>
+      Follow one software release from a code change to the decision to intervene.
     </p>
   </div>
   <div id="story" class="inset">
@@ -97,7 +94,7 @@ const topics = [
           </div>
           <div class="chapter-copy">
             <div class="chapter-id">
-              <b>0{i + 1}</b> <i aria-hidden="true"></i> {verb}
+              <b>0{i + 1}</b> <i aria-hidden="true"></i> Example · {verb}
             </div>
             <h3 id={'topic' + i}>{title}</h3>
             <p>{summary}</p>

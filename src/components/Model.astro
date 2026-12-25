@@ -8,7 +8,7 @@ const { figure, thumbnail = false, caption } = Astro.props;
 ---
 
 {thumbnail ? (
-  <img class="etching" width="300" height="200" src={'/art/strip-' + figure + '.webp'} alt="" />
+  <img class="etching" width="180" height="120" src={'/art/strip-' + figure + '.webp'} alt="" />
 ) : (
   <figure class="model">
     <img
@@ -20,16 +20,15 @@ const { figure, thumbnail = false, caption } = Astro.props;
       src={'/art/section-' + figure + '.webp'}
       alt=""
     />
-    <figcaption>{caption}</figcaption>
+    <figcaption>
+      <span>Fig. {String(figure).padStart(2, '0')}</span>
+      {caption}
+    </figcaption>
   </figure>
 )}
 <style>
   .etching {
-    grid-column: 1/-1;
     width: 100%;
-    aspect-ratio: 2;
-    object-fit: cover;
-    margin-block: 0.5em;
     transition: transform var(--snap);
   }
   .model {
@@ -37,18 +36,27 @@ const { figure, thumbnail = false, caption } = Astro.props;
   }
   .model img {
     width: 100%;
-    background: var(--ink);
+    background: #ccc;
   }
   figcaption {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 1.2em;
     font-size: clamp(0.96rem, 1.08vw, 1.24rem);
     color: #333;
     line-height: 1.45;
     margin-top: 1em;
-    max-width: 34em;
+    max-width: 39em;
+  }
+  figcaption span {
+    font: var(--micro);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     :global(a:hover) .etching {
-      transform: scale(1.05);
+      transform: scale(1.09);
     }
   }
 </style>

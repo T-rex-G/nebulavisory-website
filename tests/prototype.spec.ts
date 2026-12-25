@@ -90,10 +90,10 @@ test('keyboard controls motion and reaches the four security story chapters', as
   await expect(page).toHaveURL(/#research$/);
   await expect(page.locator('#question')).toBeInViewport();
   await expect(page.locator('#story .chapter h3')).toHaveText([
-    'Follow the exposure',
-    'Look for the exception',
-    'Set a limit on action',
-    'Test what changed',
+    'Locate the change',
+    'Test the connection',
+    'Hold for review',
+    'Check the new release',
   ]);
   for (const topic of ['adversarial', 'defense', 'autonomy', 'assurance']) {
     await expect(page.locator('#' + topic + ' .topic-link')).toHaveAttribute(
@@ -310,7 +310,7 @@ test('metadata agrees with the visible identity and preview boundaries', async (
   for (const s of ['[property="og:description"]', '[name="twitter:description"]'])
     await expect(page.locator('meta' + s)).toHaveAttribute('content', text!);
   await expect(page.locator('#overview p')).toHaveText(
-    'Building intelligent cybersecurity systems to uncover hidden risks and verify defenses.',
+    'Building intelligent systems to trace risk from code to release. Our first focus is Code Security.',
   );
   await expect(page.locator('#question')).not.toContainText('AI agents can act on both sides');
   await expect(page.locator('.optics')).toHaveAttribute('aria-hidden', 'true');
@@ -369,13 +369,29 @@ test('story moves in both directions, resolves each distinct exposure and provid
     await expect(canvas).toBeInViewport();
     await expect(page.locator('.chapter h3').nth(index)).toBeInViewport();
     await expect(canvas).toHaveAttribute('data-frame', String(index));
-    // The body is now composited separately from the moving light. A healthy
-    // canvas alone must not let a missing or hidden exposure pass.
-    const body = page.locator(`.exposures img[src*="/study-${index}"]`);
-    await expect(body).toBeVisible();
-    await expect(body).toBeInViewport();
-    expect(await body.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-    expect(await body.evaluate((el) => Number(getComputedStyle(el).opacity))).toBeGreaterThan(0.45);
+    // The projection now draws the material, marks and light into the same buffer.
+    // Check for a full subject in the actual composited stage and compare the lit area.
+    await expect(canvas).toBeVisible();
+    expect(await canvas.evaluate((el) => Number(getComputedStyle(el).opacity))).toBeGreaterThan(
+      0.45,
+    );
+    const raster = await canvas.evaluate((el) => {
+      const out = document.createElement('canvas');
+      out.width = 144;
+      out.height = 120;
+      const ctx = out.getContext('2d')!;
+      ctx.drawImage(el as HTMLCanvasElement, 0, 0, 144, 120);
+      const pixels = ctx.getImageData(0, 0, 144, 120).data;
+      let highlights = 0,
+        signal = 0;
+      for (let n = 0; n < pixels.length; n += 4) {
+        if (pixels[n + 1] > 90 && pixels[n + 3] > 150) highlights++;
+        if (pixels[n] > pixels[n + 1] * 1.6 && pixels[n] > 110 && pixels[n + 3] > 150) signal++;
+      }
+      return { highlights, signal };
+    });
+    expect(raster.highlights).toBeGreaterThan(220);
+    expect(raster.signal).toBeGreaterThan(24);
     const image = await canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL('image/png'));
     expect(image.length).toBeGreaterThan(10000);
     if (index !== 0 || !pictures.size) pictures.add(image);
@@ -384,7 +400,7 @@ test('story moves in both directions, resolves each distinct exposure and provid
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(canvas).toBeHidden();
   await expect(canvas).toHaveAttribute('width', '0');
-  await expect(page.locator('.stage .exposures')).toHaveCount(0);
+  await expect(canvas).not.toHaveAttribute('data-frame');
   await expect(page.locator('.study').first()).toHaveCSS(
     'background-image',
     /study-0(-small)?\.webp/,

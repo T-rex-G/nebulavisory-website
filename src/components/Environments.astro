@@ -1,0 +1,191 @@
+---
+import Arrow from './Arrow.astro';
+const contexts = [
+  [
+    'software',
+    'Code Security',
+    'Initial focus',
+    'Which changes in a repository can affect a release?',
+  ],
+  [
+    'infrastructure',
+    'Digital assets',
+    'Future direction',
+    'Which services are exposed within an approved scope?',
+  ],
+  [
+    'agents',
+    'Agent security',
+    'Research interest',
+    'Can an agent tell an instruction from untrusted content?',
+  ],
+];
+---
+
+<section id="applications" class="inset scope" aria-labelledby="areas-title">
+  <div>
+    <div class="eyebrow">
+      <i aria-hidden="true"></i>Technology
+    </div>
+    <h2 tabindex="-1" id="areas-title">
+      Where risk
+      <br /> enters <span>a system.</span>
+    </h2>
+    <p>
+      We’re starting with the code teams ship. Our aim is to connect a change in source or a
+      dependency to the releases it can affect.
+    </p>
+  </div>
+  <div class="situations">
+    {contexts.map(([id, title, stage, question], i) => (
+      <a href={'/technology/#' + id}>
+        <svg
+          class="stamp"
+          viewBox="0 0 116 116"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          {i === 0 ? (
+            <g transform="translate(58 58) rotate(-25)">
+              {Array.from({ length: 7 }, (_, j) => (
+                <path
+                  d={`M-44 ${-29 + j * 6}l60 -10 28 30 -60 10Z`}
+                  fill={j === 3 ? '#ff5427' : '#eee'}
+                  stroke-width="1.4"
+                />
+              ))}
+              <path d="M-21 -18L-11 -26M-4 -15L4 -25" stroke-width="3" />
+            </g>
+          ) : i === 1 ? (
+            <g>
+              {Array.from({ length: 6 }, (_, j) => (
+                <g transform={`translate(0 ${10 * j})`}>
+                  <path d="M16 30L58 10L100 30L58 50Z" fill={j === 5 ? '#111' : 'none'} />
+                </g>
+              ))}
+              <path d="M16 30V80M100 30V80M58 50V100M58 10V60" stroke-dasharray="2 2" />
+              <circle cx="58" cy="50" r="6" fill="#ff5427" />
+            </g>
+          ) : (
+            <g>
+              {Array.from({ length: 11 }, (_, j) => (
+                <ellipse cx={38 + 4 * j} cy="58" rx="23" ry="40" transform="rotate(34 58 58)" />
+              ))}
+              <path d="M30 100L85 16" stroke-width="5" stroke="#ff5427" />
+            </g>
+          )}
+        </svg>
+        <div>
+          <small>{stage}</small>
+          <h3>{title}</h3>
+          <p>{question}</p>
+        </div>
+        <Arrow />
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .scope {
+    background: var(--paper);
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: 40% 52%;
+    justify-content: space-between;
+    padding-block: clamp(48px, 7vw, 130px);
+  }
+  .scope .eyebrow {
+    color: #222;
+  }
+  .scope h2 {
+    margin: 1em 0 0.44em;
+    letter-spacing: -0.055em;
+    font-size: clamp(42px, 5.2vw, 102px);
+    text-wrap: balance;
+    line-height: 1.02;
+  }
+  .scope h2 span {
+    color: #696969;
+  }
+  .scope p {
+    max-width: 29em;
+    font-size: clamp(17px, 1.45vw, 24px);
+    line-height: 1.5;
+    color: #414141;
+  }
+  .situations {
+    border-bottom: 1px solid #bdbdbd;
+  }
+  .situations a {
+    display: grid;
+    grid-template-columns: 20% auto 7%;
+    align-items: center;
+    border-top: 1px solid #bdbdbd;
+    gap: 4%;
+    padding-block: clamp(20px, 2.2vw, 49px);
+    transition: background var(--snap);
+  }
+  .situations h3 {
+    font-weight: 540;
+    font-size: clamp(24px, 2.3vw, 54px);
+    letter-spacing: -0.047em;
+    line-height: 1.21;
+    margin: 6px 0;
+  }
+  .situations small {
+    font: var(--micro);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #4d4d4d;
+  }
+  .situations a:first-child small:before {
+    content: '';
+    display: inline-block;
+    background: #d63204;
+    width: 0.67em;
+    height: 0.67em;
+    margin-right: 0.7em;
+  }
+  .situations p {
+    font-size: clamp(16px, 1.16vw, 21px);
+    line-height: 1.38;
+  }
+  .stamp {
+    width: 100%;
+    max-width: 164px;
+  }
+  .situations a:focus-visible {
+    outline-color: black;
+    outline-offset: 4px;
+  }
+  .situations a :global(svg:last-child) {
+    rotate: -45deg;
+    width: 100%;
+    height: auto;
+    transition: rotate var(--snap);
+  }
+  .situations a:is(:hover, :focus-visible) {
+    background: #eaeaea;
+  }
+  .situations a:is(:hover, :focus-visible) :global(svg:last-child) {
+    rotate: 0deg;
+  }
+  @media (max-width: 940px) {
+    .scope {
+      display: block;
+    }
+    .scope h2 {
+      margin-top: 24px;
+    }
+    .scope h2 br {
+      display: none;
+    }
+    .situations {
+      margin-top: 36px;
+    }
+    .situations a {
+      grid-template-columns: 17% auto 7%;
+    }
+  }
+</style>

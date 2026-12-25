@@ -122,6 +122,7 @@ await compare(1, async ({ open, origin, profile }) => {
     await frame(phone ? 'phone-footer' : 'footer', 'footer');
     await frame(phone ? 'phone-close' : 'close', '#access');
     await frame(phone ? 'phone-approach' : 'approach', '.approach');
+    await frame(phone ? 'phone-environments' : 'environments', '#applications');
     await frame(phone ? 'phone-intro' : 'intro', '.premise');
     for (const id of phone ? ['defense'] : chapters) {
       const section = page.locator('#story #' + id);
@@ -170,7 +171,15 @@ await compare(1, async ({ open, origin, profile }) => {
       assert.equal(await step.getAttribute('aria-pressed'), 'true');
       await frame('decision', '#decision');
       await visit('/research/');
-      await frame('research', 'main > .index');
+      await page.evaluate(async () =>
+        Promise.all(
+          [...document.querySelectorAll('.index img')].map((img) => {
+            img.loading = 'eager';
+            return img.decode();
+          }),
+        ),
+      );
+      await frame('research', 'main .index');
       for (const id of chapters) {
         const topic = page.locator('#' + id + ' details.topic');
         if (!(await topic.evaluate((el) => el.open))) await topic.locator('summary').click();
@@ -183,11 +192,15 @@ await compare(1, async ({ open, origin, profile }) => {
         await frame('research-' + id, '#' + id);
       }
       await visit('/trust/');
-      await frame('trust', '#ethics');
+      await frame('trust', 'main');
       await visit('/contact/');
       await frame('contact', 'main');
       await visit('/early-access/');
       await frame('early-access', 'main');
+      const missing = await page.goto(origin + '/not-here/');
+      assert.equal(missing.status(), 404);
+      await page.evaluate(() => document.fonts.ready);
+      await frame('missing', 'main');
     }
     assert.deepEqual(errors, []);
   } finally {
@@ -195,7 +208,7 @@ await compare(1, async ({ open, origin, profile }) => {
   }
 });
 assert.equal(sources.size, 0);
-assert.equal(captures, 30);
+assert.equal(captures, 33);
 
 if (args.includes('--clip')) {
   // Continuous segment of the actual captured phone tour, no overlays or retiming.
@@ -204,7 +217,7 @@ if (args.includes('--clip')) {
     '-loglevel',
     'error',
     '-ss',
-    '8',
+    '9.4',
     '-i',
     'docs/motion/phone.mp4',
     '-t',

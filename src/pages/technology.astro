@@ -4,38 +4,60 @@ import Decision from '../components/Decision.astro';
 import Systems from '../components/Systems.astro';
 import Next from '../components/Next.astro';
 import Arrow from '../components/Arrow.astro';
-
 const applications = [
+  {
+    id: 'software',
+    status: 'Initial focus',
+    title: 'Code Security',
+    problem: 'Which change deserves a fix first?',
+    body: 'We aim to trace how a function handles data, where other code calls it and which dependencies can affect its behavior. Linking revisions across repositories to a build helps separate a possible issue from a path that warrants investigation.',
+    evidence:
+      'A source location, the affected release and a repeatable check give an engineer a place to start. GitHub is our first planned repository provider. Our aim is to keep the analysis independent of the host.',
+    topic: 'adversarial',
+    label: 'Deterministic analysis',
+  },
+  {
+    id: 'infrastructure',
+    status: 'Future direction',
+    title: 'Digital assets',
+    problem: 'Did a change expose a service?',
+    body: 'Sites, domains, APIs and infrastructure need their own ownership checks and written test scope. We want to explore how authorized agents could compare behavior over time and investigate exposure without requiring repository access.',
+    evidence:
+      'An approved access policy and a repeatable observation would help an owner distinguish expected traffic from a control that needs attention.',
+    topic: 'defense',
+    label: 'Adaptive defense',
+  },
+  {
+    id: 'agents',
+    status: 'Research interest',
+    title: 'AI and agent security',
+    problem: 'What gave an agent permission?',
+    body: 'A document might contain instructions that conflict with a user’s request. We want to understand how to protect the agent from manipulation and the systems it can reach from unauthorized actions.',
+    evidence:
+      'Compare the user’s request, the proposed tool action and an independent permission check. An unexpected action should be open to review even if an agent considers it safe.',
+    topic: 'autonomy',
+    label: 'Agent security',
+  },
+];
+const principles = [
   [
-    'software',
-    'Initial focus',
-    'Code Security',
-    'A dependency warning alone tells a team little about what ships. We aim to connect repository changes and dependency analysis with build and release evidence, so engineers can prioritize the code that needs attention.',
-    'adversarial',
-    'Deterministic analysis',
+    'Trace the cause',
+    'Deterministic checks follow explicit rules through code. An agent can investigate related changes and propose an explanation. A reviewer needs the original inputs and assumptions to reproduce it.',
   ],
   [
-    'infrastructure',
-    'Future direction',
-    'Digital infrastructure',
-    'A website, domain or service can change independently of its source code. We want to explore separately authorized assessments and ongoing observation of these assets to help owners spot unexpected exposure, investigate unusual behavior and test preventive controls.',
-    'defense',
-    'Adaptive defense',
+    'Challenge the result',
+    'A separate test can confirm or contradict a suspected exposure. A signal from a decoy may prompt an investigation, but a misconfigured client can also reach one. Context matters.',
   ],
   [
-    'agents',
-    'Research interest',
-    'AI and agent security',
-    'An agent may encounter instructions in material it was asked to read. We want to explore how to separate those instructions from legitimate requests and limit what an agent can do with connected tools.',
-    'autonomy',
-    'Agent security',
+    'Control the response',
+    'The owner sets the boundaries for any intervention. A change in code, configuration or permissions calls for fresh evidence that the defense still works and the service remains usable.',
   ],
 ];
 ---
 
 <Shell
   title="Technology"
-  description="Explore Nebulavisory’s engineering approach to security, from examining changes in code to independently testing exposure and reassessing defenses."
+  description="Code Security is Nebulavisory’s initial engineering focus. Compare how two releases change the evidence behind a finding and explore our broader research interests."
 >
   <div class="tech inset">
     <div>
@@ -43,14 +65,15 @@ const applications = [
         <i aria-hidden="true"></i>Technology
       </div>
       <h1>
-        Where does <br />
-        risk travel?
+        Which changes
+        <br />
+        reach production?
       </h1>
     </div>
     <div>
       <p>
-        A change in one library can affect many services. Our aim is to help teams trace the impact,
-        test their assumptions and decide where to intervene.
+        We’re starting with Code Security to help teams trace a change to a release and decide what
+        to fix.
       </p>
       <a href="#applications">
         Explore application areas <Arrow />
@@ -62,33 +85,29 @@ const applications = [
     <div class="eyebrow">
       <i aria-hidden="true"></i>Engineering approach
     </div>
-    <div>
-      <h2>What would change the conclusion?</h2>
-      <p>
-        An agent can connect observations and suggest an explanation. Deterministic analysis checks
-        a specific claim against explicit rules. With the same inputs and rules, the answer should
-        be reproducible.
-      </p>
-      <p>
-        An independent check asks whether that explanation holds in the environment that matters.
-        Even a strong result depends on the evidence available at the time. A change in code,
-        permissions or behavior can call for a fresh assessment.
-      </p>
-      <p>
-        Evidence can support a recommendation to restrict access or change a defense. The owner
-        still decides who may act, within what limits and when to stop.
-      </p>
+    <h2>
+      Evidence behind
+      <br />a decision.
+    </h2>
+    <div class="process">
+      {principles.map(([title, body], i) => (
+        <div>
+          <span class="ink-label">0{i + 1}</span>
+          <h3>{title}</h3>
+          <p>{body}</p>
+        </div>
+      ))}
     </div>
   </section>
   <section class="sheet inset" id="applications">
     <div class="intro">
       <h2>Application areas</h2>
       <p>
-        Code Security is our starting point. These are intended uses and research interests. No
-        service is available yet.
+        Our engineering direction starts in code and extends to the environments and agents that use
+        it. These areas describe our plans and research interests. Access is not yet available.
       </p>
     </div>
-    {applications.map(([id, status, title, body, topic, label]) => (
+    {applications.map(({ id, status, title, problem, body, evidence, topic, label }) => (
       <article id={id}>
         <div>
           <div class="eyebrow">
@@ -98,7 +117,9 @@ const applications = [
           <h3>{title}</h3>
         </div>
         <div>
+          <h4>{problem}</h4>
           <p>{body}</p>
+          <p>{evidence}</p>
           <a href={'/research/#' + topic}>
             {label}
             <Arrow />
@@ -114,7 +135,7 @@ const applications = [
       Assurance and recovery <Arrow />
     </a>
   </section>
-  <Next label="Research" href="/research/" title="Explore our research interests" />
+  <Next label="Contact" href="/contact/" title="Discuss a security challenge" />
 </Shell>
 <style>
   .tech,
@@ -122,21 +143,22 @@ const applications = [
   .intro,
   article {
     display: grid;
-    align-items: end;
-    grid-template-columns: 53% 39%;
+    grid-template-columns: 57% 38%;
     justify-content: space-between;
+    align-items: end;
   }
   .tech {
-    padding-block: clamp(38px, 4vw, 84px) 0;
+    padding-block: clamp(32px, 3.3vw, 78px) 0;
   }
   .tech h1 {
     margin-bottom: 0;
-    font-size: clamp(52px, 7.2vw, 8.75rem);
+    font-size: clamp(48px, 6.2vw, calc(0.068 * var(--measure)));
+    line-height: 1.03;
   }
   a {
     display: inline-flex;
-    align-items: center;
     gap: 0.75em;
+    align-items: center;
     margin-top: 1.25em;
     min-height: 44px;
     font-weight: 500;
@@ -154,17 +176,48 @@ const applications = [
   .tech a :global(svg) {
     rotate: 90deg;
   }
+  .tech a {
+    margin-top: 0.7em;
+  }
   .methods {
     grid-template-columns: 28% 68%;
     align-items: start;
   }
+  .methods .eyebrow {
+    padding-top: 10px;
+  }
+  .methods h2 {
+    font-size: clamp(44px, 6.4vw, 126px);
+  }
+  .process {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4vw;
+    margin-top: clamp(38px, 5vw, 92px);
+  }
+  .process > div {
+    border-top: 1px solid #aaa;
+    padding-top: 1em;
+  }
+  .process h3,
+  article h4 {
+    font-size: clamp(24px, 2.1vw, 45px);
+    font-weight: 520;
+    line-height: 1.18;
+    letter-spacing: -0.038em;
+    margin-bottom: 0.6em;
+  }
+  .process h3 {
+    margin-top: 0.7em;
+  }
   .methods p {
-    max-width: 39em;
-    margin-top: 1.35em;
+    font-size: clamp(16px, 1.18vw, 23px);
+    line-height: 1.5;
   }
   .intro,
   article {
-    grid-template-columns: 44% 50%;
+    grid-template-columns: 43% 51%;
     align-items: start;
   }
   .intro {
@@ -179,6 +232,9 @@ const applications = [
     margin-top: 0.55em;
     text-wrap: balance;
   }
+  article p + p {
+    margin-top: 0.9em;
+  }
   #applications {
     padding-bottom: 0;
   }
@@ -186,29 +242,35 @@ const applications = [
     border-top: 1px solid var(--edge);
     background: #080808;
   }
-  @media (max-width: 860px) {
+  @media (max-width: 870px) {
     .tech,
     .methods,
     article,
-    .intro {
+    .intro,
+    .process {
       display: block;
     }
     .tech h1 {
-      font-size: clamp(2.8rem, 12.5vw, 5.75rem);
+      font-size: clamp(2rem, 11.1vw, 5.75rem);
       margin-block: 0.42em;
-    }
-    .methods h2 {
-      margin-top: 26px;
     }
     .tech p {
       font-size: 1.02rem;
-    }
-    .intro p,
-    article p {
-      margin-top: 1.2em;
+      max-width: 34em;
     }
     .tech a {
-      margin-top: 0.5em;
+      margin-top: 0.45em;
+    }
+    .methods h2 {
+      margin-top: 26px;
+      font-size: clamp(34px, 9.2vw, 68px);
+    }
+    .process > div + div {
+      margin-top: 29px;
+    }
+    .intro p,
+    article h4 {
+      margin-top: 1.2em;
     }
   }
 </style>

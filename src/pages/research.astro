@@ -1,64 +1,74 @@
 ---
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import { eligible } from '../publication';
 import { orderedTopics } from '../topics';
 import Shell from '../layouts/Shell.astro';
 import Next from '../components/Next.astro';
-
 import Arrow from '../components/Arrow.astro';
 import Model from '../components/Model.astro';
+
 const topics = await Promise.all(
   (await orderedTopics()).map(async (entry) => ({ ...entry, ...(await render(entry)) })),
 );
+const hasPublications = (await getCollection('publications')).some(({ data }) => eligible(data));
+const number = (figure: number) => String(figure).padStart(2, '0');
 ---
 
 <Shell
   title="Research"
-  description="Explore Nebulavisory’s research interests in deterministic analysis, authorized testing, adaptive defense, agent security and recovery."
+  description="Explore Nebulavisory’s research questions on testing warnings, interpreting decoy activity, governing agents and verifying access after recovery."
 >
-  <div class="inset introduction">
-    <div class="copy">
+  <div class="bright index inset">
+    <div class="introduction">
       <div class="eyebrow">
-        <i aria-hidden="true"></i> Research interests
+        <i aria-hidden="true"></i>Research interests
       </div>
       <h1>
-        Research <em>&amp;</em> innovation
+        Research <span>&amp; innovation</span>
       </h1>
+      <p class="lead">
+        What evidence would change a security decision? Explore the questions we want to test and
+        how we would challenge our assumptions.
+      </p>
     </div>
-    <p class="lead">
-      How can teams tell when a risk is real, when to intervene and which defenses still hold after
-      a change? These questions shape our research interests.
-    </p>
-  </div>
-  <nav class="inset index" aria-label="Research interests">
-    {topics.map(({ id, data }) => (
-      <a href={'#' + id}>
-        <Model figure={data.figure} thumbnail />
-        {data.title}
-        <span aria-hidden="true">
+    <picture>
+      <source media="(max-width: 740px)" srcset="/art/research-small.webp" />
+      <img src="/art/research.webp" width="1200" height="800" alt="" fetchpriority="high" />
+    </picture>
+    <nav aria-label="Research interests">
+      {topics.map(({ id, data }) => (
+        <a href={'#' + id}>
+          <span class="folio" aria-hidden="true">
+            {number(data.figure)}
+          </span>
+          <Model figure={data.figure} thumbnail />
+          {data.title}
           <Arrow />
-        </span>
-      </a>
-    ))}
-  </nav>
+        </a>
+      ))}
+    </nav>
+  </div>
   <section class="inset bright interests" aria-label="Illustrated research interests">
     {topics.map(({ id, data, Content }, i) => {
       const related = topics[(i + 1) % topics.length];
       return (
-        <article id={id}>
+        <article id={id} tabindex="-1" aria-labelledby={id + '-title'}>
           <div class="essay">
-            <h2>{data.title}</h2>
+            <div class="folio">
+              <i aria-hidden="true"></i>Question {number(data.figure)}
+            </div>
+            <h2 id={id + '-title'}>{data.title}</h2>
             <p>{data.summary}</p>
             <details class="topic" open={i === 0}>
               <summary>
-                {data.question} <span aria-hidden="true"></span>
+                {data.question}
+                <span aria-hidden="true"></span>
               </summary>
               <Content />
             </details>
             <a href={'#' + related.id}>
-              Related  ·  {related.data.title}{' '}
-              <span aria-hidden="true">
-                <Arrow />
-              </span>
+              Related  ·  {related.data.title}
+              <Arrow />
             </a>
           </div>
           <Model figure={data.figure} caption={data.caption} />
@@ -66,11 +76,18 @@ const topics = await Promise.all(
       );
     })}
   </section>
-  <div class="return inset">
-    <a href="/technology/#applications">
-      Explore application areas <Arrow />
-    </a>
-  </div>
+  <section class="inset publishing" aria-labelledby="publication-title">
+    <h2 id="publication-title">Publications</h2>
+    <div>
+      <p>
+        {!hasPublications && 'There are no publications on this site yet. '}We welcome questions
+        about research collaboration.
+      </p>
+      <a class="topic-link" href="/contact/">
+        Discuss a research question <Arrow />
+      </a>
+    </div>
+  </section>
   <Next href="/trust/#ethics" label="Research ethics" title="Scope and responsibility" />
 </Shell>
 <script>
@@ -86,113 +103,138 @@ const topics = await Promise.all(
   followTopic();
 </script>
 <style>
-  .return a {
-    display: inline-flex;
-    align-items: center;
-    gap: 1em;
-    font-size: clamp(1.2rem, 1.8vw, 2rem);
-    padding: clamp(32px, 4vw, 68px) 0;
-  }
-  .return a:hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-  }
-  .return :global(svg) {
-    color: var(--signal);
-    rotate: -45deg;
-  }
-  .index span,
-  .essay a span {
-    display: inline-block;
-    vertical-align: middle;
-  }
-  .index span {
-    rotate: 45deg;
-  }
-  .essay a span {
-    rotate: -45deg;
-  }
-  .essay a :global(svg) {
-    width: 1em;
-    height: 1em;
-  }
-  .introduction {
-    display: grid;
-    grid-template-columns: 55% 39%;
-    justify-content: space-between;
-    align-items: end;
-    padding-block: clamp(54px, 6vw, 116px);
-  }
-  .introduction h1 {
-    font-size: clamp(3.3rem, 7.3vw, 8rem);
-    margin-bottom: 0;
-  }
-  .introduction p {
-    padding-bottom: 0.2em;
-  }
-  h1 em {
-    font-style: normal;
-  }
-  h1 em {
-    color: var(--signal);
+  .index,
+  .interests {
+    background: #f5f5f5;
   }
   .index {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding-bottom: clamp(30px, 5vw, 82px);
-    gap: 0 2.2vw;
+    grid-template-columns: 45% 51%;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: clamp(54px, 5.2vw, 112px) clamp(32px, 3.1vw, 84px);
+  }
+  .index h1 {
+    font-size: clamp(3.3rem, 7.15vw, 9.4rem);
+    line-height: 0.95;
+    margin-block: 0.38em 0.33em;
+    letter-spacing: -0.065em;
+  }
+  .index h1 span {
+    display: block;
+    color: #595959;
+  }
+  .introduction p.lead {
+    max-width: 26em;
+    color: #303030;
+  }
+  picture {
+    display: block;
+    margin: 0 -3vw 0 -2.5vw;
+    mix-blend-mode: multiply;
+    mask-image:
+      linear-gradient(90deg, transparent, black 12% 88%, transparent),
+      linear-gradient(transparent, black 6% 94%, transparent);
+    mask-composite: intersect;
+  }
+  picture img {
+    width: 100%;
+  }
+  .index nav {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6%;
+    margin-top: clamp(36px, 4vw, 76px);
   }
   .index a {
-    border-top: 1px solid var(--edge);
+    border-top: 1px solid #0005;
     display: grid;
-    grid-template-columns: 1fr auto;
-    align-content: start;
-    font-size: clamp(1rem, 1.46vw, 1.9rem);
+    grid-template-columns: auto 16% minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(14px, 1.8vw, 38px);
+    font-size: clamp(1.125rem, 1.87vw, 2.3rem);
+    font-weight: 500;
     letter-spacing: -0.035em;
-    overflow-wrap: anywhere;
-    line-height: 1.22;
-    padding: 1em 0;
+    line-height: 1.15;
+    padding-block: 0.68em;
   }
-  .index span {
+  .index a :global(svg) {
+    width: 1em;
+    height: 1em;
+    rotate: 45deg;
     transition: transform var(--snap);
   }
-  .index a:hover span {
-    transform: translate(3px, 3px);
-    color: var(--signal);
+  .folio {
+    color: #454545;
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    font: var(--micro);
+    text-transform: uppercase;
+    letter-spacing: 0.095em;
+  }
+  .index a:is(:hover, :focus-visible) :global(svg) {
+    color: #aa2b07;
+    transform: translateX(3px);
+  }
+  .index a:is(:hover, :focus-visible) .folio {
+    color: #aa2b07;
+  }
+  .folio i {
+    background: var(--signal);
+    width: 0.65em;
+    height: 0.65em;
   }
   article {
     display: grid;
-    grid-template-columns: 50% 41%;
+    grid-template-columns: 44% 49%;
     justify-content: space-between;
-    padding: clamp(44px, 6vw, 100px) 0;
-    border-bottom: 1px solid #0004;
+    padding-block: clamp(44px, 5.5vw, 106px);
+    border-top: 1px solid #0005;
+    outline-offset: -3px;
   }
-  article:nth-child(even) {
-    grid-template-columns: 43% 48%;
+  article:nth-child(odd) {
+    grid-template-columns: 49% 44%;
   }
-  article:nth-child(even) .essay {
-    grid-column: 2;
-    grid-row: 1;
+  article:nth-child(odd) .essay {
+    grid-area: 1/2;
   }
-  article:nth-child(even) :global(.model) {
-    grid-column: 1;
-    grid-row: 1;
+  article:nth-child(odd) :global(.model) {
+    grid-area: 1/1;
   }
-  h2 {
-    font-size: clamp(2rem, 3.85vw, 4.6rem);
-    line-height: 1.04;
-    text-wrap: balance;
+  .essay h2,
+  .publishing h2 {
+    font-size: clamp(2.15rem, 3.85vw, 5.1rem);
+    line-height: 1.015;
+    letter-spacing: -0.05em;
+    overflow-wrap: anywhere;
+  }
+  .essay h2 {
+    margin-top: 0.4em;
   }
   .essay :global(p) {
-    margin: 1em 0;
+    margin: 1.06em 0;
     color: #303030;
   }
   .essay a {
-    display: inline-block;
-    text-decoration: underline;
-    text-underline-offset: 0.23em;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
     font-size: 1rem;
-    padding: 15px 0;
+    font-weight: 500;
+    padding-block: 15px;
+    min-height: 48px;
+    margin-top: 5px;
+  }
+  .essay a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .essay a :global(svg) {
+    rotate: -45deg;
+    width: 1em;
+    height: 1em;
   }
   .topic {
     border-block: 1px solid #0004;
@@ -201,20 +243,19 @@ const topics = await Promise.all(
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding: 12px 0;
+    gap: 14px;
+    padding: 14px 0;
     font-weight: 550;
     font-size: clamp(1.08rem, 1.45vw, 1.45rem);
     letter-spacing: -0.022em;
     line-height: 1.3;
-    min-height: 72px;
+    min-height: 64px;
     text-wrap: pretty;
   }
   summary span {
-    width: 38px;
-    height: 38px;
-    border: 1px solid #0007;
-    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #0008;
     display: grid;
     place-items: center;
     transition: background var(--snap);
@@ -223,7 +264,7 @@ const topics = await Promise.all(
   summary span:before,
   summary span:after {
     content: '';
-    width: 16px;
+    width: 14px;
     height: 2px;
     background: currentColor;
     grid-area: 1/1;
@@ -239,50 +280,80 @@ const topics = await Promise.all(
   [open] summary span:after {
     display: none;
   }
-  @media (max-width: 900px) {
-    .index {
-      grid-template-columns: 1fr 1fr;
-    }
-    article,
-    article:nth-child(even) {
-      grid-template-columns: 48% 48%;
-      row-gap: 20px;
-    }
-    article:nth-child(even) .essay,
-    article:nth-child(even) :global(.model) {
-      grid-column: auto;
-      grid-row: auto;
-    }
+  .publishing {
+    display: grid;
+    grid-template-columns: 44% 49%;
+    justify-content: space-between;
+    padding-block: clamp(44px, 5.8vw, 112px);
   }
-  @media (max-width: 760px) {
-    .introduction {
-      display: block;
-      padding-block: 42px 30px;
-    }
-    .introduction h1 {
-      font-size: clamp(2.75rem, 12vw, 5.15rem);
-      margin-bottom: 0.5em;
-    }
-    .index {
-      grid-template-columns: 1fr;
+  .publishing p {
+    max-width: 31em;
+  }
+  @media (max-width: 900px) {
+    article,
+    article:nth-child(odd) {
+      grid-template-columns: 48% 48%;
     }
     .index a {
-      grid-template-columns: 25% minmax(0, 1fr) auto;
-      align-items: center;
+      gap: 12px;
     }
-    .index :global(.etching) {
-      grid-column: auto;
-      width: 90%;
-      margin: 0;
-      aspect-ratio: 1.6;
-    }
+  }
+  @media (max-width: 740px) {
+    .index,
     article,
-    article:nth-child(even) {
+    article:nth-child(odd),
+    .publishing {
       display: block;
     }
+    .index {
+      padding-block: 36px 28px;
+    }
+    .index h1 {
+      font-size: clamp(2.8rem, 13.2vw, 5.2rem);
+      margin-block: 0.4em 0.4em;
+    }
+    .index h1 span {
+      display: block;
+    }
+    .introduction p.lead {
+      font-size: clamp(1.06rem, 4.6vw, 1.36rem);
+    }
+    picture {
+      width: min(105%, 460px);
+      margin: 14px auto 0;
+      position: relative;
+      left: 50%;
+      translate: -50% 0;
+    }
+    .index nav {
+      grid-template-columns: 1fr;
+      margin-top: 18px;
+    }
+    .index a {
+      min-height: 64px;
+    }
+    .essay h2,
+    .publishing h2 {
+      font-size: clamp(2rem, 9.1vw, 3.3rem);
+    }
+    .essay h2 {
+      margin-top: 0.58em;
+    }
     article :global(.model) {
-      max-width: 480px;
-      margin: 24px auto 0;
+      margin-top: 16px;
+      max-width: 520px;
+    }
+    .publishing p {
+      margin-top: 1em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .index a :global(svg),
+    summary span {
+      transition: none;
+    }
+    .index a:is(:hover, :focus-visible) :global(svg) {
+      transform: none;
     }
   }
 </style>

@@ -1,77 +1,296 @@
 ---
 import Arrow from './Arrow.astro';
+// One dependency, two independent builds. Each claim is tied to its own evidence.
+const builds = ['Web', 'Worker'];
 const states = [
   {
     name: 'Trace',
-    title: 'One dependency, several routes',
-    body: 'A library changes in a shared repository. A dependency list points to several services that might use it. Which release actually carries the affected code?',
     target: 'software',
     link: 'Code Security',
-    point: [512, 228],
+    evidence: [
+      [
+        'A possible route',
+        'The web service imports a library that changed. A path exists in the source. Does this release include the change?',
+      ],
+      [
+        'A shared dependency',
+        'The worker lists the same library, but it has a separate build. A shared repository alone cannot tell us what shipped.',
+      ],
+    ],
   },
   {
     name: 'Validate',
-    title: 'A narrower exposure',
-    body: 'In this example, the release record places the library in one service. A separate, authorized test confirms that a request can reach the affected function. The other routes remain unverified.',
     target: 'infrastructure',
     link: 'Independent assessment',
-    point: [929, 277],
+    evidence: [
+      [
+        'A reachable function',
+        'The web build contains the revision. A separate, authorized test reaches the changed function. The impact of that behavior still needs review.',
+      ],
+      [
+        'A different revision',
+        'The worker’s build record points to an earlier revision. This change never shipped in that build. The web result does not apply.',
+      ],
+    ],
   },
   {
     name: 'Retest',
-    title: 'A change in the evidence',
-    body: 'A temporary restriction interrupts that route. After the next release, the team needs to check both that the restriction still holds and that legitimate requests can pass.',
     target: 'decision',
     link: 'Restoring access',
-    point: [790, 237],
+    evidence: [
+      [
+        'A restriction to check',
+        'A temporary rule limits the web route. Before reopening it, check that the rule blocks the affected request and permits normal use.',
+      ],
+      [
+        'A new question',
+        'The next worker build includes the revision. The earlier exclusion has expired. Check which worker tasks can reach the function before deciding how to respond.',
+      ],
+    ],
   },
 ];
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const symbols = [
+  [
+    'M-26 -14l-18 14 18 14M26 -14L44 0 26 14M-8 29L8 -29',
+    'M-26 0l19 19 35 -38',
+    'M-27 -22v44M27 -22v44',
+  ],
+  [
+    'M-26 -14l-18 14 18 14M26 -14L44 0 26 14M-8 29L8 -29',
+    'M-26 0H26',
+    'M-23 -14a23 23 0 1 1 40 16L0 15V22M0 34v1',
+  ],
+];
+// Cuts along the optical barrel. Compound paths avoid hundreds of animated DOM nodes.
+function cuts(n: number, r: number, length: number, step: number) {
+  const pt = (a: number, radius: number) =>
+    [Math.cos(a) * radius, Math.sin(a) * radius].map((x) => x.toFixed(1)).join(' ');
+  return range(n)
+    .map((i) => {
+      const a = (i / n) * Math.PI * 2;
+      return 'M' + pt(a, r) + 'L' + pt(a, r + (i % step ? length : length * 2));
+    })
+    .join('');
+}
 ---
 
 <section
-  class="atlas"
+  class="atlas inset"
   id="systems"
   data-state="0"
+  data-build="0"
   aria-label="Illustrative example of a changed dependency"
 >
+  <div class="stamp ink-label">
+    Synthetic example <span aria-hidden="true">/</span> Two builds
+  </div>
   <div class="loom" aria-hidden="true">
-    <picture>
-      <source media="(max-width: 700px)" srcset="/art/fork-small.webp" />
-      <img width="1800" height="750" src="/art/fork.webp" fetchpriority="high" alt="" />
-    </picture>
-    <svg viewBox="0 0 1200 500" fill="none" stroke="currentColor">
-      <path
-        class="possibilities"
-        stroke-dasharray="4 7"
-        stroke-width="2"
-        d="M512 228 C640 250 716 50 1030 78 M512 228 C629 236 741 390 1045 434 M512 228 C706 232 820 287 1030 277"
-      />
-      <path
-        class="known"
-        pathLength="100"
-        stroke-dasharray="100"
-        stroke-width="3"
-        d="M120 289 C298 205 372 187 512 228 C706 232 820 287 1030 277"
-      />
-      <g class="stop">
-        <path d="M757 328l67 -180" stroke-width="8" stroke="#020202" />
-        <path d="M757 328l67 -180" stroke-width="3" />
-      </g>
-      {states.map(({ point: [x, y] }, index) => (
-        <g transform={'translate(' + x + ' ' + y + ')'}>
-          <g class={'point at' + index}>
-            <circle r="39" stroke="#fff" stroke-dasharray="1 4" stroke-width="5" />
-            <circle r="26" stroke-width="2" />
-            <circle r="9" fill="currentColor" stroke="#020202" stroke-width="4" />
+    <svg viewBox="0 0 1100 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="alloy" x1="0" y1="0" x2="1" y2=".84">
+          {[
+            '#171717',
+            '#c2c2c2',
+            '#656565',
+            '#fefefe',
+            '#565656',
+            '#1b1b1b',
+            '#afafaf',
+            '#fefefe',
+            '#575757',
+            '#282828',
+            '#888',
+            '#111',
+          ].map((c, i) => (
+            <stop offset={i / 11} stop-color={c} />
+          ))}
+        </linearGradient>
+        <linearGradient id="graphite" x2="1" y2="1">
+          <stop stop-color="#575757" />
+          <stop offset=".38" stop-color="#202020" />
+          <stop offset=".85" stop-color="#090909" />
+          <stop offset="1" stop-color="#2e2e2e" />
+        </linearGradient>
+        <linearGradient id="pane" x2=".47" y2="1">
+          <stop stop-color="#fff" stop-opacity=".6" />
+          <stop offset=".41" stop-color="#fff" stop-opacity=".03" />
+          <stop offset=".415" stop-color="#fff" stop-opacity=".1" />
+          <stop offset=".72" stop-opacity=".1" />
+          <stop offset=".82" stop-opacity=".18" />
+          <stop offset="1" stop-color="#fff" stop-opacity=".28" />
+        </linearGradient>
+        <radialGradient id="shadow">
+          <stop stop-opacity=".9" />
+          <stop offset=".69" stop-opacity=".9" />
+          <stop offset="1" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="glass">
+          <stop offset=".58" stop-color="#111" stop-opacity="0" />
+          <stop offset=".87" stop-color="#000" stop-opacity=".6" />
+          <stop offset=".96" stop-color="#fff" stop-opacity=".42" />
+          <stop offset="1" stop-color="#222" />
+        </radialGradient>
+        <pattern id="ridge" width="3" height="3" patternUnits="userSpaceOnUse">
+          <path d="M0 .5H3" stroke="#ddd" opacity=".14" />
+        </pattern>
+        <pattern id="tooth" width="8" height="22" patternUnits="userSpaceOnUse">
+          <path d="M2 0V22" stroke="#111" stroke-width="4" />
+          <path d="M5 0V22" stroke="white" />
+        </pattern>
+        <pattern id="drill" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="8" cy="8" r="1.3" fill="#fff" opacity=".21" />
+        </pattern>
+        <g id="rivet">
+          <circle r="21" fill="#101010" stroke="#666" />
+          <circle r="16" fill="url(#alloy)" />
+          <circle r="14" fill="url(#graphite)" stroke="#fff" stroke-opacity=".45" />
+          <path d="M-8 -5v9l8 5 8-5v-9L0 -9Z" fill="#000" stroke="#666" />
+        </g>
+        <g id="etch">
+          {range(5).map((i) => (
+            <path
+              d={`M0 ${-42 - i * 7}h70l27 27h108l27 -27h34`}
+              stroke="currentColor"
+              opacity={0.35 + i * 0.13}
+              stroke-width="2"
+            />
+          ))}
+          <path d="M0 0H294" stroke="#141414" stroke-width="14" />
+          <path d="M0 0H294" stroke="currentColor" stroke-width="6" />
+          <path d="M32 -13H118L149 -44H221" stroke="currentColor" stroke-width="2" />
+          <circle cx="221" cy="-44" r="4" fill="currentColor" />
+        </g>
+        <clipPath id="field">
+          <circle r="134" />
+        </clipPath>
+      </defs>
+      <g transform="rotate(-8 550 375)">
+        <rect x="26" y="130" width="1048" height="526" rx="46" fill="url(#alloy)" />
+        <rect
+          x="26"
+          y="116"
+          width="1048"
+          height="528"
+          rx="46"
+          fill="#070707"
+          stroke="url(#alloy)"
+          stroke-width="5"
+        />
+        <rect
+          x="26"
+          y="105"
+          width="1048"
+          height="528"
+          rx="46"
+          fill="url(#graphite)"
+          stroke="url(#alloy)"
+          stroke-width="6"
+        />
+        <rect x="30" y="110" width="1040" height="518" rx="42" fill="url(#ridge)" />
+        {[72, 1028].map((x) => [151, 587].map((y) => <use href="#rivet" x={x} y={y} />))}
+        {[109, 606].map((y) => (
+          <rect x="142" y={y} width="816" height="21" fill="url(#tooth)" opacity=".7" />
+        ))}
+        <rect
+          x="64"
+          y="188"
+          width="972"
+          height="362"
+          rx="15"
+          fill="#050505"
+          stroke="url(#alloy)"
+          stroke-width="2"
+        />
+        <g id="coordinates">
+          <rect x="64" y="188" width="972" height="362" rx="15" fill="url(#drill)" />
+          <path d="M69 369H1031" stroke="#888" stroke-dasharray="4 7" stroke-width="2" />
+          {builds.map((build, i) => (
+            <g class={'rail track' + i} transform={'translate(0 ' + (276 + 186 * i) + ')'}>
+              <text
+                x="115"
+                text-anchor="middle"
+                transform="rotate(-90 115 0)"
+                fill="currentColor"
+                font-size="24"
+                letter-spacing="4"
+                font-family="Mono,monospace"
+              >
+                {build.toUpperCase()}
+              </text>
+              <path d="M148 0H1010" stroke="currentColor" stroke-width="3" stroke-dasharray="7 9" />
+              {[245, 550].map((x) => (
+                <g transform={'translate(' + x + ' 0)'}>
+                  <use href="#etch" />
+                  <use transform="scale(1 -1)" href="#etch" />
+                </g>
+              ))}
+              {symbols[i].map((d, j) => (
+                <g transform={'translate(' + (245 + j * 305) + ' 0)'}>
+                  <circle r="73" fill="#131313" stroke="currentColor" stroke-width="2" />
+                  <circle
+                    r="63"
+                    fill="#111"
+                    stroke="currentColor"
+                    stroke-dasharray="1.6 5"
+                    stroke-width="10"
+                  />
+                  <circle r="55" fill="#080808" stroke="currentColor" stroke-width="2" />
+                  <path
+                    d={d}
+                    stroke="currentColor"
+                    stroke-width={j === 2 && i === 0 ? 13 : 7}
+                    stroke-linecap="square"
+                  />
+                </g>
+              ))}
+            </g>
+          ))}
+        </g>
+        <g class="carriage">
+          <circle r="237" cx="22" cy="27" fill="url(#shadow)" />
+          <circle r="189" cy="14" fill="url(#alloy)" />
+          <circle r="190" cy="7" fill="#080808" />
+          <circle r="188" fill="url(#alloy)" />
+          <circle r="184" fill="#141414" />
+          <path d={cuts(180, 175, 9, 5)} stroke="url(#alloy)" stroke-width="3" />
+          <circle r="175" fill="url(#graphite)" stroke="#eee" />
+          <path d={cuts(120, 152, 8, 10)} stroke="#dedede" stroke-width="1.4" />
+          <circle r="144" stroke="url(#alloy)" stroke-width="8" />
+          <circle r="135" fill="#0e0e0e" />
+          <g clip-path="url(#field)">
+            <g transform="scale(1.58)">
+              <g class="enlargement">
+                <use href="#coordinates" />
+              </g>
+            </g>
+          </g>
+          <circle r="134" fill="url(#glass)" />
+          <circle r="134" fill="url(#pane)" />
+          <g class="point at0">
+            <path d="M-16 -187h32l-16 28Z" fill="#ff5427" />
+          </g>
+          <g class="point at1">
+            <path d="M-14 -187h28v21h-28z" fill="#ff5427" />
+          </g>
+          <g class="point at2">
+            <path d="M-22 -187h16v21h-16zM6 -187h16v21H6z" fill="#ff5427" />
           </g>
         </g>
-      ))}
+      </g>
     </svg>
   </div>
-  <div class="inset">
+  <div class="panel">
     <div class="controls">
-      <div class="marker">
-        Synthetic example <span>/</span> Dependency change
+      <p class="static-intro">
+        Compare the same dependency in a web service and a background worker.
+      </p>
+      <div class="build-options" role="group" aria-label="Choose a build" hidden>
+        {builds.map((name, i) => (
+          <button type="button" aria-controls="readout" aria-pressed={i === 0 ? 'true' : 'false'}>
+            {name}
+          </button>
+        ))}
       </div>
       <div class="pins" role="group" aria-label="Explore the dependency example" hidden>
         {states.map(({ name }, i) => (
@@ -85,17 +304,21 @@ const states = [
         ))}
       </div>
     </div>
-    <div class="readout" aria-live="polite" aria-atomic="true">
-      {states.map(({ title, body, target, link }, i) => (
-        <article id={'area-' + i}>
-          <h2>{title}</h2>
-          <div>
-            <p>{body}</p>
-            <a class="topic-link" href={'#' + target}>
-              {link}
-              <Arrow />
-            </a>
-          </div>
+    <div class="readout" id="readout" aria-live="polite" aria-atomic="true">
+      {states.map(({ name, evidence, link, target }, index) => (
+        <article id={'area-' + index}>
+          <div class="ink-label cue">{name}</div>
+          {evidence.map(([title, body], i) => (
+            <div class="result">
+              <span class="ink-label">{builds[i]}</span>
+              <h2>{title}</h2>
+              <p>{body}</p>
+            </div>
+          ))}
+          <a class="topic-link" href={'#' + target}>
+            {link}
+            <Arrow />
+          </a>
         </article>
       ))}
     </div>
@@ -104,190 +327,277 @@ const states = [
 <script>
   const atlas = document.querySelector<HTMLElement>('.atlas');
   if (atlas) {
-    const bar = atlas.querySelector<HTMLElement>('.pins')!;
-    const buttons = Array.from(bar.querySelectorAll('button'));
-    const articles = Array.from(atlas.querySelectorAll('article'));
-    function show(index: number) {
-      if (!atlas) return;
-      atlas.dataset.state = String(index);
-      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      articles.forEach((article, i) => (article.hidden = index !== i));
-    }
-    buttons.forEach((button, i) => {
-      button.onclick = () => show(i);
-      button.onkeydown = (event) => {
-        const n = buttons.length;
-        const next: Record<string, number> = {
-          ArrowLeft: (i + n - 1) % n,
-          ArrowRight: (i + 1) % n,
-          Home: 0,
-          End: n - 1,
+    const articles = [...atlas.querySelectorAll('article')];
+    function group(selector: string, choose: (i: number) => void) {
+      const bar = atlas!.querySelector<HTMLElement>(selector)!;
+      const buttons = [...bar.querySelectorAll('button')];
+      function select(index: number) {
+        buttons.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === index)));
+        choose(index);
+      }
+      buttons.forEach((btn, i) => {
+        btn.onclick = () => select(i);
+        btn.onkeydown = (event) => {
+          const n = buttons.length;
+          const target: Record<string, number> = {
+            Home: 0,
+            End: n - 1,
+            ArrowLeft: (i + n - 1) % n,
+            ArrowRight: (i + 1) % n,
+          };
+          if (!Object.hasOwn(target, event.key)) return;
+          event.preventDefault();
+          select(target[event.key]);
+          buttons[target[event.key]].focus();
         };
-        if (!Object.hasOwn(next, event.key)) return;
-        event.preventDefault();
-        const index = next[event.key];
-        show(index);
-        buttons[index].focus();
-      };
+      });
+      select(0);
+      bar.hidden = false;
+    }
+    group('.pins', (i) => {
+      atlas.dataset.state = String(i);
+      articles.forEach((article, j) => (article.hidden = i !== j));
     });
-    show(0);
-    bar.hidden = false;
+    group('.build-options', (i) => {
+      atlas.dataset.build = String(i);
+      for (const article of articles)
+        article.querySelectorAll<HTMLElement>('.result').forEach((r, j) => (r.hidden = i !== j));
+    });
+    atlas.classList.add('interactive');
   }
 </script>
 <style>
   .atlas {
+    --dx: 245px;
+    --dy: 276px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    overflow: clip;
-    padding-bottom: clamp(34px, 4vw, 90px);
-  }
-  .loom {
-    width: min(100%, var(--measure), 125svh);
-    justify-self: center;
+    grid-template-columns: 57% 38%;
+    grid-template-rows: auto 1fr;
+    justify-content: space-between;
+    isolation: isolate;
+    align-items: start;
     position: relative;
-    aspect-ratio: 12/5;
-    margin-block: 0 1vw;
-    mask-image: linear-gradient(transparent, black 12% 85%, transparent);
+    padding-block: clamp(36px, 3.75vw, 84px) clamp(48px, 5.5vw, 108px);
   }
-  .loom svg,
-  .loom picture,
-  .loom img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  .stamp {
+    grid-column: 2;
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    color: #c8c8c8;
+    padding-top: 1.2em;
+    border-top: 1px solid #555;
   }
-  .loom svg {
+  .stamp span {
     color: var(--signal);
   }
-  .point,
-  .stop,
-  .possibilities {
-    opacity: 0;
+  .loom {
+    position: relative;
+    grid-area: 1/1/3/2;
+    align-self: start;
+    width: min(100%, 77svh);
+    justify-self: center;
+    pointer-events: none;
+  }
+  .loom:before {
+    content: '';
+    position: absolute;
+    inset: -10%;
+    background: radial-gradient(ellipse, #282828 0%, transparent 66%);
+    z-index: -1;
+  }
+  .loom svg {
+    width: 100%;
+    height: auto;
+    display: block;
   }
   .point {
-    transform: scale(0.5);
+    opacity: 0;
+  }
+  [data-state='1'] {
+    --dx: 550px;
+  }
+  [data-state='2'] {
+    --dx: 855px;
+  }
+  [data-build='1'] {
+    --dy: 462px;
+  }
+  .rail {
+    color: var(--engraving, #747474);
+  }
+  .enlargement {
+    --engraving: #ff673e;
+  }
+  [data-build='0'] .track0,
+  [data-build='1'] .track1 {
+    color: var(--signal);
   }
   [data-state='0'] .at0,
   [data-state='1'] .at1,
   [data-state='2'] .at2 {
     opacity: 1;
-    transform: scale(1);
   }
-  [data-state='0'] .possibilities,
-  [data-state='2'] .stop {
-    opacity: 1;
+  .carriage {
+    transform: translate(var(--dx), var(--dy));
   }
-  [data-state='0'] .known {
-    stroke-dashoffset: 57;
+  .enlargement {
+    transform: translate(calc(-1 * var(--dx)), calc(-1 * var(--dy)));
   }
-  [data-state='1'] .known {
-    stroke-dashoffset: 11;
-  }
-  [data-state='2'] .known {
-    stroke-dashoffset: 26;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .known {
-      transition: stroke-dashoffset 650ms cubic-bezier(0.2, 0.6, 0.24, 1);
-    }
-    .point,
-    .stop,
-    .possibilities {
-      transition:
-        opacity 260ms,
-        transform 460ms;
-    }
-    .pins button {
-      transition:
-        color var(--snap),
-        box-shadow var(--snap);
-    }
-  }
-  .controls,
-  .readout article:not([hidden]) {
-    display: grid;
-    grid-template-columns: 44% 50%;
-    justify-content: space-between;
-    border-top: 1px solid var(--edge);
+  .panel {
+    grid-column: 2;
+    min-width: 0;
   }
   .controls {
-    min-height: 68px;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, minmax(50px, auto));
+    gap: 14px;
+    margin-block: 20px 26px;
+    min-height: 114px;
   }
-  .marker {
-    font: var(--micro);
-    color: var(--silver);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-  .marker span {
-    color: var(--signal);
-    margin: 0 0.5em;
-  }
+  .build-options:not([hidden]),
   .pins:not([hidden]) {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-self: stretch;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  button {
+    color: #c8c8c8;
+    font-size: clamp(16px, 1.22vw, 22px);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    letter-spacing: -0.018em;
+    min-height: 50px;
+  }
+  .build-options button {
+    border: 1px solid #595959;
+  }
+  .build-options button[aria-pressed='true'] {
+    background: #eee;
+    color: var(--ink);
+    border-color: #eee;
   }
   .pins button {
-    min-height: 54px;
-    overflow-wrap: anywhere;
-    letter-spacing: -0.02em;
-    color: var(--silver);
-    font-size: clamp(1rem, 1.5vw, 1.5rem);
-    font-weight: 500;
-  }
-  .pins button:focus-visible {
-    outline-offset: -3px;
-  }
-  .pins button:hover {
-    background: #141414;
+    border-bottom: 1px solid #666;
   }
   .pins button[aria-pressed='true'] {
-    box-shadow: inset 0 3px var(--signal);
     color: white;
-    background: #121212;
+    box-shadow: inset 0 -3px var(--signal);
+    background: #131313;
   }
-  .readout article {
-    padding-top: clamp(22px, 3vw, 60px);
+  button:hover {
+    background: #1b1b1b;
+  }
+  .build-options button:focus-visible {
+    outline-color: var(--signal);
+  }
+  .pins button:focus-visible {
+    outline-offset: -4px;
   }
   .readout h2 {
-    font-size: clamp(2rem, 3.7vw, 4.3rem);
+    font-size: clamp(30px, 3.14vw, 64px);
+    margin-bottom: 0.42em;
+  }
+  .readout p {
+    line-height: 1.44;
+    max-width: 37em;
   }
   .readout a {
-    display: inline-flex;
-    gap: 12px;
-    align-items: center;
     margin-top: 1em;
-    min-height: 44px;
-  }
-  .readout a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
   }
   .readout a :global(svg) {
     rotate: 45deg;
+  }
+  .interactive .readout .ink-label {
+    display: none;
+  }
+  .atlas:not(.interactive) .loom {
+    position: sticky;
+    top: 4em;
+  }
+  @media (max-width: 870px) {
+    .atlas:not(.interactive) .loom {
+      position: relative;
+      top: auto;
+    }
+  }
+  .interactive .static-intro {
+    display: none;
+  }
+  .static-intro {
+    align-self: center;
+    grid-row: 1/3;
+  }
+  .atlas:not(.interactive) .cue {
+    margin: 0;
     color: var(--signal);
   }
-  @media (max-width: 760px) {
+  .atlas:not(.interactive) .readout .ink-label {
+    margin-bottom: 12px;
+    display: block;
+  }
+  .atlas:not(.interactive) .result + .result {
+    padding-top: 1.5em;
+  }
+  .atlas:not(.interactive) .readout article + article {
+    border-top: 1px solid #555;
+    margin-top: 26px;
+    padding-top: 26px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .carriage,
+    .enlargement {
+      transition: transform 650ms cubic-bezier(0.2, 0.76, 0.19, 1);
+    }
+    .point,
+    .rail {
+      transition:
+        opacity 0.38s,
+        color 0.38s;
+    }
+    .interactive .result:not([hidden]) {
+      animation: lift-plate 0.36s cubic-bezier(0.2, 0.75, 0.2, 1);
+    }
+    button {
+      transition:
+        background var(--snap),
+        color var(--snap);
+    }
+    @keyframes lift-plate {
+      from {
+        opacity: 0.6;
+      }
+    }
+  }
+  @media (max-width: 870px) {
+    .atlas {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto;
+      padding-top: 28px;
+    }
+    .stamp {
+      grid-column: 1;
+      padding-top: 17px;
+    }
     .loom {
-      width: 126%;
-      margin-top: 12px;
+      grid-area: 2/1;
+      width: min(105%, 534px);
+      justify-self: center;
+      margin: 0;
+    }
+    .panel {
+      grid-column: 1;
     }
     .controls {
-      display: block;
-      min-height: 104px;
+      margin-block: 0 21px;
+      gap: 7px;
+      min-height: 103px;
+      grid-template-rows: repeat(2, minmax(48px, auto));
     }
-    .marker {
-      padding-block: 17px;
-      text-align: center;
-    }
-    .readout article:not([hidden]) {
-      display: block;
-    }
-    .readout h2 {
-      margin-bottom: 0.55em;
+    button {
+      min-height: 48px;
     }
   }
 </style>

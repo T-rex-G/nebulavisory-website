@@ -13,31 +13,21 @@ import Arrow from '../components/Arrow.astro';
     </div>
     <h1>Page not found</h1>
     <svg viewBox="0 0 1200 160" fill="none" aria-hidden="true">
-      {Array.from({ length: 56 }, (_, i) => (
-        <path
-          d={
-            'M0 ' +
-            (12 + 2.44 * i) +
-            'C240 ' +
-            (40 - i * 0.7) +
-            ' 280 ' +
-            (172 - i * 2) +
-            ' 536 80M664 80Q895 ' +
-            (235 - 5 * i) +
-            ' 1200 ' +
-            (16 + i * 2)
-          }
-          stroke="white"
-          opacity={0.14 + 0.7 * Math.pow(Math.cos(i / 9), 2)}
-        />
+      <path stroke="#666" stroke-width="2" stroke-dasharray="2 4" d="M536 80H664" />
+      {[false, true].map((reverse) => (
+        <g transform={reverse ? 'translate(1200 0) scale(-1 1)' : ''}>
+          {Array.from({ length: 9 }, (_, i) => (
+            <path
+              d={`M0 ${i * 16 + 16}h${380 - i * 14}l${Math.abs(4 - i) * 11} ${(4 - i) * 12}H500l20 ${(4 - i) * 4}h16`}
+              fill="none"
+              stroke={i === 4 ? 'var(--signal)' : '#777'}
+              stroke-width={i === 4 ? 4 : 1}
+              class={i === 4 ? 'broken' : ''}
+              pathLength="1"
+            />
+          ))}
+        </g>
       ))}
-      <path
-        class="broken"
-        pathLength="1"
-        d="M0 82Q204 75 318 90T536 80"
-        stroke="var(--signal)"
-        stroke-width="2"
-      />
       {[536, 664].map((x) => (
         <g>
           <circle cx={x} cy="80" r="7" fill="var(--signal)" />

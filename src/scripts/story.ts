@@ -133,13 +133,10 @@ export function story() {
       return;
     }
     if (!renderer) {
-      renderer = field(canvas, rasterWidth(), () => {
-        lastPose = -1;
-        schedule();
-      });
+      renderer = field(canvas, rasterWidth());
     }
-    // Once a visitor has left the opening, fetch the first exposure just ahead
-    // of the viewport. No draw or onward requests until the stage itself enters.
+    // Once a visitor has left the opening, engrave the first plate just ahead
+    // of the viewport. No stage draw until the stage itself enters.
     if (bounds.top >= innerHeight) {
       renderer.prepare();
       return;

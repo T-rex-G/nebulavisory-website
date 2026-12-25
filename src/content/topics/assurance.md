@@ -2,11 +2,11 @@
 title: Assurance & recovery
 figure: 4
 kind: Research interest
-caption: A change interrupts one of several parallel histories. Earlier evidence remains useful for comparison.
-summary: A service can return to normal operation while a security assumption is still in doubt. We want to explore how to tell which earlier conclusions need another test.
-question: What does a successful recovery prove?
+caption: Two sets of permissions after recovery. One setting has shifted, changing who can gain access.
+summary: A service can pass a health check after restoration and still grant access to a former team member.
+question: Which assumptions need a fresh check?
 ---
 
-A replacement dependency restores access to a service. The health check succeeds, but earlier tests of the access rules covered a different version.
+In a recovery exercise, record the access rules before an interruption. Restore the service from an earlier snapshot and compare the resulting permissions with the approved rules.
 
-We’re interested in connecting each conclusion to the conditions that supported it. Comparing expected permissions with observed behavior after a change could help a team restore access in stages and identify controls that still need attention.
+Check a permitted action and a restricted one. If the first succeeds but the second also goes through, the service is available while the access policy remains in doubt.

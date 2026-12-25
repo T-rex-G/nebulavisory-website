@@ -2,11 +2,11 @@
 title: Adaptive defense
 figure: 2
 kind: Research interest
-caption: One sequence departs from an otherwise regular pattern. A change in behavior is a clue that needs context.
-summary: Routine maintenance and hostile automation can look alike. Our interest is in how defenders can use context and deliberately placed decoys to distinguish the two.
-question: What explains a visit to a decoy?
+caption: The middle lane belongs to a decoy. A single contact stands out, but the cause is still unknown.
+summary: A decoy attracts attention precisely because ordinary work should leave it alone. An inventory service can challenge that assumption.
+question: When is an unusual event worth pursuing?
 ---
 
-A decoy service has no ordinary business traffic. Someone contacts it just after a scheduled inventory check begins. An automated maintenance task could explain the visit. So could an unfamiliar agent using the same identity.
+In an isolated environment, compare the activity of an approved inventory job with a visit from outside its assigned scope. Both could touch the same decoy.
 
-We want to explore how a team can compare timing, access history and the scope of the scheduled task before deciding whether to investigate further or restrict access. An unnecessary block could interrupt legitimate work.
+We want to learn whether timing, identity and task boundaries help distinguish the visits. A useful comparison would count both missed events and legitimate work interrupted by a response.

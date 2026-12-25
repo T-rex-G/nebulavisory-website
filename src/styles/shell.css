@@ -108,7 +108,7 @@
 }
 .wide .entrance {
   border: 1px solid #666;
-  border-radius: 50px;
+  border-radius: 3px;
   padding: 0 1.32em;
   gap: 1.1em;
   color: var(--paper);
@@ -634,5 +634,13 @@ body:has(.fallback) :is(#motion, .focus-control) {
   }
   .closed-label {
     font-size: 0.66rem;
+  }
+}
+.inside .join {
+  border-radius: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --snap: 0s;
   }
 }

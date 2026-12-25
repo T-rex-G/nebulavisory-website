@@ -7,7 +7,7 @@ import Arrow from '../components/Arrow.astro';
 
 <Shell
   title="Company"
-  description="Nebulavisory is an emerging cybersecurity systems company. Our vision connects assessment, defense and recovery across changing technologies and providers."
+  description="Nebulavisory is a cybersecurity research and engineering company. Our mission begins with Code Security and the decisions people make about changing software."
 >
   <div class="company inset">
     <div class="exhibit">
@@ -21,8 +21,8 @@ import Arrow from '../components/Arrow.astro';
           <span>Human judgment.</span>
         </h1>
         <p class="lead">
-          Nebulavisory is an emerging cybersecurity systems company. Our aim is to help teams
-          uncover exposure, defend changing systems and recover with confidence.
+          Nebulavisory is a cybersecurity research and engineering company. We want teams to
+          understand a risk before deciding how to act.
         </p>
         <a class="topic-link" href="#mission">
           Our mission{' '}
@@ -46,17 +46,32 @@ import Arrow from '../components/Arrow.astro';
       <i aria-hidden="true"></i>Our mission
     </div>
     <div>
-      <h2>Help teams find where protection breaks down and verify that it holds after recovery.</h2>
+      <h2>Give people the evidence to make security decisions.</h2>
       <p>
-        Code security is our starting point. A team deciding whether to ship a release needs to know
-        which dependencies it contains and what an attacker could actually reach. Those answers can
-        change as software, infrastructure and autonomous systems evolve.
+        A warning can stop a release. A missed risk can affect everyone who relies on it. Both
+        decisions deserve a clear account of what changed and how it was tested.
       </p>
       <p>
-        Our vision is for teams to carry the evidence behind a security decision across tools and
-        providers. That means preserving what was checked, the conditions at the time and who can
-        authorize a response.
+        We’re starting with Code Security. Our aim is to follow the effect of a change from source
+        to release, so engineers can see when to intervene and when to investigate further.
       </p>
+      <a class="topic-link" href="/technology/#software">
+        Our starting point <Arrow />
+      </a>
+    </div>
+    <div class="eyebrow">
+      <i aria-hidden="true"></i>Our vision
+    </div>
+    <div>
+      <h2>Keep the reasoning intact, even as systems change.</h2>
+      <p>
+        We envision security systems that carry evidence across providers and help people defend
+        software, infrastructure and the agents that work across them. People should remain in
+        control of what an automated system may change.
+      </p>
+      <a class="topic-link" href="/research/">
+        Explore our research interests <Arrow />
+      </a>
     </div>
   </section>
   <section class="inset sheet principles" id="principles">
@@ -67,20 +82,20 @@ import Arrow from '../components/Arrow.astro';
       </a>
     </div>
     <dl>
-      <dt>Keep evidence open to challenge</dt>
-      <dd>Identify what a finding depends on and what change would invalidate it.</dd>
+      <dt>Challenge a finding</dt>
+      <dd>Identify its assumptions and look for an independent check that could overturn it.</dd>
       <dt>Keep authority explicit</dt>
       <dd>
         Make clear who can authorize an action, who can stop it and who answers for the outcome.
       </dd>
-      <dt>Design for recovery</dt>
+      <dt>Plan for recovery</dt>
       <dd>
-        Consider how people could limit disruption, regain control and check that the system is safe
-        to use again.
+        Check both sides of a recovery. Can people use the service again? Do the restrictions they
+        rely on still hold?
       </dd>
     </dl>
   </section>
-  <Next label="Technology" href="/technology/" title="Where evidence changes a decision" />
+  <Next label="Contact" href="/contact/" title="Discuss a security problem" />
 </Shell>
 <style>
   .company {
@@ -154,6 +169,17 @@ import Arrow from '../components/Arrow.astro';
   .mission .eyebrow {
     margin-top: 1em;
   }
+  .mission a.topic-link {
+    color: #111;
+  }
+  .mission > div:nth-child(n + 3) {
+    margin-top: clamp(42px, 5.3vw, 96px);
+    padding-top: clamp(42px, 5.3vw, 96px);
+    border-top: 1px solid #aaa;
+  }
+  .mission > div:nth-child(3) {
+    padding-top: calc(clamp(42px, 5.3vw, 96px) + 1em);
+  }
   .mission p {
     margin-top: 1.35em;
     max-width: 37em;
@@ -201,7 +227,7 @@ import Arrow from '../components/Arrow.astro';
     (max-width: 1000px) and (max-aspect-ratio: 4/5) {
     .exhibit {
       display: block;
-      padding-block: clamp(22px, 4svh, 56px) 36px;
+      padding-block: clamp(18px, 3svh, 44px) 36px;
     }
     .company .introduction h1 {
       font-size: min(9.2vw, 4rem);
@@ -220,6 +246,11 @@ import Arrow from '../components/Arrow.astro';
     .principles,
     dl {
       display: block;
+    }
+    .mission > div:nth-child(4) {
+      border: 0;
+      margin-top: 0;
+      padding-top: 0;
     }
     .mission .eyebrow {
       margin: 0 0 28px;

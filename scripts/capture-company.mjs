@@ -105,8 +105,8 @@ export async function exploreCompany(page, touch, detailed = false, reduced = fa
       // Pick Verification directly on the illustration, alongside the named controls.
       const box = await boundary.boundingBox();
       assert.ok(box);
-      const x = box.x + box.width * 0.57;
-      const y = box.y + box.height * 0.612;
+      const x = box.x + box.width * 0.78;
+      const y = box.y + box.height * 0.48;
       if (touch) await page.touchscreen.tap(x, y);
       else await page.mouse.click(x, y);
     } else if (touch) await layer.tap();

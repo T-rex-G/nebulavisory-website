@@ -17,10 +17,11 @@ test.describe('Company cutaway', () => {
       await globe.scrollIntoViewIfNeeded();
       const box = (await globe.boundingBox())!;
       const before = await bytes();
-      // The layer centers sit close to 16, 39, 61, and 84% of the hit area.
+      // Probe the core, branches, paired arcs and outer boundary. Each is
+      // still reachable after a viewport change, independently of the buttons.
       await page.touchscreen.tap(
-        box.x + box.width * 0.57,
-        box.y + box.height * (0.16 + index * 0.226),
+        box.x + box.width * [0.5, 0.675, 0.78, 0.9][index],
+        box.y + box.height * 0.48,
       );
       await expect(globe).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.layers button[aria-pressed=true]')).toContainText(layers[index]);
@@ -76,4 +77,25 @@ test('opening from a scrolled portrait tablet keeps the sphere and reading toget
   await page.locator('.layers button').nth(2).press('Enter');
   await expect(page.locator('.reading p:visible')).toBeInViewport({ ratio: 0.99 });
   await expect(globe).toBeInViewport({ ratio: 0.99 });
+});
+
+test('inspection follows the radius even when the cutaway turns', async ({ page }) => {
+  await page.goto('/company/');
+  const globe = page.locator('.boundary');
+  await globe.press('Enter');
+  await globe.press('ArrowLeft');
+  await globe.scrollIntoViewIfNeeded();
+  const box = (await globe.boundingBox())!;
+  for (const [index, y] of [
+    [3, 0.09],
+    [2, 0.205],
+    [1, 0.67],
+    [0, 0.5],
+  ]) {
+    await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * y);
+    await expect(page.locator('.layers button').nth(index)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.reading p:visible')).toHaveCount(1);
+  }
+  await page.locator('.toggle-core').press('Enter');
+  await expect(page.locator('#core-key')).toBeHidden();
 });

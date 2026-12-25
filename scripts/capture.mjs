@@ -151,6 +151,9 @@ async function stills(label, options) {
       await press(page.locator('.pins button').nth(1), touch);
       await page.waitForTimeout(1300);
       await snap('map');
+      await press(page.locator('.build-options button').nth(1), touch);
+      await page.waitForTimeout(750);
+      await snap('worker');
       await travel(page.locator('#applications'), 0, 0);
       await page.waitForTimeout(250);
       await snap('applications');
@@ -321,7 +324,8 @@ async function tour(label, options) {
     console.log(label, ((performance.now() - start) / 1000).toFixed(2) + ' s', route);
   };
   const go = async (route, back) => {
-    await travel(page.locator('body'), 0, back);
+    const footerPath = route === 'early-access' && !touch;
+    await travel(page.locator(footerPath ? 'footer' : 'body'), 0, back);
     await beat(320);
     const menu = page.locator('.bar .menu > summary');
     if (await menu.isVisible()) {
@@ -329,7 +333,9 @@ async function tour(label, options) {
       await beat(740);
     }
     const path = pathFor(route);
-    const link = page.locator('.bar a[href="' + path + '"]:visible').first();
+    const link = page
+      .locator((footerPath ? 'footer ' : '.bar ') + 'a[href="' + path + '"]:visible')
+      .first();
     if (!touch) {
       await link.hover();
       await beat(270);
@@ -364,7 +370,9 @@ async function tour(label, options) {
   await press(optic, touch);
   await beat(1900);
   assert.equal(await optic.getAttribute('aria-pressed'), 'false');
-  await travel(page.locator('#research'), 0, 1900);
+  await travel(page.locator('#applications'), 0.48, 1370);
+  await beat(1350);
+  await travel(page.locator('#research'), 0, 1120);
   await beat(850);
   const chapters = await page.locator('#story .chapter').all();
   assert.equal(chapters.length, 4);
@@ -375,7 +383,7 @@ async function tour(label, options) {
     assert.equal(await page.locator('.stage canvas').getAttribute('data-frame'), String(index));
   }
   console.log(label, ((performance.now() - start) / 1000).toFixed(2) + ' s', 'approach');
-  for (const selector of ['.approach', '#applications', '#access']) {
+  for (const selector of ['.approach', '#access']) {
     await travel(page.locator(selector), 0.5, 1100);
     await beat(950);
   }
@@ -388,6 +396,14 @@ async function tour(label, options) {
     await press(pin, touch);
     assert.equal(await pin.getAttribute('aria-pressed'), 'true');
     await beat(1510);
+    if (index === 1) {
+      for (const build of [1, 0]) {
+        const choice = page.locator('.build-options button').nth(build);
+        await press(choice, touch);
+        assert.equal(await choice.getAttribute('aria-pressed'), 'true');
+        await beat(1520);
+      }
+    }
   }
   const mapEnd = (performance.now() - start) / 1000;
   await travel(page.locator('#applications'), 0, 1460);

@@ -34,7 +34,9 @@ function serve(dir) {
         .writeHead(200, { ...headers, 'content-type': types[extname(file)] || 'text/plain' })
         .end(bytes);
     } catch {
-      res.writeHead(404, headers).end();
+      res
+        .writeHead(404, { ...headers, 'content-type': 'text/html' })
+        .end(readFileSync(join(dir, '404.html')));
     }
   }).listen(0, '127.0.0.1');
 }

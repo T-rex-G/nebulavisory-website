@@ -23,34 +23,32 @@ const sections = [
       Our principles for authorized research, how to report a security concern and what happens to
       information you share.
     </p>
-    <svg
-      class="edge-dial"
-      viewBox="0 0 440 340"
-      fill="none"
-      stroke="currentColor"
-      aria-hidden="true"
-    >
-      <!-- A narrow permission admits one path. Other attempts stop at the boundary. -->
-      {[-1, 1].map((direction) => (
-        <g transform={'translate(0 170) scale(1 ' + direction + ')'}>
-          {Array.from({ length: 24 }, (_, i) => (
-            <path
-              d={`M0 ${92 - i * 3} C85 ${10 + i * 5} 144 ${160 - i * 6} 225 ${153 - i * 6}`}
-              stroke-opacity={0.4 + i / 60}
-            />
-          ))}
-          {Array.from({ length: 22 }, (_, i) => (
-            <path
-              d={`M${232 + i * 3} 158 Q${201 + i * 8} 82 ${232 + i * 1.1} 14`}
-              stroke-opacity={0.92 - i / 30}
-            />
-          ))}
-          <path d="M228 158V14h31" stroke="#eee" stroke-width="2" />
+    <a class="topic-link" href="#security">
+      Report a security concern <Arrow />
+    </a>
+    <svg class="edge-dial" viewBox="0 0 440 340" aria-hidden="true">
+      <defs>
+        <linearGradient id="cut" x2="0.8" y2="1">
+          <stop stop-color="#f8f8f8" />
+          <stop offset=".52" stop-color="#646464" />
+          <stop offset="1" stop-color="#191919" />
+        </linearGradient>
+      </defs>
+      {Array.from({ length: 8 }, (_, j) => (
+        <g transform={`translate(${(7 - j) * 34} ${10 + j * 6})`}>
+          <path d="M12 0l140 38v224L12 224z" fill="#101010" stroke="#999" />
+          <path
+            fill={j === 4 ? 'var(--signal)' : 'url(#cut)'}
+            d="M12 0L4 8v224l140 38 8-8-140-38z"
+          />
+          <path d="M12 0l140 38v224" stroke={j === 4 ? 'var(--signal)' : '#ccc'} fill="none" />
+          <path
+            d="M28 32l110 30v172l-110-30z"
+            fill={j === 7 ? 'url(#cut)' : 'none'}
+            stroke="#555"
+          />
         </g>
       ))}
-      <path d="M0 170H435" stroke="var(--signal)" stroke-width="2" />
-      <circle cx="244" cy="170" r="5" stroke="none" fill="var(--signal)" />
-      <path d="M420 158l12 12-12 12" stroke="#eee" stroke-width="2" />
     </svg>
   </div>
   <div class="bright inset sheet reading">
@@ -89,9 +87,9 @@ const sections = [
         </p>
         <h3>Limit tools and permissions</h3>
         <p>
-          Check the source of tools and extensions. Give agents access only to the data and actions
-          the owner approved. Apply permission checks independently of model output. Instructions in
-          the material under review cannot extend that scope.
+          Use least privilege. Check the source of tools and extensions. Give agents access only to
+          the data and actions the owner approved. Apply permission checks independently of model
+          output. Instructions in the material under review cannot extend that scope.
         </p>
         <h3>Stop and reassess</h3>
         <p>
@@ -154,7 +152,6 @@ const sections = [
     z-index: -1;
     color: #aaa;
     transform: translateY(-50%);
-    mask-image: linear-gradient(90deg, transparent, black 24%);
   }
   .reading {
     display: grid;
@@ -174,6 +171,9 @@ const sections = [
     border-top: 1px solid #0004;
     font-size: clamp(1rem, 1.25vw, 1.4rem);
     letter-spacing: -0.018em;
+  }
+  .trust-head .topic-link {
+    margin-top: 24px;
   }
   .reading nav span {
     font: var(--micro);
@@ -227,7 +227,7 @@ const sections = [
     .edge-dial {
       width: 48vw;
       right: -21vw;
-      opacity: 0.28;
+      opacity: 0.18;
     }
     .trust-head h1 {
       max-width: 98%;

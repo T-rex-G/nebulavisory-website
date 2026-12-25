@@ -1,12 +1,12 @@
 ---
-title: Deterministic analysis & adversarial testing
+title: Deterministic analysis
 figure: 1
 kind: Research interest
-caption: Several code paths meet at a shared library. An authorized test can help establish which path reaches the affected function.
-summary: A rule can identify the same relationship every time it sees the same code. Whether that relationship creates an exposure in a running system is a separate question.
-question: Can a request reach the affected function?
+caption: In this pair of test cases, the raised key marks the only input that changes.
+summary: The same rule can flag two pieces of code even when only one accepts untrusted input. Which differences should change the result?
+question: How could we test a warning?
 ---
 
-Two services depend on a library with a known defect. One uses the affected function. The other includes the library only in a build step. A version match alone cannot tell the teams which service to prioritize.
+Compare two controlled examples. Give one a fixed value and let the other accept it from outside. Keep the rest of the program and its settings the same.
 
-We’re interested in combining repeatable checks of code and build evidence with authorized adversarial testing. An agent could propose a path to examine. Independent validation would need to account for the actual settings, the limits of the test and anything left unobserved.
+An authorized adversarial test could check each prediction independently. If the two checks disagree, the useful result is the smallest example that reproduces the disagreement.

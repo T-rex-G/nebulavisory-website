@@ -6,13 +6,16 @@ test('skip the visual narrative, visit a relevant example and return by native h
   await page.goto('/#research');
   const skip = page.getByRole('link', { name: 'Skip the story' });
   await skip.press('Enter');
-  await expect(page).toHaveURL(/\/#applications$/);
+  await expect(page).toHaveURL(/\/#approach$/);
+  await expect(page.locator('#method')).toBeInViewport();
+  await page.goto('/#applications');
   await expect(page.locator('#areas-title')).toBeInViewport();
   const cases = page.locator('.situations a');
   await expect(cases).toHaveCount(3);
   for (const [i, area] of ['software', 'infrastructure', 'agents'].entries()) {
     await expect(cases.nth(i)).toHaveAttribute('href', '/technology/#' + area);
   }
+  await page.locator('#areas-title').focus();
   for (const link of await cases.all()) {
     await page.keyboard.press('Tab');
     await expect(link).toBeFocused();

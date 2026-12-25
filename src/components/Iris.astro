@@ -155,14 +155,16 @@ const dial = (steps: number, radius: number, minor: number, major: number, subdi
         ))}
       </svg>
       <svg class="handoff" viewBox="-400 -400 800 800" fill="none">
-        {Array.from({ length: 46 }, (_, i) => (
-          <path
-            stroke={i === 25 ? 'var(--signal)' : '#ffffff77'}
-            stroke-width={i === 25 ? 3 : 0.8}
-            d={`M-400 ${80 + i * 4} C-175 ${-25 + i * 5} -48 ${210 - i * 7} 65 ${45 - i * 3} S230 ${-210 + i * 5} 400 -185`}
-          />
+        {[0, 1, 2].map((i) => (
+          <g transform={`translate(0 ${i * 82 - 66})`}>
+            <path
+              d="M-260 -80L24 -168L260 -61L-24 36Z"
+              stroke={i === 1 ? 'var(--signal)' : '#ccc'}
+              stroke-width="2"
+            />
+            <path d="M-260 -80V-64L-24 52L260 -45V-61" stroke="#777" stroke-width="2" />
+          </g>
         ))}
-        <circle cx="65" cy="-30" r="7" fill="var(--signal)" />
       </svg>
     </div>
   </div>

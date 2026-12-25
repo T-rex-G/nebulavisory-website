@@ -10,10 +10,14 @@ import assert from 'node:assert/strict';
 
 // One point sprite per grain, the same camera, same radius quantisation,
 // same 512-entry colour ramp. No framebuffer passes, no image uploads.
-function instrument(canvas, count, lib) {
+function instrument(canvas, count, lib, mode) {
   const gl = canvas.getContext('webgl2', { depth: false, antialias: false });
   if (!gl) return null;
-  const { pose, output } = lib.projection(canvas.width, count);
+  const resident = mode === 'resident';
+  const material = resident ? lib.material(count) : null;
+  const stream = resident ? null : lib.projection(canvas.width, count);
+  const params = new Float32Array(12);
+  let uniforms;
   let program, buffer, texture;
   function install() {
     program = gl.createProgram();
@@ -29,12 +33,58 @@ function instrument(canvas, count, lib) {
     attach(
       gl.VERTEX_SHADER,
       `#version 300 es
-      layout(location=0) in vec4 grain;
+      ${
+        resident
+          ? `
+      // Same stable material cloud as Canvas. Only 12 uniforms change per draw.
+      layout(location=0) in vec3 position;
+      layout(location=1) in vec3 material;
+      uniform vec4 control[3]; // angle, aperture, tilt, layer / burst, pointer, force / pulse, cut, count
+      mat2 turn(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+      vec4 project(float side){
+        vec4 pose=control[0], touch=control[1], inspect=control[2];
+        float aperture=pose.y, yaw=mix(pose.x,inspect.y,aperture);
+        float shell=inspect.z*3.,unit=side*.335, diameter=unit/sqrt(shell)*2.65;
+        if(float(gl_VertexID)<shell){
+          vec2 xz=turn(-yaw)*position.xz;
+          vec2 yz=turn(pose.z)*vec2(position.y,xz.y);
+          vec2 axis=vec2(xz.x,yz.x);
+          vec2 screen=turn(pose.x-yaw)*axis;
+          float d=length(axis), z=yz.y;
+          float bulge=max(0.,.87+.063*axis.x+.07*material.z-d)*clamp(z*4.+.4,0.,1.);
+          float k=.99+.128*z*(1.-aperture)+.23*material.z*touch.x+aperture*(.048+bulge/max(.03,d));
+          vec2 p=k*screen;
+          vec2 difference=p-touch.yz*.37/.335;
+          float impulse=touch.w*max(0.,1.-10.*dot(difference,difference));
+          p+=difference*impulse;
+          float rim=max(0.,1.-2.6*abs(z+.12));
+          float key=max(0.,.12-.48*screen.x-.82*screen.y+.42*z);
+          float exposure=material.y*(.14+1.31*rim*rim+.91*key+.18*max(0.,z)+.63*impulse);
+          float visibility=clamp((d-.68)*5.+z*2.,0.,1.);
+          float lit=1.+aperture*((.53+.43*max(0.,pose.w-2.))*visibility-.88);
+          float energy=(aperture>.76&&pose.w<2.5&&z>.52?-1.:1.)*min(1.,exposure*lit);
+          return vec4(.5*side+unit*p,diameter*material.x*(1.+.43*z+.23*rim)*(1.-.25*aperture),energy);
+        }
+        float j=floor((float(gl_VertexID)-shell)/floor(inspect.z*.5));
+        float focus=max(0.,1.-abs(j-pose.w));
+        vec2 p=turn(pose.x-.71)*position.xy;
+        float z=position.z;
+        float wave=max(0.,1.-5.*abs(material.z-(1.32*inspect.x-.16)))*focus;
+        float zoom=aperture*(.97+.046*focus)*(1.+.18*z+.05*wave);
+        float energy=(.78+.6*focus+wave)*material.y*(.87+1.66*z-.26*p.y-.12*p.x)*aperture;
+        p.x=(turn(.28+pose.z*.5)*vec2(p.x,z)).x*zoom-.02*aperture;
+        p.y=(turn(pose.z)*vec2(p.y,z)).x*zoom;
+        float size=diameter*material.x*(1.03+.25*focus+.84*z+.42*wave);
+        return vec4(.5*side+unit*p,size,(focus>.5?1.:-1.)*min(1.,energy));
+      }`
+          : 'layout(location=0) in vec4 grain;'
+      }
       uniform float side;
       flat out vec2 center;
       flat out float radius;
       flat out float energy;
       void main(){
+        ${resident ? 'vec4 grain=project(side);' : ''}
         radius=clamp(floor(grain.z+.5),2.,9.)*.5;
         center=(floor(grain.xy*4.)+.5)*.25; vec2 p=center; center.y=side-center.y;
         gl_Position=vec4((2.*p/side-1.)*vec2(1.,-1.),0.,1.);
@@ -65,9 +115,17 @@ function instrument(canvas, count, lib) {
     gl.uniform1f(gl.getUniformLocation(program, 'side'), canvas.width);
     buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, output.byteLength, gl.DYNAMIC_DRAW);
     gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+    if (resident) {
+      uniforms = gl.getUniformLocation(program, 'control[0]');
+      gl.bufferData(gl.ARRAY_BUFFER, material.points, gl.STATIC_DRAW);
+      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+      gl.enableVertexAttribArray(1);
+      gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    } else {
+      gl.bufferData(gl.ARRAY_BUFFER, stream.output.byteLength, gl.DYNAMIC_DRAW);
+      gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
+    }
 
     texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -81,12 +139,18 @@ function instrument(canvas, count, lib) {
   return {
     gl,
     install,
-    draw(a, b, c, d, e, f, g, h, i, j) {
+    draw(a, b, c, d = 0, e = 0, f = 0, g = 0, h = 0, i = 1, j = 0) {
       if (gl.isContextLost()) return false;
-      const n = pose(a, b, c, d, e, f, g, h, i, j);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, output, 0, n);
-      gl.drawArrays(gl.POINTS, 0, n / 4);
+      if (resident) {
+        params.set([a, b, c, d, e, f, g, h, i, j, count, 0]);
+        gl.uniform4fv(uniforms, params);
+        gl.drawArrays(gl.POINTS, 0, b > 0.015 ? material.points.length / 6 : material.shell);
+      } else {
+        const n = stream.pose(a, b, c, d, e, f, g, h, i, j);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, stream.output, 0, n);
+        gl.drawArrays(gl.POINTS, 0, n / 4);
+      }
     },
     dispose() {
       gl.deleteBuffer(buffer);
@@ -104,7 +168,7 @@ async function trial({ mode, side, count, code, smoke, save }) {
   const lib = await import('data:text/javascript,' + encodeURIComponent(code));
   const factory = mode === 'canvas' ? lib.surface : window.instrument;
   const t0 = performance.now();
-  const app = factory(canvas, count, lib);
+  const app = factory(canvas, count, lib, mode);
   if (!app) return { unavailable: true };
   const gl = app.gl;
   const draw = gl ? app.draw : app;
@@ -147,7 +211,7 @@ async function trial({ mode, side, count, code, smoke, save }) {
   await new Promise((resolve) => setTimeout(resolve, 400));
   const idle = await window.counters();
   // Both screenshots and readbacks are outside the timed loop. Require content
-  // at both outer cuts and in the central stack on either renderer.
+  // at both outer arcs and in the center on either renderer.
   const images = {};
   const inspect = (label, open) => {
     draw(1.1, open, 0.07, 2, 0);
@@ -249,7 +313,7 @@ const data = {
   frames: smoke ? 4 : 96,
   sourceGzipBytes: {
     canvas: gzipSync(source).length,
-    webgl2: gzipSync(
+    combinedLabShaderAndProjection: gzipSync(
       source
         .split('export function surface(')[0]
         .replace(/function stamps[\s\S]*?(?=export function palette)/, '') + shader,
@@ -264,11 +328,13 @@ try {
     [896, 4000],
   ]) {
     const comparison = {};
-    const order = smoke ? ['canvas', 'webgl2'] : ['canvas', 'webgl2', 'webgl2', 'canvas'];
+    const order = smoke
+      ? ['canvas', 'webgl2', 'resident']
+      : ['canvas', 'webgl2', 'resident', 'resident', 'webgl2', 'canvas'];
     for (const [index, mode] of order.entries()) {
-      const save = index < 2;
+      const save = index < 3;
       const page = await browser.newPage({ viewport: { width: side, height: side } });
-      if (mode === 'webgl2') await page.addScriptTag({ content: shader });
+      if (mode !== 'canvas') await page.addScriptTag({ content: shader });
       const cdp = await page.context().newCDPSession(page);
       await cdp.send('Performance.enable');
       await page.exposeFunction('counters', async () =>
@@ -302,33 +368,35 @@ try {
     }
     // Decode outside the browser measurements. Compare premultiplied
     // colour on the union of visible artwork pixels, excluding empty space.
-    if (comparison.webgl2 && comparison.canvas) {
-      const { default: sharp } = await import('sharp');
-      for (const phase of ['closed', 'split', 'opened']) {
-        const rgb = (mode) =>
-          sharp(Buffer.from(comparison[mode][phase], 'base64'))
-            .flatten({ background: '#000' })
-            .raw()
-            .toBuffer();
-        const a = await rgb('canvas'),
-          b = await rgb('webgl2');
-        let sum = 0,
-          pixels = 0;
-        for (let i = 0; i < a.length; i += 3) {
-          if (!a[i] && !b[i]) continue;
-          pixels++;
-          for (let k = i; k < i + 3; k++) sum += Math.abs(a[k] - b[k]);
+    for (const mode of ['webgl2', 'resident'])
+      if (comparison[mode] && comparison.canvas) {
+        const { default: sharp } = await import('sharp');
+        for (const phase of ['closed', 'split', 'opened']) {
+          const rgb = (mode) =>
+            sharp(Buffer.from(comparison[mode][phase], 'base64'))
+              .flatten({ background: '#000' })
+              .raw()
+              .toBuffer();
+          const a = await rgb('canvas'),
+            b = await rgb(mode);
+          let sum = 0,
+            pixels = 0;
+          for (let i = 0; i < a.length; i += 3) {
+            if (!a[i] && !b[i]) continue;
+            pixels++;
+            for (let k = i; k < i + 3; k++) sum += Math.abs(a[k] - b[k]);
+          }
+          const meanDifference = sum / (3 * pixels);
+          assert.ok(meanDifference < 4, 'Renderer appearance mismatch in ' + phase);
+          data.comparison.push({
+            mode,
+            side,
+            phase,
+            pixels,
+            meanAbsoluteChannelErrorOnBlack: +meanDifference.toFixed(4),
+          });
         }
-        const meanDifference = sum / (3 * pixels);
-        assert.ok(meanDifference < 4, 'Renderer appearance mismatch in ' + phase);
-        data.comparison.push({
-          side,
-          phase,
-          pixels,
-          meanAbsoluteChannelErrorOnBlack: +meanDifference.toFixed(4),
-        });
       }
-    }
   }
 } finally {
   await browser.close();
