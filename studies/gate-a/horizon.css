@@ -1,0 +1,364 @@
+.horizon {
+  background: black;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: max(720px, 100svh - var(--bar));
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+.intro {
+  text-align: center;
+  position: relative;
+  margin: clamp(40px, 8svh, 140px) auto 0;
+}
+.category,
+.proposition {
+  margin: auto;
+}
+.category {
+  color: #dedede;
+  margin-bottom: 24px;
+}
+.category::before {
+  content: '///';
+  background: none;
+  color: var(--signal);
+  width: auto;
+  height: auto;
+  font-weight: 800;
+}
+.intro h1 {
+  font-size: clamp(60px, 7.88vw, 154px);
+  letter-spacing: -0.062em;
+  font-weight: 530;
+  margin-bottom: 20px;
+  line-height: 1;
+}
+.proposition {
+  max-width: 46ch;
+}
+.actions,
+.ridge {
+  justify-content: center;
+}
+.actions {
+  margin: 28px 0 0;
+}
+.limb {
+  position: relative;
+  margin-top: clamp(70px, 9svh, 172px);
+  flex: 1;
+  min-height: 25vw;
+  z-index: -1;
+}
+.solar {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(113%, 1080px);
+  aspect-ratio: 1;
+  transform: translate(-50%, var(--y, 0)) scale(var(--mag, 1));
+  transform-origin: center 21%;
+}
+.solar img,
+.solar .fire,
+.solar svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.solar svg {
+  overflow: visible;
+}
+.solar > picture img {
+  filter: contrast(1.2);
+}
+.solar .fire {
+  mask-image: radial-gradient(ellipse 32% 21% at 50% 5%, black, transparent);
+  opacity: 0.82;
+  transition:
+    opacity 0.9s,
+    transform 1.2s var(--curve);
+}
+.fire img {
+  filter: sepia(1) saturate(7) hue-rotate(-36deg) brightness(0.86);
+}
+.calibrated .solar .fire {
+  opacity: 1;
+  transform: scale(1.013) rotate(4deg);
+  mask-image: radial-gradient(ellipse 49% 40% at 50% 8%, black, transparent);
+}
+.solar svg {
+  transition: rotate 1.2s var(--curve);
+}
+.calibrated .solar svg {
+  rotate: -13deg;
+}
+.ridge {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  justify-content: space-between;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 116px;
+  background: linear-gradient(transparent, #000e);
+  z-index: -1;
+}
+#focus {
+  background: #050505;
+}
+.terrain {
+  position: relative;
+  aspect-ratio: 1.76;
+  width: auto;
+  height: auto;
+  max-height: 100%;
+  max-width: 100%;
+  margin: auto;
+}
+.terrain-key::before {
+  display: none;
+}
+.terrain-key span {
+  position: absolute;
+  font-size: clamp(11px, 1.03vw, 17px);
+  text-transform: none;
+  letter-spacing: 0;
+  background: #151515dd;
+  padding: 3px 6px;
+  border-radius: 2px;
+}
+.terrain-key span:nth-child(1) {
+  top: 55%;
+  left: 2%;
+}
+.terrain-key span:nth-child(2) {
+  top: 11%;
+  left: 36%;
+}
+.terrain-key span:nth-child(3) {
+  top: 72%;
+  left: 49%;
+}
+.terrain-key span:nth-child(4) {
+  top: 25%;
+  right: 0;
+}
+.terrain canvas {
+  position: absolute;
+  inset: 0;
+}
+.art {
+  display: grid;
+  place-items: center;
+  grid-template-rows: 100%;
+  grid-template-columns: 100%;
+}
+#company {
+  background: #050505;
+}
+#company .wrap {
+  display: grid;
+  grid-template-columns: 42% 54%;
+  gap: 4%;
+  align-items: center;
+}
+#company h2 {
+  font-size: clamp(40px, 4.7vw, 92px);
+}
+.call {
+  flex-direction: column;
+  text-align: center;
+}
+.call h2 {
+  font-size: clamp(42px, 6.3vw, 136px);
+  max-width: 19ch;
+}
+@media (min-width: 1800px) {
+  .limb {
+    min-height: min(510px, 36vw);
+  }
+  .solar {
+    width: 105%;
+  }
+}
+@media (max-width: 900px) {
+  #company .wrap {
+    display: block;
+  }
+  .orb {
+    margin-top: 28px;
+  }
+  .intro h1 {
+    font-size: 8.1vw;
+  }
+}
+@media (max-width: 800px) {
+  .actions {
+    align-items: center;
+  }
+  .limb {
+    min-height: 285px;
+  }
+  .hero {
+    min-height: max(760px, 100svh - var(--bar));
+  }
+  .intro {
+    margin-top: 6svh;
+  }
+  .terrain-key span {
+    font-size: 11px;
+  }
+  .call {
+    align-items: center;
+  }
+}
+@media (max-width: 680px) {
+  .intro h1 {
+    font-size: 15vw;
+    max-width: 10ch;
+    margin: 20px auto;
+  }
+  .intro h1 span:last-child {
+    display: block;
+  }
+  .category {
+    font-size: clamp(10px, 2.65vw, 13px);
+    letter-spacing: 0.03em;
+    margin-bottom: 16px;
+  }
+  .proposition {
+    font-size: clamp(17px, 4.55vw, 21px);
+    max-width: 35ch;
+  }
+  .actions {
+    margin-top: 20px;
+  }
+  .solar {
+    width: 178%;
+  }
+  .limb {
+    min-height: 235px;
+    margin-top: 48px;
+  }
+  .ridge {
+    bottom: 16px;
+  }
+  .hero {
+    min-height: calc(100svh - var(--bar));
+  }
+}
+@media (max-width: 375px) {
+  .down {
+    font-size: 10px;
+    gap: 6px;
+  }
+  .tune {
+    padding: 0 10px;
+  }
+}
+@media (max-height: 750px) and (min-width: 900px) {
+  .intro {
+    margin-top: 30px;
+  }
+  .intro h1 {
+    font-size: 7.3vw;
+  }
+  .limb {
+    min-height: 21vw;
+    margin-top: 66px;
+  }
+}
+
+.fire img {
+  filter: sepia(1) saturate(8) hue-rotate(-23deg) brightness(0.87);
+}
+.solar .fire {
+  opacity: 0.66;
+}
+.ridge .label::before {
+  display: none;
+}
+.ridge .label {
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  .ridge .label {
+    gap: 8px;
+    letter-spacing: 0.015em;
+  }
+  .ridge .down {
+    max-width: 45%;
+  }
+  .ridge .tune {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 359px) {
+  .ridge .label {
+    font-size: 10px;
+  }
+}
+@media (min-width: 681px) {
+  .intro h1 {
+    letter-spacing: -0.059em;
+  }
+  .limb {
+    margin-top: max(82px, 6.4vw);
+  }
+}
+
+@media (max-width: 620px) {
+  .terrain-key span:nth-child(2) {
+    top: 0;
+  }
+  .terrain-key span:nth-child(4) {
+    top: 15%;
+  }
+  .terrain-key span:nth-child(1) {
+    top: 59%;
+  }
+}
+.horizon .hero {
+  overflow: hidden;
+}
+@media (max-height: 500px) and (min-width: 600px) and (max-width: 1024px) {
+  .intro {
+    margin-top: 14px;
+  }
+  .intro .category {
+    margin-bottom: 12px;
+  }
+  .intro h1 {
+    font-size: 7.5vw;
+    margin: 12px auto;
+  }
+  .intro .proposition {
+    font-size: 17px;
+    max-width: 50ch;
+  }
+  .intro .actions {
+    margin-top: 16px;
+    flex-direction: row;
+    gap: 16px;
+  }
+}
+.terrain {
+  width: min(100%, 84.48svh);
+  min-width: 0;
+  align-self: center;
+}
+@media (max-width: 800px) {
+  .terrain {
+    width: min(100%, 59.84svh);
+  }
+}
