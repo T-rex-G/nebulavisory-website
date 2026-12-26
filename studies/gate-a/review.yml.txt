@@ -1,0 +1,78 @@
+# Inactive design, requires owner review before activation. No release job.
+name: Proposed static checks
+
+on:
+  push:
+    branches:
+      - main
+      - creative/corporate-v0.5
+  pull_request:
+    branches: [main, creative/corporate-v0.5]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: static-checks-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: >-
+      github.repository == 'T-rex-G/nebulavisory-website' &&
+      github.event.repository.visibility == 'public' &&
+      (github.event_name == 'push' ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.visibility == 'public'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Verify runtime and install locked dependencies
+        run: |
+          test "$(node -p 'process.versions.node')" = "$(cat .nvmrc)"
+          test "$(npm -v)" = "$(node -p 'require("./package.json").engines.npm')"
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check dependency advisories and generate the lock inventory
+        run: |
+          npm audit --audit-level=high --ignore-scripts
+          npm sbom --ignore-scripts --package-lock-only --sbom-format=cyclonedx > "$RUNNER_TEMP/current.cdx.json"
+      - name: Check types, build static pages and verify preview isolation
+        run: |
+          npm run check
+          ./node_modules/.bin/tsc --noEmit
+          npm run build
+      - name: Compare two clean static builds on this runner
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          node --version
+          npm --version
+          sha256sum package-lock.json
+          digest() { find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > "$1"; }
+          digest "$RUNNER_TEMP/first"
+          mv dist "$RUNNER_TEMP/first-dist"
+          npm run build
+          digest "$RUNNER_TEMP/second"
+          cmp "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
+          sha256sum < "$RUNNER_TEMP/second"
+          cmp public/licenses/tailwind.txt node_modules/tailwindcss/LICENSE
+          for font in instrument-sans geist-mono; do
+            cmp "public/licenses/$font.txt" "node_modules/@fontsource-variable/$font/LICENSE"
+          done
+          grep -Fq "GSAP $(node -p 'require("./package.json").devDependencies.gsap')" dist/_astro/*.js
+          grep -Fq 'CSSPlugin ' dist/_astro/*.js
+          test -z "$(find dist -name '*.map' -o -name '*.log' -o -name '*.blend' -o -type l)"
+      - name: Install browser revisions selected by the lockfile
+        run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - name: Check compiled pages in Chromium, Firefox and WebKit
+        run: npm test -- --workers=1 --forbid-only
+      - name: Check the isolated registration and publication fixtures
+        run: npm run test:fixtures

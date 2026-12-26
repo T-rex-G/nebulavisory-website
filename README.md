@@ -1,5 +1,7 @@
 # Nebulavisory · v0.5
 
+[**Gate A · Compare the three new studies on a phone**](studies/gate-a/README.md) · The existing visitor candidate below is unchanged.
+
 **See Beyond The Unseen**
 
 Cybersecurity Research & Engineering
