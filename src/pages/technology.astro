@@ -179,7 +179,9 @@ const principles = [
     margin-right: 12px;
   }
   .cover h1 {
-    font-size: clamp(62px, 8.65vw, 180px);
+    /* Match the width cap of the grid. Preserve the authored break while fonts load. */
+    font-size: min(8.65vw, calc(var(--measure) * 0.097), 180px);
+    white-space: nowrap;
     font-weight: 580;
     letter-spacing: -0.068em;
     line-height: 0.94;
@@ -328,6 +330,7 @@ const principles = [
     }
     .cover h1 {
       font-size: clamp(52px, 15vw, 96px);
+      white-space: normal;
       margin: 0.38em 0 0.3em;
     }
     .cover h1 br {

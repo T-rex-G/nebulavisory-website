@@ -97,3 +97,48 @@ test('phone Iris and primary action stay in place while local fonts load', async
   const after = await positions();
   for (const [i, top] of before.entries()) expect(Math.abs(after[i] - top)).toBeLessThan(2);
 });
+
+test('Technology holds its two title lines during font swap and on wide short screens', async ({
+  page,
+}) => {
+  let release!: () => void;
+  const delay = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/*.woff2', async (route) => {
+    await delay;
+    await route.continue();
+  });
+  const title = page.locator('.cover h1');
+  const inspect = async () => {
+    for (const [width, height] of [
+      [1440, 900],
+      [1920, 800],
+      [3840, 1080],
+    ]) {
+      await page.setViewportSize({ width, height });
+      const { lines, margin } = await title.evaluate((node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return {
+          lines:
+            node.getBoundingClientRect().height / parseFloat(getComputedStyle(node).lineHeight),
+          margin:
+            document.querySelector('.path-study')!.getBoundingClientRect().left -
+            range.getBoundingClientRect().right,
+        };
+      });
+      expect(lines).toBeCloseTo(2, 1);
+      expect(margin).toBeGreaterThan(0);
+    }
+  };
+  await page.goto('/technology/', { waitUntil: 'domcontentloaded' });
+  await expect(title).toBeVisible();
+  try {
+    await inspect();
+  } finally {
+    release();
+  }
+  await page.evaluate(() => document.fonts.ready);
+  await inspect();
+});
