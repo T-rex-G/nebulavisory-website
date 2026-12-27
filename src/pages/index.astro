@@ -1,20 +1,17 @@
 ---
 import Shell from '../layouts/Shell.astro';
+import '../styles/horizon.css';
 import '../styles/story.css';
 import Arrow from '../components/Arrow.astro';
 import Iris from '../components/Iris.astro';
 import Environments from '../components/Environments.astro';
 import Story from '../components/Story.astro';
+import Fold from '../components/Fold.astro';
 ---
 
-<Shell
-  description={
-    'Nebulavisory — Cybersecurity Research & Engineering. Our initial focus is Code Security, tracing the impact of software changes from source to release.'
-  }
->
-  <section id="overview" aria-labelledby="headline" class="inset">
-    <Iris />
-    <div class="hero-copy">
+<Shell description="Nebulavisory is engineering intelligent cybersecurity systems to uncover hidden exposures, challenge security assumptions and strengthen digital defenses.">
+  <section id="overview" aria-labelledby="headline">
+    <div class="hero-copy inset">
       <div class="eyebrow">
         <i aria-hidden="true"></i>Cybersecurity Research &amp; Engineering
       </div>
@@ -22,111 +19,88 @@ import Story from '../components/Story.astro';
         <span>See Beyond</span> <span>The Unseen</span>
       </h1>
       <p>
-        Building intelligent systems to trace risk from code to release. Our first focus is{' '}
-        <strong>Code Security.</strong>
+        Engineering intelligent cybersecurity systems to uncover hidden exposures and strengthen
+        digital defenses.
       </p>
-      <a class="join" href="/technology/">
-        Explore technology <Arrow />
-      </a>
+      <div class="moves">
+        <a class="join" href="/technology/">
+          Explore technology <Arrow />
+        </a>
+        <a class="first" href="#applications">
+          First focus <b>Code Security</b>
+          <Arrow />
+        </a>
+      </div>
+    </div>
+    <div class="limb">
+      <Iris />
     </div>
     <div class="tools flex items-center justify-between">
       <a href="#research">
-        <span class="round-control">
-          <Arrow />
-        </span>{' '}
-        Follow the story
+        <Arrow /> Follow the story
       </a>
-      <span class="datum" aria-hidden="true">
-        <i></i>
-      </span>
-      <button id="motion" aria-label="Pause motion">
-        <span class="meter" aria-hidden="true">
-          <i></i>
-        </span>
-        <span class="round-control">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-            <path class="pause" d="M6 4H10V20H6Z M14 4H18V20H14Z" />
-            <path class="play" d="M6 3L21 12L6 21Z" />
-            <path
-              class="replay"
-              d="M3 4v6h6M4 9a8 8 0 1 1 0 6"
-              stroke="currentColor"
-              stroke-width="1.9"
-              fill="none"
-            />
+      <div class="switchboard">
+        <button
+          class="focus-control"
+          type="button"
+          aria-label="Focus illustration"
+          aria-pressed="false"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            stroke="currentColor"
+            stroke-width="1.6"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M2 8V2H8M16 2H22V8M22 16V22H16M8 22H2V16" />
+            <circle cx="12" cy="12" r="4" />
           </svg>
-        </span>
-      </button>
+          <span>Focus</span>
+        </button>
+        <button id="motion" aria-label="Pause motion">
+          <span class="meter" aria-hidden="true">
+            <i></i>
+          </span>
+          <span class="round-control">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path class="pause" d="M6 4H10V20H6Z M14 4H18V20H14Z" />
+              <path class="play" d="M6 3L21 12L6 21Z" />
+              <path
+                class="replay"
+                d="M3 4v6h6M4 9a8 8 0 1 1 0 6"
+                stroke="currentColor"
+                stroke-width="1.9"
+                fill="none"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
   </section>
-
   <Environments />
   <Story />
-  <section id="approach" class="approach inset" aria-labelledby="method" tabindex="-1">
-    <div class="eyebrow">
-      <i aria-hidden="true"></i>Our approach
-    </div>
-    <div>
-      <h2 id="method">
-        Confidence in a finding.
-        <br />
-        <span>Control over the response.</span>
-      </h2>
-      <p>
-        We want teams to see which assumptions a test supports and which remain open. An agent can
-        propose a response. The system owner decides who can act and within what limits.
-      </p>
-      <a class="topic-link" href="/technology/#decision">
-        Follow a decision <Arrow />
-      </a>
-      <a class="topic-link" href="/trust/#ethics">
-        Responsible research <Arrow />
-      </a>
-    </div>
-  </section>
-  <section id="access" class="inset" aria-labelledby="next-title">
-    <div>
+  <section id="approach" class="inset inquiry" aria-labelledby="method" tabindex="-1">
+    <div id="access">
       <div class="eyebrow">
         <i aria-hidden="true"></i>Research interests
       </div>
-      <h2 id="next-title">Who sets the limits for an agent?</h2>
+      <h2 id="method">Defenses that adapt.</h2>
       <p>
-        How should an agent handle instructions it encounters in the material it reviews? Explore
-        our questions about agent security or bring us a problem from your environment.
+        We’re interested in how defenders can distinguish routine automation from a hostile agent,
+        use deception to surface risk and verify recovery after a change.
       </p>
-      <div class="closing">
-        <a class="join" href="/research/">
-          Explore research <Arrow />
-        </a>
-        <a class="topic-link" href="/contact/">
-          Contact us <Arrow />
-        </a>
-      </div>
+      <a class="join" href="/research/">
+        Explore research <Arrow />
+      </a>
+      <a class="topic-link" href="/contact/">
+        Collaborate with us <Arrow />
+      </a>
     </div>
-    <a href="/research/#autonomy" class="cover">
-      <span>
-        Research &amp; innovation <Arrow />
-      </span>
-      <span class="paper-art" aria-hidden="true">
-        {Array.from({ length: 38 }, (_, i) => (
-          <svg viewBox="0 0 400 440" fill="none">
-            <rect
-              x="82"
-              y="47"
-              width="236"
-              height="346"
-              rx="6"
-              transform={`rotate(${i * 2.85} 200 220)`}
-              stroke={i === 28 ? '#ff5427' : 'currentColor'}
-              stroke-width={i === 28 ? '4' : '.94'}
-            />
-          </svg>
-        ))}
-      </span>
-      <span>
-        Agent security <span aria-hidden="true">03</span>
-      </span>
-    </a>
+    <Fold />
   </section>
   <noscript>
     <span hidden class="fallback"></span>

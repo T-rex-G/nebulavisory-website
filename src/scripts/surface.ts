@@ -1,286 +1,293 @@
-// The drawing and the pointing surface use the same physical coordinates.
-// Radius of the assembled shell is 1, centered on the backing square.
-const radius = 0.335;
+// Horizon. A cutaway volume with independently illuminated strands.
+// All samples are generated once per quality tier and backing size.
+const { sin, cos, PI, abs, min, max, sqrt } = Math,
+  tau = 2 * PI;
+const clamp = (v: number, a = 0, b = 1) => max(a, min(b, v));
 
-export function layerAt(point: Pick<MouseEvent, 'clientX' | 'clientY'>, bounds: DOMRect) {
-  const u = (point.clientX - bounds.left - bounds.width / 2) / (bounds.width * radius);
-  const v = (point.clientY - bounds.top - bounds.height / 2) / (bounds.height * radius);
-  // The outer shell surrounds three radial bands. A tap and a rotation use
-  // the same axis, so the map remains stable after direct manipulation.
-  const r = Math.hypot((u + 0.02) / 0.96, v);
-  return r < 0.24 ? 0 : r < 0.54 ? 1 : r < 0.78 ? 2 : r < 1.12 ? 3 : -1;
-}
-// Fixed material coordinates. Every sample keeps its identity through a cut,
-// rotation and reversal. The image and WebGL study use the same 3D scene.
-const { sin, cos, sqrt, abs, max, min, PI } = Math;
-const tau = 2 * PI;
-export function material(count: number) {
-  let seed = 2077;
-  function random() {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
+function material(factor: number) {
+  let seed = 482;
+  const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  // Six channels per grain. At most 39,110 shell samples plus the 71 inner curves.
+  const capacity = 39110 + 71 * 470;
+  const points = new Float32Array(6 * (Math.ceil(capacity * factor) + 100));
+  let n = 0;
+  function add(x: number, y: number, z: number, size: number, light: number, region: number) {
+    points[n++] = x;
+    points[n++] = y;
+    points[n++] = z;
+    points[n++] = size;
+    points[n++] = light;
+    points[n++] = region;
   }
-  const shell = count * 3,
-    rows = count >> 1;
-  const points = new Float32Array((shell + 4 * rows) * 6);
-  let index = 0;
-  function add(x: number, y: number, z: number, width: number, light: number, t: number) {
-    points[index++] = x;
-    points[index++] = y;
-    points[index++] = z;
-    points[index++] = width;
-    points[index++] = light;
-    points[index++] = t;
-  }
-  // Broken fine crests wrap a porous second surface. At full aperture the
-  // illuminated rim is made of the same grains that covered the front.
-  for (let i = 0; i < shell; i++) {
-    const y = 1 - (2 * (i + random())) / shell;
-    const phi = i * 2.39996323 + (random() - 0.5) * 0.035;
-    const r = sqrt(1 - y * y),
-      x = r * cos(phi),
-      z = r * sin(phi);
-    const ridge = 0.5 + 0.5 * sin(y * 15 + 4 * sin(z * 3 + x * 1.5) + 2 * cos(4 * x - y * 3));
+  // Density bands travel around the envelope and turn toward the illuminated lip.
+  for (let i = 0; i < 22500 * factor; i++) {
+    const a = rand() * tau,
+      ax = 2 * rand() - 1,
+      s = sqrt(1 - ax * ax);
+    const curl = a + 1.7 * ax + 0.28 * sin(3 * a + ax);
+    const crease = sin(22 * ax + 5 * sin(curl * 3) + 0.9 * sin(7 * a));
+    const vein = cos(15 * ax + 7 * curl + 1.1 * sin(8 * a));
+    const ridge = clamp(0.52 + 0.32 * crease + 0.28 * vein);
     const depth =
-      0.964 + 0.019 * ridge + 0.031 * random() - (random() < 0.16 ? 0.18 * random() : 0);
-    const dust = random() ** 4;
+      0.958 + 0.032 * ridge + 0.026 * rand() - 0.123 * rand() ** 10 + 0.11 * rand() ** 83;
+    const star = rand() ** 13;
     add(
-      depth * x,
-      depth * y,
-      depth * z,
-      0.54 + 0.83 * dust,
-      (0.36 + 0.58 * random() + 0.38 * dust) * (0.68 + 0.72 * ridge ** 5),
-      random() ** 5,
+      ax * depth,
+      s * cos(a) * depth,
+      s * sin(a) * depth,
+      0.46 + 0.58 * rand() + star,
+      0.14 + 0.19 * rand() + 0.41 * ridge ** 2 + 0.55 * star,
+      4,
     );
   }
-  // One connected volume. Material coordinates are polar about the inspection
-  // axis. Both paths leave one source and arrive at a paired reference arc.
-  for (let j = 0; j < 4; j++)
-    for (let i = 0; i < rows; i++) {
-      const t = (i + 0.5) / rows;
-      const strand = i % 8;
-      const lane = strand % 2 === 0 ? 1 : -1;
-      const group = Math.floor(strand / 2);
-      const phase = (group * tau) / 4;
-      const q = random();
-      let a = phase,
-        r = 0,
-        z = 0;
-      if (j === 0) {
-        // A single event, with the near face lit more strongly.
-        const elevation = 2 * t - 1;
-        a = i * 2.39996323;
-        r = 0.194 * Math.sqrt(1 - elevation * elevation) * (0.9 + 0.1 * q);
-        z = 0.22 * elevation;
-      } else if (j === 1) {
-        // A fork travels at different depths. The two possible readings
-        // remain distinguishable even when one of them is selected.
-        a +=
-          0.83 * t + lane * (t > 0.3 ? 0.53 * Math.pow(t - 0.3, 0.87) : 0.028) + 0.15 * (q - 0.5);
-        r = 0.152 + 0.448 * t;
-        z = 0.18 * lane * sin(PI * t) + 0.09 * cos(phase * 2);
-      } else if (j === 2) {
-        // Each pair must line up with the end of its corresponding fork.
-        const arc = 0.61 * (2 * t - 1);
-        a += 0.83 + arc;
-        r = 0.643 + 0.053 * lane - 0.021 * cos(PI * t * 2);
-        z = 0.19 * sin(phase + 2 * t) + 0.085 * lane;
-      } else {
-        // The stopping edge and the short radials connecting it to each arc.
-        a += 0.83 + (i % 5 ? 0.725 * (2 * t - 1) : 0.39 * lane);
-        r = i % 5 ? 0.854 + 0.019 * lane : 0.656 + 0.196 * t;
-        z = 0.084 * cos(a * 2);
-      }
-      const noise = (random() - 0.5) * (j === 2 ? 0.067 : 0.035);
-      add(
-        (r + noise) * cos(a),
-        (r + noise) * sin(a),
-        z + noise,
-        0.38 + 0.35 * q,
-        0.53 + 0.39 * q,
-        t,
-      );
+  // Fine ridges across a continuous undulating surface.
+  for (let j = 0; j < 19; j++) {
+    const lat = (j - 9) / 10;
+    for (let i = 0; i < 630 * factor; i++) {
+      const a = tau * rand(),
+        x = lat + 0.072 * cos(3 * a + lat * 5) + 0.027 * sin(5 * a - lat) + 0.027 * rand();
+      const r = sqrt(max(0, 1 - x * x));
+      add(x, r * cos(a), r * sin(a), 0.52 + 0.36 * rand(), 0.74 + 0.51 * rand(), 4);
     }
-  return { points, shell, rows };
-}
-
-// Project into a reusable four-float stream (pixel x/y, diameter, signed
-// exposure). Positive exposure is copper, negative is neutral silver.
-export function projection(size: number, count: number) {
-  const { points, shell, rows } = material(count);
-  const output = new Float32Array((points.length / 6) * 4);
-  const unit = size * radius,
-    half = size / 2,
-    grain = (unit / sqrt(shell)) * 2.65;
-  function pose(
-    angle: number,
-    opening: number,
-    tilt: number,
-    layer = 0,
-    pulse = 0,
-    mx = 0,
-    my = 0,
-    force = 0,
-    progress = 1,
-    cut = 0,
-  ) {
-    let n = 0;
-    // The front recedes towards the rim as the shaft turns towards us.
-    // Its azimuth follows the user's gesture even at full aperture.
-    const yaw = angle + (cut - angle) * opening;
-    const ca = cos(yaw),
-      sa = sin(yaw);
-    const roll = angle - yaw;
-    const cr = cos(roll),
-      sr = sin(roll);
-    const ct = cos(tilt),
-      st = sin(tilt);
-    const u = (mx * 0.37) / radius,
-      v = (my * 0.37) / radius;
-    const shellFocus = max(0, layer - 2);
-    for (let i = 0; i < shell * 6; i += 6) {
-      const x = points[i] * ca + points[i + 2] * sa;
-      const z0 = points[i + 2] * ca - points[i] * sa;
-      const y = points[i + 1] * ct - z0 * st;
-      const z = points[i + 1] * st + z0 * ct;
-      const rx = x * cr - y * sr,
-        ry = x * sr + y * cr;
-      const d = sqrt(x * x + y * y);
-      const bulge =
-        max(0, 0.87 + 0.063 * x + 0.07 * points[i + 5] - d) * min(1, max(0, z * 4 + 0.4));
-      const scatter = points[i + 5] * pulse;
-      const s =
-        0.99 +
-        0.128 * z * (1 - opening) +
-        0.23 * scatter +
-        opening * (0.048 + bulge / max(0.03, d));
-      let px = s * rx,
-        py = s * ry;
-      const distance = (px - u) * (px - u) + (py - v) * (py - v);
-      const impulse = force * max(0, 1 - 10 * distance);
-      px += (px - u) * impulse;
-      py += (py - v) * impulse;
-      const rim = max(0, 1 - 2.6 * abs(z + 0.12));
-      const key = max(0, 0.12 - 0.48 * rx - 0.82 * ry + 0.42 * z);
-      const exposure =
-        points[i + 4] * (0.14 + 1.31 * rim * rim + 0.91 * key + 0.18 * max(0, z) + 0.63 * impulse);
-      // Leave a dim rear wall. Directional lighting picks out the thickness
-      // of the lip instead of a flat outline around the central plane.
-      const visibility = max(0, min(1, (d - 0.68) * 5 + z * 2));
-      const lit = 1 + opening * ((0.53 + 0.43 * shellFocus) * visibility - 0.88);
-      output[n++] = half + unit * px;
-      output[n++] = half + unit * py;
-      output[n++] = grain * points[i + 3] * (1 + 0.43 * z + 0.23 * rim) * (1 - 0.25 * opening);
-      output[n++] = (opening > 0.76 && layer < 2.5 && z > 0.52 ? -1 : 1) * min(1, exposure * lit);
-    }
-    if (opening > 0.015) {
-      const bearing = angle - 0.71;
-      const oblique = 0.28 + tilt * 0.5;
-      const cx = cos(oblique),
-        sx = sin(oblique);
-      const c = cos(bearing),
-        s = sin(bearing);
-      const sweep = 1.32 * progress - 0.16;
-      for (let j = 0; j < 4; j++) {
-        const focus = max(0, 1 - abs(j - layer));
-        const spread = opening * (0.97 + 0.046 * focus);
-        for (let i = (shell + j * rows) * 6, end = i + rows * 6; i < end; i += 6) {
-          const x = points[i] * c - points[i + 1] * s;
-          const y = points[i + 1] * c + points[i] * s;
-          const z = points[i + 2];
-          const wave = max(0, 1 - 5 * abs(points[i + 5] - sweep)) * focus;
-          const zoom = spread * (1 + 0.18 * z + 0.05 * wave);
-          const energy =
-            (0.78 + 0.6 * focus + wave) *
-            points[i + 4] *
-            (0.87 + 1.66 * z - 0.26 * y - 0.12 * x) *
-            opening;
-          output[n++] = half + unit * ((x * cx - z * sx) * zoom - 0.02 * opening);
-          output[n++] = half + unit * (y * ct - z * st) * zoom;
-          output[n++] = grain * points[i + 3] * (1.03 + 0.25 * focus + 0.84 * z + 0.42 * wave);
-          output[n++] = (focus > 0.5 ? 1 : -1) * min(1, energy);
-        }
-      }
-    }
-    return n;
   }
-  return { pose, output };
+  for (const side of [-1, 1])
+    for (let j = 0; j < 4; j++) {
+      for (let i = 0; i < 580 * factor; i++) {
+        const a = (tau * i) / (580 * factor),
+          r = 1 - j * 0.026;
+        if (j === 2 && i % 10 > 3) continue;
+        add(0.01 * side, r * cos(a), r * sin(a), j === 0 ? 1 : 0.65, 0.68 + rand() * 0.41, 5);
+      }
+    }
+  // Three distinct systems of curves weave through the volume. Context
+  // runs edge to edge. Inquiry splits around it. Independent checks cross
+  // both. The end of each strand follows a contact on the lip of the shell.
+  for (let family = 0; family < 3; family++) {
+    const rows = [32, 22, 17][family];
+    for (let j = 0; j < rows; j++) {
+      const t = (j + 0.5) / rows - 0.5,
+        band = j % 2 ? 1 : -1;
+      const count = Math.ceil((j % 4 === 0 ? 470 : 322) * factor);
+      const offset = rand();
+      for (let i = 0; i < count; i++) {
+        const u = (i + offset) / count,
+          x = 2 * u - 1;
+        // Flat silk near the seam, fully three-dimensional in the center.
+        const winding = x * 4.72 + 0.5 * sin(x * 3.7);
+        let y: number, z: number;
+        const drift = rand() ** 11 * (rand() - 0.5) * 0.22;
+        const thread = rand() * 0.005 + drift;
+        if (family === 0) {
+          const angle = winding + t * 3 + PI * (band > 0 ? 1 : 0);
+          const width = 0.2 + 0.06 * (1 + sin(2 * angle + 4 * x)) + 0.07 * t;
+          y = width * cos(angle) + 0.05 * sin(x * 8) + thread;
+          z = width * sin(angle) + 0.068 * cos(x * 7);
+        } else if (family === 1) {
+          const angle = -x * 3.2 + t * 2.2 + 0.2;
+          const width = 0.49 + 0.115 * cos(4 * x + t * 3) + 0.16 * t;
+          y = band * width * cos(angle) + thread;
+          z = band * width * sin(angle);
+        } else {
+          const angle = 1.23 + x * 2.15 - t * 1.26;
+          const width = 0.74 + 0.065 * sin(t * 5 + x * 5);
+          y = band * width * cos(angle) + thread;
+          z = band * width * sin(angle);
+        }
+        const edge = abs(x) ** 5;
+        const seam = (family / 3 + t * 0.24) * tau + PI * (band > 0 ? 1 : 0);
+        y += (0.952 * cos(seam) - y) * edge;
+        z += (0.952 * sin(seam) - z) * edge;
+        const px = 1.1 * x + 0.09 * x ** 5 + 0.396 * z * edge;
+        const brightness = 0.43 + 0.31 * rand() + (j % 4 === 0 ? 0.34 : 0);
+        const light = brightness * (1 - 0.23 * edge) * (1 - abs(thread) * 6);
+        add(px, y, z, 0.5 + 0.22 * rand() + 0.35 * (j % 4 === 0 ? 1 : 0), light, family);
+      }
+    }
+  }
+
+  return points.subarray(0, n);
 }
 
-// Round grains with soft shoulders. Quantise the footprint and centre to
-// quarter-pixels once instead of submitting thousands of paths per frame.
-function stamps(stride: number) {
-  return Array.from({ length: 128 }, (_, key) => {
-    const d = 2 + (key >> 4);
-    const x = (key & 3) * 0.25 + 0.125,
-      y = ((key >> 2) & 3) * 0.25 + 0.125;
-    const dots: number[] = [];
+// A compact, precomputed splat palette. Depth limits occlusion to the front
+// of each sheet, while adjacent grains retain their brightest sample.
+function raster(c: CanvasRenderingContext2D) {
+  const width = c.canvas.width,
+    height = c.canvas.height,
+    px = c.createImageData(width, height);
+  const palette = new Uint8ClampedArray(512 * 4);
+  for (let i = 0; i < 512; i++) {
+    const t = (i % 256) / 255,
+      w = i >= 256;
+    palette[4 * i] = w ? 199 + 56 * t : 202 + 126 * t;
+    palette[4 * i + 1] = w ? 192 + 63 * t : 39 + 83 * t + 140 * t ** 4;
+    palette[4 * i + 2] = w ? 188 + 67 * t : 8 + 52 * t + 194 * t ** 4;
+    palette[4 * i + 3] = min(255, 578 * t);
+  }
+  const id = new Uint8Array(width * height);
+  const depth = new Int16Array(width * height);
+  const lum = new Uint8Array(width * height);
+  const pixels = new Uint32Array(px.data.buffer),
+    ramp = new Uint32Array(palette.buffer);
+  const brushes = Array.from({ length: 144 }, (_, k) => {
+    const d = (k >> 4) + 2,
+      x = (k & 3) * 0.25 + 0.125,
+      y = ((k >> 2) & 3) * 0.25 + 0.125,
+      samples = [];
     for (let j = -5; j <= 5; j++)
       for (let i = -5; i <= 5; i++) {
         const f = 1 - (4 * ((i + 0.5 - x) ** 2 + (j + 0.5 - y) ** 2)) / (d * d);
-        if (f > 0) dots.push(j * stride + i, f * (1.5 - 0.5 * f));
+        if (f > 0) samples.push(j * width + i, f * (1.48 - 0.48 * f));
       }
-    return Float32Array.from(dots);
+    return new Float32Array(samples);
   });
-}
-
-export function palette() {
-  const colors = new Uint8ClampedArray(512 * 4);
-  for (let i = 0; i < 512; i++) {
-    const v = (i & 255) / 255;
-    const metal = i >= 256;
-    colors[i * 4] = metal ? 194 + 61 * v : 155 + v * 256;
-    colors[i * 4 + 1] = metal ? 188 + 67 * v : 33 + 95 * v + 132 * v ** 4;
-    colors[i * 4 + 2] = metal ? 181 + 74 * v : 5 + 35 * v + 194 * v ** 5;
-    colors[i * 4 + 3] = min(255, 600 * v);
-  }
-  return colors;
-}
-
-export function surface(canvas: HTMLCanvasElement, count: number) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const size = canvas.width;
-  const { pose, output } = projection(size, count);
-  const image = ctx.createImageData(size, size);
-  const pixels = new Uint32Array(image.data.buffer);
-  const light = new Uint8Array(size * size);
-  const lookup = new Uint32Array(palette().buffer),
-    atlas = stamps(size);
-  return (
-    angle: number,
-    opening: number,
-    tilt: number,
-    layer = 0,
-    pulse = 0,
-    mx = 0,
-    my = 0,
-    force = 0,
-    progress = 1,
-    cut = 0,
-  ) => {
-    light.fill(0);
-    pixels.fill(0);
-    const n = pose(angle, opening, tilt, layer, pulse, mx, my, force, progress, cut);
-    for (let i = 0; i < n; i += 4) {
-      const x = (output[i] * 4) | 0,
-        y = (output[i + 1] * 4) | 0;
-      if (x < 24 || x >= 4 * size - 24 || y < 24 || y >= 4 * size - 24) continue;
-      const key = (min(9, max(2, (output[i + 2] + 0.5) | 0)) - 2) * 16 + (y & 3) * 4 + (x & 3);
-      const brush = atlas[key],
-        center = (x >> 2) + size * (y >> 2);
-      const value = output[i + 3],
-        energy = 255 * abs(value),
-        tone = value < 0 ? 256 : 0;
-      for (let k = 0; k < brush.length; k += 2) {
-        const index = center + brush[k];
-        const f = (energy * brush[k + 1]) | 0;
-        if (f > light[index]) {
-          light[index] = f;
-          pixels[index] = lookup[f + tone];
+  return {
+    // Vote across the visible grains under the fingertip, weighting nearer
+    // grains more heavily. A lone speck on top of a braid won't steal a tap.
+    inspect(x: number, y: number, radius: number) {
+      const radius2 = radius * radius;
+      const weights = [0, 0, 0, 0, 0];
+      const u = Math.floor(x * width),
+        v = Math.floor(y * height);
+      for (let j = -radius; j <= radius; j++)
+        for (let i = -radius; i <= radius; i++) {
+          const distance = i * i + j * j;
+          if (distance >= radius2 || u + i < 0 || u + i >= width || v + j < 0 || v + j >= height)
+            continue;
+          const label = id[(v + j) * width + u + i];
+          if (label) weights[label] += radius2 - distance;
         }
+      return weights.indexOf(max(...weights)) - 1;
+    },
+    begin() {
+      id.fill(0);
+      depth.fill(-32768);
+      lum.fill(0);
+      pixels.fill(0);
+    },
+    add(u: number, v: number, z: number, d: number, light: number, silver: boolean, group: number) {
+      const x = (u * 4) | 0,
+        y = (v * 4) | 0;
+      if (x < 24 || y < 24 || x >= 4 * width - 24 || y >= 4 * height - 24) return;
+      const brush = brushes[((clamp((d + 0.5) | 0, 2, 10) - 2) << 4) + (x & 3) + ((y & 3) << 2)];
+      const p = (x >> 2) + width * (y >> 2),
+        l = clamp(light) * 255,
+        r = (z * 500) | 0;
+      for (let j = 0; j < brush.length; j += 2) {
+        const q = p + brush[j],
+          f = (l * brush[j + 1]) | 0;
+        if (r < depth[q] - 44 || f < 6 || (f <= lum[q] && r < depth[q] + 58)) continue;
+        id[q] = group + 1;
+        depth[q] = r;
+        lum[q] = f;
+        pixels[q] = ramp[f + (silver ? 256 : 0)];
       }
-    }
-    ctx.putImageData(image, 0, 0);
+    },
+    end() {
+      c.putImageData(px, 0, 0);
+    },
   };
+}
+
+export function surface(canvas: HTMLCanvasElement, quality: number) {
+  const c = canvas.getContext('2d');
+  if (!c) return;
+  const scene = material(quality),
+    buffer = raster(c),
+    width = c.canvas.width;
+  const grain = width / 360 / sqrt(quality);
+  function draw(
+    angle: number,
+    open: number,
+    tiltInput: number,
+    mode: number,
+    mouseX: number,
+    mouseY: number,
+    pressure: number,
+    progress: number,
+  ) {
+    const roll = -0.15 * open,
+      cr = cos(roll),
+      sr = sin(roll);
+    const yaw = angle + 0.06,
+      cy = cos(yaw),
+      sy = sin(yaw),
+      tilt = 0.14 + 0.13 * sy - 0.08 * open * sy * (1 + sy) + tiltInput,
+      ct = cos(tilt),
+      st = sin(tilt);
+    const peel = 0.42 * open,
+      cp = cos(peel),
+      sp = sin(peel);
+    const radius = 0.25 - (0.055 + 0.022 * sy * sy) * open;
+    buffer.begin();
+    for (let i = 0; i < scene.length; i += 6) {
+      let x = scene[i],
+        y = scene[i + 1],
+        z = scene[i + 2];
+      const group = scene[i + 5],
+        shell = group >= 4,
+        rim = group === 5;
+      if ((rim && open < 0.015) || (!shell && open < 0.06)) continue;
+      const side = x < 0 ? -1 : 1;
+      if (shell) {
+        const a = cp * x + side * (sp * z + 1.18 * open);
+        z = cp * z - sp * side * x;
+        x = a;
+      } else x *= open;
+      const rx = x * cy + z * sy,
+        rz = z * cy - x * sy;
+      const ry = y * ct - rz * st,
+        depth = rz * ct + y * st;
+      const X = rx * cr - ry * sr,
+        Y = ry * cr + rx * sr;
+      const scale = radius / (1 - depth * 0.135);
+      let u = X * scale,
+        v = Y * scale;
+      const ox = u - mouseX,
+        oy = v - mouseY;
+      const press = pressure * max(0, 1 - (ox * ox + oy * oy) * 70) * clamp(0.35 + depth);
+      u += ox * 0.55 * press;
+      v += oy * 0.55 * press;
+      let value = scene[i + 4],
+        size = scene[i + 3],
+        silver = false;
+      const focus = clamp(1 - abs(mode - (shell ? 3 : group)));
+      if (shell) {
+        const light = clamp(0.19 - 0.28 * X - 0.81 * Y + 0.47 * depth);
+        const edge = clamp(1 - 2.3 * abs(depth - 0.12));
+        const shade = clamp(0.42 + 0.8 * depth);
+        value *=
+          0.13 + 0.73 * shade + 1.16 * edge * edge + 0.72 * light + 0.39 * press + 0.55 * open;
+        value *= 1 - (0.69 - 0.32 * focus) * open;
+        size *= 0.72 + 0.22 * depth + 0.32 * edge + 0.22 * light + 0.21 * press;
+        if (rim) {
+          value = (0.29 + 0.16 * depth + 0.31 * focus + 0.27 * scene[i + 4]) * open;
+          size = 0.76 + 0.28 * focus;
+          silver = focus < 0.5;
+        }
+      } else {
+        const wave = progress < 1 ? max(0, 1 - abs(progress * 3.7 - 1.85 - x) * 2.6) : 0;
+        value *= open * (0.56 + 0.56 * focus + 0.21 * depth + wave * focus + press * 0.28);
+        size *= 0.94 + 0.33 * focus + 0.17 * depth;
+        silver = focus < 0.5;
+      }
+      buffer.add(
+        (0.5 + u) * width,
+        (0.3 + v) * width,
+        depth,
+        grain * size,
+        value,
+        silver,
+        shell ? 3 : group,
+      );
+    }
+    buffer.end();
+  }
+  function inspect(e: MouseEvent, box: DOMRect) {
+    return buffer.inspect(
+      (e.clientX - box.left) / box.width,
+      (e.clientY - box.top) / box.height,
+      Math.round(clamp((10 * width) / box.width, 4, 24)),
+    );
+  }
+  return { draw, inspect };
 }

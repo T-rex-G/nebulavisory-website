@@ -26,30 +26,9 @@ const sections = [
     <a class="topic-link" href="#security">
       Report a security concern <Arrow />
     </a>
-    <svg class="edge-dial" viewBox="0 0 440 340" aria-hidden="true">
-      <defs>
-        <linearGradient id="cut" x2="0.8" y2="1">
-          <stop stop-color="#f8f8f8" />
-          <stop offset=".52" stop-color="#646464" />
-          <stop offset="1" stop-color="#191919" />
-        </linearGradient>
-      </defs>
-      {Array.from({ length: 8 }, (_, j) => (
-        <g transform={`translate(${(7 - j) * 34} ${10 + j * 6})`}>
-          <path d="M12 0l140 38v224L12 224z" fill="#101010" stroke="#999" />
-          <path
-            fill={j === 4 ? 'var(--signal)' : 'url(#cut)'}
-            d="M12 0L4 8v224l140 38 8-8-140-38z"
-          />
-          <path d="M12 0l140 38v224" stroke={j === 4 ? 'var(--signal)' : '#ccc'} fill="none" />
-          <path
-            d="M28 32l110 30v172l-110-30z"
-            fill={j === 7 ? 'url(#cut)' : 'none'}
-            stroke="#555"
-          />
-        </g>
-      ))}
-    </svg>
+    <a href="mailto:security@nebulavisory.com" class="topic-link channel">
+      security@nebulavisory.com <Arrow />
+    </a>
   </div>
   <div class="bright inset sheet reading">
     <nav aria-label="Trust sections">
@@ -130,7 +109,7 @@ const sections = [
       </section>
     </div>
   </div>
-  <Next label="Contact" title="Get in touch" href="/contact/" />
+  <Next label="Business and privacy inquiries" title="Get in touch" href="/contact/" />
 </Shell>
 <style>
   .trust-head {
@@ -144,14 +123,21 @@ const sections = [
   .trust-head p.lead {
     max-width: min(70%, 35em);
   }
-  .edge-dial {
-    position: absolute;
-    top: 50%;
-    right: max(2vw, var(--gutter) - 3vw);
-    width: min(26vw, calc(var(--measure) * 0.28));
-    z-index: -1;
-    color: #aaa;
-    transform: translateY(-50%);
+  .channel {
+    margin-left: clamp(14px, 3vw, 60px);
+  }
+  @media (max-width: 720px) {
+    .trust-head p.lead {
+      max-width: none;
+    }
+    .channel {
+      display: flex;
+      width: fit-content;
+      margin-left: 0;
+    }
+    .trust-head .channel {
+      margin-top: 0;
+    }
   }
   .reading {
     display: grid;

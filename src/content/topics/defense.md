@@ -2,11 +2,11 @@
 title: Adaptive defense
 figure: 2
 kind: Research interest
-caption: The middle lane belongs to a decoy. A single contact stands out, but the cause is still unknown.
-summary: A decoy attracts attention precisely because ordinary work should leave it alone. An inventory service can challenge that assumption.
-question: When is an unusual event worth pursuing?
+caption: Two activity patterns overlap at a decoy. The contact alone leaves intent unresolved.
+summary: An unexpected visit to a decoy can look suspicious. A routine inventory job can make the same visit. We’re interested in distinguishing hostile automation from expected behavior.
+question: Which signals justify intervention?
 ---
 
-In an isolated environment, compare the activity of an approved inventory job with a visit from outside its assigned scope. Both could touch the same decoy.
+In an isolated environment, compare visits by an authorized inventory job and a simulated agent outside its assigned scope. Vary the identity, task and timing.
 
-We want to learn whether timing, identity and task boundaries help distinguish the visits. A useful comparison would count both missed events and legitimate work interrupted by a response.
+Measure both missed activity and unnecessary interruptions. A useful prevention rule would need reassessment when ordinary traffic changes.

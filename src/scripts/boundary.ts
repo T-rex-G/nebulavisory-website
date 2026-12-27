@@ -1,8 +1,16 @@
-import { layerAt, surface } from './surface';
+import { surface } from './surface';
 
 const button = document.querySelector<HTMLButtonElement>('.boundary');
 const canvas = button?.querySelector('canvas');
-if (button && canvas) enhance(button, canvas);
+const memory = 'deviceMemory' in navigator ? Number(navigator.deviceMemory) : 4;
+if (
+  button &&
+  canvas &&
+  memory > 1 &&
+  'ResizeObserver' in window &&
+  'IntersectionObserver' in window
+)
+  enhance(button, canvas);
 
 function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,15 +28,13 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     visible = false,
     frame = 0,
     last = 0;
-  let turn = -1.65,
+  let turn = -0.51,
     target = 0,
     split = 0,
     tilt = 0,
     layer = 0;
-  let progress = 1,
-    cut = 0;
-  let pulse = 0,
-    force = 0,
+  let progress = 1;
+  let force = 0,
     mx = 0,
     my = 0,
     hover = false;
@@ -52,7 +58,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     last = frame = 0;
   }
   function paint() {
-    draw?.(turn, split * split * (3 - 2 * split), tilt, layer, pulse, mx, my, force, progress, cut);
+    draw?.draw(turn, split * split * (3 - 2 * split), tilt, layer, mx, my, force, progress);
   }
   function step(now: number) {
     frame = 0;
@@ -73,10 +79,10 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
       progress = Math.min(1, progress + delta / 475);
       moving = true;
     }
-    pulse = ease(pulse, 0, 110);
+
     const respond = hover && !reduced.matches;
     force = ease(force, respond ? 0.57 : 0, 83);
-    tilt = ease(tilt, respond ? 0.32 * my : 0, 122);
+    tilt = ease(tilt, respond ? 0.45 * my : 0, 122);
     paint();
     if (moving) frame = requestAnimationFrame(step);
     else last = 0;
@@ -88,14 +94,15 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   function fit() {
     if (!running) return;
     const width = canvas.offsetWidth;
-    const small = width < 380 || navigator.hardwareConcurrency <= 2;
+    const small = width < 490 || navigator.hardwareConcurrency <= 2 || memory <= 2;
     const side = Math.min(
-      small ? 640 : 896,
-      Math.round(width * Math.min(2, Math.max(1.6, devicePixelRatio))),
+      small ? 760 : 1100,
+      Math.round(width * Math.min(2, Math.max(1.4, devicePixelRatio))),
     );
     if (side <= 0 || (draw && canvas.width === side)) return;
-    canvas.width = canvas.height = side;
-    draw = surface(canvas, small ? 2450 : 4000);
+    canvas.width = side;
+    canvas.height = Math.round(side * 0.6);
+    draw = surface(canvas, small ? 0.52 : 1);
     if (!draw) return suspend();
     paint();
     request();
@@ -111,21 +118,18 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
       annotations[i].hidden = i !== selected;
     });
   }
+  // Return to a clear view by the shortest arc after free rotations.
+  function frameView(bearing: number) {
+    turn -= Math.round((turn - bearing) / (2 * Math.PI)) * 2 * Math.PI;
+    target = bearing;
+  }
   function reveal() {
     open = !open;
     if (open) {
       selected = 0;
-      if (split === 0) cut = turn;
       progress = 0;
     }
-    pulse = 0.8;
-    if (open) target = cut + 0.62;
-    else {
-      // Close the aperture without unwinding whole revolutions.
-      const offset = turn - cut;
-      turn = cut + Math.atan2(Math.sin(offset), Math.cos(offset));
-      target = cut;
-    }
+    frameView(0);
     indicate();
     // Only bring the newly requested explanation into view if the sphere fits too.
     if (open) {
@@ -155,7 +159,8 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   controls
     .querySelectorAll('button[data-turn]')
     .forEach((el, i) => el.addEventListener('click', () => rotate(i ? 1 : -1)));
-  function select(index: number) {
+  function select(index: number, center = true) {
+    if (center) frameView([0, 0.32, -0.32, -0.13][index]);
     selected = index;
     progress = 0;
     indicate();
@@ -164,26 +169,22 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   choices.forEach((el, i) => el.addEventListener('click', () => select(i)));
   toggle.addEventListener('click', reveal);
   controls.querySelector('.reset-core')!.addEventListener('click', () => {
-    // Return by the shortest route, even after several full rotations.
-    const cycle = 2 * Math.PI;
-    const rounds = Math.round(turn / cycle) * cycle;
-    turn -= rounds;
-    cut -= rounds;
-    cut -= Math.round((cut - turn) / cycle) * cycle;
-    target = 0;
+    frameView(0);
     selected = 0;
     open = hover = false;
-    pulse = 0;
     indicate();
     request();
   });
+  function inspect(e: MouseEvent) {
+    return draw?.inspect(e, canvas.getBoundingClientRect()) ?? -1;
+  }
   button.addEventListener('click', (e) => {
     // One semantic toggle. The four native controls below also work independently
     // of the direct pointer shortcuts, including when motion is disabled.
     if (!e.detail) reveal();
     else if (!suppress) {
-      const hit = open ? layerAt(e, canvas.getBoundingClientRect()) : -1;
-      if (hit >= 0) select(hit);
+      const hit = open ? inspect(e) : -1;
+      if (hit >= 0) select(hit, false);
       else reveal();
     }
     suppress = false;
@@ -201,7 +202,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
       id: e.pointerId,
       x: e.clientX,
       y: e.clientY,
-      initial: target,
+      initial: turn,
       drag: false,
       time: e.timeStamp,
       position: e.clientX,
@@ -212,14 +213,11 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   button.addEventListener('pointermove', (e) => {
     if (!active() || !e.isPrimary) return;
     if (e.pointerType === 'mouse') {
-      button.classList.toggle(
-        'over-layer',
-        open && !grip?.drag && layerAt(e, canvas.getBoundingClientRect()) >= 0,
-      );
+      button.classList.toggle('over-layer', open && !grip?.drag && inspect(e) >= 0);
     }
     const box = button.getBoundingClientRect();
-    mx = ((e.clientX - box.left) / box.width) * 2 - 1;
-    my = ((e.clientY - box.top) / box.height) * 2 - 1;
+    mx = (e.clientX - box.left) / box.width - 0.5;
+    my = (e.clientY - box.top) / box.width - 0.3;
     if (grip && grip.id === e.pointerId) {
       const dx = e.clientX - grip.x;
       if (!grip.drag && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - grip.y)) {
@@ -261,13 +259,18 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   let away = false,
     lost = false;
   function start() {
-    if (away || lost || running || !canvas.getContext('2d')) return;
+    if (away || lost || running) return;
+    try {
+      if (!canvas.getContext('2d')) return;
+    } catch {
+      return;
+    }
     running = true;
     if (reduced.matches) {
       turn = target;
       split = Number(open);
       layer = selected;
-      force = pulse = tilt = 0;
+      force = tilt = 0;
     }
     button.hidden = controls.hidden = false;
     indicate();

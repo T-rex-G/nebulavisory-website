@@ -1,15 +1,14 @@
 ---
-// Each scale is one compound path to keep animation and layout costs independent of tick count.
-const dial = (steps: number, radius: number, minor: number, major: number, subdivision: number) => {
-  const marks = [];
-  for (let n = 0; n < steps; n++) {
-    const a = (n * 2 * Math.PI) / steps;
-    const point = (r: number) =>
-      [(400 + Math.sin(a) * r).toFixed(1), (400 - Math.cos(a) * r).toFixed(1)].join(' ');
-    marks.push('M' + point(radius) + 'L' + point(radius - (n % subdivision === 0 ? major : minor)));
-  }
-  return marks.join('');
-};
+// One compound path per precision scale. Keep the full circle centered under the crop.
+function scale(count: number, radius: number, long: number, short: number) {
+  return Array.from({ length: count }, (_, i) => {
+    const a = (i * Math.PI * 2) / count;
+    const polar = (r: number) =>
+      [(r * Math.sin(a)).toFixed(2), (-r * Math.cos(a)).toFixed(2)].join(' ');
+    return 'M' + polar(radius) + 'L' + polar(radius - (i % 10 ? short : long));
+  }).join('');
+}
+const a = '-500 -500 1000 1000';
 ---
 
 <div class="instrument">
@@ -20,7 +19,7 @@ const dial = (steps: number, radius: number, minor: number, major: number, subdi
           <div class="specimen">
             {['fibers', 'amber'].map((name) => (
               <picture>
-                <source media="(max-width: 720px)" srcset="/art/iris-small.webp" />
+                <source media="(max-width:720px)" srcset="/art/iris-small.webp" />
                 <img
                   width="1254"
                   height="1254"
@@ -34,153 +33,43 @@ const dial = (steps: number, radius: number, minor: number, major: number, subdi
           </div>
         </div>
       </div>
-      <svg class="vernier" viewBox="0 0 800 800" fill="none" stroke="currentColor">
-        <path d={dial(120, 396, 2, 9, 5)} stroke-width="1" opacity=".48" />
-        <circle cx="400" cy="400" r="399" opacity=".28" stroke-dasharray="1 5.27" />
-        {[0, 90, 180, 270].map((a) => (
-          <g transform={'rotate(' + a + ' 400 400)'}>
-            <path d="M395 14H405M400 0V40" stroke="var(--signal)" stroke-width="1.6" />
-          </g>
-        ))}
-        {[0, 180].map((a) => (
-          <g transform={'rotate(' + (a + 31) + ' 400 400)'}>
-            <path
-              d="M400 6 A394 394 0 0 1 534.8 29.8"
-              stroke="var(--signal)"
-              stroke-width="7"
-              stroke-dasharray="1.4 3.4"
-            />
-          </g>
-        ))}
-      </svg>
-      <div class="scale">
-        <div class="dial">
-          <svg viewBox="0 0 800 800" fill="none" stroke="currentColor">
-            <path d={dial(240, 377, 7, 17, 10)} stroke-width="1.1" opacity=".68" />
-          </svg>
-        </div>
-        <div class="inner">
-          <svg viewBox="0 0 800 800" fill="none" stroke="currentColor">
-            <circle cx="400" cy="400" r="124" stroke-dasharray="45 149.78" stroke-width="2.3" />
-            <circle
-              cx="400"
-              cy="400"
-              r="142"
-              stroke-dasharray="1 5.2"
-              stroke-width="2.3"
-              opacity=".4"
-              stroke="#fff"
-            />
-          </svg>
-        </div>
-        <div class="cursor">
-          <svg viewBox="0 0 800 800" fill="none" stroke="currentColor">
-            <circle cx="400" cy="400" r="381" stroke-dasharray="108 490.47" stroke-width="2.5" />
-            <path d="M394 6H406L400 16Z M394 794H406L400 784Z" fill="currentColor" stroke="none" />
-          </svg>
-        </div>
-        <svg viewBox="0 0 800 800" fill="none" stroke="currentColor">
-          <circle cx="400" cy="400" r="381" opacity=".25" />
-          <circle cx="400" cy="400" r="360" opacity=".22" />
-
-          <circle
-            cx="400"
-            cy="400"
-            r="348"
-            stroke-dasharray="1.45 5.383"
-            stroke-width="2.5"
-            opacity=".58"
-          />
-
-          <path d="M400 0V34 M400 766V800 M0 400H34 M766 400H800" stroke-width="2" />
-          <path d="M398 1h4M398 799h4M1 398v4M799 398v4" />
+      <div class="dial">
+        <svg viewBox={a} fill="none" stroke="currentColor" stroke-width=".65">
+          <path d={scale(720, 506, 7, 2.2)} opacity=".75" />
+          <circle r="509" opacity=".23" />
         </svg>
       </div>
-      <svg class="hidden-field" viewBox="-400 -400 800 800" fill="none" stroke="currentColor">
-        <defs>
-          <g id="rays">
-            {Array.from({ length: 16 }, (_, i) => {
-              const t = i / 16;
-              return (
-                <path
-                  d={
-                    'M0 -125 C' +
-                    (121 + t * 74) +
-                    ' -178 ' +
-                    (33 + t * 92) +
-                    ' -343 0 -337 Q' +
-                    (90 * t - 30) +
-                    ' -296 0 -125'
-                  }
-                  transform={'rotate(' + i * 2.8125 + ')'}
-                  stroke-width={i % 4 === 0 ? 1.4 : 0.74}
-                  stroke={i % 4 === 0 ? 'var(--signal)' : '#fff'}
-                />
-              );
-            })}
-          </g>
-        </defs>
-        {Array.from({ length: 8 }, (_, i) => (
-          <use href="#rays" transform={'rotate(' + i * 45 + ')'} />
-        ))}
-        <circle r="250" stroke-dasharray="1 4" stroke-width="2.6" opacity=".75" />
-        {Array.from({ length: 8 }, (_, i) => (
-          <g transform={'rotate(' + 45 * i + ')'}>
-            <path d="M0 -119L0 -272L14 -286" stroke="var(--signal)" stroke-width="1.4" />
-            <circle cy="-250" r="4" fill="var(--signal)" stroke="none" />
-          </g>
-        ))}
-        <circle r="125" stroke-dasharray="2 6.18" stroke-width="4" />
+      <svg class="cursor" viewBox={a} fill="none" stroke="var(--signal)" stroke-width=".9">
+        <circle r="496" stroke-dasharray="191 19 72 7 43 43 194 31" />
+        <path d={scale(90, 496, 10, 5)} />
       </svg>
-      <!-- Twelve sectors share one finite pulse travelling from the pupil to the rim. -->
-      <svg class="sweep" viewBox="-400 -400 800 800" fill="none" stroke="currentColor">
-        <defs>
-          <g id="comb">
-            {Array.from({ length: 7 }, (_, i) => (
+      <svg class="inner" viewBox={a} fill="none" stroke="var(--signal)">
+        <circle r="478" stroke-dasharray="2 14" opacity=".65" stroke-width="1" />
+        <path d="M0 -522V-470M-19 -496H19" stroke-width="1" />
+        <circle cy="-496" r="5.1" fill="#000" stroke-width="1.6" />
+        <circle cy="-496" r="1.6" fill="white" stroke="none" />
+      </svg>
+      <svg class="hidden-field" viewBox={a} fill="none">
+        {Array.from({ length: 35 }, (_, i) => {
+          const end = 215 + 42 * Math.sin(i * 0.92);
+          const elbow = end + 85;
+          const x = i % 2 ? 14 : -14;
+          return (
+            <g
+              transform={'rotate(' + (i - 17) * 2.6 + ')'}
+              stroke={i % 4 ? 'white' : 'var(--signal)'}
+              opacity={i % 4 ? 0.62 : 1}
+            >
               <path
-                transform={'rotate(' + i * 4.25 + ')'}
-                d={'M0 -356V-' + (i === 0 ? 240 : 278 + i * 10)}
-                stroke={i === 0 ? 'var(--signal)' : undefined}
-                stroke-width={i === 0 ? '3' : '1.4'}
+                d={'M0 -477V-' + elbow + 'l' + x + ' 30V-' + end}
+                stroke-width={i % 4 ? 0.65 : 1.4}
+                stroke-dasharray={i % 4 ? '1 4' : undefined}
               />
-            ))}
-          </g>
-        </defs>
-        {Array.from({ length: 12 }, (_, i) => (
-          <g transform={'rotate(' + (i * 30 - 90) + ')'}>
-            <g class="sector">
-              <use href="#comb" />
+              <circle cx={x} cy={-end} r={i % 4 ? 2 : 4} fill="#111" />
             </g>
-          </g>
-        ))}
-      </svg>
-      <svg class="handoff" viewBox="-400 -400 800 800" fill="none">
-        {[0, 1, 2].map((i) => (
-          <g transform={`translate(0 ${i * 82 - 66})`}>
-            <path
-              d="M-260 -80L24 -168L260 -61L-24 36Z"
-              stroke={i === 1 ? 'var(--signal)' : '#ccc'}
-              stroke-width="2"
-            />
-            <path d="M-260 -80V-64L-24 52L260 -45V-61" stroke="#777" stroke-width="2" />
-          </g>
-        ))}
+          );
+        })}
       </svg>
     </div>
   </div>
-  <button class="focus-control" type="button" aria-label="Focus illustration" aria-pressed="false">
-    <svg
-      viewBox="0 0 48 48"
-      width="42"
-      height="42"
-      stroke="currentColor"
-      stroke-width="1.45"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path d="M6 17V6H17M31 6H42V17M42 31V42H31M17 42H6V31" />
-      <circle cx="24" cy="24" r="4" fill="currentColor" />
-    </svg>
-    <span>Focus</span>
-  </button>
 </div>

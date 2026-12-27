@@ -2,275 +2,409 @@
 import Shell from '../layouts/Shell.astro';
 import Decision from '../components/Decision.astro';
 import Systems from '../components/Systems.astro';
-import Next from '../components/Next.astro';
 import Arrow from '../components/Arrow.astro';
-const applications = [
-  {
-    id: 'software',
-    status: 'Initial focus',
-    title: 'Code Security',
-    problem: 'Which change deserves a fix first?',
-    body: 'We aim to trace how a function handles data, where other code calls it and which dependencies can affect its behavior. Linking revisions across repositories to a build helps separate a possible issue from a path that warrants investigation.',
-    evidence:
-      'A source location, the affected release and a repeatable check give an engineer a place to start. GitHub is our first planned repository provider. Our aim is to keep the analysis independent of the host.',
-    topic: 'adversarial',
-    label: 'Deterministic analysis',
-  },
+const directions = [
   {
     id: 'infrastructure',
-    status: 'Future direction',
     title: 'Digital assets',
-    problem: 'Did a change expose a service?',
-    body: 'Sites, domains, APIs and infrastructure need their own ownership checks and written test scope. We want to explore how authorized agents could compare behavior over time and investigate exposure without requiring repository access.',
-    evidence:
-      'An approved access policy and a repeatable observation would help an owner distinguish expected traffic from a control that needs attention.',
+    label: 'Independent assessment',
+    body: 'A service can become exposed through a configuration change alone. We want to investigate websites, applications, APIs and infrastructure within an owner’s written scope. This would require its own proof of ownership, permitted actions and stop conditions. A repository review would be optional.',
     topic: 'defense',
-    label: 'Adaptive defense',
+    link: 'Adaptive defense',
   },
   {
     id: 'agents',
-    status: 'Research interest',
-    title: 'AI and agent security',
-    problem: 'What gave an agent permission?',
-    body: 'A document might contain instructions that conflict with a user’s request. We want to understand how to protect the agent from manipulation and the systems it can reach from unauthorized actions.',
-    evidence:
-      'Compare the user’s request, the proposed tool action and an independent permission check. An unexpected action should be open to review even if an agent considers it safe.',
+    title: 'Agent security',
+    label: 'Controlled autonomy',
+    body: 'An agent may need to read a file to complete a task. Publishing it requires separate authority. Our research interests include securing legitimate agents against manipulation and helping defenders distinguish hostile automation from permitted work.',
     topic: 'autonomy',
-    label: 'Agent security',
+    link: 'Agent security',
   },
 ];
 const principles = [
   [
-    'Trace the cause',
-    'Deterministic checks follow explicit rules through code. An agent can investigate related changes and propose an explanation. A reviewer needs the original inputs and assumptions to reproduce it.',
+    'Reason about context',
+    'An intelligent agent could connect a change to its callers and suggest where to investigate. It should explain the assumptions behind that suggestion.',
   ],
   [
-    'Challenge the result',
-    'A separate test can confirm or contradict a suspected exposure. A signal from a decoy may prompt an investigation, but a misconfigured client can also reach one. Context matters.',
+    'Reproduce the finding',
+    'A deterministic check follows the same rules for the same inputs. A separate test can challenge the conclusion under conditions that matter to the owner.',
   ],
   [
-    'Control the response',
-    'The owner sets the boundaries for any intervention. A change in code, configuration or permissions calls for fresh evidence that the defense still works and the service remains usable.',
+    'Limit the response',
+    'The owner defines who can act and how far a change can go. A decision should carry its scope, its evidence and a reason to revisit it.',
   ],
 ];
 ---
 
 <Shell
   title="Technology"
-  description="Code Security is Nebulavisory’s initial engineering focus. Compare how two releases change the evidence behind a finding and explore our broader research interests."
+  description="Explore Nebulavisory’s approach to intelligent cybersecurity systems, our first focus in Code Security and research interests in digital assets and agents."
 >
-  <div class="tech inset">
-    <div>
-      <div class="eyebrow">
-        <i aria-hidden="true"></i>Technology
+  <div class="tech-page">
+    <div class="tech inset">
+      <div class="cover">
+        <p class="folio">Technology</p>
+        <h1>
+          Security in <br />
+          context.
+        </h1>
+        <p class="intro">
+          Our aim is to help teams trace an exposure, test its impact and decide where to intervene.
+        </p>
+        <a href="#applications" class="jump">
+          Explore application areas <Arrow />
+        </a>
       </div>
-      <h1>
-        Which changes
-        <br />
-        reach production?
-      </h1>
+      <picture>
+        <source media="(max-width: 740px)" srcset="/art/technology-small.webp" />
+        <img src="/art/technology.webp" width="1200" height="800" fetchpriority="high" alt="" />
+      </picture>
     </div>
-    <div>
-      <p>
-        We’re starting with Code Security to help teams trace a change to a release and decide what
-        to fix.
-      </p>
-      <a href="#applications">
-        Explore application areas <Arrow />
-      </a>
-    </div>
-  </div>
-  <Systems />
-  <section class="bright inset sheet methods" id="principles">
-    <div class="eyebrow">
-      <i aria-hidden="true"></i>Engineering approach
-    </div>
-    <h2>
-      Evidence behind
-      <br />a decision.
-    </h2>
-    <div class="process">
-      {principles.map(([title, body], i) => (
-        <div>
-          <span class="ink-label">0{i + 1}</span>
-          <h3>{title}</h3>
-          <p>{body}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-  <section class="sheet inset" id="applications">
-    <div class="intro">
-      <h2>Application areas</h2>
-      <p>
-        Our engineering direction starts in code and extends to the environments and agents that use
-        it. These areas describe our plans and research interests. Access is not yet available.
-      </p>
-    </div>
-    {applications.map(({ id, status, title, problem, body, evidence, topic, label }) => (
-      <article id={id}>
-        <div>
-          <div class="eyebrow">
-            <i aria-hidden="true"></i>
-            {status}
+    <section id="principles" class="inset">
+      <div class="rail">
+        <h2 class="folio">Engineering approach</h2>
+        <p>Our design principles</p>
+      </div>
+      <div class="methods">
+        {principles.map(([title, body], i) => (
+          <div>
+            <span aria-hidden="true">0{i + 1}</span>
+            <h3>{title}</h3>
+            <p>{body}</p>
           </div>
-          <h3>{title}</h3>
+        ))}
+      </div>
+    </section>
+    <section class="inset" id="applications">
+      <h2 class="folio">Application areas</h2>
+      <article id="software">
+        <div>
+          <h3>Code Security</h3>
+          <p class="phase">First engineering focus</p>
         </div>
         <div>
-          <h4>{problem}</h4>
-          <p>{body}</p>
-          <p>{evidence}</p>
-          <a href={'/research/#' + topic}>
-            {label}
-            <Arrow />
+          <p class="intro">
+            We aim to show where a potential vulnerability could affect a user, so engineers can
+            decide what to investigate first.
+          </p>
+          <p>
+            That starts with how source code behaves. Follow a value through functions and branches.
+            Identify the conditions that let it reach a sensitive operation. Inspect how changes in
+            other repositories or dependencies alter that path.
+          </p>
+          <p>
+            A useful finding should distinguish possible exposure from behavior a team can
+            reproduce. GitHub is our first planned integration. We intend to keep the analysis
+            independent of the repository host.
+          </p>
+          <a href="/research/#adversarial">
+            Adversarial assessment <Arrow />
           </a>
         </div>
       </article>
-    ))}
-  </section>
-  <section class="sheet inset" id="decision">
-    <h2>When can access resume?</h2>
-    <Decision />
-    <a href="/research/#assurance">
-      Assurance and recovery <Arrow />
-    </a>
-  </section>
-  <Next label="Contact" href="/contact/" title="Discuss a security challenge" />
+    </section>
+    <Systems />
+    <section class="inset" id="directions" aria-labelledby="future-title">
+      <h2 id="future-title" class="folio">
+        Future directions
+      </h2>
+      {directions.map(({ id, title, label, body, topic, link }) => (
+        <article id={id}>
+          <div>
+            <h3>{title}</h3>
+            <p class="phase">{label}</p>
+          </div>
+          <div>
+            <p>{body}</p>
+            <a href={'/research/#' + topic}>
+              {link} research <Arrow />
+            </a>
+          </div>
+        </article>
+      ))}
+    </section>
+    <section class="inset" id="decision">
+      <h2>Restoring access.</h2>
+      <p class="intro">
+        Our goal is to help teams check that controls still work after recovery, even when a service
+        looks healthy.
+      </p>
+      <Decision />
+      <a href="/research/#assurance">
+        Assurance and recovery <Arrow />
+      </a>
+    </section>
+  </div>
 </Shell>
 <style>
+  .tech-page {
+    background: #f5f5f3;
+    color: var(--ink);
+  }
   .tech,
   .methods,
-  .intro,
-  article {
+  article,
+  .rail {
     display: grid;
-    grid-template-columns: 57% 38%;
+    grid-template-columns: 42% 53%;
+    align-items: center;
     justify-content: space-between;
-    align-items: end;
   }
   .tech {
-    padding-block: clamp(32px, 3.3vw, 78px) 0;
+    padding-block: clamp(42px, 5vw, 112px) clamp(44px, 5.7vw, 112px);
+    isolation: isolate;
+    background: inherit;
+    overflow: hidden;
   }
-  .tech h1 {
-    margin-bottom: 0;
-    font-size: clamp(48px, 6.2vw, calc(0.068 * var(--measure)));
-    line-height: 1.03;
+  .tech-page :is(p, h3) {
+    color: inherit;
   }
-  a {
+  .tech-page p {
+    max-width: 51ch;
+  }
+  .tech-page .folio,
+  .tech-page .phase,
+  .methods span,
+  .rail p {
+    font: var(--micro);
+    text-transform: uppercase;
+    letter-spacing: 0.071em;
+    max-width: none;
+  }
+  .tech-page .folio:before {
+    content: '';
+    display: inline-block;
+    height: 8px;
+    width: 8px;
+    background: var(--signal);
+    margin-right: 12px;
+  }
+  .cover h1 {
+    font-size: clamp(62px, 8.65vw, 180px);
+    font-weight: 580;
+    letter-spacing: -0.068em;
+    line-height: 0.94;
+    margin: 0.31em 0 0.26em -0.045em;
+  }
+  .tech-page .intro {
+    font-size: clamp(1.2rem, 1.74vw, 2rem);
+    line-height: 1.38;
+    letter-spacing: -0.028em;
+    max-width: 33ch;
+  }
+  .tech-page a {
     display: inline-flex;
-    gap: 0.75em;
     align-items: center;
-    margin-top: 1.25em;
-    min-height: 44px;
-    font-weight: 500;
-    font-size: clamp(1rem, 1.2vw, 1.35rem);
+    gap: 18px;
+    min-height: 46px;
+    font-size: clamp(16px, 1.22vw, 23px);
+    margin-top: 18px;
+    letter-spacing: -0.015em;
+    font-weight: 550;
+    border-bottom: 1px solid;
   }
-  a:hover {
+  .tech-page a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  a :global(svg) {
-    color: var(--signal);
+  .tech-page a :global(svg) {
     rotate: -45deg;
-    flex: none;
+    transition: transform var(--snap);
   }
-  .tech a :global(svg) {
+  .tech-page .jump {
+    padding: 12px 20px;
+    margin-top: 26px;
+    background: var(--ink);
+    color: white;
+    border: 0;
+  }
+  .tech-page .jump :global(svg) {
     rotate: 90deg;
   }
-  .tech a {
-    margin-top: 0.7em;
+  .tech-page .jump:hover :global(svg) {
+    transform: translateX(5px);
+  }
+  picture {
+    display: block;
+    margin-inline: -2.5vw -5vw;
+    mix-blend-mode: multiply;
+    mask-image: linear-gradient(90deg, transparent 2%, black 11% 90%, transparent 98%);
+  }
+  img {
+    width: 100%;
+    height: auto;
+  }
+  .rail {
+    border-block: 1px solid #aaa;
+    padding-block: 18px;
+    display: flex;
+    align-items: baseline;
+  }
+  .rail p {
+    color: #555;
   }
   .methods {
-    grid-template-columns: 28% 68%;
     align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5vw;
+    padding-block: clamp(32px, 4.8vw, 100px) clamp(52px, 7vw, 130px);
   }
-  .methods .eyebrow {
-    padding-top: 10px;
+  .methods span {
+    color: #525252;
   }
-  .methods h2 {
-    font-size: clamp(44px, 6.4vw, 126px);
-  }
-  .process {
-    grid-column: 1/-1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4vw;
-    margin-top: clamp(38px, 5vw, 92px);
-  }
-  .process > div {
-    border-top: 1px solid #aaa;
-    padding-top: 1em;
-  }
-  .process h3,
-  article h4 {
-    font-size: clamp(24px, 2.1vw, 45px);
-    font-weight: 520;
-    line-height: 1.18;
-    letter-spacing: -0.038em;
-    margin-bottom: 0.6em;
-  }
-  .process h3 {
-    margin-top: 0.7em;
+  .methods h3 {
+    font-size: clamp(24px, 2vw, 44px);
+    font-weight: 560;
+    letter-spacing: -0.044em;
+    line-height: 1.15;
+    margin: 12px 0;
   }
   .methods p {
-    font-size: clamp(16px, 1.18vw, 23px);
-    line-height: 1.5;
+    font-size: clamp(16px, 1.16vw, 24px);
+    color: #333;
   }
-  .intro,
+  #applications,
+  #decision {
+    padding-block: clamp(50px, 6.2vw, 130px);
+    background: #101010;
+    color: #f5f5f3;
+  }
   article {
-    grid-template-columns: 43% 51%;
     align-items: start;
+    padding-block: clamp(34px, 4.4vw, 100px);
+    border-top: 1px solid #aaa;
   }
-  .intro {
-    margin-bottom: clamp(32px, 5vw, 80px);
-  }
-  article {
-    padding-block: clamp(32px, 4vw, 74px);
-    border-top: 1px solid var(--edge);
-  }
-  article h3 {
-    font-size: clamp(2rem, 3.34vw, 4.25rem);
-    margin-top: 0.55em;
-    text-wrap: balance;
-  }
-  article p + p {
-    margin-top: 0.9em;
-  }
-  #applications {
+  #software {
+    border-top: 1px solid #777;
     padding-bottom: 0;
   }
-  #decision {
-    border-top: 1px solid var(--edge);
-    background: #080808;
+  #software p {
+    color: #c5c5c5;
   }
-  @media (max-width: 870px) {
+  #software .intro {
+    max-width: 42ch;
+    margin-bottom: 24px;
+    color: white;
+  }
+  #software p + p {
+    margin-top: 1em;
+  }
+  article h3,
+  #decision h2 {
+    font-weight: 530;
+    font-size: clamp(40px, 4.85vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+  #software h3 {
+    font-size: clamp(58px, 6vw, 111px);
+    max-width: 8ch;
+  }
+  .phase {
+    margin-top: 22px;
+  }
+  #directions {
+    padding-top: clamp(54px, 6.5vw, 135px);
+  }
+  #directions .phase {
+    color: #565656;
+  }
+  section > h2.folio {
+    margin-bottom: 28px;
+  }
+  #decision .intro {
+    max-width: 44ch;
+    margin-top: 22px;
+    color: #ccc;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tech img {
+      animation: unfold 1.45s cubic-bezier(0.15, 0.66, 0.14, 1);
+    }
+    @keyframes unfold {
+      from {
+        transform: translateX(4%) scaleY(0.65);
+        opacity: 0.67;
+      }
+    }
+  }
+  @media (max-width: 1000px) {
+    .methods {
+      gap: 3vw;
+    }
+    .tech {
+      grid-template-columns: 47% 49%;
+    }
+    article {
+      grid-template-columns: 41% 54%;
+    }
+  }
+  @media (max-width: 760px) {
     .tech,
     .methods,
-    article,
-    .intro,
-    .process {
+    article {
       display: block;
     }
-    .tech h1 {
-      font-size: clamp(2rem, 11.1vw, 5.75rem);
-      margin-block: 0.42em;
+    .tech {
+      padding-block: 34px 26px;
     }
-    .tech p {
-      font-size: 1.02rem;
-      max-width: 34em;
+    .cover h1 {
+      font-size: clamp(52px, 15vw, 96px);
+      margin: 0.38em 0 0.3em;
     }
-    .tech a {
-      margin-top: 0.45em;
+    .cover h1 br {
+      display: none;
     }
-    .methods h2 {
-      margin-top: 26px;
-      font-size: clamp(34px, 9.2vw, 68px);
+    .tech-page .intro {
+      font-size: clamp(1.1rem, 4.6vw, 1.4rem);
+      max-width: 40ch;
     }
-    .process > div + div {
-      margin-top: 29px;
+    .cover .jump {
+      margin-top: 18px;
     }
-    .intro p,
-    article h4 {
-      margin-top: 1.2em;
+    picture {
+      margin: 24px auto 0;
+      width: min(118%, 560px);
+      position: relative;
+      left: 50%;
+      translate: -50% 0;
+      margin-inline: 0;
+    }
+    .methods > div {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      align-items: baseline;
+    }
+    .methods > div + div {
+      margin-top: 28px;
+    }
+    .methods h3 {
+      margin-top: 0;
+    }
+    .methods p {
+      grid-column: 2;
+    }
+    #software h3 {
+      max-width: none;
+      font-size: clamp(40px, 11.4vw, 68px);
+    }
+    .phase {
+      margin: 14px 0 26px;
+    }
+    .rail p {
+      display: none;
+    }
+    #software .intro {
+      margin-bottom: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tech-page a :global(svg) {
+      transition: none;
+    }
+    .tech-page .jump:hover :global(svg) {
+      transform: none;
     }
   }
 </style>

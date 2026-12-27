@@ -21,7 +21,7 @@ const { figure, thumbnail = false, caption } = Astro.props;
       alt=""
     />
     <figcaption>
-      <span>Fig. {String(figure).padStart(2, '0')}</span>
+      <span>Illustration {String(figure).padStart(2, '0')}</span>
       {caption}
     </figcaption>
   </figure>
@@ -29,14 +29,15 @@ const { figure, thumbnail = false, caption } = Astro.props;
 <style>
   .etching {
     width: 100%;
+    mix-blend-mode: multiply;
     transition: transform var(--snap);
   }
   .model {
-    align-self: start;
+    align-self: center;
   }
   .model img {
     width: 100%;
-    background: #ccc;
+    mix-blend-mode: multiply;
   }
   figcaption {
     display: grid;
@@ -53,6 +54,13 @@ const { figure, thumbnail = false, caption } = Astro.props;
     font: var(--micro);
     text-transform: uppercase;
     letter-spacing: 0.05em;
+  }
+  @media (max-width: 900px) {
+    figcaption {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
   }
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     :global(a:hover) .etching {

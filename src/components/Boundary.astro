@@ -1,17 +1,20 @@
 ---
 const layers = [
   [
-    'Evidence',
-    'An unfamiliar sign-in sits at the center. The record identifies a network. Who used it?',
+    'Context',
+    'The central braid brings changes in code, services and behavior into view together. A shared pattern can reveal a risk that each signal alone misses.',
   ],
   [
-    'Inference',
-    'Each fork presents alternatives. Is the owner traveling? Is another person using the account?',
+    'Inquiry',
+    'The strands divide around the core. An intelligent system can pursue competing explanations while keeping uncertainty visible.',
   ],
-  ['Verification', 'Paired arcs compare sign-in and device records. A mismatch calls for review.'],
+  [
+    'Checks',
+    'The crossing strands represent independent tests. A reproducible check can support a theory or show where it breaks down.',
+  ],
   [
     'Authority',
-    'The shell marks a limit. An agent may ask for confirmation. Only a reviewer may suspend access.',
+    'The shell marks the limits on action. People set the scope for automated work and decide when to stop or expand it.',
   ],
 ];
 ---
@@ -22,7 +25,7 @@ const layers = [
     <img alt="" width="1536" height="1024" src="/art/hand.webp" fetchpriority="high" />
   </picture>
   <div class="aperture">
-    <img class="still" alt="" width="648" height="648" src="/art/boundary.webp" />
+    <img class="still" alt="" width="900" height="540" src="/art/boundary.webp" />
     <button
       class="boundary"
       hidden
@@ -39,7 +42,7 @@ const layers = [
 </div>
 <div class="explorer">
   <p class="model-label">
-    Example <span aria-hidden="true">/</span> Unfamiliar sign-in
+    Illustration <span aria-hidden="true">/</span> Security in context
   </p>
   <div class="sphere-controls" hidden>
     <div class="dial">
@@ -104,7 +107,7 @@ const layers = [
     </div>
   </div>
   <details>
-    <summary>From observation to action</summary>
+    <summary>Explore the four relationships</summary>
     <ol>
       {layers.map(([title, text]) => (
         <li>
@@ -124,26 +127,29 @@ const layers = [
     position: relative;
     align-self: center;
     isolation: isolate;
-    width: 114%;
-    aspect-ratio: 1.12;
+    width: 100%;
+    aspect-ratio: 1.22;
     user-select: none;
     pointer-events: none;
-    mask-image: linear-gradient(transparent, black 5%, black 90%, transparent);
+    mask-image: linear-gradient(transparent, black 2%, black 91%, transparent);
   }
   .hand {
     position: absolute;
-    width: 104%;
-    left: 0;
-    top: 40%;
+    width: 89%;
+    left: 12%;
+    top: 49.7%;
     isolation: isolate;
     mix-blend-mode: screen;
-    mask-image: linear-gradient(to right, black 65%, #000c 79%, transparent 99%);
+    mask-image:
+      linear-gradient(to right, black 60%, #000a 76%, transparent 98%),
+      linear-gradient(to bottom, black 58%, transparent 76%);
+    mask-composite: intersect;
   }
   .hand img {
     width: 100%;
     height: auto;
     display: block;
-    filter: saturate(0.31) brightness(0.83);
+    filter: saturate(0.55) brightness(0.92);
     transition: filter 0.75s;
   }
   /* The upper edge of the thumb faces the shell. A softer, wider reflection
@@ -175,7 +181,7 @@ const layers = [
     transform: scaleX(0.65);
   }
   .custody:has([aria-pressed='true']) .hand img {
-    filter: saturate(0.34) brightness(0.79);
+    filter: saturate(0.52) brightness(0.84);
   }
   .custody:has([aria-pressed='true']) .hand:before {
     opacity: 0.18;
@@ -186,20 +192,19 @@ const layers = [
   }
   .aperture {
     position: absolute;
-    width: 64%;
-    aspect-ratio: 1;
-    left: 46%;
-    top: 32%;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
+    width: 100%;
+    aspect-ratio: 5/3;
+    left: 0;
+    top: 36.85%;
+    transform: translate(0, -50%);
   }
   .aperture:before {
     content: '';
     position: absolute;
-    inset: -6%;
+    inset: 0;
     background:
-      radial-gradient(closest-side, #ff54181d 51%, #ff440d20 64%, transparent 91%),
-      radial-gradient(ellipse 36% 20% at 50% 79%, #fb4a1570, transparent);
+      radial-gradient(circle closest-side, #ff54181d 51%, #ff440d20 64%, transparent 91%),
+      radial-gradient(ellipse 18% 8% at 50% 92%, #fb4a1540, transparent);
     transition:
       opacity 0.55s,
       scale 0.7s;
@@ -210,8 +215,7 @@ const layers = [
   }
   .boundary {
     position: absolute;
-    inset: 13%;
-    border-radius: 50%;
+    inset: 0;
     cursor: grab;
     touch-action: pan-y pinch-zoom;
     pointer-events: auto;
@@ -228,19 +232,6 @@ const layers = [
   .boundary:active {
     cursor: grabbing;
   }
-  .boundary:after {
-    content: '';
-    position: absolute;
-    inset: -1%;
-    border-radius: 50%;
-    background: repeating-conic-gradient(from -16deg, #ffac77 0 0.35deg, transparent 0.35deg 6deg);
-    mask-image: radial-gradient(circle closest-side, transparent 97%, black 97.2%);
-    clip-path: circle(50%);
-    transition: opacity 0.5s;
-  }
-  .boundary[aria-pressed='true']:after {
-    opacity: 0;
-  }
   .boundary canvas,
   .still {
     pointer-events: none;
@@ -250,15 +241,7 @@ const layers = [
     height: 100%;
   }
   .still {
-    /* The opaque fallback must never cover the thumb below the shell,
-       even when the parent is isolated for a scroll transform. */
-    clip-path: circle(36%);
     mix-blend-mode: screen;
-  }
-  .boundary canvas {
-    width: 135.135%;
-    height: 135.135%;
-    inset: -17.5675%;
   }
   .aperture:has(.boundary:not([hidden])) .still {
     visibility: hidden;
@@ -269,7 +252,7 @@ const layers = [
     position: relative;
     z-index: 1;
     margin-top: clamp(20px, 2vw, 42px);
-    max-width: 33rem;
+    max-width: 35rem;
     min-width: 0;
   }
   .explorer .model-label {
@@ -394,7 +377,7 @@ const layers = [
       padding-inline: 0.45em;
     }
   }
-  @container (max-width: 385px) {
+  @container (max-width: 304px) {
     .layers {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -410,11 +393,11 @@ const layers = [
     (max-width: 760px) and (min-height: 511px),
     (max-width: 1000px) and (max-aspect-ratio: 4/5) {
     .custody {
-      width: min(108vw, 76svh, 620px);
+      width: min(100vw, 71svh, 620px);
       left: 50%;
-      translate: -46% 0;
+      translate: -50% 0;
       margin-block: 5px 0;
-      aspect-ratio: 1.13;
+      aspect-ratio: 1.22;
     }
     .explorer {
       margin: 0 auto;
@@ -447,13 +430,13 @@ const layers = [
       position: sticky;
       top: 2svh;
       align-self: start;
-      width: min(112%, 104svh);
+      width: min(100%, 104svh);
       justify-self: center;
     }
   }
   @media (max-width: 500px) and (max-height: 720px) {
     .custody {
-      width: min(106vw, 51svh);
+      width: min(100vw, 51svh);
     }
     .layers {
       margin-top: 0.82em;
@@ -513,13 +496,6 @@ const layers = [
         animation-timeline: --gesture;
         animation-range: exit-crossing -8% exit-crossing 35%;
       }
-      .boundary::after {
-        animation-name: turn-scale;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: --gesture;
-        animation-range: exit-crossing -8% exit-crossing 50%;
-      }
     }
   }
   @keyframes withdraw {
@@ -532,18 +508,10 @@ const layers = [
   }
   @keyframes lift-signal {
     from {
-      transform: translate(-50%, -50%);
+      transform: translate(0, -50%);
     }
     to {
-      transform: translate(-50%, -59%) scale(0.85);
-    }
-  }
-  @keyframes turn-scale {
-    from {
-      rotate: 0deg;
-    }
-    to {
-      rotate: 42deg;
+      transform: translate(0, -59%) scale(0.85);
     }
   }
 </style>

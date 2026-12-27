@@ -3,42 +3,42 @@ import Arrow from './Arrow.astro';
 const topics = [
   {
     id: 'adversarial',
-    verb: 'Source',
-    title: 'Locate the change',
-    caption: 'Source · one function changed',
+    verb: 'Observation',
+    title: 'Follow the data',
+    caption: 'Two possible destinations',
     summary:
-      'A new revision changes how a service reads a file. The change appears in the source. Does it affect the version people use?',
-    reading: 'One line on the top code plate is marked. The build record sits underneath.',
+      'A team keeps private notes in a case file. The same code prepares an internal archive and a public report. Either could inherit the notes.',
+    reading:
+      'A single source in the code forks into two strands. The upper one leads to the public report, the lower to the archive.',
   },
   {
     id: 'defense',
     verb: 'Evidence',
-    title: 'Test the connection',
-    caption: 'One route tested · two unknown',
+    title: 'Test the path',
+    caption: 'Report confirmed · archive untested',
     summary:
-      'A build record connects the revision to a release. An authorized check reaches the function on one route. Two other routes remain untested.',
-    reading:
-      'The plates separate. A solid route links the release to the tested function. Two dashed branches lack evidence.',
+      'An authorized test uses a made-up note. The exact text appears in the public report. That confirms one exposure. The archive still needs a separate check.',
+    reading: 'The tested route to the report lights up. The broken silver strand remains untested.',
   },
   {
     id: 'autonomy',
     verb: 'Authority',
-    title: 'Hold for review',
-    caption: 'Read allowed · change held',
+    title: 'Keep control',
+    caption: 'Proposal held for approval',
     summary:
-      'An agent proposes restricting access. It can read the finding, but only an authorized owner can approve a change to the service.',
+      'An agent proposes filtering private fields before publication. It can inspect this test, but only the service owner can authorize a change.',
     reading:
-      'A striped policy plate separates the proposed change from the build. Its label reads Hold.',
+      'An illuminated policy boundary interrupts the proposed action. The report beyond it remains unchanged.',
   },
   {
     id: 'assurance',
-    verb: 'Assurance',
-    title: 'Check the new release',
-    caption: 'Revision replaced · retest needed',
+    verb: 'Reassessment',
+    title: 'Check again',
+    caption: 'Revised path · evidence needed',
     summary:
-      'A dependency changes in the next release. The earlier check still describes the old build. The team needs fresh evidence before relying on the fix.',
+      'The owner approves a filter. Before publishing again, the team needs to verify that the private note stays inside and the public text still gets through.',
     reading:
-      'A new revision plate displaces the old one. The previous dependency check cannot establish the new result.',
+      'The revised path turns back inside the boundary. This illustrates intent. A new test must verify the outcome.',
   },
 ];
 ---
@@ -49,7 +49,7 @@ const topics = [
       <i aria-hidden="true"></i>Illustrative example
     </div>
     <h2 id="question">
-      A line changes. <span>Who is affected?</span>
+      A private note. <span>A public report.</span>
     </h2>
     <div class="bypass">
       <a class="topic-link" href="#approach">
@@ -57,7 +57,8 @@ const topics = [
       </a>
     </div>
     <p class="context">
-      Follow one software release from a code change to the decision to intervene.
+      Follow a fictional case from the first sign of exposure to a decision about what can safely
+      change.
     </p>
   </div>
   <div id="story" class="inset">
@@ -65,6 +66,11 @@ const topics = [
       <div class="plate">
         <div class="frame" aria-hidden="true">
           <canvas width="600" height="500"></canvas>
+          <div class="keys" aria-hidden="true">
+            <span>Case file</span>
+            <span>Report</span>
+            <span>Archive</span>
+          </div>
           <div class="caption">
             {topics.map(({ caption }, i) => (
               <span>
@@ -86,6 +92,11 @@ const topics = [
       {topics.map(({ id, verb, title, caption, summary, reading }, i) => (
         <article class="chapter" id={id} tabindex="-1" aria-labelledby={'topic' + i}>
           <div role="img" aria-label={reading} class={'frame study s' + i}>
+            <div class="keys" aria-hidden="true">
+              <span>Case file</span>
+              <span>Report</span>
+              <span>Archive</span>
+            </div>
             <div class="caption">
               <span>
                 <b>0{i + 1} /</b> {caption}

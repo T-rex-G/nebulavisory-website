@@ -1,13 +1,12 @@
 ---
 import Shell from '../layouts/Shell.astro';
 import Boundary from '../components/Boundary.astro';
-import Next from '../components/Next.astro';
 import Arrow from '../components/Arrow.astro';
 ---
 
 <Shell
   title="Company"
-  description="Nebulavisory is a cybersecurity research and engineering company. Our mission begins with Code Security and the decisions people make about changing software."
+  description="Nebulavisory is a cybersecurity research and engineering company. Our goal is to help people investigate exposure and keep control as threats evolve."
 >
   <div class="company inset">
     <div class="exhibit">
@@ -21,8 +20,8 @@ import Arrow from '../components/Arrow.astro';
           <span>Human judgment.</span>
         </h1>
         <p class="lead">
-          Nebulavisory is a cybersecurity research and engineering company. We want teams to
-          understand a risk before deciding how to act.
+          Nebulavisory brings cybersecurity research and engineering together. Our goal is to help
+          teams see how risks connect and strengthen their defenses as threats evolve.
         </p>
         <a class="topic-link" href="#mission">
           Our mission{' '}
@@ -46,14 +45,15 @@ import Arrow from '../components/Arrow.astro';
       <i aria-hidden="true"></i>Our mission
     </div>
     <div>
-      <h2>Give people the evidence to make security decisions.</h2>
+      <h2>Make exposure easier to understand and harder to overlook.</h2>
       <p>
-        A warning can stop a release. A missed risk can affect everyone who relies on it. Both
-        decisions deserve a clear account of what changed and how it was tested.
+        A change in software can affect a service, an identity or an autonomous agent. The people
+        responsible often see only one part of that picture.
       </p>
       <p>
-        We’re starting with Code Security. Our aim is to follow the effect of a change from source
-        to release, so engineers can see when to intervene and when to investigate further.
+        We aim to connect those perspectives with evidence that engineers can check. Our first focus
+        is Code Security, where the way data travels through software can change the risk a team
+        faces.
       </p>
       <a class="topic-link" href="/technology/#software">
         Our starting point <Arrow />
@@ -63,11 +63,11 @@ import Arrow from '../components/Arrow.astro';
       <i aria-hidden="true"></i>Our vision
     </div>
     <div>
-      <h2>Keep the reasoning intact, even as systems change.</h2>
+      <h2>Security that adapts without losing human control.</h2>
       <p>
-        We envision security systems that carry evidence across providers and help people defend
-        software, infrastructure and the agents that work across them. People should remain in
-        control of what an automated system may change.
+        We envision systems that learn from adversarial testing, recognize changes in behavior and
+        help teams recover safely across different environments. People set the limits within which
+        agents may act.
       </p>
       <a class="topic-link" href="/research/">
         Explore our research interests <Arrow />
@@ -76,7 +76,7 @@ import Arrow from '../components/Arrow.astro';
   </section>
   <section class="inset sheet principles" id="principles">
     <div>
-      <h2>What guides us</h2>
+      <h2>Engineering principles</h2>
       <a class="topic-link" href="/trust/#ethics">
         Research ethics <Arrow />
       </a>
@@ -90,12 +90,11 @@ import Arrow from '../components/Arrow.astro';
       </dd>
       <dt>Plan for recovery</dt>
       <dd>
-        Check both sides of a recovery. Can people use the service again? Do the restrictions they
-        rely on still hold?
+        After a disruption, check that people can use the service and that access restrictions still
+        protect their work.
       </dd>
     </dl>
   </section>
-  <Next label="Contact" href="/contact/" title="Discuss a security problem" />
 </Shell>
 <style>
   .company {
@@ -107,7 +106,7 @@ import Arrow from '../components/Arrow.astro';
     grid-template-rows: auto auto;
     align-content: center;
     padding-block: clamp(48px, 5vw, 96px);
-    min-height: min(55vw, calc(var(--measure) * 0.62));
+    min-height: min(max(53vw, calc(94svh - var(--rail))), calc(var(--measure) * 0.67));
   }
   .introduction {
     align-self: end;
@@ -227,10 +226,11 @@ import Arrow from '../components/Arrow.astro';
     (max-width: 1000px) and (max-aspect-ratio: 4/5) {
     .exhibit {
       display: block;
+      min-height: 0;
       padding-block: clamp(18px, 3svh, 44px) 36px;
     }
     .company .introduction h1 {
-      font-size: min(9.2vw, 4rem);
+      font-size: min(9.6vw, 4rem);
       margin-block: 0.48em;
     }
     .company p.lead {

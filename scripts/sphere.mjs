@@ -19,8 +19,9 @@ try {
   const image = await page.evaluate(async (code) => {
     const { surface } = await import('data:text/javascript,' + encodeURIComponent(code));
     const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 648;
-    surface(canvas, 4000)(0, 0, 0);
+    canvas.width = 900;
+    canvas.height = 540;
+    surface(canvas, 1).draw(0, 0, 0, 0, 0, 0, 0, 1);
     // Bake out the alpha against black for the screen-blended still.
     const ctx = canvas.getContext('2d');
     ctx.globalCompositeOperation = 'destination-over';

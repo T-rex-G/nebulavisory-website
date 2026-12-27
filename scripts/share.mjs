@@ -10,26 +10,18 @@ try {
   await page.goto('http://127.0.0.1:4326/');
   await page.evaluate(async () => {
     const edit = (s, styles) => Object.assign(document.querySelector(s).style, styles);
-    for (const el of document.querySelectorAll('nav,.focus-control,.tools,main p,.join'))
+    for (const el of document.querySelectorAll(
+      'nav,.focus-control,.tools,main p,.moves,.fast-contact,.menu',
+    ))
       el.style.display = 'none';
-    edit('.instrument', { width: '718px', left: '986px', top: '315px' });
-    edit('#overview', { minHeight: '630px', height: '630px', padding: '0 64px' });
-    edit('header', { padding: '0 64px' });
-    edit('.bar', { border: '0', height: '140px' });
+    edit('.instrument', { width: '1610px' });
+    edit('#overview', { minHeight: '630px', height: '630px', padding: '0' });
+    edit('.bar', { justifyContent: 'center', border: 0, height: '128px' });
     edit('.brand', { fontSize: '34px' });
-    edit('h1', { fontSize: '104px', margin: '23px 0 0 -5px' });
-    edit('.eyebrow', { fontSize: '15px' });
-    edit('.hero-copy', { marginTop: '22px' });
-    const domain = document.createElement('p');
-    domain.textContent = 'nebulavisory.com';
-    Object.assign(domain.style, {
-      position: 'absolute',
-      left: '64px',
-      bottom: '48px',
-      color: '#bebebe',
-      font: '500 20px Mono',
-    });
-    document.body.append(domain);
+    edit('.hero-copy', { padding: '148px 0 0' });
+    edit('h1', { fontSize: '95px', margin: '18px auto' });
+    edit('.eyebrow', { fontSize: '14px' });
+    edit('.limb', { marginTop: '58px' });
     await document.fonts.ready;
     await document.querySelector('.fibers').decode();
   });

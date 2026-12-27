@@ -17,16 +17,15 @@ const pages = [
   ['/research/', 'Research'],
   ['/company/', 'Company'],
   ['/trust/', 'Trust'],
-  ['/early-access/', 'Early access'],
   ['/contact/', 'Contact'],
 ];
 const sections = [
   [
     ['Technology', '/technology/'],
-    ['Release example', '/technology/#systems'],
+    ['Code example', '/technology/#systems'],
     ['Application areas', '/technology/#applications'],
     ['Engineering principles', '/technology/#principles'],
-    ['Restoring access', '/technology/#decision'],
+    ['Authority', '/technology/#decision'],
   ],
   [
     ['Research', '/research/'],
@@ -47,6 +46,8 @@ const sections = [
     ['Report a concern', '/trust/#security'],
   ],
 ];
+const paper = title === 'Research' || title === 'Technology';
+const invitation = !title || paper || title === 'Company';
 const current = (path: string) =>
   Astro.url.pathname.replace(/\/$/, '') === path.replace(/\/$/, '') ? 'page' : undefined;
 ---
@@ -92,7 +93,7 @@ const current = (path: string) =>
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <title>{pageTitle}</title>
   </head>
-  <body id="top">
+  <body id="top" class:list={[{ paper }]}>
     <a class="skip" href="#main">
       Skip to content
     </a>
@@ -103,20 +104,20 @@ const current = (path: string) =>
           Nebulavisory
         </a>
         <nav class="wide" aria-label="Main">
-          {pages
-            .slice(1)
-            .filter(([url]) => url !== '/early-access/')
-            .map(([href, name]) => (
-              <a
-                href={href}
-                aria-current={current(href)}
-                class:list={[href === '/contact/' && 'entrance']}
-              >
-                {name}
-                {href === '/contact/' && <Arrow />}
-              </a>
-            ))}
+          {pages.slice(1).map(([href, name]) => (
+            <a
+              href={href}
+              aria-current={current(href)}
+              class:list={[href === '/contact/' && 'entrance']}
+            >
+              {name}
+              {href === '/contact/' && <Arrow />}
+            </a>
+          ))}
         </nav>
+        <a class="fast-contact" href="/contact/" aria-current={current('/contact/')}>
+          Contact <Arrow />
+        </a>
         <details class="menu">
           <summary>
             <span class="open-label">Menu</span>
@@ -128,7 +129,7 @@ const current = (path: string) =>
               <a href={href} aria-current={current(href)}>
                 <small aria-hidden="true">0{i + 1}</small>
                 {name}
-                {href === '/early-access/' && <span class="closed-label">Closed</span>}
+
                 <Arrow />
               </a>
             ))}
@@ -140,6 +141,15 @@ const current = (path: string) =>
       <slot />
     </main>
     <footer class="inset">
+      {invitation && (
+        <div class="closing">
+          <img width="884" height="884" alt="" loading="lazy" src="/art/current.webp" />
+          <h2>Bring us a security challenge.</h2>
+          <a href="/contact/" class="join">
+            Contact us <Arrow />
+          </a>
+        </div>
+      )}
       <div class="directory">
         <a href="/" class="brand">
           <img alt="" width="40" height="38" src="/mark.svg" />
@@ -170,17 +180,19 @@ const current = (path: string) =>
           </div>
         ))}
       </nav>
-      <div class="endmark" aria-hidden="true">
-        <span></span>See Beyond The Unseen
-      </div>
       <div class="fine flex items-center justify-between">
         <span>© 2026 Nebulavisory</span>
         <nav aria-label="Information" class="flex items-center">
-          <a href="/early-access/">Early access</a>
+          <a href="/early-access/" aria-current={current('/early-access/')}>
+            Early access · Closed
+          </a>
           <a href="/trust/#privacy">Privacy</a>
 
           <a href="/trust/#legal">Legal</a>
         </nav>
+      </div>
+      <div class="endmark" aria-hidden="true">
+        Nebulavisory
       </div>
     </footer>
     <script src="../scripts/navigation.ts"></script>

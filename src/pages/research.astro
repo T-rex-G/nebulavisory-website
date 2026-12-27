@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import { eligible } from '../publication';
 import { orderedTopics } from '../topics';
 import Shell from '../layouts/Shell.astro';
-import Next from '../components/Next.astro';
+
 import Arrow from '../components/Arrow.astro';
 import Model from '../components/Model.astro';
 
@@ -16,79 +16,81 @@ const number = (figure: number) => String(figure).padStart(2, '0');
 
 <Shell
   title="Research"
-  description="Explore Nebulavisory’s research questions on testing warnings, interpreting decoy activity, governing agents and verifying access after recovery."
+  description="Explore Nebulavisory’s research interests in adversarial assessment, adaptive defense, agent security and assurance after recovery."
 >
-  <div class="bright index inset">
-    <div class="introduction">
-      <div class="eyebrow">
-        <i aria-hidden="true"></i>Research interests
+  <div class="journal">
+    <div class="index inset">
+      <div class="introduction">
+        <div class="folio">
+          <i aria-hidden="true"></i>Questions &amp; methods
+        </div>
+        <h1>Research</h1>
+        <p class="lead">
+          Our research interests center on how intelligent systems can challenge security
+          assumptions, defend against changing threats and recover under human control.
+        </p>
       </div>
-      <h1>
-        Research <span>&amp; innovation</span>
-      </h1>
-      <p class="lead">
-        What evidence would change a security decision? Explore the questions we want to test and
-        how we would challenge our assumptions.
-      </p>
+      <picture>
+        <source media="(max-width: 740px)" srcset="/art/research-small.webp" />
+        <img src="/art/research.webp" width="1200" height="800" alt="" fetchpriority="high" />
+      </picture>
+      <nav aria-label="Research interests">
+        {topics.map(({ id, data }) => (
+          <a href={'#' + id}>
+            <span class="folio" aria-hidden="true">
+              {number(data.figure)}
+            </span>
+            <Model figure={data.figure} thumbnail />
+            {data.title}
+            <Arrow />
+          </a>
+        ))}
+      </nav>
     </div>
-    <picture>
-      <source media="(max-width: 740px)" srcset="/art/research-small.webp" />
-      <img src="/art/research.webp" width="1200" height="800" alt="" fetchpriority="high" />
-    </picture>
-    <nav aria-label="Research interests">
-      {topics.map(({ id, data }) => (
-        <a href={'#' + id}>
-          <span class="folio" aria-hidden="true">
-            {number(data.figure)}
-          </span>
-          <Model figure={data.figure} thumbnail />
-          {data.title}
-          <Arrow />
-        </a>
-      ))}
-    </nav>
-  </div>
-  <section class="inset bright interests" aria-label="Illustrated research interests">
-    {topics.map(({ id, data, Content }, i) => {
-      const related = topics[(i + 1) % topics.length];
-      return (
-        <article id={id} tabindex="-1" aria-labelledby={id + '-title'}>
-          <div class="essay">
-            <div class="folio">
-              <i aria-hidden="true"></i>Question {number(data.figure)}
+    <section class="inset interests" aria-label="Illustrated research interests">
+      {topics.map(({ id, data, Content }, i) => {
+        const related = topics[(i + 1) % topics.length];
+        return (
+          <article id={id} tabindex="-1" aria-labelledby={id + '-title'}>
+            <div class="essay">
+              <div class="folio">
+                <i aria-hidden="true"></i>Research interest {number(data.figure)}
+              </div>
+              <h2 id={id + '-title'}>{data.title}</h2>
+              <p>{data.summary}</p>
+              <details class="topic" open={i === 0}>
+                <summary>
+                  {data.question}
+                  <span aria-hidden="true"></span>
+                </summary>
+                <Content />
+              </details>
+              <a href={'#' + related.id}>
+                Related  ·  {related.data.title}
+                <Arrow />
+              </a>
             </div>
-            <h2 id={id + '-title'}>{data.title}</h2>
-            <p>{data.summary}</p>
-            <details class="topic" open={i === 0}>
-              <summary>
-                {data.question}
-                <span aria-hidden="true"></span>
-              </summary>
-              <Content />
-            </details>
-            <a href={'#' + related.id}>
-              Related  ·  {related.data.title}
-              <Arrow />
-            </a>
-          </div>
-          <Model figure={data.figure} caption={data.caption} />
-        </article>
-      );
-    })}
-  </section>
-  <section class="inset publishing" aria-labelledby="publication-title">
-    <h2 id="publication-title">Publications</h2>
-    <div>
-      <p>
-        {!hasPublications && 'There are no publications on this site yet. '}We welcome questions
-        about research collaboration.
-      </p>
-      <a class="topic-link" href="/contact/">
-        Discuss a research question <Arrow />
-      </a>
-    </div>
-  </section>
-  <Next href="/trust/#ethics" label="Research ethics" title="Scope and responsibility" />
+            <Model figure={data.figure} caption={data.caption} />
+          </article>
+        );
+      })}
+    </section>
+    <section class="inset publishing" aria-labelledby="publication-title">
+      <h2 id="publication-title">Publications</h2>
+      <div>
+        <p>
+          {!hasPublications && 'There are no publications on this site yet. '}We welcome questions
+          about research collaboration.
+        </p>
+        <a class="topic-link" href="/contact/">
+          Discuss a collaboration <Arrow />
+        </a>
+        <a class="topic-link" href="/trust/#ethics">
+          Research ethics <Arrow />
+        </a>
+      </div>
+    </section>
+  </div>
 </Shell>
 <script>
   function followTopic() {
@@ -103,9 +105,9 @@ const number = (figure: number) => String(figure).padStart(2, '0');
   followTopic();
 </script>
 <style>
-  .index,
-  .interests {
-    background: #f5f5f5;
+  .journal {
+    background: #f5f5f3;
+    color: #111;
   }
   .index {
     display: grid;
@@ -115,27 +117,22 @@ const number = (figure: number) => String(figure).padStart(2, '0');
     padding-block: clamp(54px, 5.2vw, 112px) clamp(32px, 3.1vw, 84px);
   }
   .index h1 {
-    font-size: clamp(3.3rem, 7.15vw, 9.4rem);
+    font-size: clamp(3.3rem, 9.15vw, 12rem);
+    font-weight: 610;
     line-height: 0.95;
     margin-block: 0.38em 0.33em;
     letter-spacing: -0.065em;
   }
-  .index h1 span {
-    display: block;
-    color: #595959;
-  }
+
   .introduction p.lead {
     max-width: 26em;
     color: #303030;
   }
   picture {
     display: block;
-    margin: 0 -3vw 0 -2.5vw;
+    margin: 0 auto;
+    width: min(100%, 48vw, 80svh);
     mix-blend-mode: multiply;
-    mask-image:
-      linear-gradient(90deg, transparent, black 12% 88%, transparent),
-      linear-gradient(transparent, black 6% 94%, transparent);
-    mask-composite: intersect;
   }
   picture img {
     width: 100%;
@@ -145,7 +142,7 @@ const number = (figure: number) => String(figure).padStart(2, '0');
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: 6%;
-    margin-top: clamp(36px, 4vw, 76px);
+    margin-top: clamp(24px, 2.8vw, 68px);
   }
   .index a {
     border-top: 1px solid #0005;
@@ -286,7 +283,27 @@ const number = (figure: number) => String(figure).padStart(2, '0');
     justify-content: space-between;
     padding-block: clamp(44px, 5.8vw, 112px);
   }
+  .publishing {
+    border-top: 1px solid #aaa;
+  }
+  .publishing .topic-link {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 24px 0 0;
+    border-bottom: 1px solid;
+    font-weight: 540;
+  }
+  .publishing .topic-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .publishing .topic-link :global(svg) {
+    rotate: -45deg;
+  }
   .publishing p {
+    color: #303030;
     max-width: 31em;
   }
   @media (max-width: 900px) {
@@ -309,18 +326,16 @@ const number = (figure: number) => String(figure).padStart(2, '0');
       padding-block: 36px 28px;
     }
     .index h1 {
-      font-size: clamp(2.8rem, 13.2vw, 5.2rem);
+      font-size: clamp(2.8rem, 17.6vw, 6.8rem);
       margin-block: 0.4em 0.4em;
     }
-    .index h1 span {
-      display: block;
-    }
+
     .introduction p.lead {
       font-size: clamp(1.06rem, 4.6vw, 1.36rem);
     }
     picture {
-      width: min(105%, 460px);
-      margin: 14px auto 0;
+      width: min(86%, 410px);
+      margin: 10px auto 0;
       position: relative;
       left: 50%;
       translate: -50% 0;
@@ -355,5 +370,28 @@ const number = (figure: number) => String(figure).padStart(2, '0');
     .index a:is(:hover, :focus-visible) :global(svg) {
       transform: none;
     }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .index picture img {
+      animation: fit-loop 1.35s cubic-bezier(0.2, 0.72, 0.24, 1);
+    }
+    @keyframes fit-loop {
+      from {
+        transform: rotate(-14deg) scale(0.86);
+        opacity: 0.74;
+      }
+    }
+  }
+  @media (min-width: 741px) {
+    .essay {
+      align-self: center;
+    }
+    article:has(details[open]) .essay {
+      align-self: start;
+    }
+  }
+  .interests article:focus-visible {
+    outline: 2px solid #111;
   }
 </style>

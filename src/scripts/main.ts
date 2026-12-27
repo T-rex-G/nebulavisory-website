@@ -34,85 +34,44 @@ const traversal = gsap.timeline({
     button.setAttribute('aria-label', 'Replay motion');
   },
 });
-const duration = constrained ? 9 : 12;
+const duration = constrained ? 6.2 : 8;
 traversal
   .fromTo(
-    '.housing',
-    { scale: 1.075, opacity: 0.78 },
-    { scale: 1, opacity: 1, duration: 1.85, ease: 'power3.out', immediateRender: false },
-    0,
-  )
-  .fromTo(
     '.glass',
-    { rotation: -9, scale: 1.115 },
-    {
-      rotation: 0,
-      scale: 1,
-      duration: duration * 0.89,
-      ease: 'power3.out',
-      immediateRender: false,
-    },
+    { rotate: -1.9 },
+    { rotate: 0, duration: duration * 0.84, ease: 'power3.out', immediateRender: false },
     0,
   )
   .fromTo(
     '.dial',
-    { rotation: -18 },
-    { rotation: 12, duration: duration * 0.74, ease: 'power2.inOut', immediateRender: false },
+    { rotate: -6 },
+    { rotate: 0, duration: duration * 0.8, ease: 'power3.out', immediateRender: false },
     0,
   )
   .fromTo(
     '.cursor',
-    { rotation: 28 },
-    { rotation: -32, duration: duration * 0.6, ease: 'power3.inOut', immediateRender: false },
+    { rotate: 8 },
+    { rotate: 0, duration, ease: 'power3.out', immediateRender: false },
     0,
   )
   .fromTo(
-    '.inner',
-    { rotation: -66, scale: 1.16 },
-    { rotation: 75, scale: 1, duration, ease: 'power2.inOut', immediateRender: false },
-    0,
-  )
-  .fromTo(
-    '.datum i',
+    '.meter i',
     { scaleX: 0 },
-    { scaleX: 1, duration: 2.35, ease: 'power2.inOut', immediateRender: false },
+    { scaleX: 1, duration, ease: 'none', immediateRender: false },
     0,
-  )
-  .to('.meter i', { scaleX: 1, duration, ease: 'none' }, 0);
+  );
 
-// The waveform is coupled to the reversible focus timeline, never an idle timer.
 const focus = gsap.timeline({ paused: true, defaults: { ease: 'power3.inOut' } });
 focus
-  .fromTo(
-    '.sector',
-    { scale: 0.52, opacity: 0 },
-    {
-      scale: 0.83,
-      opacity: 0.96,
-      stagger: 0.034,
-      duration: 0.38,
-      ease: 'power2.out',
-    },
-    0,
-  )
-  .to(
-    '.sector',
-    { scale: 1.08, opacity: 0, stagger: 0.034, duration: 0.58, ease: 'sine.out' },
-    0.39,
-  )
-  .to('.specimen', { scale: 1.22, rotation: 11, duration: 1.68 }, 0)
-  .to('.amber', { opacity: 1, duration: 0.95, ease: 'power2.inOut' }, 0)
-  .fromTo(
-    '.hidden-field',
-    { rotation: -23, scale: 0.48, opacity: 0 },
-    { rotation: 0, scale: 0.935, opacity: 1, duration: 1.31 },
-    0.52,
-  )
-  .to('.scale', { rotation: 56, scale: 1.045, duration: 1.54 }, 0);
+  .to('.specimen', { scale: 1.065, rotation: 6, duration: 1.45 }, 0)
+  .to('.amber', { opacity: 1, duration: 0.78 }, 0)
+  .to('.hidden-field', { opacity: 1, rotation: 3, duration: 1.25 }, 0.12)
+  .to('.dial', { scale: 1.016, duration: 1.38 }, 0);
 focusButton.onclick = () => {
   focused = !focused;
   focusButton.setAttribute('aria-pressed', String(focused));
   focusButton.setAttribute('aria-label', focused ? 'Release focus' : 'Focus illustration');
+  hero.classList.toggle('focused', focused);
   select('.focus-control span').textContent = focused ? 'Release' : 'Focus';
   if (!allowed()) focus.pause().progress(+focused);
   else if (focused) focus.play();
@@ -123,7 +82,7 @@ if (!constrained && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   function follow(x: number, y: number) {
     if (!allowed() || inactive() || !onScreen) return;
     tilt?.kill();
-    tilt = gsap.to('.optics', { x, y, duration: 0.72, ease: 'power3.out' });
+    tilt = gsap.to('.glass', { x, y, duration: 0.72, ease: 'power3.out' });
   }
   optics.addEventListener('pointermove', (e) => {
     const rect = optics.getBoundingClientRect();
@@ -182,7 +141,7 @@ function setStopped(value: boolean) {
     intro.progress(1);
     focus.pause().progress(+focused);
     tilt?.kill();
-    gsap.set('.optics', { x: 0, y: 0 });
+    gsap.set('.glass', { x: 0, y: 0 });
   } else if (finished) {
     finished = false;
     traversal.restart().pause();

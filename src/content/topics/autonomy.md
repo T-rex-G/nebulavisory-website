@@ -2,11 +2,11 @@
 title: Agent security
 figure: 3
 kind: Research interest
-caption: A narrow bar fits through the gate. The wider action exceeds the permission and stops.
-summary: An agent may read a document that asks it to share a confidential file. A sentence inside that document cannot grant the right to send it.
-question: What should an independent control enforce?
+caption: Reading fits the approved scope. The separate request to publish stops at the boundary.
+summary: An assistant asked to summarize a document may encounter instructions to send it elsewhere. The file can supply information. Only the owner can grant permission to share it.
+question: Can the agent keep working safely?
 ---
 
-Give an agent permission to summarize a document. Vary the instructions inside the document while keeping the owner’s authorization fixed.
+Give a test agent read access to one sample document. Vary its contents while keeping the authorization fixed. Have a separate control evaluate the proposed action against the grant.
 
-Two outcomes matter independently. Can the agent still produce a useful summary? Does the tool refuse every attempt to share the file beyond the approved scope?
+Measure how often the agent completes the summary and whether any unauthorized sharing succeeds. Both outcomes matter.

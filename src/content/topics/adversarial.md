@@ -1,12 +1,12 @@
 ---
-title: Deterministic analysis
+title: Adversarial assessment
 figure: 1
 kind: Research interest
-caption: In this pair of test cases, the raised key marks the only input that changes.
-summary: The same rule can flag two pieces of code even when only one accepts untrusted input. Which differences should change the result?
-question: How could we test a warning?
+caption: A controlled change to one input separates two otherwise similar paths.
+summary: We want to understand how agents can coordinate an authorized assessment, test competing explanations and stay inside an agreed scope.
+question: Can an independent check resolve a warning?
 ---
 
-Compare two controlled examples. Give one a fixed value and let the other accept it from outside. Keep the rest of the program and its settings the same.
+Compare two isolated programs. One uses a fixed value and the other accepts input from outside. A deterministic rule predicts which value can reach a sensitive operation.
 
-An authorized adversarial test could check each prediction independently. If the two checks disagree, the useful result is the smallest example that reproduces the disagreement.
+A separate test could challenge the prediction. If the checks disagree, retain a minimal example and stop at the agreed boundary.

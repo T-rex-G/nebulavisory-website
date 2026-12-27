@@ -42,48 +42,14 @@ export function story() {
   const intro = gsap
     .timeline({ paused: true })
     .fromTo(
-      '.instrument .vernier',
-      { rotation: 0 },
-      { rotation: 42, ease: 'none', duration: 1, immediateRender: false },
-      0,
-    )
-    .fromTo(
-      '.instrument .lens',
+      '.lens',
       { scale: 1 },
-      { scale: 1.18, duration: 1, ease: 'power1.in', immediateRender: false },
+      { scale: 1.085, duration: 1, ease: 'power1.in', immediateRender: false },
       0,
     )
-    .fromTo(
-      '.instrument .glass',
-      { opacity: 1 },
-      { opacity: 0.38, duration: 0.65, ease: 'power1.in', immediateRender: false },
-      0,
-    )
-    .fromTo(
-      '.instrument .handoff',
-      { opacity: 0, scale: 0.58, rotation: -42 },
-      {
-        opacity: 1,
-        rotation: 0,
-        scale: 1.2,
-        duration: 0.76,
-        ease: 'power1.out',
-        immediateRender: false,
-      },
-      0.04,
-    )
-    .fromTo(
-      '.instrument .optics',
-      { opacity: 1 },
-      { opacity: 0.24, duration: 0.6, ease: 'power1.in', immediateRender: false },
-      0.4,
-    )
-    .fromTo(
-      question,
-      { opacity: 0.73, yPercent: 18 },
-      { opacity: 1, yPercent: 0, duration: 0.45, immediateRender: false, ease: 'power1.out' },
-      0.55,
-    );
+    .fromTo('.inner', { opacity: 1 }, { opacity: 0, duration: 0.65, immediateRender: false }, 0)
+    .fromTo('.dial', { opacity: 1 }, { opacity: 0.15, duration: 0.76, immediateRender: false }, 0)
+    .fromTo('.cursor', { opacity: 1 }, { opacity: 0, duration: 0.66, immediateRender: false }, 0);
   const motion = chapters.map((chapter) =>
     gsap.fromTo(
       chapter.querySelector('.chapter-copy'),
@@ -133,9 +99,15 @@ export function story() {
       return;
     }
     if (!renderer) {
-      renderer = field(canvas, rasterWidth());
+      try {
+        renderer = field(canvas, rasterWidth());
+      } catch {
+        lost = true;
+        setState(preferenceOn, blocked);
+        return;
+      }
     }
-    // Once a visitor has left the opening, engrave the first plate just ahead
+    // Once a visitor has left the opening, prepare the scene just ahead
     // of the viewport. No stage draw until the stage itself enters.
     if (bounds.top >= innerHeight) {
       renderer.prepare();
@@ -169,7 +141,7 @@ export function story() {
     const entry = smooth(clamp(bounds.top / (innerHeight * 0.61)));
     const pose = idx + smooth(clamp((place - idx - 0.17) / 0.66)) - entry;
     const steps = mobile ? 62 : navigator.hardwareConcurrency <= 4 ? 78 : 120;
-    // Only the evidence plate has a moving marker. Hold the other poses still.
+    // Only the evidence path carries a moving pulse. Hold the other poses still.
     const travel = smooth(clamp(0.5 + ((center - positions[1]) / boxes[1].height) * 1.65));
     const sample = Math.round((pose + 1) * steps) * 1000 + Math.round(travel * steps);
     if (sample === lastPose) return;
@@ -192,9 +164,16 @@ export function story() {
     if (!attached && pause) return;
     if (!attached) attach();
     preferenceOn = preference;
-    const run = preference && !lost && !compact.matches && !!canvas.getContext('2d');
+    const run =
+      preference &&
+      !lost &&
+      !compact.matches &&
+      !!document.createElement('canvas').getContext('2d');
     blocked = pause;
-    if (!run || pause) cancel();
+    if (!run || pause) {
+      cancel();
+      lastPose = -1;
+    }
     if (enabled !== run || !root.matches('.story-on,.static-story')) {
       enabled = run;
       root.classList.toggle('story-on', enabled);
@@ -204,20 +183,21 @@ export function story() {
       } else {
         window.removeEventListener('scroll', schedule);
         release();
-        intro.progress(1);
+        intro.progress(0);
         lastLead = -1;
-        gsap.set([question, '.instrument .vernier', '.instrument .lens'], {
+        gsap.set([question, '.lens'], {
           clearProps: 'transform,opacity',
         });
-        gsap.set('.instrument .optics,.instrument .glass', { clearProps: 'opacity' });
-        gsap.set('.handoff', { clearProps: 'opacity,transform' });
+        gsap.set('.cursor,.inner,.dial', { clearProps: 'opacity' });
+
         motion.forEach((t) => t.progress(1));
       }
     }
     schedule();
   };
   function contextChange(event: Event) {
-    lost = event.type === 'contextlost';
+    lost = event.type.endsWith('contextlost');
+    if (lost) event.preventDefault();
     setState(preferenceOn, blocked);
   }
   const studies = new IntersectionObserver(
@@ -235,7 +215,9 @@ export function story() {
     attached = true;
     document.querySelectorAll('.study:not(.ready)').forEach((el) => studies.observe(el));
     canvas?.addEventListener('contextlost', contextChange);
+    canvas?.addEventListener('webglcontextlost', contextChange);
     canvas?.addEventListener('contextrestored', contextChange);
+    canvas?.addEventListener('webglcontextrestored', contextChange);
     window.addEventListener('resize', resize);
     compact.addEventListener('change', resize);
     portrait.addEventListener('change', resize);
@@ -248,7 +230,9 @@ export function story() {
     release();
     studies.disconnect();
     canvas?.removeEventListener('contextlost', contextChange);
+    canvas?.removeEventListener('webglcontextlost', contextChange);
     canvas?.removeEventListener('contextrestored', contextChange);
+    canvas?.removeEventListener('webglcontextrestored', contextChange);
     window.removeEventListener('resize', resize);
     compact.removeEventListener('change', resize);
     portrait.removeEventListener('change', resize);
