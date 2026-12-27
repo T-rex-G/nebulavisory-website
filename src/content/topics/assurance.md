@@ -2,7 +2,7 @@
 title: Assurance & recovery
 figure: 4
 kind: Research interest
-caption: Comparing permissions before and after recovery reveals an earlier grant that returned.
+caption: Each column is one permission. A restored grant fills the gap in the middle of the owner’s policy.
 summary: A restored service may respond normally while granting access to a former team member. Our interest is in how to recognize and contain such changes before broad access resumes.
 question: Which assumptions need a fresh check?
 ---

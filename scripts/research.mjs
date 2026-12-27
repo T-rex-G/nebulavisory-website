@@ -1,7 +1,7 @@
 // Project-authored mathematical plates. Run from the root with the locked Sharp build.
 // Only the responsive raster renditions are sent to a reader.
 import sharp from 'sharp';
-const { sin, cos, PI, exp } = Math;
+const { sin, cos, PI } = Math;
 const point = (x, y) => x.toFixed(2) + ' ' + y.toFixed(2);
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i, i / (n - 1))).join('');
 const ink = '#080808',
@@ -11,72 +11,47 @@ const line = (d, weight = 1, color = ink, alpha = 1, dash = '') =>
 const curve = (n, fn) => 'M' + repeat(n, (_, t) => fn(t) + ' ');
 const dot = (x, y, r, fill = orange) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
 
-// Technology. Branches of different widths converge on the same three observations.
-function branches() {
-  const path = (t, v) => {
-    const w = (v - 0.5) * 2;
-    const a = t * PI * 2;
-    const x = 40 + 1120 * t + w * 54 * sin(a * 2 + 0.4);
-    const y =
-      410 -
-      140 * sin(a - 0.45) +
-      w * 145 * cos(a + 0.38) +
-      116 * sin(a * 1.65 + w * 1.1) * cos(a * 0.63 + w) +
-      55 * sin(a * 2.1 + w * 3);
-    return [x, 0.94 * y + 10];
-  };
-  let svg = repeat(15, (_, u) =>
-    repeat(7, (_, i) =>
-      line(
-        curve(213, (t) => point(...path(t, u + 0.034 * i))),
-        1.56,
-        ink,
-        0.6 + 0.26 * sin(u * PI) ** 2,
-      ),
-    ),
+// The source, shared formatter and both outputs are anchors. The thin
+// family of strands is a bundle, not a measured count of requests.
+function terminal(x, y, hot = false, r = 19) {
+  return (
+    dot(x, y, r + 7, 'white') + dot(x, y, r, hot ? orange : ink) + dot(x, y, r * 0.46, 'white')
   );
-  for (const v of [0.1, 0.48, 0.84]) {
-    svg += line(
-      curve(176, (t) => point(...path(t, v))),
-      5,
-      orange,
-    );
-    for (const t of [0.18, 0.5, 0.78]) svg += dot(...path(t, v), 9);
+}
+function branches() {
+  let svg = '';
+  const path = (v, choice) => {
+    const end = 400 + choice * 205;
+    return `M96 400 C245 ${400 + v * 365} 407 ${135 + v * 82} 565 400 C704 ${570 + v * 170} 875 ${end + v * 242} 1104 ${end}`;
+  };
+  for (const choice of [-1, 1]) {
+    svg += repeat(80, (i, t) => line(path(2 * t - 1, choice), i % 7 === 0 ? 3.2 : 1.4, ink, 0.78));
   }
-  return svg;
+  // A single value follows a call into the public formatter.
+  const tracked = path(-0.12, -1);
+  return (
+    svg +
+    line(tracked, 15, 'white') +
+    line(tracked, 8, orange) +
+    terminal(96, 400, true) +
+    terminal(565, 400, true, 23) +
+    terminal(1104, 195, true) +
+    terminal(1104, 605)
+  );
 }
 
-// A light interpretation of Current's signal boundary. One half-twist
-// joins the two opposite edges of the band.
-function fold() {
-  const foldPoint = (u, v) => {
-    const a = u * 2 * PI;
-    const b = v - 0.5;
-    const radius = 313 + b * 308 * cos(a * 0.5 + 0.65) + 52 * cos(3 * a + 0.8);
-    const wave = sin(a * 2 - 0.7) * 85 + 268 * b * sin(a * 0.5 + 0.65);
-    const x = 616 + 1.08 * radius * cos(a) + 0.8 * wave;
-    const y = 400 + 0.7 * radius * sin(a) + 0.85 * wave - 49 * cos(a);
-    return point(x, 0.91 * y + 29);
-  };
-  return (
-    repeat(11, (_, v) =>
-      repeat(7, (_, f) =>
-        line(
-          curve(286, (t) => foldPoint(t, v * 0.94 + f * 0.057)),
-          1.95,
-          ink,
-          0.9,
-        ),
-      ),
-    ) +
-    repeat(2, (_, v) =>
-      line(
-        curve(428, (t) => foldPoint(t, 0.14 + 0.72 * v)),
-        6,
-        orange,
-      ),
-    )
-  );
+// Two actors follow separate paths into the same decoy. The matching
+// endpoint is the only shared observation and cannot establish intent.
+function observation() {
+  let svg = '';
+  for (const reverse of [false, true]) {
+    const path = (t) => `M118 400 C118 ${55 + 255 * t} 699 ${43 + 440 * t} 600 400`;
+    const bundle = repeat(118, (i, v) =>
+      line(path(v), i % 7 === 0 ? 3.2 : 1.4, ink, 0.56 + 0.37 * v),
+    );
+    svg += `<g transform="${reverse ? 'rotate(180 600 400)' : ''}">${bundle}${line(path(0.45), 13, 'white')}${line(path(0.45), 7, orange)}${terminal(118, 400)}</g>`;
+  }
+  return svg + terminal(600, 400, true, 31);
 }
 
 // Control and variant share an input. A single alternative diverges from the control.
@@ -139,16 +114,28 @@ function scope() {
   return svg + line('M670 49V188M670 286V752', 9, orange) + dot(646, 563, 16);
 }
 
-// Two offset ledger impressions. One of the grants survives restoration.
+// Two permission lists in the same order. Only the middle grant differs.
+// Outline means absent, hatching means permitted. No measured quantities.
 function restore() {
-  const track = (y, active) =>
-    repeat(64, (i, v) => {
-      const lift = i > 36 && i < 43 && active ? 1 : 0;
-      const start = y - 104 - 56 * sin(16 * v) - 115 * exp(-((v - 0.32) ** 2) / 0.002);
-      const h = lift ? y - 243 : start;
-      return line(`M${83 + i * 16} ${h}V${y}`, 6 + (i % 5) * 1.6, lift ? orange : ink);
-    });
-  return track(341, false) + track(712, true) + line('M71 390H1122', 1.5, ink, 0.65, '6 8');
+  let svg = '';
+  for (const y of [130, 490]) {
+    for (let i = 0; i < 7; i++) {
+      const x = 88 + i * 150,
+        width = 120;
+      const returned = i === 3 && y === 490;
+      const grant = returned || [0, 1, 4, 6].includes(i);
+      const color = returned ? orange : ink;
+      svg += line(
+        `M${x} ${y} h${width}v176h-${width}z`,
+        3,
+        color,
+        grant ? 1 : 0.6,
+        grant ? '' : '12 7',
+      );
+      if (grant) svg += repeat(18, (_, t) => line(`M${x + 6 + 108 * t} ${y + 6} v164`, 3.5, color));
+    }
+  }
+  return svg + line('M598 320V472M580 453L598 472L616 453', 7, orange);
 }
 
 async function encode(content, outputs) {
@@ -162,7 +149,7 @@ async function encode(content, outputs) {
       .toFile('public/art/' + name + '.webp');
 }
 for (const [name, render] of [
-  ['research', fold],
+  ['research', observation],
   ['technology', branches],
 ])
   await encode(render(), [

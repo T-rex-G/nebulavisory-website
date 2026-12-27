@@ -665,8 +665,8 @@ footer .closing {
   height: 100%;
   width: 100%;
   object-fit: cover;
-  object-position: 50% 24%;
-  opacity: 0.32;
+  object-position: 50% 50%;
+  opacity: 0.24;
   z-index: -1;
   mask-image: linear-gradient(transparent, black 32%, black 68%, transparent);
 }
@@ -675,7 +675,7 @@ footer .closing {
     transition: transform 1s cubic-bezier(0.22, 0.65, 0.25, 1);
   }
   .closing:has(.join:is(:hover, :focus-visible)) img {
-    transform: scale(1.09) rotate(-3deg);
+    transform: scale(1.09);
   }
 }
 footer h2 {

@@ -1,4 +1,5 @@
 ---
+import PathStudy from '../components/PathStudy.astro';
 import { getCollection, render } from 'astro:content';
 import { eligible } from '../publication';
 import { orderedTopics } from '../topics';
@@ -30,10 +31,7 @@ const number = (figure: number) => String(figure).padStart(2, '0');
           assumptions, defend against changing threats and recover under human control.
         </p>
       </div>
-      <picture>
-        <source media="(max-width: 740px)" srcset="/art/research-small.webp" />
-        <img src="/art/research.webp" width="1200" height="800" alt="" fetchpriority="high" />
-      </picture>
+      <PathStudy cover="research" />
       <nav aria-label="Research interests">
         {topics.map(({ id, data }) => (
           <a href={'#' + id}>
@@ -127,15 +125,6 @@ const number = (figure: number) => String(figure).padStart(2, '0');
   .introduction p.lead {
     max-width: 26em;
     color: #303030;
-  }
-  picture {
-    display: block;
-    margin: 0 auto;
-    width: min(100%, 48vw, 80svh);
-    mix-blend-mode: multiply;
-  }
-  picture img {
-    width: 100%;
   }
   .index nav {
     grid-column: 1/-1;
@@ -333,13 +322,6 @@ const number = (figure: number) => String(figure).padStart(2, '0');
     .introduction p.lead {
       font-size: clamp(1.06rem, 4.6vw, 1.36rem);
     }
-    picture {
-      width: min(86%, 410px);
-      margin: 10px auto 0;
-      position: relative;
-      left: 50%;
-      translate: -50% 0;
-    }
     .index nav {
       grid-template-columns: 1fr;
       margin-top: 18px;
@@ -372,17 +354,6 @@ const number = (figure: number) => String(figure).padStart(2, '0');
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .index picture img {
-      animation: fit-loop 1.35s cubic-bezier(0.2, 0.72, 0.24, 1);
-    }
-    @keyframes fit-loop {
-      from {
-        transform: rotate(-14deg) scale(0.86);
-        opacity: 0.74;
-      }
-    }
-  }
   @media (min-width: 741px) {
     .essay {
       align-self: center;

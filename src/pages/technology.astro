@@ -1,4 +1,5 @@
 ---
+import PathStudy from '../components/PathStudy.astro';
 import Shell from '../layouts/Shell.astro';
 import Decision from '../components/Decision.astro';
 import Systems from '../components/Systems.astro';
@@ -56,10 +57,7 @@ const principles = [
           Explore application areas <Arrow />
         </a>
       </div>
-      <picture>
-        <source media="(max-width: 740px)" srcset="/art/technology-small.webp" />
-        <img src="/art/technology.webp" width="1200" height="800" fetchpriority="high" alt="" />
-      </picture>
+      <PathStudy cover="technology" />
     </div>
     <section id="principles" class="inset">
       <div class="rail">
@@ -225,16 +223,6 @@ const principles = [
   .tech-page .jump:hover :global(svg) {
     transform: translateX(5px);
   }
-  picture {
-    display: block;
-    margin-inline: -2.5vw -5vw;
-    mix-blend-mode: multiply;
-    mask-image: linear-gradient(90deg, transparent 2%, black 11% 90%, transparent 98%);
-  }
-  img {
-    width: 100%;
-    height: auto;
-  }
   .rail {
     border-block: 1px solid #aaa;
     padding-block: 18px;
@@ -318,17 +306,6 @@ const principles = [
     margin-top: 22px;
     color: #ccc;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .tech img {
-      animation: unfold 1.45s cubic-bezier(0.15, 0.66, 0.14, 1);
-    }
-    @keyframes unfold {
-      from {
-        transform: translateX(4%) scaleY(0.65);
-        opacity: 0.67;
-      }
-    }
-  }
   @media (max-width: 1000px) {
     .methods {
       gap: 3vw;
@@ -362,14 +339,6 @@ const principles = [
     }
     .cover .jump {
       margin-top: 18px;
-    }
-    picture {
-      margin: 24px auto 0;
-      width: min(118%, 560px);
-      position: relative;
-      left: 50%;
-      translate: -50% 0;
-      margin-inline: 0;
     }
     .methods > div {
       display: grid;

@@ -11,15 +11,23 @@ const { figure, thumbnail = false, caption } = Astro.props;
   <img class="etching" width="180" height="120" src={'/art/strip-' + figure + '.webp'} alt="" />
 ) : (
   <figure class="model">
-    <img
-      width="720"
-      height="480"
-      fetchpriority="low"
-      loading="lazy"
-      decoding="async"
-      src={'/art/section-' + figure + '.webp'}
-      alt=""
-    />
+    <div class="drawing">
+      {figure === 4 && (
+        <div class="key" aria-hidden="true">
+          <b>Owner policy</b>
+          <b>After restore</b>
+        </div>
+      )}
+      <img
+        width="720"
+        height="480"
+        fetchpriority="low"
+        loading="lazy"
+        decoding="async"
+        src={'/art/section-' + figure + '.webp'}
+        alt=""
+      />
+    </div>
     <figcaption>
       <span>Illustration {String(figure).padStart(2, '0')}</span>
       {caption}
@@ -27,6 +35,20 @@ const { figure, thumbnail = false, caption } = Astro.props;
   </figure>
 )}
 <style>
+  .drawing {
+    position: relative;
+  }
+  .key b {
+    position: absolute;
+    top: 4%;
+    left: 7%;
+    font: var(--micro);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .key b + b {
+    top: 49%;
+  }
   .etching {
     width: 100%;
     mix-blend-mode: multiply;

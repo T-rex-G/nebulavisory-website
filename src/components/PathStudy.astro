@@ -1,0 +1,138 @@
+---
+interface Props {
+  cover: 'technology' | 'research';
+}
+const { cover } = Astro.props;
+const code = cover === 'technology';
+const keys = code ? ['Note', 'Format', 'Report', 'Archive'] : ['Inventory', 'Decoy', 'Agent'];
+---
+
+<figure class="path-study">
+  <div>
+    <picture>
+      <source media="(max-width:740px)" srcset={'/art/' + cover + '-small.webp'} />
+      <img width="1200" height="800" fetchpriority="high" src={'/art/' + cover + '.webp'} alt="" />
+    </picture>
+    {keys.map((text) => (
+      <span aria-hidden="true" class={text.toLowerCase()}>
+        {text}
+      </span>
+    ))}
+  </div>
+  <figcaption>
+    <b>Example</b>
+    {code
+      ? 'A shared formatter passes a private note to the report. The archive path is untested.'
+      : 'A routine inventory job and an unknown agent both reach a decoy. Either could trigger the same alert.'}
+  </figcaption>
+</figure>
+<style>
+  .path-study {
+    width: 100%;
+    max-width: 830px;
+    margin: auto;
+    color: #191919;
+  }
+  .path-study div {
+    position: relative;
+    isolation: isolate;
+    background: var(--paper-ground);
+  }
+  picture,
+  img {
+    display: block;
+    width: 100%;
+    mix-blend-mode: multiply;
+  }
+  span,
+  b {
+    font: var(--micro);
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+  }
+  span {
+    position: absolute;
+    translate: -50% -50%;
+    background: var(--paper-ground);
+    padding: 4px;
+  }
+  .note {
+    top: 61%;
+    left: 8%;
+  }
+  .format {
+    top: 64%;
+    left: 47%;
+  }
+  .report {
+    top: 14%;
+    left: 91%;
+  }
+  .archive {
+    top: 86%;
+    left: 90%;
+  }
+  .inventory {
+    left: 11%;
+    top: 60%;
+  }
+  .agent {
+    left: 90%;
+    top: 40%;
+  }
+  .decoy {
+    top: 12%;
+    left: 50%;
+  }
+  .decoy:after {
+    content: '';
+    position: absolute;
+    top: 98%;
+    left: 50%;
+    height: clamp(34px, 6.2vw, 125px);
+    width: 1px;
+    background: currentColor;
+  }
+  figcaption {
+    display: grid;
+    align-items: baseline;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    border-top: 1px solid #17171755;
+    color: #3a3a3a;
+    font-size: clamp(15px, 1.09vw, 20px);
+    line-height: 1.4;
+    padding-top: 14px;
+  }
+  @media (max-width: 760px) {
+    .path-study {
+      width: 100%;
+      max-width: 490px;
+      margin: 20px auto 30px;
+    }
+    .decoy:after {
+      height: 11vw;
+    }
+    span {
+      font-size: 10px;
+    }
+    figcaption {
+      font-size: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    picture {
+      animation: evidence 1.18s cubic-bezier(0.17, 0.66, 0.22, 1);
+    }
+    @keyframes evidence {
+      from {
+        clip-path: inset(0 36% 0 0);
+        opacity: 0.76;
+      }
+      to {
+        clip-path: inset(0);
+        opacity: 1;
+      }
+    }
+  }
+</style>

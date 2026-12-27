@@ -472,7 +472,7 @@
     grid-template-columns: 1fr;
     gap: 38px;
   }
-  .inquiry .fold {
+  .inquiry .permission {
     width: min(100%, 450px);
     margin: auto;
   }

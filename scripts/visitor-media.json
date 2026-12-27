@@ -3,10 +3,6 @@
     "bytes": 103620,
     "sha256": "562e5886c61e79da02de1da057846bf5b50ee147e542e641765b1578c7fa4e59"
   },
-  "art/current.webp": {
-    "bytes": 133502,
-    "sha256": "d77c29ad3a1955e66782c34805814f7f0482caa1bcc5d37dd18d92fbe1646f78"
-  },
   "art/hand-small.webp": {
     "bytes": 26660,
     "sha256": "d47eb93850678c52bb20bbe7cfd1320ca01b0e88cd59cd7a58165f6f0adece83"
@@ -24,12 +20,12 @@
     "sha256": "c22c778a90690aa3fbb805b49da06300162c5df8d842d5afaf4869fbecd1c8e3"
   },
   "art/research-small.webp": {
-    "bytes": 61776,
-    "sha256": "604fc5a6ff5975f971e9bb2fe63381c27e07eee7be1f0e6203efbb2b0f412cbf"
+    "bytes": 20948,
+    "sha256": "8aca96f68b7b0e40e984a69616691e1de2ca6f6d80520f680936669df7403df5"
   },
   "art/research.webp": {
-    "bytes": 191094,
-    "sha256": "c7b4d94ee6b108d09a577c4c8b044885dac59c4b8b747f3ff65ef44995c9c16e"
+    "bytes": 77382,
+    "sha256": "6c86aac7432c9f61cdb0e7122b407c44bd802be76c51ca344f8c9df70f9fcc0a"
   },
   "art/section-1.webp": {
     "bytes": 18142,
@@ -44,8 +40,8 @@
     "sha256": "aea2426c85dcc32dd2a2e7209195496feb2ed40f35833b0cd56ef6042b00a10d"
   },
   "art/section-4.webp": {
-    "bytes": 6906,
-    "sha256": "99b850d347fb729258b95ac74363702fb7d95bef4523fe5452a6b63ae133029b"
+    "bytes": 8420,
+    "sha256": "a24a8b9252a69a4aa0481d9694b9e72e569968477f94df0a078b1dc3c69a35ed"
   },
   "art/strip-1.webp": {
     "bytes": 2020,
@@ -60,8 +56,8 @@
     "sha256": "c4ecb88f15f03a169d5b2b485426e0f6375696f8a5cfdfea9ee6b9f34ec850fc"
   },
   "art/strip-4.webp": {
-    "bytes": 2086,
-    "sha256": "bf6c9087b336d3d0e3663f88172e65e8127e34d4e3dc50bf710a3e576aaedbd9"
+    "bytes": 1300,
+    "sha256": "71de4dc9a16aba443ed6f4d9ee90fc3fe7018e68b8e1fdebce365270a1af9289"
   },
   "art/study-0-small.webp": {
     "bytes": 64560,
@@ -96,12 +92,12 @@
     "sha256": "e7823572f798eed3fecd35968a956762921adf46b81568b59650608a4062d85f"
   },
   "art/technology-small.webp": {
-    "bytes": 42588,
-    "sha256": "5d63ea9b937e41f241b1302d18374fb15232c209f45b7d9a7f71c7ce2336528a"
+    "bytes": 42386,
+    "sha256": "a72523de15698ed8a317c7a87e878477455f6392aa8e193c1c5c54774f80ac26"
   },
   "art/technology.webp": {
-    "bytes": 128780,
-    "sha256": "dc89a01a5588398cd6ee8a99af53e10313ee39e393d81f262ca6728b5abb003b"
+    "bytes": 149898,
+    "sha256": "1fd0d45fb57f95d6b830435b4e81aeed1bb12cd84843471c889dd1158c8499f2"
   },
   "share.jpg": {
     "bytes": 136004,
