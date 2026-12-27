@@ -18,7 +18,21 @@ async function company(page: Page) {
 test('arrows rotate the closed sphere and each exposed layer has an exclusive selection', async ({
   page,
 }) => {
-  const { sphere, pixels } = await company(page);
+  const { sphere, canvas, pixels } = await company(page);
+  // Verify the projected shell, split and connecting material independently
+  // of text state and image hashes. A resized empty canvas has a new hash.
+  const coverage = () =>
+    canvas.evaluate((el: HTMLCanvasElement) => {
+      const { width, height } = el;
+      const rgba = el.getContext('2d')!.getImageData(0, 0, width, height).data;
+      const bands = [0, 0, 0, 0, 0];
+      for (let i = 0; i < rgba.length; i += 4) {
+        const band = Math.floor((((i / 4) % width) * 5) / width);
+        if (rgba[i] > 180 && rgba[i + 3] > 80) bands[band]++;
+      }
+      return bands.map((points) => points > 500);
+    });
+  await expect.poll(coverage).toEqual([false, true, true, true, false]);
   const key = page.locator('#core-key');
   const intro = page.locator('.introduction p').first();
   await expect(intro).toBeVisible();
@@ -33,6 +47,7 @@ test('arrows rotate the closed sphere and each exposed layer has an exclusive se
   await sphere.click();
   await expect(sphere).toHaveAttribute('aria-pressed', 'true');
   await expect(key).toBeVisible();
+  await expect.poll(coverage).toEqual([true, true, true, true, true]);
   const layers = page.locator('.layers button');
   const active = page.locator('.layers button[aria-pressed="true"]');
   await expect(layers).toHaveCount(4);
@@ -48,6 +63,7 @@ test('arrows rotate the closed sphere and each exposed layer has an exclusive se
   await page.locator('.toggle-core').click();
   await expect(sphere).toHaveAttribute('aria-pressed', 'false');
   await expect(key).toBeHidden();
+  await expect.poll(coverage).toEqual([false, true, true, true, false]);
   await expect(intro).toBeVisible();
 });
 

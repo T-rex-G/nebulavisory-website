@@ -90,10 +90,10 @@ test('keyboard controls motion and reaches the four security story chapters', as
   await expect(page).toHaveURL(/#research$/);
   await expect(page.locator('#question')).toBeInViewport();
   await expect(page.locator('#story .chapter h3')).toHaveText([
-    'Locate the change',
-    'Test the connection',
-    'Hold for review',
-    'Check the new release',
+    'Follow the data',
+    'Test the path',
+    'Keep control',
+    'Check again',
   ]);
   for (const topic of ['adversarial', 'defense', 'autonomy', 'assurance']) {
     await expect(page.locator('#' + topic + ' .topic-link')).toHaveAttribute(
@@ -310,7 +310,7 @@ test('metadata agrees with the visible identity and preview boundaries', async (
   for (const s of ['[property="og:description"]', '[name="twitter:description"]'])
     await expect(page.locator('meta' + s)).toHaveAttribute('content', text!);
   await expect(page.locator('#overview p')).toHaveText(
-    'Building intelligent systems to trace risk from code to release. Our first focus is Code Security.',
+    'Engineering intelligent cybersecurity systems to uncover hidden exposures and strengthen digital defenses.',
   );
   await expect(page.locator('#question')).not.toContainText('AI agents can act on both sides');
   await expect(page.locator('.optics')).toHaveAttribute('aria-hidden', 'true');

@@ -11,17 +11,17 @@ test.describe('Company cutaway', () => {
     const image = globe.locator('canvas');
     const bytes = () => image.evaluate((el) => (el as HTMLCanvasElement).toDataURL());
     await globe.tap();
-    const layers = ['Evidence', 'Inference', 'Verification', 'Authority'];
+    const layers = ['Context', 'Inquiry', 'Checks', 'Authority'];
     for (const index of [3, 1, 0, 2]) {
       if (index === 0) await page.setViewportSize({ width: 844, height: 390 });
       await globe.scrollIntoViewIfNeeded();
       const box = (await globe.boundingBox())!;
       const before = await bytes();
-      // Probe the core, branches, paired arcs and outer boundary. Each is
+      // Probe the central braid, split, cross-checks and outer shell. Each is
       // still reachable after a viewport change, independently of the buttons.
       await page.touchscreen.tap(
-        box.x + box.width * [0.5, 0.675, 0.78, 0.9][index],
-        box.y + box.height * 0.48,
+        box.x + box.width * [0.51, 0.51, 0.417, 0.16][index],
+        box.y + box.height * [0.5, 0.333, 0.292, 0.57][index],
       );
       await expect(globe).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.layers button[aria-pressed=true]')).toContainText(layers[index]);
@@ -79,23 +79,40 @@ test('opening from a scrolled portrait tablet keeps the sphere and reading toget
   await expect(globe).toBeInViewport({ ratio: 0.99 });
 });
 
-test('inspection follows the radius even when the cutaway turns', async ({ page }) => {
+test('inspection follows the projected relationship even when the cutaway turns', async ({
+  page,
+}) => {
   await page.goto('/company/');
   const globe = page.locator('.boundary');
   await globe.press('Enter');
   await globe.press('ArrowLeft');
   await globe.scrollIntoViewIfNeeded();
   const box = (await globe.boundingBox())!;
-  for (const [index, y] of [
-    [3, 0.09],
-    [2, 0.205],
-    [1, 0.67],
-    [0, 0.5],
+  for (const [index, x, y] of [
+    [3, 0.8, 0.4],
+    [2, 0.55, 0.278],
+    [1, 0.55, 0.625],
+    [0, 0.51, 0.458],
   ]) {
-    await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * y);
+    await page.mouse.click(box.x + box.width * x, box.y + box.height * y);
     await expect(page.locator('.layers button').nth(index)).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.reading p:visible')).toHaveCount(1);
   }
   await page.locator('.toggle-core').press('Enter');
   await expect(page.locator('#core-key')).toBeHidden();
+});
+
+test.describe('Still illustration', () => {
+  test.use({ javaScriptEnabled: false });
+  test('all relationships are readable without Canvas or script', async ({ page }) => {
+    await page.goto('/company/');
+    await expect(page.locator('.still')).toBeVisible();
+    await expect(page.locator('.boundary:visible, .sphere-controls:visible')).toHaveCount(0);
+    const guide = page.locator('.explorer details');
+    await guide.locator('summary').press('Enter');
+    await expect(guide.locator('li:visible')).toHaveCount(4);
+    for (const name of ['Context', 'Inquiry', 'Checks', 'Authority']) {
+      await expect(guide).toContainText(name);
+    }
+  });
 });

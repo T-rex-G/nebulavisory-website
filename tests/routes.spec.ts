@@ -114,7 +114,7 @@ test('direct visits preserve headers, links, closed status and local-only resour
     if (route !== '/404.html')
       expect(
         await page
-          .locator('.bar a[aria-current="page"]')
+          .locator((route === '/early-access/' ? 'footer' : '.bar') + ' a[aria-current="page"]')
           .evaluateAll((items) => items.map((i) => i.getAttribute('href'))),
         route,
       ).toContain(route);
@@ -218,12 +218,21 @@ test('touch and keyboard menu pauses optics, dismisses, returns focus and naviga
   if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await trigger.tap();
   else await trigger.click();
   await expect(menu.locator('a[href="/contact/"]')).toBeVisible();
-  const link = menu.locator('a[href="/early-access/"]');
+  await expect(menu.locator('a[href="/early-access/"]')).toHaveCount(0);
+  const link = menu.locator('a[href="/contact/"]');
   if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await link.tap();
   else await link.click();
+  await expect(page).toHaveURL(/\/contact\/$/);
+  await expect(menu).not.toHaveAttribute('open', '');
+  const closed = page.locator('footer a[href="/early-access/"]');
+  await expect(closed).toContainText('Closed');
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await closed.tap();
+  else await closed.click();
   await expect(page).toHaveURL(/\/early-access\/$/);
   await expect(page.locator('main')).toContainText(/early access\s*is not yet open/i);
   await expect(menu).not.toHaveAttribute('open', '');
+  await page.goBack();
+  await expect(page).toHaveURL(/\/contact\/$/);
   await page.goBack();
   await expect(menu).not.toHaveAttribute('open', '');
   await expect(page.locator('#overview')).toBeVisible();
@@ -255,8 +264,12 @@ test('motion-enabled menu navigation reaches every route without aborted transit
   await open(page, '/');
   const menu = page.locator('.bar details.menu');
   for (const path of [...routes.slice(1, -1), '/']) {
-    await menu.locator('summary').click();
-    await menu.locator('a[href="' + path + '"]').click();
+    if (path === '/early-access/') {
+      await page.locator('footer a[href="/early-access/"]').click();
+    } else {
+      await menu.locator('summary').click();
+      await menu.locator('a[href="' + path + '"]').click();
+    }
     await page.waitForURL((url) => url.pathname === path);
     await expect(menu).toHaveJSProperty('open', false);
     await expect(page.locator('main h1')).toBeVisible();
