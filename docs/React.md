@@ -1,5 +1,7 @@
 # Sphere controls · isolated island trial
 
+> Historical study from the [previous integrated checkpoint](https://github.com/T-rex-G/nebulavisory-website/tree/dc9c88bdc7741e0cd73b15c4994e78a9ab8cbedf/docs). See [Horizon](Brief.md), [graphics](Graphics.md) and [current controls](Controls.md) for the integrated implementation.
+
 **Keep native controls in v0.5.** A single selected layer plus a closed state fit one small controller. React made the pressed states and teardown easy to express, but pointer capture, projection and redraw still needed the same imperative code. Revisit islands if coordination across multiple components becomes a substantial part of the interaction.
 
 ## Earlier v0.5 experiment

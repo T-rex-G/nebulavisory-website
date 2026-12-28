@@ -1,53 +1,48 @@
-# Nebulavisory · phone review
+# Horizon on iPhone
 
-**See Beyond The Unseen**
-Cybersecurity Research & Engineering
+[Phone tour · 88 s](horizon/phone.mp4)  ·  [Desktop tour · 91 s](horizon/desktop.mp4)  ·  [Phone opening](horizon/phone-home.webp)  ·  [WebGL detail](horizon/field.mp4)
 
-[Complete tour · MP4](motion/phone.mp4) · [WebP](motion/phone.webp) · [Stills only](../README.md#opening-frames-and-full-pages) · [Before and after](../README.md#before-and-after)
+Tap a file and choose **Raw** if GitHub shows a file page. Safari may download MP4 files to Files. The stills and videos show a compiled preview. GitHub does not execute its controls.
 
-These are 390 × 844 Chromium touch captures. A GitHub file view can offer a download. Tap an image and choose **Raw** to view the WebP in Safari. GitHub displays the recordings without running the website. The clips repeat for review. The website’s motions settle.
+[Focus](horizon/iris.webp) · [Follow the case](horizon/change.webp) · [Inspect the core](horizon/sphere.webp)
 
-## Opening
+![The optical opening with Focus](horizon/iris.webp)
 
-[First screen](previews/phone-home.webp) · [Menu](previews/phone-menu.webp) · [Focus areas](comparisons/phone-environments.webp) · [Last invitation](previews/phone-close.webp)
+## Tour index
 
-![Focus reveals warm fibers and returns to silver](motion/iris.webp)
+Times are approximate elapsed seconds in the two uninterrupted browser captures. Only the initial blank time was trimmed. No retiming, overlays or audio.
 
-## Follow one release · 0:11
+| Scene | Phone | Desktop |
+| --- | ---: | ---: |
+| Home and optical focus | 0–5 | 0–5 |
+| Navigation and engineering focus | 6 | 6 |
+| Case file, four decisions and reverse scroll | 11 / 18 | 11 / 18 |
+| Research invitation and closing | 22 | 22 |
+| Technology, compare two builds, recovery | 28 / 33 / 38 | 27 / 32 / 39 |
+| Research and expanded method | 42 / 47 | 43 / 48 |
+| Company, drag, open, inspect, reassemble | 54 / 55 / 57 / 58 / 62 | 55 / 57 / 58 / 60 / 64 |
+| Trust and Contact | 68 / 75 | 71 / 78 |
+| Closed early access | 81 | 84 |
+| Missing route and reduced-motion return | 83 / 84 | 86 / 87 |
 
-[MP4 excerpt](comparisons/chapters.mp4) · [All four stills in context](previews/phone-home-full.webp) · [Compare the second scene](comparisons/phone-defense.webp)
+The tours use the lighter drawing path selected on this host. The [additional field clip](horizon/field.mp4) shows the other path in the same build. See [how selection works](Graphics.md).
 
-A code change reaches a release. One route is tested. The agent can read the result, but an owner must approve intervention. A later revision needs a fresh check.
+## Inspect at reading size
 
-![A source plate separates from a build, one route lights up, a hold intervenes and a new revision enters](comparisons/chapters.webp)
+| Destination | Phone | Larger screen |
+|---|---|---|
+| Home | [Opening](horizon/phone-home.webp) · [Menu](horizon/phone-menu.webp) · [Focus](horizon/phone-focus.webp) | [Tablet](horizon/tablet-home.webp) · [Desktop](horizon/desktop-home.webp) · [Focus](horizon/desktop-focus.webp) |
+| Case and invitation | [Still](horizon/phone-still.webp) · [Agent permissions](horizon/phone-fold.webp) | [Field](horizon/webgl.webp) · [Agent permissions](horizon/desktop-fold.webp) |
+| Technology | [Approach](horizon/phone-technology.webp) · [Example](horizon/phone-example.webp) | [Approach](horizon/desktop-technology.webp) · [Example](horizon/desktop-example.webp) |
+| Research | [Index](horizon/phone-research.webp) · [Method](horizon/phone-method.webp) | [Tablet](horizon/tablet-research.webp) · [Desktop](horizon/desktop-research.webp) · [Method](horizon/desktop-method.webp) |
+| Company | [Closed](horizon/phone-company.webp) · [Inspect](horizon/phone-inspection.webp) | [Closed](horizon/desktop-company.webp) · [Inspect](horizon/desktop-inspection.webp) |
+| Contact and policy | [Reporting](horizon/phone-trust.webp) · [Contact](horizon/phone-contact.webp) | [Footer](horizon/desktop-footer.webp) |
+| Status and recovery | [Closed](horizon/phone-early-access.webp) · [404](horizon/phone-lost.webp) · [Footer](horizon/phone-footer.webp) | [Sharing card](../public/share.jpg) |
 
-## Compare the builds · 0:28
+## Physical checks still needed
 
-[Web](previews/phone-map.webp) · [Worker](previews/phone-worker.webp) · [Restoring access](previews/phone-technology-active.webp) · [Research at 0:52](previews/phone-research-full.webp)
+Use an authorized local build in iPhone Safari. Check both orientations, the short screen with browser controls expanded, 200% text and pinch zoom. Confirm that the logo, action and Contact stay reachable. Open the menu, move focus and dismiss it. Scroll the case both ways and skip it. Rotate the sphere horizontally, scroll vertically over it, select a strand, reset and reassemble.
 
-Watch what happens when the visitor keeps **Validate** selected and switches builds. The Worker uses an earlier revision.
+Repeat with Reduce Motion, Low Power Mode and VoiceOver. Check reading order, control names and states, one description per figure, linked topic expansion and focus on return. Switch apps, return via history and check temperature and response on sustained use. Review the two email destinations without sending a message.
 
-![Changing build and question moves the lens and changes the scope of the evidence](motion/map.webp)
-
-## Inspect the sphere · 1:04
-
-[MP4](motion/company-phone.mp4) · [Reduced motion](motion/company-reduced.webp) · [No script](previews/company-static.webp) · [Open detail](previews/phone-company-layer.webp)
-
-The sign-in record is in the center. The outer ring represents who can act. Both the illustration and the named buttons select a layer.
-
-![Rotation, opening, selection, reassembly and return to the Company text](motion/company-phone.webp)
-
-## Decide what to do next
-
-[Trust · 1:22](previews/phone-trust-full.webp) · [Contact · 1:29](previews/phone-contact-full.webp) · [Closed access · 1:36](previews/phone-early-access-full.webp) · [404 · 1:41](previews/phone-404.webp)
-
-[Compare the three studies](Brief.md#three-working-studies) · [All recordings and timestamps](../README.md#browser-recordings) · [Qualification](Checks.md)
-
-## Open device checks
-
-On an iPhone 13 with Safari and an authorized local build, record iOS version, zoom, orientation and power mode. No physical phone or human assistive technology session is represented here.
-
-1. Load cold with the browser bars expanded, then collapse them. Check the tagline, initial focus, primary action, safe areas and chapter controls. Repeat in landscape, with large text and at 200% zoom.
-2. With VoiceOver, navigate by heading and link. Open and dismiss the menu. Follow a chapter direct link, go back, switch builds and confirm the new state is spoken. Use named controls to inspect all four layers. Find both contact addresses without sending email.
-3. Verify a vertical swipe scrolls, a horizontal drag rotates, a tap selects and a pinch zooms. Reverse mid-transition, background Safari, restore it and repeat with Reduce Motion and Low Power Mode.
-4. With a fixed brightness and starting charge, repeat the full tour for ten minutes. Compare an idle interval of the same duration. Record stutter, temperature warnings, energy impact and any memory reloads with device tools. Check that returning to an inactive tab does not restart settled motion.
+The captures use Chromium emulation. Physical Safari, assistive technology, thermals and real customer comprehension remain open.

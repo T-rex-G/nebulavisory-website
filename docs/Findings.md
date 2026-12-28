@@ -1,14 +1,17 @@
-# What changed for a visitor
+# What changed after Gate A
 
-The [reviewed site](https://github.com/T-rex-G/nebulavisory-website/tree/4f0e8de006155a5ac2757276239c652fecde5164) already had a recognizable Iris. Its early message left the reader to work out which security decision the company wanted to improve. The new opening names the starting point. The three links directly below it separate the first focus from future work and open the relevant part of Technology.
+The two relevant comparisons are different. The [previous integrated opening](https://github.com/T-rex-G/nebulavisory-website/blob/dc9c88bdc7741e0cd73b15c4994e78a9ab8cbedf/docs/previews/phone-home.webp) placed a full eye above a release-specific pitch. [The Horizon study](../studies/gate-a/review/horizon/phone.webp) solved the hierarchy. [This candidate](horizon/phone-home.webp) keeps its arc, adds reversible focus and playback, and makes the next two steps clear. The company leads. Code Security is the first focus.
 
-| Compare | Judgment from the rendered candidate |
-| --- | --- |
-| [Phone opening](comparisons/phone-hero.webp) and [focus areas](comparisons/phone-environments.webp) | The tagline still owns the opening. The next sentence gives an engineer a reason to continue. A closed registration link no longer occupies desktop primary navigation. |
-| [One tested route](comparisons/story-defense.webp) and [the hold](comparisons/story-autonomy.webp) | A single release stays in view while the viewer learns something new about it. The change of angle reveals the route. The striped plane makes a permission decision look different from an observation. The small inscriptions require the caption at phone size. |
-| [Technology](comparisons/technology.webp) and [Worker](previews/phone-worker.webp) | Keeping the same lens position while changing builds lets the visitor discover why a dependency warning alone can mislead. This is the strongest improvement in my review. |
-| [Research](comparisons/research.webp) and [agent question](comparisons/research-autonomy.webp) | The paper index gives the eye a break after the moving assembly. The physical studies suggest tests someone could design. The decoy illustration needs the text to clarify that intent is unknown. |
-| [Company](comparisons/phone-open.webp) | The branches now originate in one record. Selecting a band works at any rotation. The boundaries are easier to follow than separate floating objects, though it takes the example to explain the outer ring. |
-| [Trust](comparisons/trust.webp) and [Contact](comparisons/contact.webp) | Readers can go directly to disclosure or discuss a business problem. The site asks for minimal information and does not accept submissions. |
+| Decision | Evidence to inspect | Remaining question |
+|---|---|---|
+| Keep contact immediately reachable | [Phone menu](horizon/phone-menu.webp) and [desktop opening](horizon/desktop-home.webp) | Can a new visitor identify the first focus and route a sensitive issue without scrolling through the story? |
+| Explain authority and evidence with one fictional case | [History](https://github.com/T-rex-G/nebulavisory-website/blob/dc9c88bdc7741e0cd73b15c4994e78a9ab8cbedf/docs/comparisons/chapters.webp) · [Case animation](horizon/change.webp) · [Still](horizon/phone-still.webp) | Does the untested archive remain distinct from the confirmed report? Is the final path understood as an intention awaiting a fresh test? |
+| Bring the optical language into a light reading environment | [Note and formatter](horizon/phone-technology.webp) · [Decoy](horizon/phone-research.webp) · [Read and publish](horizon/phone-fold.webp) | The anonymous folded cover and decorative signal wave were removed. Do the labeled cases convey why a separate check matters? |
+| Keep the hand and sphere only on Company | [Gate A](../studies/gate-a/review/horizon/phone-company.webp) · [Closed](horizon/phone-company.webp) · [Opened](horizon/phone-inspection.webp) | Can the reviewer identify and select the connected regions by touch and by name? The existing hand master remains. The shadow and wrist edge are treated in the composition. |
+| Reserve the closing for a useful action | [Previous study](../studies/gate-a/review/horizon/phone-close.webp) · [Current directory](horizon/phone-footer.webp) | Does Contact stand out and does the footer communicate that early access is closed? |
 
-This is a heuristic critique. A separate editorial pass caught a deep-link problem. Entering at the second chapter skipped the example heading. Every chapter now visibly says “Example”. No independent customer, disability or comprehension study was conducted. The [review tasks](Brief.md#founder-review) and [device checklist](Phone.md#open-device-checks) remain open.
+## Gate B decision
+
+Founder and TREX should review the visual system, claims, distinction between proposed work and available products, and the cost of the two rendering tiers. Capture misunderstandings by route and timestamp. The result is a design and engineering judgment. There is no new-user study or conversion evidence.
+
+Keep launch separate. The [release checklist](Launch.md) covers legal identity, privacy and transfers, both inboxes, routing and recovery. Review the [rights register](Provenance.md), [governance proposals](../studies/gate-a/Audit.md), [supply chain](Controls.md) and [device checklist](Phone.md) before considering a release. No ownership, account, disclosure or protection policy was activated here.

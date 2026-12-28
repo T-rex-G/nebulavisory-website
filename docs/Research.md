@@ -1,5 +1,7 @@
 # From the first screen to a decision
 
+> Historical study from the [previous integrated checkpoint](https://github.com/T-rex-G/nebulavisory-website/tree/dc9c88bdc7741e0cd73b15c4994e78a9ab8cbedf/docs). See [Horizon](Brief.md), [graphics](Graphics.md) and [current controls](Controls.md) for the integrated implementation.
+
 24 December 2026 UTC · Public pages inspected in Linux Chromium 156 at 1320 × 830 and a 390 × 844 touch viewport. We compared the opening, roughly one, two and five screens down, sampled the first scroll position twice and tried visible menus. **Static** describes a separate phone load with scripting off. Each second link is a destination sampled at its opening. We blocked media streams and outgoing requests other than GET, HEAD and OPTIONS. Destination and repeat checks used software rendering with WebGL disabled. Consent notices were left alone. Frames and visible headings support the observations below. They do not establish exact timing, user behavior or product performance.
 
 ## Security buyers and builders

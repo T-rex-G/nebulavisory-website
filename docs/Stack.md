@@ -1,5 +1,7 @@
 # Build and runtime decisions
 
+> Historical study from the [previous integrated checkpoint](https://github.com/T-rex-G/nebulavisory-website/tree/dc9c88bdc7741e0cd73b15c4994e78a9ab8cbedf/docs). See [Horizon](Brief.md), [graphics](Graphics.md) and [current controls](Controls.md) for the integrated implementation.
+
 24 December 2026 UTC · Compared [the last review](https://github.com/T-rex-G/nebulavisory-website/commit/4f0e8de006155a5ac2757276239c652fecde5164) with isolated lockfiles. Checked published registry metadata, release notes, engines, declared licenses and integrity hashes. Reproduce with [.nvmrc](../.nvmrc), [manifest](../package.json) and [lockfile](../package-lock.json).
 
 | Choice | Evidence and trade-off |
