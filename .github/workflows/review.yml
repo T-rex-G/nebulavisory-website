@@ -3,18 +3,25 @@ name: Website candidate review
 on:
   push:
     branches:
+      - main
       - creative/corporate-v0.5
+  pull_request:
+    branches: [main, creative/corporate-v0.5]
 
 permissions:
   contents: read
 
 concurrency:
-  group: corporate-v05-review
+  group: static-checks-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   review:
-    if: github.repository == 'T-rex-G/nebulavisory-website' && github.event.repository.visibility == 'public'
+    if: >-
+      github.repository == 'T-rex-G/nebulavisory-website' &&
+      github.event.repository.visibility == 'public' &&
+      (github.event_name == 'push' ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.visibility == 'public'))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -31,12 +38,34 @@ jobs:
         run: |
           test "$(node -p 'process.versions.node')" = "$(cat .nvmrc)"
           test "$(npm -v)" = "$(node -p 'require("./package.json").engines.npm')"
+          node scripts/inventory.mjs
           npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check dependency advisories and generate the lock inventory
+        run: |
+          node scripts/advisories.mjs --test
+          node scripts/advisories.mjs --require-result
+          npm sbom --ignore-scripts --package-lock-only --sbom-format=cyclonedx > "$RUNNER_TEMP/current.cdx.json"
+          node scripts/inventory.mjs --sbom "$RUNNER_TEMP/current.cdx.json"
       - name: Check types, build static pages and verify preview isolation
         run: |
           npm run check
           ./node_modules/.bin/tsc --noEmit
           npm run build
+      - name: Compare two clean static builds on this runner
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree}
+          node --version
+          npm --version
+          sha256sum package-lock.json
+          digest() { find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > "$1"; }
+          digest "$RUNNER_TEMP/first"
+          mv dist "$RUNNER_TEMP/first-dist"
+          npm run build
+          digest "$RUNNER_TEMP/second"
+          cmp "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
+          sha256sum < "$RUNNER_TEMP/second"
+          node scripts/negative-controls.mjs
       - name: Install browser revisions selected by the lockfile
         run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - name: Check compiled pages in Chromium, Firefox and WebKit
