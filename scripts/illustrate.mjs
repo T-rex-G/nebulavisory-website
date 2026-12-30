@@ -2,7 +2,6 @@
 import {
   print,
   black,
-  orange,
   line,
   rect,
   text,

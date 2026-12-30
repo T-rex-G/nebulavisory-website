@@ -15,8 +15,6 @@ import {
   tag,
   sheet,
   file,
-  clip,
-  emboss,
   shadow,
 } from './print.mjs';
 
