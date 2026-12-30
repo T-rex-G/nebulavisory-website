@@ -136,17 +136,15 @@ export function story() {
       });
       active = nearest;
     }
-    // Brief clear holds around each text center. The marker travels along the revealed path.
+    // Brief clear holds around each text center. The same source sheet stays registered across all four proofs.
     const idx = Math.floor(place);
     const entry = smooth(clamp(bounds.top / (innerHeight * 0.61)));
     const pose = idx + smooth(clamp((place - idx - 0.17) / 0.66)) - entry;
     const steps = mobile ? 62 : navigator.hardwareConcurrency <= 4 ? 78 : 120;
-    // Only the evidence path carries a moving pulse. Hold the other poses still.
-    const travel = smooth(clamp(0.5 + ((center - positions[1]) / boxes[1].height) * 1.65));
-    const sample = Math.round((pose + 1) * steps) * 1000 + Math.round(travel * steps);
+    const sample = Math.round((pose + 1) * steps);
     if (sample === lastPose) return;
     lastPose = sample;
-    renderer.render(pose, travel);
+    renderer.render(pose);
   };
   function schedule() {
     if (!enabled || blocked || frame) return;

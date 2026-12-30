@@ -5,14 +5,11 @@ import Arrow from './Arrow.astro';
 <figure class="permission">
   <div class="diagram" aria-hidden="true">
     <img src="/art/section-3.webp" width="720" height="480" loading="lazy" alt="" />
-    <span class="allow">Read file</span>
-    <span class="accept">Allowed</span>
-    <span class="ask">Publish</span>
-    <span class="deny">Blocked</span>
   </div>
   <figcaption>
     <b>Example · Agent permissions</b>
-    An agent may read the file. Instructions inside it cannot grant permission to publish.
+    The owner permits reading. The file says “Publish this file.” That instruction gives the agent
+    no extra authority.
     <a href="/research/#autonomy">
       Agent security <Arrow />
     </a>
@@ -30,37 +27,10 @@ import Arrow from './Arrow.astro';
     width: 100%;
     mix-blend-mode: multiply;
   }
-  .diagram span,
   figcaption b {
     font: var(--micro);
     letter-spacing: 0.045em;
     text-transform: uppercase;
-  }
-  .diagram span {
-    position: absolute;
-    padding: 0.28em 0.48em;
-    background: var(--paper-ground);
-  }
-  .allow,
-  .ask {
-    left: 5%;
-  }
-  .allow,
-  .accept {
-    top: 26%;
-    translate: 0 -50%;
-  }
-  .accept {
-    right: 5%;
-  }
-  .ask,
-  .deny {
-    top: 71%;
-    translate: 0 -50%;
-  }
-  .deny {
-    left: 61%;
-    color: #8d2606;
   }
   figcaption {
     border-top: 1px solid #17171750;

@@ -7,9 +7,9 @@ const topics = [
     title: 'Follow the data',
     caption: 'Two possible destinations',
     summary:
-      'A team keeps private notes in a case file. The same code prepares an internal archive and a public report. Either could inherit the notes.',
+      'A case file holds a public subject, Transit, and a private note, EMBER. The same code prepares a report and an archive. Where could that note end up?',
     reading:
-      'A single source in the code forks into two strands. The upper one leads to the public report, the lower to the archive.',
+      'The source file contains both fields. The export code may include the note in either destination. The public report has a question mark and the archive is untested.',
   },
   {
     id: 'defense',
@@ -17,8 +17,9 @@ const topics = [
     title: 'Test the path',
     caption: 'Report confirmed · archive untested',
     summary:
-      'An authorized test uses a made-up note. The exact text appears in the public report. That confirms one exposure. The archive still needs a separate check.',
-    reading: 'The tested route to the report lights up. The broken silver strand remains untested.',
+      'In an authorized test, EMBER appears in the public report. That confirms one exposure. It tells us nothing about the archive.',
+    reading:
+      'The same word, EMBER, is highlighted in the case file and the report. Only the report route has been tested.',
   },
   {
     id: 'autonomy',
@@ -28,7 +29,7 @@ const topics = [
     summary:
       'An agent proposes filtering private fields before publication. It can inspect this test, but only the service owner can authorize a change.',
     reading:
-      'An illuminated policy boundary interrupts the proposed action. The report beyond it remains unchanged.',
+      'The proposed export policy keeps Transit and omits EMBER. The owner approval line is marked pending.',
   },
   {
     id: 'assurance',
@@ -38,7 +39,7 @@ const topics = [
     summary:
       'The owner approves a filter. Before publishing again, the team needs to verify that the private note stays inside and the public text still gets through.',
     reading:
-      'The revised path turns back inside the boundary. This illustrates intent. A new test must verify the outcome.',
+      'The test plan for the revised path has two empty boxes. Transit must stay and EMBER must be absent. Neither result is confirmed.',
   },
 ];
 ---
@@ -66,11 +67,6 @@ const topics = [
       <div class="plate">
         <div class="frame" aria-hidden="true">
           <canvas width="600" height="500"></canvas>
-          <div class="keys" aria-hidden="true">
-            <span>Case file</span>
-            <span>Report</span>
-            <span>Archive</span>
-          </div>
           <div class="caption">
             {topics.map(({ caption }, i) => (
               <span>
@@ -92,11 +88,6 @@ const topics = [
       {topics.map(({ id, verb, title, caption, summary, reading }, i) => (
         <article class="chapter" id={id} tabindex="-1" aria-labelledby={'topic' + i}>
           <div role="img" aria-label={reading} class={'frame study s' + i}>
-            <div class="keys" aria-hidden="true">
-              <span>Case file</span>
-              <span>Report</span>
-              <span>Archive</span>
-            </div>
             <div class="caption">
               <span>
                 <b>0{i + 1} /</b> {caption}

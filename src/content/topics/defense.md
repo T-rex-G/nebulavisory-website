@@ -2,7 +2,7 @@
 title: Adaptive defense
 figure: 2
 kind: Research interest
-caption: Two activity patterns overlap at a decoy. The contact alone leaves intent unresolved.
+caption: An inventory job and an agent both read decoy.txt. Their reasons for opening it could differ.
 summary: An unexpected visit to a decoy can look suspicious. A routine inventory job can make the same visit. We’re interested in distinguishing hostile automation from expected behavior.
 question: Which signals justify intervention?
 ---

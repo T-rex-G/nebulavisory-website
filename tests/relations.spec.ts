@@ -26,7 +26,7 @@ test('dependency illustration links to the right application and research exampl
     const target = page.locator('#' + topic);
     await expect(target.locator('details')).toHaveJSProperty('open', true);
     await expect(target.locator('figcaption')).toBeVisible();
-    await expect(target.locator('img')).toHaveJSProperty('naturalWidth', 720);
+    await expect(target.locator('img')).toHaveJSProperty('naturalWidth', 1080);
   }
 });
 

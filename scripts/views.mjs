@@ -95,6 +95,14 @@ try {
       await p.locator('summary').first().tap();
       await shot('menu');
       await p.keyboard.press('Escape');
+      for (const [name, id] of [
+        ['source', 'adversarial'],
+        ['hold', 'autonomy'],
+        ['check', 'assurance'],
+      ]) {
+        await center('#' + id);
+        await shot(name, '#' + id);
+      }
       await center('#defense');
       await shot('still', '#defense');
     }
@@ -120,12 +128,22 @@ try {
         await shot('inspection', '.exhibit');
       }
       if (route === 'technology') {
+        await p.locator('.exclude').click();
+        await p.locator('.print.filtered').waitFor();
+        await shot('draft');
+        await p.locator('.exclude').click();
         await p.locator('.pins button').nth(1).click();
         await p.locator('.build-options button').nth(1).click();
         await center('.atlas', 0.28);
         await shot('example', '.atlas');
       }
       if (route === 'research') {
+        if (phone) {
+          for (const id of ['adversarial', 'autonomy', 'assurance']) {
+            await center('#' + id);
+            await shot(id, '#' + id);
+          }
+        }
         await p.locator('#defense summary').click();
         await center('#defense', 0.32);
         await shot('method', '#defense');

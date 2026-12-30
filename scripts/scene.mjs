@@ -19,13 +19,20 @@ try {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setHardwareConcurrencyOverride', { hardwareConcurrency: 8 });
   const faults = [];
-  let testingFallback = false;
-  page.on('pageerror', (e) => faults.push(e.message));
-  page.on('request', (r) => {
-    if (!testingFallback && /study-\d/.test(r.url())) faults.push('Unneeded raster');
-  });
+  const watch = (page) => {
+    const plates = new Set();
+    page.on('pageerror', (e) => faults.push(e.message));
+    page.on('request', (r) => {
+      const path = new URL(r.url()).pathname;
+      if (path.startsWith('/art/study-')) plates.add(path);
+      if (/^\/art\/(hand|boundary|technology|research)/.test(path)) faults.push(path);
+    });
+    return plates;
+  };
+  const desktop = watch(page);
   await page.goto('http://127.0.0.1:4326/');
   await page.evaluate(() => document.fonts.ready);
+  assert.equal(desktop.size, 0, 'Opening must not fetch case artwork');
   const canvas = page.locator('.stage canvas');
   const frame = async (i) =>
     page.waitForSelector('.stage canvas[data-frame="' + i + '"][data-renderer="webgl2"]', {
@@ -35,6 +42,7 @@ try {
     .locator('#adversarial')
     .evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await frame(0);
+  assert.deepEqual([...desktop], ['/art/study-0.webp']);
   const video = page.video();
   const start = performance.now();
   await page.waitForTimeout(500);
@@ -71,7 +79,10 @@ try {
   const context = await canvas.evaluateHandle((el) =>
     el.getContext('webgl2').getExtension('WEBGL_lose_context'),
   );
-  testingFallback = true;
+  assert.deepEqual(
+    [...desktop],
+    [0, 1, 2, 3].map((n) => '/art/study-' + n + '.webp'),
+  );
   await context.evaluate((ext) => ext.loseContext());
   await page.waitForSelector('.static-story .s3', { state: 'visible' });
   assert.equal(await canvas.getAttribute('width'), '0');
@@ -140,8 +151,33 @@ try {
       join(out, 'field.mp4'),
     ]);
   }
+  // A direct jump needs its own evidence, without pulling the earlier pages.
+  const phone = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2,
+  });
+  const small = watch(phone);
+  const mobileTools = await phone.context().newCDPSession(phone);
+  await mobileTools.send('Emulation.setHardwareConcurrencyOverride', { hardwareConcurrency: 2 });
+  await phone.goto('http://127.0.0.1:4326/');
+  await phone.evaluate(() => document.fonts.ready);
+  assert.equal(small.size, 0);
+  for (const i of [3, 1, 0, 2]) {
+    await phone
+      .locator('.chapter')
+      .nth(i)
+      .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await phone.waitForSelector('.stage canvas[data-frame="' + i + '"][data-renderer="blend"]');
+    assert.ok(small.has('/art/study-' + i + '-small.webp'));
+    if (i === 3) assert.equal(small.size, 1);
+  }
+  assert.equal(small.size, 4);
+  assert.deepEqual(faults, []);
+  await phone.close();
   console.log(
-    'WebGL 2 forward, genuine loss, static fallback, restored reverse and page release passed',
+    'Responsive page selection, WebGL 2 forward, genuine loss, static fallback, restored reverse, page release and direct mobile jumps passed',
   );
 } finally {
   await browser.close();

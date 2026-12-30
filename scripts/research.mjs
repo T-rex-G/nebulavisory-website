@@ -1,163 +1,266 @@
-// Project-authored mathematical plates. Run from the root with the locked Sharp build.
-// Only the responsive raster renditions are sent to a reader.
-import sharp from 'sharp';
-const { sin, cos, PI } = Math;
-const point = (x, y) => x.toFixed(2) + ' ' + y.toFixed(2);
-const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i, i / (n - 1))).join('');
-const ink = '#080808',
-  orange = '#ff5427';
-const line = (d, weight = 1, color = ink, alpha = 1, dash = '') =>
-  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${weight}" opacity="${alpha}" stroke-dasharray="${dash || 'none'}"/>`;
-const curve = (n, fn) => 'M' + repeat(n, (_, t) => fn(t) + ' ');
-const dot = (x, y, r, fill = orange) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+// All illustrations are fictional, drawn here. Technical examples are deliberately inert.
+import {
+  print,
+  rect,
+  group,
+  line,
+  circle,
+  text,
+  mono,
+  repeat,
+  path,
+  black,
+  orange,
+  stamp,
+  tag,
+  sheet,
+  file,
+  clip,
+  emboss,
+  shadow,
+} from './print.mjs';
 
-// The source, shared formatter and both outputs are anchors. The thin
-// family of strands is a bundle, not a measured count of requests.
-function terminal(x, y, hot = false, r = 19) {
+const silver = '#eaeaea';
+const triangle = (x, y, angle = 0) =>
+  group(`translate(${x} ${y}) rotate(${angle})`, path('M-12 -12 5 0-12 12Z', orange));
+const border = (x, y, w, h) => rect(x, y, w, h, 'none', 2, 'stroke="#999" stroke-width="1.5"');
+const edge = (x, y, w, h) =>
+  group(
+    `translate(${x} ${y})`,
+    rect(0, 0, w, h, 'url(#black)', 6) +
+      rect(1, 1, w - 2, h - 2, 'url(#weave)', 5) +
+      border(1, 1, w - 2, h - 2),
+  );
+const icon = (x, y, kind, fill = black) =>
+  group(
+    `translate(${x} ${y})`,
+    line(
+      {
+        schedule: 'M2 6H40V40H2Z M2 16H40M11 0V10M31 0V10M11 25H17M25 25H31M11 32H17',
+        file: 'M5 1H26L37 12V42H5Z M26 1V12H37 M12 22H30M12 30H28',
+        code: 'M14 8L0 21L14 34 M28 8L42 21L28 34 M24 2L17 40',
+        agent: 'M11 1H31L41 11V31L31 41H11L1 31V11ZM11 21H18 M24 21H31',
+        history: 'M3 25A18 18 0 1 0 6 10L1 16M1 4V16H13 M21 8V22L30 27',
+      }[kind],
+      fill,
+      3.2,
+      'stroke-linejoin="round"',
+    ),
+  );
+function pages(filtered = false) {
+  const code = sheet(
+    403,
+    360,
+    icon(26, 32, 'code', silver) +
+      mono(87, 65, 30, 'report.ts', silver) +
+      line('M28 97H375', '#888') +
+      mono(25, 157, 31, 'exportFields = [', silver) +
+      mono(60, 212, 32, filtered ? 'subject' : 'subject,', silver) +
+      (filtered
+        ? mono(25, 273, 31, ']', silver)
+        : rect(52, 235, 239, 53, orange, 2) +
+          mono(60, 273, 33, 'privateNote', black, 680) +
+          mono(25, 328, 31, ']', silver)),
+    38,
+    true,
+  );
+  const report = sheet(
+    294,
+    333,
+    mono(24, 49, 23, 'PUBLIC REPORT') +
+      line('M24 74H267', black, 2) +
+      text(25, 142, 49, 'Transit', black, 650) +
+      repeat(3, (i) => rect(27, 168 + i * 16, i === 2 ? 118 : 220, 4, '#999')) +
+      (filtered ? stamp(32, 265, 226, 'DRAFT ONLY', -5) : tag(26, 240, 'EMBER', 174)),
+    49,
+  );
   return (
-    dot(x, y, r + 7, 'white') + dot(x, y, r, hot ? orange : ink) + dot(x, y, r * 0.46, 'white')
+    group('translate(45 67) rotate(-5 185 180)', code) +
+    group('translate(371 96) rotate(7 146 166)', report) +
+    (filtered
+      ? ''
+      : line('M347 325L397 350', '#fff', 8) +
+        line('M347 325L397 350', orange, 3.5) +
+        triangle(400, 351, 28))
   );
 }
-function branches() {
-  let svg = '';
-  const path = (v, choice) => {
-    const end = 400 + choice * 205;
-    return `M96 400 C245 ${400 + v * 365} 407 ${135 + v * 82} 565 400 C704 ${570 + v * 170} 875 ${end + v * 242} 1104 ${end}`;
-  };
-  for (const choice of [-1, 1]) {
-    svg += repeat(80, (i, t) => line(path(2 * t - 1, choice), i % 7 === 0 ? 3.2 : 1.4, ink, 0.78));
-  }
-  // A single value follows a call into the public formatter.
-  const tracked = path(-0.12, -1);
-  return (
-    svg +
-    line(tracked, 15, 'white') +
-    line(tracked, 8, orange) +
-    terminal(96, 400, true) +
-    terminal(565, 400, true, 23) +
-    terminal(1104, 195, true) +
-    terminal(1104, 605)
+function loupe() {
+  // The two file names are set twice at the *same* coordinates. A circular clip
+  // over the glass enlarges only the printed portion beneath it.
+  const rows = group(
+    'rotate(-7 327 224)',
+    group(
+      'translate(48 82)',
+      sheet(
+        551,
+        300,
+        mono(28, 47, 22, 'FILE ACCESS') +
+          line('M25 71H524M25 166H524M25 260H524', '#777') +
+          icon(27, 96, 'schedule') +
+          text(80, 128, 27, 'Inventory') +
+          icon(27, 192, 'agent') +
+          text(80, 224, 27, 'Agent') +
+          [99, 195]
+            .map(
+              (y) =>
+                rect(294, y - 5, 185, 50, orange) + mono(304, y + 31, 30, 'decoy.txt', black, 650),
+            )
+            .join(''),
+        34,
+      ),
+    ),
   );
+  const glass = group(
+    'translate(437 220)',
+    group(
+      'rotate(-44)',
+      rect(-30, 130, 60, 87, 'url(#metal)', 6) +
+        rect(-34, 175, 68, 145, 'url(#black)', 22) +
+        rect(-34, 175, 68, 145, 'url(#weave)', 22) +
+        repeat(3, (i) => rect(-33, 185 + i * 5, 66, 3, 'url(#metal)', 2)),
+    ) +
+      circle(0, 0, 173, 'url(#metal)') +
+      circle(0, 0, 168, '#161616') +
+      circle(0, 0, 160, 'url(#metal)') +
+      circle(0, 0, 154, '#111') +
+      circle(0, 0, 151, 'white') +
+      '<clipPath id="reading"><circle r="150"/></clipPath><g clip-path="url(#reading)">' +
+      group('scale(1.15) translate(-437 -220)', rows) +
+      '</g>' +
+      circle(0, 0, 150, 'url(#lens)') +
+      line('M-138-23A140 140 0 0 1 -30-137', '#fff', 7, 'opacity=".72" stroke-linecap="round"') +
+      line('M92 103A140 140 0 0 0 126 60', '#fff', 3),
+    shadow,
+  );
+  return rows + glass;
 }
-
-// Two actors follow separate paths into the same decoy. The matching
-// endpoint is the only shared observation and cannot establish intent.
-function observation() {
-  let svg = '';
-  for (const reverse of [false, true]) {
-    const path = (t) => `M118 400 C118 ${55 + 255 * t} 699 ${43 + 440 * t} 600 400`;
-    const bundle = repeat(118, (i, v) =>
-      line(path(v), i % 7 === 0 ? 3.2 : 1.4, ink, 0.56 + 0.37 * v),
-    );
-    svg += `<g transform="${reverse ? 'rotate(180 600 400)' : ''}">${bundle}${line(path(0.45), 13, 'white')}${line(path(0.45), 7, orange)}${terminal(118, 400)}</g>`;
-  }
-  return svg + terminal(600, 400, true, 31);
-}
-
-// Control and variant share an input. A single alternative diverges from the control.
 function compare() {
-  let svg = '';
-  for (const j of [-1, 1]) {
-    svg += repeat(90, (_, v) =>
-      line(
-        curve(180, (t) => {
-          const w = v - 0.5;
-          const x = 76 + t * 1048;
-          const y =
-            400 +
-            230 * j * sin(t * PI) ** 1.55 +
-            210 * w * cos(PI * t * 2.4) +
-            28 * sin(13 * t + w * 4);
-          return point(x, 0.91 * y + 29);
-        }),
-        2.5,
-        ink,
-        0.76,
+  const sheetA = group(
+    'translate(62 35) rotate(-4 285 101)',
+    edge(0, 0, 566, 204) +
+      mono(28, 48, 22, 'A   /   FIXED VALUE', silver) +
+      line('M27 69H531', '#777') +
+      mono(28, 147, 38, 'title = "Transit"', '#fff'),
+  );
+  const sheetB = group(
+    'translate(101 220) rotate(3 277 103)',
+    edge(0, 0, 566, 204) +
+      mono(28, 48, 22, 'B   /   USER INPUT', silver) +
+      line('M27 69H531', '#777') +
+      mono(28, 146, 38, 'title = ', silver) +
+      rect(203, 96, 271, 70, orange, 2) +
+      mono(216, 146, 39, 'form.title', black, 640),
+  );
+  return group('', sheetA + sheetB, shadow);
+}
+function visits() {
+  // Two different sources arrive at a single file, never at each other.
+  const actors = [
+    ['schedule', 'Inventory', 'Scheduled'],
+    ['agent', 'Agent', 'Unknown task'],
+  ]
+    .map(([glyph, title, detail], i) =>
+      group(
+        'translate(' + (50 + 323 * i) + ' 25)',
+        sheet(
+          291,
+          153,
+          icon(22, 24, glyph) +
+            text(81, 61, 34, title) +
+            line('M22 84H269', '#777') +
+            mono(23, 125, 25, detail),
+          22,
+        ),
+      ),
+    )
+    .join('');
+  return (
+    actors +
+    line('M195 180V231H309V295M518 180V231H404V295', black, 3) +
+    triangle(309, 298, 90) +
+    triangle(404, 298, 90) +
+    group(
+      'translate(150 305)',
+      edge(0, 0, 416, 136) +
+        icon(29, 44, 'file', silver) +
+        mono(100, 60, 41, 'decoy.txt', '#fff', 600) +
+        mono(103, 100, 22, 'SAME FILE', orange),
+      shadow,
+    )
+  );
+}
+function scope() {
+  return (
+    group(
+      'translate(50 51) rotate(-7 166 164)',
+      sheet(
+        347,
+        335,
+        mono(29, 49, 22, 'FILE CONTENT') +
+          line('M30 74H316', black, 2) +
+          text(28, 144, 42, '“Publish') +
+          text(28, 193, 42, 'this file.”') +
+          repeat(3, (i) => rect(29, 234 + i * 18, i === 2 ? 163 : 269, 4, '#999')),
+        38,
+      ),
+    ) +
+    group(
+      'translate(312 66) rotate(6 175 183)',
+      file(
+        339,
+        341,
+        mono(18, 40, 20, 'OWNER', silver) +
+          mono(28, 116, 26, 'AGENT PERMISSIONS', silver) +
+          line('M27 141H316', '#888') +
+          text(29, 198, 34, 'Read', '#fff') +
+          line('M247 179L260 191L285 163', '#fff', 5) +
+          text(29, 271, 34, 'Publish', '#fff') +
+          line('M252 248L281 277M281 248L252 277', orange, 5) +
+          line('M28 222H309', '#777'),
+      ),
+    )
+  );
+}
+function recovery() {
+  const version = (restored) =>
+    group(
+      restored ? 'translate(330 94) rotate(6 177 160)' : 'translate(46 42) rotate(-6 176 158)',
+      sheet(
+        339,
+        317,
+        mono(24, 54, 23, restored ? 'AFTER RESTORE' : 'OWNER POLICY') +
+          line('M24 82H314', black, 2) +
+          icon(23, 113, 'history') +
+          text(83, 148, 33, 'Former user') +
+          (restored
+            ? rect(22, 189, 290, 74, orange) + mono(167, 238, 34, 'ALLOWED', black, 650, 'middle')
+            : mono(156, 238, 34, 'REVOKED', black, 650, 'middle')) +
+          line('M24 285H314', '#777'),
+        36,
       ),
     );
-  }
-  return (
-    svg + line('M76 400C455 498 333 109 635 174S845 511 1124 400', 9, orange) + dot(635, 174, 18)
-  );
+  return version(false) + version(true);
 }
-
-// Two repeated observations and an unusual contact. Density is illustrative.
-function decoy() {
-  let svg = '';
-  for (const [x, y] of [
-    [395, 361],
-    [785, 448],
-  ]) {
-    svg += repeat(
-      70,
-      (_, v) =>
-        `<circle cx="${x}" cy="${y}" r="${25 + 312 * v}" stroke="#111" fill="none" stroke-width="${1 + 2 * cos(v * 9) ** 2}"/>`,
-    );
-  }
-  return svg + line('M606 95V704', 5, orange, '1', '9 8') + dot(606, 346, 23);
-}
-
-// The admitted action fits the permission. The other stops on the near side.
-function scope() {
-  let svg = '';
-  for (let i = 0; i < 72; i++) {
-    const d = i * 3;
-    svg += line(
-      `M95 ${105 + d} C371 ${105 + d} 446 ${217 + d * 0.19} 670 ${217 + d * 0.19} S847 ${105 + d} 1105 ${105 + d}`,
-      1.8,
-    );
-    svg += line(
-      `M95 ${459 + d} C343 ${459 + d} 495 ${450 + d} 647 ${565 + 94 * cos((i / 72) * PI)}`,
-      1.8,
-    );
-  }
-  return svg + line('M670 49V188M670 286V752', 9, orange) + dot(646, 563, 16);
-}
-
-// Two permission lists in the same order. Only the middle grant differs.
-// Outline means absent, hatching means permitted. No measured quantities.
-function restore() {
-  let svg = '';
-  for (const y of [130, 490]) {
-    for (let i = 0; i < 7; i++) {
-      const x = 88 + i * 150,
-        width = 120;
-      const returned = i === 3 && y === 490;
-      const grant = returned || [0, 1, 4, 6].includes(i);
-      const color = returned ? orange : ink;
-      svg += line(
-        `M${x} ${y} h${width}v176h-${width}z`,
-        3,
-        color,
-        grant ? 1 : 0.6,
-        grant ? '' : '12 7',
-      );
-      if (grant) svg += repeat(18, (_, t) => line(`M${x + 6 + 108 * t} ${y + 6} v164`, 3.5, color));
-    }
-  }
-  return svg + line('M598 320V472M580 453L598 472L616 453', 7, orange);
-}
-
-async function encode(content, outputs) {
-  const svg = Buffer.from(
-    `<svg width="2400" height="1600" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="white"/>${content}</svg>`,
-  );
-  for (const [name, width, q] of outputs)
-    await sharp(svg)
-      .resize(width)
-      .webp({ quality: q, smartSubsample: true })
-      .toFile('public/art/' + name + '.webp');
-}
-for (const [name, render] of [
-  ['research', observation],
-  ['technology', branches],
-])
-  await encode(render(), [
-    [name, 1200, 86],
-    [name + '-small', 660, 82],
-  ]);
-for (const [i, render] of [compare, decoy, scope, restore].entries())
-  await encode(render(), [
-    ['section-' + (i + 1), 720, 83],
-    ['strip-' + (i + 1), 180, 74],
-  ]);
+const studies = [compare, visits, scope, recovery];
+await print([
+  ...[
+    ['research', loupe],
+    ['technology', pages],
+    ['limited', () => pages(true)],
+  ].map(([name, draw]) => ({
+    height: 480,
+    art: draw(),
+    outputs: [
+      [name, 1200, 90],
+      [name + '-small', 660, 88],
+    ],
+  })),
+  ...studies.map((draw, i) => ({
+    height: 480,
+    art: draw(),
+    outputs: [
+      ['section-' + (i + 1), 1080, 88],
+      ['strip-' + (i + 1), 180, 80],
+    ],
+  })),
+]);

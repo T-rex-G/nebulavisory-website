@@ -174,6 +174,12 @@ async function take(name) {
   await scroll('.closing', 0.4, 940, 560);
   await scroll('.endmark', 0.87, 950, 680);
   await visit('/technology/');
+  mark('Draft comparison');
+  await choose('.exclude');
+  await node('.print.filtered').waitFor();
+  await wait(1730);
+  await activate(node('.exclude'));
+  await wait(880);
 
   await scroll('#software', 0.5, 1450, 610);
   await scroll('#systems', 0.5, 1000, 560);

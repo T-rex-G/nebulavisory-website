@@ -4,28 +4,106 @@ interface Props {
 }
 const { cover } = Astro.props;
 const code = cover === 'technology';
-const keys = code ? ['Note', 'Format', 'Report', 'Archive'] : ['Inventory', 'Decoy', 'Agent'];
 ---
 
 <figure class="path-study">
-  <div>
+  <div class="print">
     <picture>
       <source media="(max-width:740px)" srcset={'/art/' + cover + '-small.webp'} />
       <img width="1200" height="800" fetchpriority="high" src={'/art/' + cover + '.webp'} alt="" />
     </picture>
-    {keys.map((text) => (
-      <span aria-hidden="true" class={text.toLowerCase()}>
-        {text}
-      </span>
-    ))}
+    {code && (
+      <template id="revision">
+        <picture class="revision">
+          <img width="1200" height="800" alt="" />
+        </picture>
+      </template>
+    )}
   </div>
   <figcaption>
     <b>Example</b>
-    {code
-      ? 'A shared formatter passes a private note to the report. The archive path is untested.'
-      : 'A routine inventory job and an unknown agent both reach a decoy. Either could trigger the same alert.'}
+    <span id="case-reading" aria-live="polite" aria-atomic="true">
+      {code
+        ? 'The export includes privateNote. Its value, EMBER, appears in the public report.'
+        : 'A scheduled inventory job and an agent both open decoy.txt. The filename alone cannot tell us why.'}
+    </span>
   </figcaption>
+  {code && (
+    <button class="exclude" type="button" hidden aria-pressed="false" aria-controls="case-reading">
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <rect x="1" y="1" width="18" height="18" rx="2" stroke-width="1.5" />
+        <path d="M5 10l3.4 3.5L15 6" stroke-width="2.2" />
+      </svg>
+      Exclude private note
+    </button>
+  )}
 </figure>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.exclude');
+  const draft = document.querySelector<HTMLTemplateElement>('#revision');
+  const result = document.querySelector<HTMLElement>('#case-reading');
+  if (toggle && draft && result) {
+    const original = result.textContent;
+    const stage = draft.parentElement!;
+    let page: HTMLElement | undefined;
+    const compact = matchMedia('(max-width:740px)');
+    // An implicit picture re-selection can fail silently after rotation.
+    // An explicit source update lets the same error handler restore the original.
+    const selectSource = () => {
+      if (!page || toggle.getAttribute('aria-pressed') !== 'true') return;
+      const image = page.querySelector('img')!;
+      const src = compact.matches ? '/art/limited-small.webp' : '/art/limited.webp';
+      if (image.getAttribute('src') !== src) image.src = src;
+    };
+    compact.addEventListener('change', selectSource);
+    toggle.hidden = false;
+    const showDraft = (candidate: HTMLElement) => {
+      if (page !== candidate || toggle.getAttribute('aria-pressed') !== 'true') return;
+      stage.classList.add('filtered');
+      result.textContent =
+        'The draft keeps Transit and omits EMBER. A separate test must verify the change.';
+    };
+    toggle.onclick = () => {
+      const pending = toggle.getAttribute('aria-pressed') === 'false';
+      toggle.setAttribute('aria-pressed', String(pending));
+      if (!pending) {
+        stage.classList.remove('filtered');
+        result.textContent = original;
+        return;
+      }
+      if (page) {
+        selectSource();
+        const image = page.querySelector('img')!;
+        if (image.complete && image.naturalWidth) showDraft(page);
+        return;
+      }
+      const candidate = draft.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const image = candidate.querySelector('img')!;
+      page = candidate;
+      // Keep listening when responsive selection changes after a rotation.
+      image.onload = () => showDraft(candidate);
+      image.onerror = () => {
+        if (page !== candidate) return;
+        page = undefined;
+        stage.classList.remove('filtered');
+        candidate.remove();
+        if (toggle.getAttribute('aria-pressed') !== 'true') return;
+        result.textContent = 'The draft preview did not load. The original example is still shown.';
+        toggle.setAttribute('aria-pressed', 'false');
+      };
+      // Supplying src inside the inert template still caused a speculative Firefox fetch.
+      stage.append(candidate);
+      selectSource();
+    };
+  }
+</script>
 <style>
   .path-study {
     width: 100%;
@@ -33,7 +111,7 @@ const keys = code ? ['Note', 'Format', 'Report', 'Archive'] : ['Inventory', 'Dec
     margin: auto;
     color: #191919;
   }
-  .path-study div {
+  .print {
     position: relative;
     isolation: isolate;
     background: var(--paper-ground);
@@ -44,65 +122,50 @@ const keys = code ? ['Note', 'Format', 'Report', 'Archive'] : ['Inventory', 'Dec
     width: 100%;
     mix-blend-mode: multiply;
   }
-  span,
-  b {
+  .revision {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 100%);
+    background: var(--paper-ground);
+    mix-blend-mode: normal;
+  }
+  .filtered .revision {
+    clip-path: inset(0);
+  }
+  figcaption {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 14px;
+    border-top: 1px solid #17171755;
+    font-size: clamp(15px, 1.09vw, 20px);
+    line-height: 1.4;
+    padding-top: 14px;
+    color: #3a3a3a;
+  }
+  figcaption b {
     font: var(--micro);
     text-transform: uppercase;
     letter-spacing: 0.045em;
   }
-  span {
-    position: absolute;
-    translate: -50% -50%;
-    background: var(--paper-ground);
-    padding: 4px;
+  .exclude:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 570;
+    font-size: clamp(16px, 1.1vw, 21px);
+    margin-top: 0.4em;
   }
-  .note {
-    top: 61%;
-    left: 8%;
+  .exclude[aria-pressed='false'] path {
+    display: none;
   }
-  .format {
-    top: 64%;
-    left: 47%;
+  .exclude[aria-pressed='true'] svg {
+    fill: var(--signal);
   }
-  .report {
-    top: 14%;
-    left: 91%;
-  }
-  .archive {
-    top: 86%;
-    left: 90%;
-  }
-  .inventory {
-    left: 11%;
-    top: 60%;
-  }
-  .agent {
-    left: 90%;
-    top: 40%;
-  }
-  .decoy {
-    top: 12%;
-    left: 50%;
-  }
-  .decoy:after {
-    content: '';
-    position: absolute;
-    top: 98%;
-    left: 50%;
-    height: clamp(34px, 6.2vw, 125px);
-    width: 1px;
-    background: currentColor;
-  }
-  figcaption {
-    display: grid;
-    align-items: baseline;
-    grid-template-columns: auto 1fr;
-    gap: 14px;
-    border-top: 1px solid #17171755;
-    color: #3a3a3a;
-    font-size: clamp(15px, 1.09vw, 20px);
-    line-height: 1.4;
-    padding-top: 14px;
+  .exclude:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   @media (max-width: 760px) {
     .path-study {
@@ -110,19 +173,17 @@ const keys = code ? ['Note', 'Format', 'Report', 'Archive'] : ['Inventory', 'Dec
       max-width: 490px;
       margin: 20px auto 30px;
     }
-    .decoy:after {
-      height: 11vw;
-    }
-    span {
-      font-size: 10px;
-    }
     figcaption {
       font-size: 15px;
+      gap: 10px;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    picture {
-      animation: evidence 1.18s cubic-bezier(0.17, 0.66, 0.22, 1);
+    picture:not(.revision) {
+      animation: evidence 0.85s cubic-bezier(0.17, 0.66, 0.22, 1);
+    }
+    .revision {
+      transition: clip-path 0.5s cubic-bezier(0.17, 0.66, 0.22, 1);
     }
     @keyframes evidence {
       from {

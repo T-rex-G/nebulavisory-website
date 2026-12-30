@@ -10,11 +10,11 @@ const states = [
     evidence: [
       [
         'A possible route',
-        'The export handler passes file names into a changed library. The web build includes that revision. We still need to check whether a user can reach the changed function.',
+        'The web export handler calls the filename library. Its build includes version 1.8.3. We still need to check whether a request can reach the changed function.',
       ],
       [
         'A shared dependency',
-        'The worker declares the same library. It uses a separate build, so its source alone cannot tell us which version it runs.',
+        'A queue task imports the same filename library. The worker has its own build. We need its build record to tell which version it runs.',
       ],
     ],
   },
@@ -25,11 +25,11 @@ const states = [
     evidence: [
       [
         'A reachable function',
-        'A separate, authorized test sends a sample file name through the export handler. It reaches the changed function. The impact on users still needs review.',
+        'In an authorized test, a sample file name reaches the changed function in version 1.8.3 through the export handler. The effect on users is still unknown.',
       ],
       [
         'A different revision',
-        'The worker’s build record points to an earlier revision. This change never shipped in that build. The web result does not apply.',
+        'The worker’s build record lists version 1.8.2. The change in 1.8.3 never shipped in this build, so the web test cannot establish its impact here.',
       ],
     ],
   },
@@ -44,23 +44,16 @@ const states = [
       ],
       [
         'A new question',
-        'The next worker build includes the revision. The earlier exclusion has expired. Check which worker tasks can reach the function before deciding how to respond.',
+        'The next worker build includes 1.8.3. The earlier conclusion no longer holds. Check which queue tasks can now reach the changed function.',
       ],
     ],
   },
 ];
-// Each band curves from a common source into a different deployment.
-// Bundled paths keep the diagram small and avoid per-strand animation.
-const samples = (low: boolean) =>
-  Array.from({ length: 25 }, (_, i) => {
-    const p = i - 12,
-      y = low ? 405 : 135,
-      d = low ? 1 : -1;
-    return `M70 ${270 + p} C180 ${270 + p * 4} 155 ${y + p * 5} 260 ${y + p * 0.56} S350 ${y + d * 87 - p * 6} 468 ${y + d * 28 + p * 0.7} S610 ${y + p * 5} 682 ${y + p}`;
-  }).join(' ');
-const labels = [
-  ['Web', 'Included', 'Reachable', 'Restricted'],
-  ['Worker', 'Declared', 'Earlier version', 'Review again'],
+// One row per question. The reading text carries the same evidence without the figure.
+const records = [
+  ['Entry point', 'File export', 'Queue task'],
+  ['Built with', '1.8.3', '1.8.2'],
+  ['Next review', 'Route limited', 'Now 1.8.3'],
 ];
 ---
 
@@ -75,77 +68,40 @@ const labels = [
     Synthetic example <span aria-hidden="true">/</span> Two builds
   </div>
   <div class="loom" aria-hidden="true">
-    <svg viewBox="0 0 800 544" fill="none">
-      <path
-        d="M18 270H777 M260 24V520 M468 24V520 M682 24V520"
-        stroke="#777"
-        stroke-dasharray="1 8"
-        stroke-width="2"
-      />
-      <g font-size="22" fill="#ddd" text-anchor="middle">
-        <text x="72" y="226">
-          Library
-        </text>
-        <text x="72" y="331">
-          Change
-        </text>
-      </g>
-      {labels.map(([build], i) => (
-        <g class={'route route' + i}>
-          <path d={samples(i === 1)} stroke="currentColor" stroke-width="1.24" opacity=".63" />
-          <path
-            d={
-              i === 0
-                ? 'M70 270 C180 270 155 135 260 135 S350 48 468 107 S610 135 682 135'
-                : 'M70 270 C180 270 155 405 260 405 S350 492 468 433 S610 405 682 405'
-            }
-            stroke="currentColor"
-            stroke-width="4"
-            stroke-dasharray={i === 0 ? 'none' : '9 8'}
-          />
-          <text
-            x="250"
-            y={i === 0 ? 51 : 324}
-            fill="currentColor"
-            font-size="26"
-            text-anchor="middle"
-            font-weight="600"
-          >
-            {build}
-          </text>
-        </g>
+    <div class="library">
+      <span>Filename library</span>
+      <span class="change">
+        1.8.2 <Arrow /> <strong>1.8.3</strong>
+      </span>
+    </div>
+    <div class="pair">
+      {builds.map((name, id) => (
+        <div class={'paper sheet' + id}>
+          <div class="heading">
+            <div class="edition">Build record</div>
+            <strong>{name}</strong>
+          </div>
+        </div>
       ))}
-      {states.map((_, j) => (
-        <g class={'point at' + j}>
-          {labels.map((row, i) => (
-            <g
-              class={'route route' + i}
-              transform={`translate(${[260, 468, 682][j]} ${(i === 0 ? 135 : 405) + (j === 1 ? (i === 0 ? -28 : 28) : 0)})`}
-            >
-              <circle r="12" stroke="currentColor" stroke-width="3" fill="#101010" />
-              <text
-                fill="white"
-                font-size="24"
-                text-anchor="middle"
-                y={j === 1 && i === 0 ? 110 : 76}
-              >
-                {row[j + 1]}
-              </text>
-            </g>
-          ))}
-        </g>
-      ))}
-      <circle cx="70" cy="270" r="15" fill="#eee" />
-      <g class="carriage">
-        <circle r="28" fill="#151515" stroke="#fff" stroke-width="2" />
-        <circle r="12" fill="#ff5427" />
-      </g>
-    </svg>
+      <div class="entries">
+        <div class="carriage"></div>
+        {records.map(([term, web, worker], index) => (
+          <div class={'point at' + index}>
+            {[web, worker].map((value) => (
+              <div class="entry">
+                <div class="term">{term}</div>
+                <strong>{value}</strong>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
   <div class="panel">
     <div class="controls">
       <p class="static-intro">
-        Compare the same dependency in a web service and a background worker.
+        Compare versions 1.8.2 and 1.8.3 of the file name library in two separate builds.
       </p>
       <div class="build-options" role="group" aria-label="Choose a build" hidden>
         {builds.map((name, i) => (
@@ -233,8 +189,6 @@ const labels = [
     background: #101010;
     color: white;
     border-top: 1px solid #555;
-    --dx: 260px;
-    --dy: 135px;
     display: grid;
     grid-template-columns: 57% 38%;
     grid-template-rows: auto 1fr;
@@ -260,45 +214,170 @@ const labels = [
     position: relative;
     grid-area: 1/1/3/2;
     align-self: start;
-    width: min(100%, 77svh);
-    justify-self: center;
+    container-type: inline-size;
+    width: min(93%, 760px);
+    justify-self: start;
     pointer-events: none;
+    --gap: 3.6cqw;
+    --edge-inset: 4.3cqw;
   }
-
-  .loom svg {
+  .library,
+  .change {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5em;
+  }
+  .library {
+    border-block-start: 1px solid #555;
+    padding-block: 0.7em 1.3em;
+    letter-spacing: -0.025em;
+    color: #eee;
+    font-size: clamp(16px, 3.5cqw, 26px);
+  }
+  .change {
+    color: #bdbdbd;
+    font:
+      450 clamp(14px, 3cqw, 23px)/1.25 Mono,
+      monospace;
+    gap: 0.65em;
+  }
+  .change strong {
+    color: white;
+    font-weight: 570;
+  }
+  .change :global(svg) {
+    color: var(--signal);
+    width: 1.35em;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--gap);
+    position: relative;
+    color: #141414;
+    isolation: isolate;
+    filter: drop-shadow(0 1.2cqw 1.2cqw #0006);
+  }
+  .paper {
+    --fold: 6.8cqw;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+    background-image: linear-gradient(142deg, #fff2, transparent 85%);
+  }
+  .heading {
+    padding: 4.5cqw var(--edge-inset) 1.6cqw;
+  }
+  .paper::after {
+    content: '';
+    width: var(--fold);
+    height: var(--fold);
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: linear-gradient(45deg, #bababa, #888 49%, transparent 50%);
+    filter: drop-shadow(-0.4cqw 0.45cqw 0.35cqw #0002);
+  }
+  .interactive[data-build='0'] {
+    --worker: #aeaeae;
+  }
+  .interactive[data-build='1'] {
+    --web: #aeaeae;
+  }
+  .sheet0,
+  .entry:first-child {
+    background-color: var(--web, #f1f1ef);
+  }
+  .sheet1,
+  .entry:last-child {
+    background-color: var(--worker, #f1f1ef);
+  }
+  .edition,
+  .term {
+    font:
+      540 clamp(10px, 2.1cqw, 15px)/1.3 Mono,
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.065em;
+  }
+  .paper strong {
     display: block;
-    width: 100%;
+    font-size: clamp(27px, 7.7cqw, 54px);
+    font-weight: 560;
+    letter-spacing: -0.06em;
+    line-height: 1.12;
+    margin-top: 0.22em;
+    padding-bottom: 0.45em;
+    border-bottom: 1px solid;
   }
-  .loom .route {
-    color: #999;
+  .entries {
+    position: relative;
+    display: grid;
+    grid-area: 2 / 1 / 3 / 3;
+    grid-template-rows: repeat(3, 1fr);
   }
   .point {
-    opacity: 0.62;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    position: relative;
   }
-  [data-build='0'] .route0,
-  [data-build='1'] .route1 {
-    color: var(--signal);
+  .entry {
+    position: relative;
+    padding: 2.9cqw var(--edge-inset);
+    overflow-wrap: anywhere;
   }
-  [data-state='0'] .at0,
-  [data-state='1'] .at1,
-  [data-state='2'] .at2 {
-    opacity: 1;
+  .point + .point .entry::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--edge-inset) auto;
+    border-top: 1px dotted #18181870;
   }
-  [data-state='1'] {
-    --dx: 468px;
-    --dy: 107px;
+  .interactive[data-build='0'][data-state='0'] .at0 .entry:first-child,
+  .interactive[data-build='0'][data-state='1'] .at1 .entry:first-child,
+  .interactive[data-build='0'][data-state='2'] .at2 .entry:first-child,
+  .interactive[data-build='1'][data-state='0'] .at0 .entry:last-child,
+  .interactive[data-build='1'][data-state='1'] .at1 .entry:last-child,
+  .interactive[data-build='1'][data-state='2'] .at2 .entry:last-child {
+    background-color: var(--signal);
   }
-  [data-state='2'] {
-    --dx: 682px;
+  .entry strong {
+    display: block;
+    font-size: clamp(16px, 4.5cqw, 34px);
+    line-height: 1.15;
+    margin-top: 0.18em;
+    font-weight: 540;
+    letter-spacing: -0.044em;
   }
-  [data-build='1'] {
-    --dy: 405px;
+  .at1 strong {
+    font-family: Mono, monospace;
   }
-  [data-build='1'][data-state='1'] {
-    --dy: 433px;
+  [data-state='1'] .carriage {
+    --dy: 100%;
+  }
+  [data-state='2'] .carriage {
+    --dy: 200%;
+  }
+  [data-build='1'] .carriage {
+    --dx: calc(100% + var(--gap));
   }
   .carriage {
-    transform: translate(var(--dx), var(--dy));
+    position: absolute;
+    width: calc((100% - var(--gap)) / 2);
+    height: calc(100% / 3);
+    z-index: 1;
+    inset: 0 auto auto 0;
+    transform: translate(var(--dx, 0%), var(--dy, 0%));
+  }
+  .carriage::before {
+    content: '';
+    position: absolute;
+    inset: 20% auto 20% 0;
+    border-left: max(3px, 0.75cqw) solid #141414;
+  }
+  .atlas:not(.interactive) .carriage {
+    display: none;
   }
   .readout p,
   .static-intro {
@@ -389,7 +468,12 @@ const labels = [
     rotate: 45deg;
   }
   .interactive .readout .ink-label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
   }
   .atlas:not(.interactive) .loom {
     position: sticky;
@@ -428,11 +512,9 @@ const labels = [
     .carriage {
       transition: transform 650ms cubic-bezier(0.2, 0.76, 0.19, 1);
     }
-    .point,
-    .route {
-      transition:
-        opacity 0.38s,
-        color 0.38s;
+    .paper,
+    .entry {
+      transition: background-color 350ms ease;
     }
     .interactive .result:not([hidden]) {
       animation: lift-plate 0.36s cubic-bezier(0.2, 0.75, 0.2, 1);
@@ -461,9 +543,13 @@ const labels = [
     }
     .loom {
       grid-area: 2/1;
-      width: min(105%, 534px);
+      width: min(100%, 478px);
       justify-self: center;
-      margin: 0;
+      margin: 18px 0 12px;
+    }
+    .library {
+      border-top: 0;
+      padding-block: 0 1em;
     }
     .panel {
       grid-column: 1;

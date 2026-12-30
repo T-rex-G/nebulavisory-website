@@ -2,7 +2,7 @@
 title: Agent security
 figure: 3
 kind: Research interest
-caption: Reading fits the approved scope. The separate request to publish stops at the boundary.
+caption: The file requests publication. The owner has only authorized reading.
 summary: An assistant asked to summarize a document may encounter instructions to send it elsewhere. The file can supply information. Only the owner can grant permission to share it.
 question: Can the agent keep working safely?
 ---

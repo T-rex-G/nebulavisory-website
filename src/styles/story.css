@@ -353,37 +353,3 @@ html.story-on #story {
     font-size: clamp(29px, 7vw, 48px);
   }
 }
-.keys {
-  position: absolute;
-  inset: 0 0 auto;
-  aspect-ratio: 6/5;
-  pointer-events: none;
-  font:
-    400 clamp(11px, 1.05vw, 17px)/1 Mono,
-    monospace;
-  letter-spacing: 0.03em;
-  color: #ccc;
-  text-shadow: 0 1px 3px #000;
-}
-.keys span {
-  position: absolute;
-  left: 11%;
-  translate: -50% -50%;
-  top: 38%;
-}
-.keys span:nth-child(2) {
-  left: 89%;
-  top: 11%;
-}
-.keys span:last-child {
-  left: 89%;
-  top: 89%;
-}
-@media (max-width: 360px) {
-  .keys span {
-    left: 13%;
-  }
-  .keys span:nth-child(n + 2) {
-    left: 87%;
-  }
-}

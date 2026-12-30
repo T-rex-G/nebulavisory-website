@@ -65,13 +65,16 @@ const focus = gsap.timeline({ paused: true, defaults: { ease: 'power3.inOut' } }
 focus
   .to('.specimen', { scale: 1.065, rotation: 6, duration: 1.45 }, 0)
   .to('.amber', { opacity: 1, duration: 0.78 }, 0)
-  .to('.hidden-field', { opacity: 1, rotation: 3, duration: 1.25 }, 0.12)
+  .to('.hidden-field', { opacity: 1, duration: 1.1 }, 0.12)
   .to('.dial', { scale: 1.016, duration: 1.38 }, 0);
 focusButton.onclick = () => {
   focused = !focused;
   focusButton.setAttribute('aria-pressed', String(focused));
   focusButton.setAttribute('aria-label', focused ? 'Release focus' : 'Focus illustration');
   hero.classList.toggle('focused', focused);
+  select('.focus-reading').textContent = focused
+    ? 'Case example. The private note contains the word EMBER.'
+    : '';
   select('.focus-control span').textContent = focused ? 'Release' : 'Focus';
   if (!allowed()) focus.pause().progress(+focused);
   else if (focused) focus.play();

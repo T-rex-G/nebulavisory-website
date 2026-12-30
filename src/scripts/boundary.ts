@@ -31,8 +31,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
   let turn = -0.51,
     target = 0,
     split = 0,
-    tilt = 0,
-    layer = 0;
+    tilt = 0;
   let progress = 1;
   let force = 0,
     mx = 0,
@@ -58,7 +57,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     last = frame = 0;
   }
   function paint() {
-    draw?.draw(turn, split * split * (3 - 2 * split), tilt, layer, mx, my, force, progress);
+    draw?.draw(turn, split * split * (3 - 2 * split), tilt, selected, mx, my, force, progress);
   }
   function step(now: number) {
     frame = 0;
@@ -73,9 +72,8 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     }
     split = ease(split, Number(open), 127);
     turn = ease(turn, target, grip ? 24 : 146);
-    layer = ease(layer, selected, 85);
     if (!open || reduced.matches) progress = 1;
-    else if (split > 0.78 && Math.abs(layer - selected) < 0.32 && progress < 1) {
+    else if (split > 0.78 && progress < 1) {
       progress = Math.min(1, progress + delta / 475);
       moving = true;
     }
@@ -111,7 +109,7 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     button.setAttribute('aria-pressed', String(open));
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? 'Reassemble' : 'Open sphere';
-    hint.textContent = open ? 'Select a layer or drag to rotate.' : closedHint;
+    hint.textContent = open ? 'Tap to turn the page. Drag to rotate.' : closedHint;
     key.hidden = !open;
     choices.forEach((el, i) => {
       el.setAttribute('aria-pressed', String(i === selected));
@@ -269,7 +267,6 @@ function enhance(button: HTMLButtonElement, canvas: HTMLCanvasElement) {
     if (reduced.matches) {
       turn = target;
       split = Number(open);
-      layer = selected;
       force = tilt = 0;
     }
     button.hidden = controls.hidden = false;

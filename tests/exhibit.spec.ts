@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Company cutaway', () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-  test('tapping each volume selects its reading and updates the artwork after a resize', async ({
+  test('tapping each file tab selects its reading and updates the artwork after a resize', async ({
     page,
   }) => {
     await page.goto('/company/');
@@ -17,17 +17,20 @@ test.describe('Company cutaway', () => {
       await globe.scrollIntoViewIfNeeded();
       const box = (await globe.boundingBox())!;
       const before = await bytes();
-      // Probe the central braid, split, cross-checks and outer shell. Each is
+      // Select all four file tabs directly on the illustrated stack. Each is
       // still reachable after a viewport change, independently of the buttons.
       await page.touchscreen.tap(
-        box.x + box.width * [0.51, 0.51, 0.417, 0.16][index],
-        box.y + box.height * [0.5, 0.333, 0.292, 0.57][index],
+        box.x + box.width * [0.325, 0.43, 0.535, 0.64][index],
+        box.y + box.height * [0.2, 0.19, 0.17, 0.15][index],
       );
       await expect(globe).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.layers button[aria-pressed=true]')).toContainText(layers[index]);
       await expect(page.locator('.reading p:visible strong')).toHaveText(layers[index] + '.');
       await expect.poll(async () => (await bytes()) !== before).toBe(true);
     }
+    // Tapping the front page turns to the next sheet without dismissing the file.
+    await globe.tap();
+    await expect(page.locator('.layers button').last()).toHaveAttribute('aria-pressed', 'true');
     await globe.press('Enter');
     await expect(page.locator('#core-key')).toBeHidden();
   });
@@ -79,9 +82,7 @@ test('opening from a scrolled portrait tablet keeps the sphere and reading toget
   await expect(globe).toBeInViewport({ ratio: 0.99 });
 });
 
-test('inspection follows the projected relationship even when the cutaway turns', async ({
-  page,
-}) => {
+test('inspection follows the projected file tab even when the cutaway turns', async ({ page }) => {
   await page.goto('/company/');
   const globe = page.locator('.boundary');
   await globe.press('Enter');
@@ -89,10 +90,10 @@ test('inspection follows the projected relationship even when the cutaway turns'
   await globe.scrollIntoViewIfNeeded();
   const box = (await globe.boundingBox())!;
   for (const [index, x, y] of [
-    [3, 0.8, 0.4],
-    [2, 0.55, 0.278],
-    [1, 0.55, 0.625],
-    [0, 0.51, 0.458],
+    [3, 0.63, 0.145],
+    [2, 0.53, 0.164],
+    [1, 0.43, 0.19],
+    [0, 0.33, 0.205],
   ]) {
     await page.mouse.click(box.x + box.width * x, box.y + box.height * y);
     await expect(page.locator('.layers button').nth(index)).toHaveAttribute('aria-pressed', 'true');

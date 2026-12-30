@@ -49,27 +49,14 @@ const a = '-500 -500 1000 1000';
         <circle cy="-496" r="5.1" fill="#000" stroke-width="1.6" />
         <circle cy="-496" r="1.6" fill="white" stroke="none" />
       </svg>
-      <svg class="hidden-field" viewBox={a} fill="none">
-        {Array.from({ length: 35 }, (_, i) => {
-          const end = 215 + 42 * Math.sin(i * 0.92);
-          const elbow = end + 85;
-          const x = i % 2 ? 14 : -14;
-          return (
-            <g
-              transform={'rotate(' + (i - 17) * 2.6 + ')'}
-              stroke={i % 4 ? 'white' : 'var(--signal)'}
-              opacity={i % 4 ? 0.62 : 1}
-            >
-              <path
-                d={'M0 -477V-' + elbow + 'l' + x + ' 30V-' + end}
-                stroke-width={i % 4 ? 0.65 : 1.4}
-                stroke-dasharray={i % 4 ? '1 4' : undefined}
-              />
-              <circle cx={x} cy={-end} r={i % 4 ? 2 : 4} fill="#111" />
-            </g>
-          );
-        })}
-      </svg>
+      <div class="hidden-field">
+        <div class="excerpt">
+          <span>Case example</span>
+          <code>
+            privateNote <b>EMBER</b>
+          </code>
+        </div>
+      </div>
     </div>
   </div>
 </div>
