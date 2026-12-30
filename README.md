@@ -8,11 +8,11 @@ Cybersecurity Research & Engineering
 
 | Focus the Iris | Follow the evidence | Inspect the Company illustration |
 |---|---|---|
-| [![Focus reveals paths inside the iris](docs/horizon/iris.webp)](docs/horizon/phone-focus.webp) | [![An illustrative public report and an untested archive](docs/horizon/change.webp)](docs/horizon/phone-still.webp) | [![The sphere opens for inspection](docs/horizon/sphere.webp)](docs/horizon/phone-inspection.webp) |
+| [![Focus identifies the private field and its sample value](docs/horizon/iris.webp)](docs/horizon/phone-focus.webp) | [![An illustrative public report and an untested archive](docs/horizon/change.webp)](docs/horizon/phone-still.webp) | [![The Company sphere opens on four case sheets](docs/horizon/sphere.webp)](docs/horizon/phone-inspection.webp) |
 
 [Phone](docs/horizon/phone-home.webp) · [Tablet](docs/horizon/tablet-home.webp) · [Desktop](docs/horizon/desktop-home.webp) · [Reporting](docs/horizon/phone-trust.webp) · [Contact](docs/horizon/phone-contact.webp)
 
-The first screen introduces the company and its initial focus in Code Security. The story follows a fictional private note into a public report. A separate archive remains untested. The [Technology example](docs/horizon/phone-technology.webp) identifies both paths. [Research](docs/horizon/phone-research.webp) asks what a decoy contact can establish. [Company](docs/horizon/phone-company.webp) connects exposure, independent checks and human authority.
+The first screen introduces the company and its initial focus in Code Security. The story follows a fictional private note into a public report. A separate archive remains untested. In [Technology](docs/horizon/export.webp), exclude the private field and compare a draft with the original export. [Research](docs/horizon/phone-research.webp) asks what a decoy contact can establish. [Company](docs/horizon/phone-company.webp) connects exposure, independent checks and human authority.
 
 **Gate B candidate.** The website is a local review build. Early access is closed. Registration, analytics, production hosting and product integrations are inactive. The material is provisional and subject to founder and TREX review.
 
@@ -42,6 +42,8 @@ node scripts/browser-controls.mjs
 The browser tests reuse the local server or start one. Fixture checks run separately. Use `npm run dev` for edits, then rebuild and verify the compiled site. Keep `dist`, disposable fixtures and raw captures separate.
 
 ## Review
+
+[**Artwork before and after**](docs/Art.md) · [Original export](docs/horizon/phone-technology.webp) · [Draft](docs/horizon/phone-draft.webp) · [Recheck permissions](docs/horizon/phone-assurance.webp)
 
 - [Judgment and open decisions](docs/Findings.md) · [Design and reference applications](docs/Brief.md) · [Public claim register](docs/Claims.md)
 - [Qualification and limitations](docs/Checks.md) · [Comparison](docs/horizon/Comparison.md) · [Media checksums](docs/horizon/evidence.tsv)

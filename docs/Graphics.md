@@ -1,6 +1,6 @@
-# The optical field and the cutaway
+# How the case illustrations work
 
-[Home](../src/pages/index.astro) gives the opening to the Iris. The composition closes the circle in two different ways. Focus reveals a finer layer of paths inside the optical surface. Entering the case brings those paths into focus at the scale of one field in a file. No camera, identification or live data is involved.
+On [Home](../src/pages/index.astro), Focus reveals the fictional field `privateNote` and the value `EMBER`. Both reappear in the case. The Iris is a metaphor for close observation. It has no camera input or biometric function.
 
 ## Home
 
@@ -8,22 +8,22 @@
 
 [Story](../src/scripts/story.ts) measures the four native document chapters. Only the figure sticks. Scroll position controls entry, a short hold at each chapter and movement between chapters. Reversing scroll retraces the same path. The numbered links, skip link, example captions, reading text and links into Research belong to [the HTML](../src/components/Story.astro). The illustration adds no claims.
 
-[Field](../src/scripts/geometry.ts) has two moving tiers. It receives a pose and a travel fraction, without a clock or an animation loop of its own.
+The four [source drawings](../scripts/illustrate.mjs) keep the same case file on the left. Only the evidence beside it changes. [The renderer](../src/scripts/geometry.ts) draws on demand. It requests the current image and, during a transition, its neighbor. It keeps a completed image visible while the next loads. A direct chapter jump can load just that chapter.
 
-- **WebGL 2.** On a larger reported CPU budget with an available context, one additive draw projects 67,584 points. The vertex index addresses strands, a veil and calibrated terminals. The vertex program unfolds the arc, separates possible destinations in depth, rolls toward the tested route, marks the approval boundary and turns back the revised path. The fragment program shapes the grain. Raster width is bounded at 1,200 px. Programs are deleted and canvas dimensions cleared on release. No streamed model, external shader or additional framework.
-- **Canvas 2D.** At four or fewer reported logical cores, or when WebGL 2 is unavailable, blend local renders of the same four poses. Keep endpoint positions fixed so their labels remain readable. Only neighboring poses are requested as needed, with at most four images held while the scene is active. This trades deferred bytes and intermediate depth for less work during scrolling. Core count is a coarse hint. A desktop in a constrained container can take this path and a phone can take the other one.
-- **Static.** Compact heights, reduced motion, a missing drawing surface and lost contexts return the chapter figures to the text. Native links and descriptions remain available. A restored context can resume. The [generator](../scripts/illustrate.mjs) renders the same shader at high resolution before producing phone and wide WebP files. A script-free visit uses the static figures.
+- **WebGL 2.** Above four reported logical cores, try a two-texture comparison. An angled edge follows the printed rows as the next page appears. The slight lift and shadow stay at the edge so settled lettering remains sharp. Release deletes textures and the program.
+- **Canvas 2D.** Smaller reported CPU budgets and missing WebGL use the same images, a clipping path and a shaded edge. Both modes cap raster width at 1,200 pixels. Core count is only a hint about the device.
+- **Static.** Short views, reduced motion, unavailable drawing surfaces and context loss place each illustration beside its paragraph. The HTML also carries a text description. With scripting disabled the reader can still follow the case. A restored context can resume drawing.
 
-The [Gate A trial](../studies/gate-a/Graphics.md) motivated a selective GPU path. Its percentage improvement belongs to its own camera experiment. See [current measurements](horizon/Comparison.md) for the integrated site.
+[The scene check](../scripts/scene.mjs) exercises responsive image selection, a direct phone jump, reverse scrolling, context loss, restoration and release. The [Gate A trial](../studies/gate-a/Graphics.md) measured a different renderer. Its performance figures do not transfer to this scene.
+
+## Technology and Research
+
+[The cover](../src/components/PathStudy.astro) pairs the original export with its public report. On first selection, the browser loads the local draft showing the reduced field list. A failed load keeps the original visible. The caption announces the current example. No report is generated or saved. [Build records](../src/components/Systems.astro) and [service recovery](../src/components/Decision.astro) use HTML controls and separate explanations. Research links [the four illustrations](../scripts/research.mjs) to [editorial questions](../src/content/topics/) and native disclosures. A separate [publication schema](../src/publication.ts) governs articles.
 
 ## Company
 
-[Surface](../src/scripts/surface.ts) generates shell and interior samples in three dimensions. Projected coordinates, visible depth and region identity drive picking as the object turns. The same set of relationships can be selected by name. [Input handling](../src/scripts/boundary.ts) distinguishes taps and horizontal drags, bounds release momentum, restores the object on reset and preserves vertical scrolling and pinch. Small surfaces use a density factor of 0.52 and a raster cap of 760 px. The full tier caps width at 1,100 px. The ordinary resting state needs no ongoing rotation.
+[Surface](../src/scripts/surface.ts) draws the rotating hemispheres and four tabbed sheets. The case stays readable as the shell turns. The same projection positions each tab and its touch target. [Input handling](../src/scripts/boundary.ts) distinguishes taps and horizontal drags, bounds momentum and preserves vertical scrolling and pinch. Small surfaces use a density factor of 0.52 and a raster cap of 760 px. The full tier caps width at 1,100 px. At rest the scene needs no continuous rotation.
 
-The hand, still and text load independently of Canvas. The projected material does not require a second WebGL context, a scene graph or a new vendor bundle. [The Gate A React exercise](../studies/gate-a/React.md) showed a viable island. Here each interaction has a single local owner. A stateful, shared workspace could justify revisiting that decision.
+[The hand, closed still and written case](../src/components/Boundary.astro) remain available without Canvas. Named controls provide an alternative to dragging. The [Gate A React exercise](../studies/gate-a/React.md) showed a viable island. Each current interaction has a single local owner, so Astro, strict TypeScript, GSAP and browser drawing APIs cover the work without another framework.
 
-## Content and maintenance
-
-Astro owns routing, metadata and the shared shell. Strict TypeScript guards editorial schema and browser behavior. Tailwind supplies utility styles while CSS owns layout, tokens, focus and material changes. Technology has independent build and inspection choices. Research uses validated Markdown with native disclosure and a separate [publication schema](../src/publication.ts). Reading pages never initialize the optical renderer. No new data store or external runtime service.
-
-See [asset rights and regeneration](Provenance.md), [the design specification](Brief.md) and the [previous renderer study](https://github.com/T-rex-G/nebulavisory-website/blob/dc9c88bdc7741e0cd73b15c4994e78a9ab8cbedf/docs/Graphics.md).
+See [design decisions](Brief.md), [research and artwork review](Art.md) and [asset rights and regeneration](Provenance.md).
