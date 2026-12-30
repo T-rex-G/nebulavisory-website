@@ -259,7 +259,7 @@ await print([
     height: 480,
     art: draw(),
     outputs: [
-      ['section-' + (i + 1), 1080, 88],
+      ['section-' + (i + 1), 1080, i === 0 ? 80 : 88],
       ['strip-' + (i + 1), 180, 80],
     ],
   })),
