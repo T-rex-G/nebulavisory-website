@@ -1,58 +1,53 @@
-# Horizon qualification
+# Horizon artwork qualification
 
-27 December 2026 · [Compiled source](https://github.com/T-rex-G/nebulavisory-website/commit/7544533ba505edc1c44afc0c8cadf0db28a027db) · [Mobile evidence](Phone.md) · [Risks and decisions](Findings.md)
+30 December 2026 · [Before and after](Art.md) · [Phone gallery](Phone.md) · [Open decisions](Findings.md)
 
-## Identity of the test subject
+## What was tested
 
-The remote and local starting point matched [Gate A](https://github.com/T-rex-G/nebulavisory-website/tree/e591226a955062eccdf7e0962945f6cee0a9ccaf). A rebuilt baseline produced the same manifest digest as [the earlier integrated checkpoint](https://github.com/T-rex-G/nebulavisory-website/blob/dc9c88bdc7741e0cd73b15c4994e78a9ab8cbedf/docs/Checks.md), `cc043a6a958ae6234d62189b28ea722fd86399ec22d370a0391731bf57b8b56e`. Either snapshot remains available for comparison. Build the historical revision separately to recover its preview. No remote ref needs to move backward.
+The revision starts at [01d2e3f](https://github.com/T-rex-G/nebulavisory-website/commit/01d2e3f62a983fb2cbaa9f060787e6088863104f) on `creative/corporate-v0.5`. [483fa98](https://github.com/T-rex-G/nebulavisory-website/commit/483fa98de7a41bdfdc6f9bead254130eb3ac6765) contains the implementation and test sources. The [gallery commit](https://github.com/T-rex-G/nebulavisory-website/commit/67ea29d388e1a2e794f51b2a384c57010cb97c62) adds review material only. Check the [push workflow](https://github.com/T-rex-G/nebulavisory-website/actions/workflows/review.yml?query=branch%3Acreative%2Fcorporate-v0.5) against the complete review SHA. The run ID is assigned after the push.
 
 | SHA-256 | Input |
 |---|---|
-| `89dd6926d9ecb1f9996238d2a57c9fd59261f0cef19b18362242ab77dcf6233c` | `git archive --format=tar 7544533 -- .nvmrc package.json package-lock.json astro.config.mjs tsconfig.json src public scripts` |
-| `1e99d2867841db22e918ebe38b53e7ca7b3f4c5fdfe061a5f4f2bd5ae85b51b0` | [Compiled file inventory](horizon/artifact.sha256) from `find dist -type f \| LC_ALL=C sort \| xargs sha256sum` |
+| `7079234ad3ab6008facb84820fffc83d9a69aeab2e2684e2f1e80340582f8fd3` | `git archive --format=tar 483fa98 -- .nvmrc package.json package-lock.json astro.config.mjs tsconfig.json src public scripts` |
+| `69c9c56f45a97457fe634743a96de0f72d73609a43f2033f23bf58b2739896e0` | [Compiled inventory](horizon/artifact.sha256) from `find dist -type f \| LC_ALL=C sort \| xargs sha256sum` |
 
-The digest covers the inventory including filenames. Run `sha256sum -c docs/horizon/artifact.sha256` from the root to check every built file, then run `node scripts/check-build.mjs` to detect extras. The final commit includes the evidence. Verify the exact GitHub [push run](https://github.com/T-rex-G/nebulavisory-website/actions/workflows/review.yml?query=branch%3Acreative%2Fcorporate-v0.5) by matching its head SHA to the review URL. The run ID is assigned after the commit.
+Use `sha256sum -c docs/horizon/artifact.sha256` at the root after a clean build. Run `node scripts/check-build.mjs` to detect extras. The reconstructed Gate A build matched the [earlier integrated digest](https://github.com/T-rex-G/nebulavisory-website/blob/dc9c88bdc7741e0cd73b15c4994e78a9ab8cbedf/docs/Checks.md) of `cc043a6a958ae6234d62189b28ea722fd86399ec22d370a0391731bf57b8b56e`.
 
-## Local checks
+## Corrections and checks
 
-| Area | Observations on compiled pages |
+| Check | Observed result |
 | --- | --- |
-| Fresh archive | The lock and [CycloneDX inventory](Controls.md) matched. A scripts-disabled clean install, the live npm advisory check (zero reported), Astro diagnostics (85 files, zero errors, warnings or hints) and strict TypeScript passed. Two builds reproduced all 59 output files. Astro issued an empty-publications build warning. No research is published. Isolated draft and approved-publication fixtures exercise both outcomes. |
-| Browser suite | 150 passed, 50 per engine, two workers, no retries or skips. Local Chromium 156.0.8078.79, Firefox 162.0.1 and mobile-emulated WebKit 27.2 on Linux. The local runner used system Chromium and skipped Playwright’s host dependency preflight. The hosted job installs the revisions in the lockfile. Separate publication and registration fixtures passed in all three engines. |
-| Access | No axe violations in the tested A/AA rules at 390 × 844 and 1440 × 900 across the eight routes and selected expanded states. Exercised Tab, Escape, focus restoration, touch and keyboard alternatives to dragging, no JavaScript, enlarged text, reduced motion, delayed assets, URL fragments, history, missing Canvas and motion reversal. This covers specific states, not WCAG certification. |
-| Layout | [48 viewport sizes](../scripts/scales.mjs) from 320 × 568 to 3840 × 2160 including short landscape, breakpoint edges and equivalent reduced CSS widths at 200% zoom. All 384 Chromium route and size combinations passed. Simulated pinch zoom changed page scale from 1 to 1.40 closed and 1.56 open on Company. |
-| Lifecycle | Company reported zero layer paints and unchanged view timelines in each of four 1.8 s windows at rest and offscreen, phone and desktop. The [WebGL test](../scripts/scene.mjs) passed real software context loss, static substitution, restoration, reverse scroll and disposal. |
-| Isolation | The [build guard](Controls.md) verified preview-only output. All 24 negative artifact cases were rejected and the clean copy passed again. [Six deliberate browser faults](../scripts/browser-controls.mjs) were detected, covering an off-palette color, a hidden drawing, blank pixels, a broken sphere control, late displacement and a CSP-blocked external image. |
+| Build | Scripts-disabled install, lock and [CycloneDX comparison](Controls.md), advisory service checks and strict TypeScript passed. No reported advisories. Two builds of `fba977d` reproduced all 62 files. Removed three unused imports in offline art generators at `483fa98`. Astro diagnostics then reported 77 files and zero errors, warnings or hints. Astro build separately warns that the intentionally empty publications collection has no entries. |
+| Export | Firefox fetched an image inside a template speculatively. Chromium could lose the draft after a failed image selection on rotation. The control now sets the source on request, handles a width change explicitly, restores the original on failure and allows retry. The [five Technology cases](../tests/technology.spec.ts) passed in all three engines after correction. |
+| Browser coverage | Local Chromium, Firefox and touch WebKit passed the 156-case run before the rotation regression was added. The 15 focused passes include overlap with that run. The complete workflow runs 53 cases per engine. Isolated registration and publication fixtures passed separately in all three engines. Linux used system Chromium and skipped Playwright’s host-dependency preflight. |
+| Access | Axe reported zero violations of the tested A/AA rules at 390 × 844 and 1440 × 900 on eight routes and selected interactive states. Keyboard and touch alternatives, reduced motion, missing JavaScript, image failures, enlarged text, late fonts, focus, menu dismissal and reverse navigation were exercised. |
+| Layout | All 384 combinations of [48 viewport sizes](../scripts/scales.mjs) and eight routes passed in Chromium, from 320 × 568 to 3840 × 2160 including short landscape. Emulated pinch zoom changed scale from 1 to 1.66 closed and 1.40 open on Company. |
+| Lifecycle | Company recorded zero layer paints and unchanged timeline positions across four 1.8-second samples at rest and offscreen. The [WebGL exercise](../scripts/scene.mjs) passed chapter changes, context loss, fallback, restoration, reverse travel, release and direct phone navigation. |
+| Isolation | Preview allowlist and header checks passed. All 24 deliberate artifact faults were rejected. The [six browser controls](../scripts/browser-controls.mjs) detected an off-palette color, hidden drawing, blank pixels, an unresponsive control, a late shift and an external image blocked by CSP. No live registration, camera input, telemetry or third-party scripts. |
 
-**Review and corrections.** The first Chromium run had five failures. Two route checks still expected early access in the header, one expected the previous proposition, one caught a mobile motion issue and axe flagged contrast on Contact. Separate visual checks found font movement and crowded wide-screen controls. The checks now follow the footer route for closed access, and the corrected build passed a full rerun. The visual review also removed an unexplained folded surface and wave. The [replacements](Findings.md) label the two possible destinations, the two explanations for a decoy contact and the distinct permissions to read and publish. Reviewed the route captures and sampled both tour recordings. No frames from the superseded design or partial earlier benchmark are used for the comparison.
+## Measurement
 
-## Performance
+[Paired run and ranges](horizon/Comparison.md) · [Raw visits](horizon/visits.jsonl) · [Home Lighthouse samples](horizon/lab.jsonl) · [Prior results](https://github.com/T-rex-G/nebulavisory-website/blob/01d2e3f62a983fb2cbaa9f060787e6088863104f/docs/Checks.md)
 
-[Measurements and ranges](horizon/Comparison.md) · [Raw visits](horizon/visits.jsonl) · [Lab samples](horizon/lab.jsonl)
+Lighthouse 13.8.0 ran once per preset against the compiled Home page on loopback in headless Chromium 156. Mobile performance 97, LCP 2.63 s, CLS 0.00186. Desktop performance 100, LCP 0.78 s, CLS 0.00261. Both reported zero blocking time, accessibility 100 and best practices 100. SEO scored 58 with indexing prohibited and no production robots file. No agents manifest or discovery files were supplied. These samples cannot predict field performance.
 
-Three alternating trials on each build at 390 × 844 (2×) and 1440 × 900 (1×) cover eight routes, 96 visits in total. After the workspace interruption the last complete pair of desktop passes (visits 81 through 96) ran in a new browser process. The Node, OS, CPU model and quota, renderer, browser version, test commits and two artifact digests matched. Both timestamps are recorded in the raw file.
+## Cost of the artwork change
 
-| Home | Gate A | Horizon | Tradeoff |
-| --- | ---: | ---: | --- |
-| Phone, median main-thread share during scroll | 27.1% | 12.0% | 349 KiB opening, then 300 KiB extra through the story |
-| Desktop, same six-second path | 44.6% | 22.7% | 572 KiB opening, then 963 KiB extra through the story |
+The [paired run](horizon/Comparison.md) compares Gate A and this revision with 96 fresh contexts. All 48 candidate visits met [the existing budgets](../scripts/budgets.mjs) for initial bytes, scroll bytes, opening layout shift and idle callbacks where applicable.
 
-The default low-core path blends prepared frames. It kept the opening transfer level and moved work out of scrolling at the cost of later image downloads. The new scroll windows showed no long tasks or callback gaps over 50 ms. The median 95th percentile gap between displayed frames was 18.3 ms on phone and 19.1 ms on desktop. Browser tasks at startup remain a risk. The longest observed Horizon task was 136 ms on Company.
+The table below instead compares the preceding **integrated** site with this revision. It uses the [earlier eight-route results](https://github.com/T-rex-G/nebulavisory-website/blob/01d2e3f62a983fb2cbaa9f060787e6088863104f/docs/horizon/visits.jsonl) and the [corrected Technology run](https://github.com/T-rex-G/nebulavisory-website/blob/01d2e3f62a983fb2cbaa9f060787e6088863104f/docs/horizon/technology.jsonl). These runs occurred on different days. Read timings as observations. Each cell gives the phone / desktop median.
 
-Company trades more work for inspectable depth. Median task share during the drag rose from 6.2% to 12.5% on phone and 11.8% to 23.7% on desktop. Drag callbacks stayed under 50 ms in all candidate runs. There was one longer gap during desktop opening. Home and Company had zero application animation callbacks during the sampled settled and offscreen windows. All 48 candidate visits passed [route budgets](../scripts/budgets.mjs). The larger diagrams, the Company interaction cost and sustained mobile use need founder and device review.
+| Metric | Earlier Horizon | Revised artwork |
+| --- | ---: | ---: |
+| Home initial KiB | 349.2 / 572.0 | 337.9 / 560.7 |
+| Additional KiB through all four chapters | 300.3 / 963.2 | 212.4 / 567.7 |
+| Technology initial KiB | 165.8 / 270.8 | 147.2 / 174.1 |
+| Research initial KiB | 149.9 / 315.3 | 176.5 / 235.4 |
+| Company initial KiB | 240.6 / 280.1 | 241.1 / 280.6 |
+| Home scroll task share (%) | 12.0 / 22.7 | 14.2 / 21.7 |
+| Company drag task share (%) | 12.5 / 23.7 | 22.5 / 39.6 |
 
-**Typography follow-up.** The 96 visits and video captures used [099bf26](https://github.com/T-rex-G/nebulavisory-website/commit/099bf260a0664bf3f2953e2432bb875733cf2e7a). Delaying font delivery exposed an extra line in the desktop Technology title. The [correction](https://github.com/T-rex-G/nebulavisory-website/commit/7544533ba505edc1c44afc0c8cadf0db28a027db) changed only Technology HTML and its CSS in the compiled output. A new three-engine test checks the break and clearance at 1440, 1920 and 3840 pixels before and after loading the fonts.
-
-[12 additional matched visits](horizon/technology.jsonl) used the same harness with the route loop restricted to Technology. The candidate’s maximum observed opening shift at 1440 px fell from 0.07057 to 0.01103. Phone remained at zero. The corrected page transferred 166 / 271 KiB on phone / desktop, within 195 / 295 KiB limits. Median opening LCP on loopback measured 184 / 196 ms against Gate A’s 192 / 200 ms. The linked comparison report retains the original values so the issue is visible.
-
-**Lighthouse 13.8.0.** Three runs per Home preset in headless Chromium 156, fresh lab profiles over loopback. Default simulated mobile throttling, then desktop preset. One pair ran before the interruption and two afterward. The Home artifact stayed identical.
-
-| Preset | Performance, median (range) | LCP, median (range) | Max blocking time | Max CLS |
-| --- | --- | --- | --- | --- |
-| Mobile | 97 (95–97) | 2.63 s (2.55–2.78) | 59 ms | 0.0019 |
-| Desktop | 100 | 0.76 s (0.72–0.80) | 0 ms | 0.0027 |
-
-Mobile missed the 2.5 s LCP goal in all three runs. Test responsive Iris encoding and the delivery path on actual devices before any release. Accessibility and best practices each scored 100. SEO scored 58 with indexing deliberately restricted. These are synthetic observations. Field LCP, CLS and INP remain unknown.
+Research transfers more on phone. The draft image costs an additional 20.3 / 44.4 KiB on request. Company needs more main-thread work during a drag to draw the case file. No drag sample contained a long task or an animation callback gap over 50 ms. Display timing on this host does include longer gaps. Measure sustained touch response on real devices before launch. Home and Company registered zero page animation callbacks in the settled and offscreen windows.
 
 ## Reproduce the comparison
 
@@ -74,7 +69,7 @@ The [scene check](../scripts/scene.mjs) requests eight logical cores through Chr
 
 [Views](../scripts/views.mjs) capture the real compiled site at rest under reduced motion. Some phone details use a full-width section clip to preserve the caption and controls. [Tours](../scripts/tour.mjs) use uninterrupted Playwright video with the normal motion preference until the reduced-motion return. [WebGL clip](horizon/field.mp4) uses the same four chapters with a controlled scroll. Animated WebPs are excerpts from the phone recording at nine frames per second. [Media inventory](horizon/evidence.tsv) lists sizes, durations, dimensions and digests.
 
-The previous generated gallery, video takes and capture helpers are retained by [immutable history](https://github.com/T-rex-G/nebulavisory-website/tree/e591226a955062eccdf7e0962945f6cee0a9ccaf/docs). Original masters, Gate A studies and source remain in the checkout. This reduces current checkout size without reducing historical Git storage. Keep raw takes, temporary copies, profiles and test outputs outside Git. Follow the [retention proposal](../studies/gate-a/Audit.md) before adopting another storage service.
+The 44 media files were decoded, including every animated WebP frame and all three silent H.264 recordings. Both tours were reviewed at two-second intervals. [Older captures and measurements](https://github.com/T-rex-G/nebulavisory-website/tree/01d2e3f62a983fb2cbaa9f060787e6088863104f/docs/horizon) remain in Git history. Raw footage and test scratch files stay outside the repository.
 
 ## Limits
 

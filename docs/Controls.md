@@ -2,6 +2,8 @@
 
 27 December 2026 · Restricted static candidate. The [Gate A audit](../studies/gate-a/Audit.md) and [baseline tree](../studies/gate-a/baseline-tree.tsv) remain historical evidence. This review retains the original visitor policies and closes the unexpected artifact gap. No hosting or account settings changed.
 
+**30 December artwork follow-up.** The lock digest, scoped overrides, workflow and runtime dependencies are unchanged. The clean install rechecked the CycloneDX graph and returned zero npm advisories. The detailed archive, compatibility and repository-settings observations below belong to the 27 December audit. See [qualification](Checks.md) for the new build and [provenance](Provenance.md) for added drawings.
+
 ## Reproduce the checks
 
 Use the pinned Node 26.15.1 and npm 11.21.3 on Linux. Prepare a clean checkout and run the following before the browser and fixture suites.
